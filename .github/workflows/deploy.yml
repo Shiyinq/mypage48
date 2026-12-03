@@ -5,6 +5,15 @@ on:
     tags:
       - 'v*'
   workflow_dispatch:
+    inputs:
+      target:
+        description: 'Which deployment to run'
+        type: choice
+        default: all
+        options:
+          - all
+          - mypage48
+          - recorder48
 
 jobs:
   check-changes:
@@ -48,7 +57,7 @@ jobs:
 
   deploy-mypage48:
     needs: check-changes
-    if: needs.check-changes.outputs.mypage48 == 'true' || github.event_name == 'workflow_dispatch'
+    if: needs.check-changes.outputs.mypage48 == 'true' || (github.event_name == 'workflow_dispatch' && github.event.inputs.target != 'recorder48')
     runs-on: ubuntu-latest
     environment:
       name: production
@@ -60,6 +69,7 @@ jobs:
           host: ${{ secrets.REMOTE_HOST }}
           username: ${{ secrets.REMOTE_USER }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
+          command_timeout: 30m
           script: |
             cd ${{ secrets.REMOTE_TARGET }}
             git fetch --all --tags
@@ -69,7 +79,7 @@ jobs:
 
   deploy-recorder48:
     needs: check-changes
-    if: needs.check-changes.outputs.recorder48 == 'true' || github.event_name == 'workflow_dispatch'
+    if: needs.check-changes.outputs.recorder48 == 'true' || (github.event_name == 'workflow_dispatch' && github.event.inputs.target != 'mypage48')
     runs-on: ubuntu-latest
     environment:
       name: production-recorder
@@ -80,6 +90,7 @@ jobs:
           host: ${{ secrets.RECORDER_HOST }}
           username: ${{ secrets.RECORDER_USER }}
           key: ${{ secrets.RECORDER_SSH_KEY }}
+          command_timeout: 30m
           script: |
             cd ${{ secrets.RECORDER_TARGET }}
             git fetch --all --tags
