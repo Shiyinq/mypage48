@@ -1,6 +1,9 @@
 ---
-description: Ensure the frontend code meets quality standards (formatter, lint, type-check) before finalizing updates or new features.
+name: mypage48-fe-check
+description: Validate MyPage48 SvelteKit frontend changes with type checks, Prettier, and lint. Use before finalizing work in frontend/.
 ---
+
+# Frontend Quality Check
 
 This workflow ensures that frontend changes are stable, well-formatted, and free of linting or TypeScript errors. Run this before completing any frontend task.
 
@@ -15,7 +18,7 @@ This workflow ensures that frontend changes are stable, well-formatted, and free
     - `cd frontend` (instructional, the agent handles the Cwd).
 
 3.  **Run All Quality Checks (Highly Recommended)**
-    - To guarantee absolute correctness and prevent any errors from being overlooked (which can happen when run individually), execute all checks in a single combined command:
+    - Run the checks in project order. Formatting can modify files, so review the resulting diff:
     ```bash
     npm run check && npm run format && npm run lint
     ```
@@ -40,4 +43,4 @@ This workflow ensures that frontend changes are stable, well-formatted, and free
       ```
 
 5.  **Final Verification**
-    - If any check fails, you MUST fix the reported issues and re-run the verification (preferably the combined command in Step 3) until it completely passes.
+    - Fix issues introduced by your changes and rerun the relevant checks. Report unrelated failures without editing unrelated code.

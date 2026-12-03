@@ -25,6 +25,8 @@ Auto-record live stream video + chat + gift from SHOWROOM and IDN Live, with aut
 
 ## System Flow
 
+The original recording, upload, theater, and heartbeat loops are shown below with the optional GDrive pipeline added. In production, `setup-recorder.sh` installs separate record, upload, theater, and GDrive services. `--mode all` runs these roles together; do not run it alongside the split services.
+
 ```mermaid
 flowchart TD
 
@@ -39,11 +41,11 @@ flowchart TD
         D[Poll GET /api/jkt48/live] --> E{Sync with active sessions}
         E -->|New live| F[Start ffmpeg HLS→MKV]
         F --> G[Start chat capture]
-        G --> G1["SHOWROOM: HTTP poll comments<br/>+ HTTP poll gifts<br/>IDN: WebSocket IRC"]
-        G1 --> G2[Start periodic screenshots<br/>30s + every 5 min]
+        G --> G1["SHOWROOM: HTTP poll comments and gifts; IDN: WebSocket IRC"]
+        G1 --> G2["Start periodic screenshots: 30s and every 5 min"]
         E -->|Ended live| H[Stop ffmpeg + chats]
         H --> I[Remux MKV→MP4]
-        I --> J[Generate SRT + JSON<br/>+ final screenshot 50% dur]
+        I --> J["Generate SRT and JSON; final screenshot at 50% duration"]
         J --> K[Delete temp files log/ffmpeg.log]
         K --> L[Recording folder with metadata status:completed]
         L --> LA[Send End Live Notif]
@@ -66,15 +68,54 @@ flowchart TD
         W -->|No| X[Retry Later]
         W -->|Yes| Y[Send Recap Notif & mark .r2_done]
         
-        Y --> Z{YouTube Enabled?}
+        Y --> Route{REC_BACKUP_TO_GDRIVE?}
+        Route -->|No| Z{YouTube Enabled?}
+        Route -->|Yes| GBScan
         Z -->|Yes| AA[Phase 2: YouTube Upload]
         AA --> AB{Success?}
         AB -->|No| X
-        AB -->|Yes| AC[PATCH Backend: youtube_id & youtube_title<br/>+ Send Replay Notif]
+        AB -->|Yes| AC["PATCH Backend: youtube_id and youtube_title; send replay notification"]
         
-        Z -->|No| AD[Log to uploads.jsonl & rm -rf folder]
-        AC --> AD
+        Z -->|No| WaitYT[Keep local folder until YouTube is configured]
+        AC --> AD[Log to uploads.jsonl and remove completed folder]
         X --> P
+    end
+
+    subgraph GDrive["GDrive Service: independent backup and YouTube workers"]
+        GDEnabled{REC_BACKUP_TO_GDRIVE?}
+        GDEnabled -->|No| GDIdle[Service stays alive but idle]
+        GDEnabled -->|Yes| GBScan[Scan completed folders with .r2_done]
+        GBScan --> GBVideo{Nonempty final MP4 exists?}
+        GBVideo -->|No| GBKeep[Keep all local files and log reason; do not upload]
+        GBVideo -->|Yes| GBParallel["Parallel backups: REC_GDRIVE_MAX_CONCURRENT_UPLOADS"]
+        GBParallel --> GBUpload[Upload MP4, original metadata and optional thumbnail]
+        GBUpload --> GBVerify{All remote files verified?}
+        GBVerify -->|No| GBRetry[Keep local source and retry with backoff]
+        GBRetry --> GBScan
+        GBVerify -->|Yes| GBReady[Write manifest and .drive_ready last]
+        GBReady --> GBReceipt[Persist backup receipt and recheck source]
+        GBReceipt --> GBRemove[Remove verified local recording folder]
+        GBRemove --> GDStorage[(Private JKT48Live archives)]
+
+        GDEnabled -->|Yes| GYEnabled{REC_GDRIVE_TO_YOUTUBE?}
+        GYEnabled -->|No| GYStore[Backup only; do not create .yt_done]
+        GYEnabled -->|Yes| GYScan[Select ready archives without .yt_done]
+        GDStorage -->|Read only when Drive-to-YouTube is enabled| GYScan
+        GYScan --> GYReady[Validate .drive_ready and assets; wait until local source is removed]
+        GYReady --> GYPriority[Nickname priority, then largest MP4 within each group]
+        GYPriority --> GYAdmit["Before download: cooldown, delay, disk space and REC_MAX_CONCURRENT_UPLOADS"]
+        GYAdmit --> GYDownload[Download verified assets to gdrive-staging]
+        GYDownload --> GYUpload[Call the existing shared YouTube uploader]
+        GYUpload --> GYResult{YouTube upload successful?}
+        GYResult -->|No| GYRetry[Preserve Drive source; clean staging and retry when eligible]
+        GYRetry --> GYScan
+        GYResult -->|Yes| GYCheckpoint[Persist YouTube ID; retry finalization without reupload]
+        GYCheckpoint --> GYFinalize[Update backend and send eligible replay notification]
+        GYFinalize --> GYDone[Write remote .yt_done with frozen retention decision]
+        GYDone --> GYClean[Clean local staging]
+        GYClean --> GYRetention{Recorded retention decision?}
+        GYRetention -->|Keep| GYKeep[Retain completed archive; later config changes do not delete it]
+        GYRetention -->|Delete| GYDelete[Permanently delete eligible Drive archive]
     end
 
     subgraph Heartbeat["Heartbeat Loop"]
@@ -88,10 +129,20 @@ flowchart TD
         A --> M2[Recording Loop]
         A --> M3[Upload Loop]
         A --> M4[Theater Loop]
+        A --> M5[GDrive Service]
     end
 
     LA --> P
+    M1 --> H1
+    M2 --> D
+    M3 --> P
+    M4 --> T1
+    M4 --> T3
+    M4 --> T4
+    M5 --> GDEnabled
 ```
+
+The GDrive backup and Drive-to-YouTube workers run concurrently with independent transfer clients and a dedicated backup thread pool. Incomplete Drive folders are not consumed: `.drive_ready` is committed only after verification, and the original local source must be gone before download. Theater health-checker execution is currently disabled in `main.py`; the existing checker is shown for architecture context. Loop intervals follow configuration; the 10-second labels describe the original overview.
 
 ## Directory Structure
 
@@ -100,6 +151,7 @@ recorder/
 ├── __init__.py
 ├── main.py                       # Entry point
 ├── auth_youtube.py               # YouTube OAuth flow (get refresh token)
+├── auth_gdrive.py                # Separate Drive account OAuth and private root setup
 ├── requirements.txt
 ├── .env                          # Local config (gitignored)
 ├── .env.example                  # Config template
@@ -118,9 +170,19 @@ recorder/
 │   │       ├── {nickname}_{ts}.jpg
 │   │       └── ...
 │   └── .gitkeep
+├── gdrive-staging/               # Verified temporary downloads for Drive-to-YouTube
 ├── logs/                         # Logs & upload history
 │   ├── recorder.log
 │   ├── uploader.log
+│   ├── gdrive.log
+│   ├── ytpublic.log             # Dedicated publication log (file mode / service output)
+│   ├── ytpublic/                # Durable safety state; do not delete while active
+│   │   ├── catalog.json         # Cached channel videos, pagination and rotation cursor
+│   │   ├── quota.json           # Pacific-day quota/attempt ledger and spacing
+│   │   └── receipts/            # Per-video publication intent and outcome
+│   ├── gdrive-backups/           # Persistent verified backup receipts; no auto-pruning
+│   ├── gdrive-claims/            # Persistent OS lock files; presence does not mean locked
+│   ├── gdrive-jobs/              # YouTube checkpoints and retention decisions
 │   └── uploads.jsonl
 └── src/
     ├── __init__.py
@@ -141,6 +203,20 @@ recorder/
     │   ├── youtube_uploader.py   # Resumable YT upload via API
     │   ├── thumbnail_generator.py# Generates thumbnails for recordings
     │   └── r2_uploader.py        # Replay data -> backend -> R2
+    ├── gdrive/
+    │   ├── __init__.py
+    │   ├── client.py             # Thread-isolated Drive transports
+    │   ├── archive.py            # Manifest and readiness validation
+    │   ├── backup_worker.py      # Parallel verified backups and local cleanup
+    │   ├── youtube_worker.py     # Priority downloads; calls shared YouTube uploader
+    │   ├── state.py              # Durable checkpoints
+    │   └── service.py            # Config gates and worker lifecycle
+    ├── ytpublic/                # Explicit-only title-based YouTube publication worker
+    │   ├── __init__.py
+    │   ├── policy.py             # Fail-closed classification and IDN timing
+    │   ├── client.py             # Metered YouTube reads and status updates
+    │   ├── state.py              # Durable catalog, quota ledger and receipts
+    │   └── service.py            # Scan loop, gates, pause and reconciliation
     ├── theater/
     │   ├── __init__.py
     │   ├── news_checker.py       # Check for new JKT48 news and announcements
@@ -179,7 +255,7 @@ You can pass several arguments to `recorder/main.py` for advanced control:
 
 | Argument | Description | Example |
 |----------|-------------|---------|
-| `--mode {record,upload,theater,all}` | Run specific loop or `all` (default). `theater` runs all independent background checkers. | `python -m recorder.main --mode theater` |
+| `--mode {record,upload,theater,gdrive,ytpublic,all}` | Run a specific loop or `all` (default). `theater` runs the independent background checkers; `gdrive` runs config-gated backup and optional Drive-to-YouTube workers. `ytpublic` is explicit-only and is **not included in `all`**. | `python -m recorder.main --mode ytpublic` |
 | `--status [folder]` | Check status of all recordings or a specific folder. | `python -m recorder.main --status` |
 | `--remux [folder]` | Force remux interrupted/stuck `.mkv` files to `.mp4`. | `python -m recorder.main --remux all` |
 | `--delete [folder]` | Delete all recording folders or a specific one. | `python -m recorder.main --delete oline_1782911092` |
@@ -334,6 +410,45 @@ YouTube candidates are ordered by nickname priority first, then largest MP4 with
 
 Members without ready videos are skipped without waiting. An empty setting preserves largest-MP4-first ordering. R2 ordering is unchanged. Priority applies when candidates are queued; it does not interrupt running uploads or reorder tasks already waiting for an upload slot. Restart the recorder after changing the configuration.
 
+## Google Drive buffer (optional)
+
+The optional Drive pipeline runs in the separate `mypage48-gdrive.service` installed by `setup-recorder.sh`. Drive-specific code lives in `src/gdrive/`; video uploads reuse the existing YouTube uploader.
+
+```dotenv
+REC_BACKUP_TO_GDRIVE=false
+REC_GDRIVE_TO_YOUTUBE=false
+REC_GDRIVE_REFRESH_TOKEN=
+REC_GDRIVE_MAX_CONCURRENT_UPLOADS=1
+REC_GDRIVE_DELETE_AFTER_YOUTUBE_UPLOAD=false
+REC_GDRIVE_KEEP_MEMBERS=erine,oline
+```
+
+Authorize the storage account with `python recorder/auth_gdrive.py` from the repository root. It uses the existing Google client ID/secret, allows selecting an account different from YouTube, and creates/reuses a private `JKT48Live` folder automatically. First enable **Google Drive API** in the same OAuth project, then open **Google Auth Platform → Data Access → Add or remove scopes**, check `https://www.googleapis.com/auth/drive.file`, click **Update**, and **Save**. Keep both YouTube scopes selected. Filtering for a scope does not select its checkbox. The existing YouTube token does not need to be replaced; save the new token separately as `REC_GDRIVE_REFRESH_TOKEN`. No folder ID is configured. See [the step-by-step authentication guide](../docs/RECORDER_GDRIVE_FEATURE.md#google-cloud-setup).
+
+- Master disabled: the GDrive service remains alive but idle; normal uploads are unchanged.
+- Master enabled, Drive-to-YouTube disabled: backup verified post-R2 videos to Drive, then remove local sources. Do not mark them YouTube-completed.
+- Both enabled: additionally select pending Drive archives by `REC_YOUTUBE_UPLOAD_PRIORITY` and descending MP4 size, download within concurrency/disk limits, and upload using the existing YouTube implementation.
+- `REC_GDRIVE_MAX_CONCURRENT_UPLOADS` bounds real parallel backup jobs/transfers independently of `REC_MAX_CONCURRENT_UPLOADS`, which bounds Drive-to-YouTube jobs. Thread-isolated API transports and a dedicated backup pool let both pipelines transfer concurrently, subject to server, network, and API capacity.
+- Backup requires `.r2_done`, completed metadata, and a nonempty final MP4. MKV-only, missing-video, and empty-MP4 folders remain on the server with an explanatory log, without any Drive upload.
+- Backup activity logs show `IDLE` once when no eligible folders remain, `START` for each actual job with the last observed idle time, and `WAIT` when sources need retry/recovery. These are transitions, not per-scan heartbeat messages; Drive-to-YouTube remains independent.
+- Drive-to-YouTube ignores incomplete archives: `.drive_ready` must be valid, all files must match the manifest, and the original local source must already be removed.
+- All kept archives move to `JKT48Live/permanent/` after completion, whether kept by member exception or because `REC_GDRIVE_DELETE_AFTER_YOUTUBE_UPLOAD=false`, with names such as `erine 13 Agustus 2026 20:15 WIB` and MP4 files only. A durable folder-property record replaces `.yt_done`; permanent archives never enter the upload queue. Existing completed keep archives migrate automatically during scans after restart. Unfinished archives stay in the root. Retention decisions remain non-retroactive. See [permanent archive safety and recovery](../docs/RECORDER_GDRIVE_FEATURE.md#permanent-retained-archives) before deployment: non-MP4 pruning is permanent even when whole-archive deletion is disabled.
+- Deletion is permanent when enabled and allowed; start with it disabled.
+- Invalid Drive OAuth credentials pause both Drive pipelines with one CRITICAL log. The service stays alive without repeated authentication requests; fix the credentials and restart `mypage48-gdrive` to resume. Network/transient errors still retry with backoff.
+
+Run locally with `python -m recorder.main --mode gdrive`. Restart the GDrive service after changing its settings; when changing the master routing switch, safely drain and restart both upload and GDrive services. The initial deployment must also restart the record service to load the recording/cleanup coordination code. Do not run `--mode all` alongside split services.
+
+See [the detailed feature guide](../docs/RECORDER_GDRIVE_FEATURE.md) for setup, recovery, service commands, and limitations, and [the implementation plan](../docs/RECORDER_GDRIVE_IMPLEMENTATION_PLAN.md) for architecture and acceptance criteria.
+
+### Local Drive state and temporary folders
+
+- `logs/gdrive-backups/` stores verified-backup receipts used to validate local cleanup/recovery. They remain after success; they are not YouTube completion markers.
+- `logs/gdrive-claims/` contains per-live recording/backup lock files. Files remain after the OS lock is released; their existence does not indicate an active job. Never delete lock files while recorder/backup processes are running.
+- `logs/gdrive-jobs/` stores pending YouTube checkpoints, including known video IDs and resumable sessions. Successful completed-archive cleanup removes the corresponding checkpoint; failures keep recovery state.
+- `gdrive-staging/` contains temporary downloads, not permanent backups. The worker verifies downloads and cleans staging after jobs; durable checkpoints live outside it.
+
+Receipts and claim files currently have **no automatic expiry/pruning**, so file counts can grow even though they contain no video payloads. Manual bulk deletion is not recommended; stop relevant processes and preserve incomplete recovery state before maintenance. See [local folders and safe cleanup](../docs/RECORDER_GDRIVE_FEATURE.md#local-folders-state-files-and-cleanup) for lifecycle and precautions.
+
 ## FAQ
 
 **Q: No video output?**
@@ -472,4 +587,60 @@ REC_PAGE48_ENABLED=true
 REC_PAGE48_API_KEY=ffk_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 # Optional: only needed if Page48 lives on a different backend than REC_API_BASE_URL
 # REC_PAGE48_BASE_URL=https://mypage48.com/api
+```
+
+## Standalone YouTube publication (`ytpublic`)
+
+See the [ytpublic operational guide](../docs/RECORDER_YTPUBLIC_FEATURE.md) for all configuration fields, quota/state details, rollout, credentials and manual reconciliation. The implementation has **not been runtime-verified against the live YouTube API**.
+
+Run from the repository root with the existing virtualenv active:
+
+```bash
+python -m recorder.main --mode ytpublic
+```
+
+This explicit mode (or `mypage48-ytpublic.service`) is the only way to start the worker. **`all` is unchanged and does not include ytpublic.** The setup script installs/enables the dedicated unit alongside the other services; review its broader effects before rerunning it. Disabled by default, the worker stays alive and idle without YouTube calls. Restart only ytpublic after changing configuration:
+
+```bash
+sudo systemctl status mypage48-ytpublic.service
+sudo systemctl restart mypage48-ytpublic.service
+sudo systemctl stop mypage48-ytpublic.service
+```
+
+### Publication rules and safety
+
+- Uses only YouTube titles/current status and independent safety state, not recorder metadata, backend history, Drive manifests, staging or upload history. No uploads, source deletion, or changes to other workers/cooldowns.
+- Member IDN titles must match the complete Indonesian weekday/date/time format ending in `WIB`. Eligibility is **title start + 72 hours + 8-hour buffer** (80 hours by default). **Actual live end is not known**: the buffer assumes the live ends within eight hours; longer lives are not guaranteed 72 hours after their actual end. This is an operator-selected approximation, not verified policy compliance.
+- Private titles with standalone `SHOWROOM` anywhere are immediately eligible without date parsing (`MYSHOWROOM` does not match), **subject to all caps, spacing and budget limits**. Mixed standalone IDN/SHOWROOM titles fail closed.
+- Unlisted/public/unknown status, existing publication schedules, exclusions and successful receipts are skipped. Unsupported or malformed IDN titles fail closed.
+- Initial discovery scans the full uploads playlist in pages/batches. Subsequent scans inspect the head for new uploads and refresh a rotating batch of up to **50 known statuses per scan** to limit reads. Older edits on large channels may wait for rotation, but **every real candidate gets a fresh title/status check after spacing and before updating**. Cached pending retries never authorize updates from stale status alone. Dry-run previews may use cached data.
+- Defaults: **80 attempted updates/day**, **5/scan**, **30 seconds between attempts**, **5,000 estimated units/day** for all worker Data API reads and updates, including dry-run, pagination, reconciliation and pre-update checks. Failed/ambiguous attempts count conservatively. Pacific midnight resets use `America/Los_Angeles` with DST, independently of server timezone. Local accounting is not the project's remaining Google quota.
+
+Start with `REC_YTPUBLIC_ENABLED=true` and **`REC_YTPUBLIC_DRY_RUN=true`**, review the completed initial scan and intentionally private exceptions, and compare usage with Google Cloud Console. Only then disable dry-run and restart for an approved safe-to-publish candidate. Dry-run does no privacy updates, but still spends read quota and persists local state. Stopping/disabling does not revert public videos.
+
+Reuse `REC_GOOGLE_CLIENT_ID`, `REC_GOOGLE_CLIENT_SECRET` and `REC_YOUTUBE_REFRESH_TOKEN`; **no new auth script or scope is needed** with the existing YouTube authorization. Invalid authorization emits a CRITICAL message and pauses until credentials are corrected and this service is restarted. State/safety errors also require manual review; an active process does not imply a healthy scan loop.
+
+`REC_LOG_MODE=file` writes `<REC_LOGS_DIR>/ytpublic.log`; `stdout` writes to stdout, which the installed systemd unit redirects to its configured ytpublic log file. Unit redirection does not automatically follow a changed `REC_LOGS_DIR`. Inspect logs for `SCAN`, `WAIT`, `SKIP`, `DRY-RUN`, `PUBLIC`, `SUMMARY`, quota pauses and reconciliation warnings.
+
+Durable `<REC_LOGS_DIR>/ytpublic/` contains `catalog.json`, `quota.json`, `.lock` and `receipts/<video_id>.json` regardless of log mode. **Do not delete, move or edit state/locks while active**, or treat them as disposable logs. Preserve across deployments: receipts prevent republication after a manual return to private, and the ledger preserves limits across restart. Ambiguous `publishing`/`needs_reconciliation` outcomes are checked by reads; public confirms success, otherwise no blind retry occurs. Stop the worker, back up state and follow the guide's manual review procedure; never reset the whole ledger/receipt folder to force retries.
+
+### Separate standalone flow (not part of `all`)
+
+The existing loop diagrams above remain unchanged. This additional worker is independent:
+
+```mermaid
+flowchart TD
+    A[Explicit ytpublic mode or service] --> B{Enabled?}
+    B -->|No| C[Stay idle without API calls]
+    B -->|Yes| D[Discover authorized channel and load durable state]
+    D --> E[Initial full scan or head discovery plus rotating 50 statuses]
+    E --> F[Evaluate title policy and receipts]
+    F --> G{Dry-run?}
+    G -->|Yes| H[Log preview and read usage only]
+    G -->|No| I[Apply caps and spacing then fresh-check each candidate]
+    I --> J[Reserve quota and save publication intent]
+    J --> K[Update privacy and confirm receipt or reconcile ambiguity]
+    H --> L[Wait for next scan or Pacific reset]
+    K --> L
+    L --> E
 ```

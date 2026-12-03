@@ -1,6 +1,12 @@
 ---
-description: Run the project's test suite, prioritizing the local virtual environment (.venv) if available.
+name: mypage48-be-test
+description: Run MyPage48 backend tests with pytest using the local virtual environment. Use for focused backend tests or the full suite; check local MongoDB and MinIO prerequisites.
 ---
+
+# Backend Test Runner
+
+Before running tests, verify local MongoDB and MinIO are available and confirm the database is the isolated test database. See `AGENTS.md` for port and environment details.
+
 
 This workflow guides the agent on how to correctly run tests, ensuring the isolated development environment is used when possible.
 
