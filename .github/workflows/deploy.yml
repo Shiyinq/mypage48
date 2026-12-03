@@ -5,6 +5,15 @@ on:
     tags:
       - 'v*'
   workflow_dispatch:
+    inputs:
+      target:
+        description: 'Which deployment to run'
+        type: choice
+        default: all
+        options:
+          - all
+          - mypage48
+          - recorder48
 
 jobs:
   check-changes:
@@ -48,7 +57,7 @@ jobs:
 
   deploy-mypage48:
     needs: check-changes
-    if: needs.check-changes.outputs.mypage48 == 'true' || github.event_name == 'workflow_dispatch'
+    if: needs.check-changes.outputs.mypage48 == 'true' || (github.event_name == 'workflow_dispatch' && github.event.inputs.target != 'recorder48')
     runs-on: ubuntu-latest
     environment:
       name: production
@@ -69,7 +78,7 @@ jobs:
 
   deploy-recorder48:
     needs: check-changes
-    if: needs.check-changes.outputs.recorder48 == 'true' || github.event_name == 'workflow_dispatch'
+    if: needs.check-changes.outputs.recorder48 == 'true' || (github.event_name == 'workflow_dispatch' && github.event.inputs.target != 'mypage48')
     runs-on: ubuntu-latest
     environment:
       name: production-recorder
