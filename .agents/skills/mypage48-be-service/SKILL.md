@@ -1,6 +1,9 @@
 ---
-description: Create a new backend service following the architecture of the api_keys service.
+name: mypage48-be-service
+description: Scaffold a FastAPI service in MyPage48 using the src/api_keys repository, service, route, and dependency injection patterns.
 ---
+
+# Backend Service Template
 
 This workflow outlines the steps to create a new backend service in `src/`, modeled after the `src/api_keys` service.
 

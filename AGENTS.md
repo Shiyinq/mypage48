@@ -6,13 +6,13 @@ Monorepo: `src/` (FastAPI backend), `frontend/` (SvelteKit 2 + Svelte 5 + Tailwi
 
 - **Code Modification**: Before making any code changes, you must conduct a deep analysis and create an implementation plan first. However, if the task is deemed simple, you may proceed to directly edit the code after your analysis.
 
-## Agent workflows (`.agent/workflows/`)
+## Agent skills (`.agents/skills/`)
 
-These define standard procedures — follow them when applicable:
+Use the matching project skill when applicable:
 
-- `backend_test_runner.md` — how to run pytest
-- `frontend_quality_check.md` — order: `npm run check && npm run format && npm run lint`
-- `backend_service_template.md` — blueprint for new FastAPI services (Repository pattern)
+- `mypage48-be-test` — run backend tests with pytest
+- `mypage48-fe-check` — run `npm run check && npm run format && npm run lint`
+- `mypage48-be-service` — scaffold new FastAPI services using the repository pattern
 
 ## Commands
 
