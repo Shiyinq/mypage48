@@ -69,6 +69,7 @@ jobs:
           host: ${{ secrets.REMOTE_HOST }}
           username: ${{ secrets.REMOTE_USER }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
+          command_timeout: 30m
           script: |
             cd ${{ secrets.REMOTE_TARGET }}
             git fetch --all --tags
@@ -89,6 +90,7 @@ jobs:
           host: ${{ secrets.RECORDER_HOST }}
           username: ${{ secrets.RECORDER_USER }}
           key: ${{ secrets.RECORDER_SSH_KEY }}
+          command_timeout: 30m
           script: |
             cd ${{ secrets.RECORDER_TARGET }}
             git fetch --all --tags
