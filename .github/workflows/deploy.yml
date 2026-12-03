@@ -86,11 +86,23 @@ jobs:
             git checkout ${{ github.ref_name }}
             cd recorder
             .venv/bin/pip install -r requirements.txt
-            sudo systemctl restart mypage48-record
-            sudo systemctl restart mypage48-upload
-            sudo systemctl restart mypage48-theater
-            
+
+            # gdrive and ytpublic units are new: restart them only when installed so a host
+            # that has not run setup-recorder.sh yet does not fail the deployment.
+            RECORDER_UNITS="mypage48-record mypage48-upload mypage48-theater mypage48-gdrive mypage48-ytpublic"
+
+            for unit in $RECORDER_UNITS; do
+              if sudo systemctl cat "$unit" > /dev/null 2>&1; then
+                sudo systemctl restart "$unit"
+              else
+                echo "WARNING: $unit is not installed; run recorder/setup-recorder.sh on this host"
+              fi
+            done
+
             sleep 2
-            sudo systemctl status mypage48-record --no-pager
-            sudo systemctl status mypage48-upload --no-pager
-            sudo systemctl status mypage48-theater --no-pager
+
+            for unit in $RECORDER_UNITS; do
+              if sudo systemctl cat "$unit" > /dev/null 2>&1; then
+                sudo systemctl status "$unit" --no-pager
+              fi
+            done
