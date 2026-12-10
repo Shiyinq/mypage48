@@ -1,9 +1,15 @@
+import base64
+import json
+
 import pytest
+from cryptography.hazmat.backends import default_backend
+from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 from httpx import AsyncClient
 from unittest.mock import MagicMock, patch, AsyncMock
 from datetime import datetime
 
 from src.live.schemas import LiveStatus, LiveStreamingURL
+from src.live.service import LiveService
 
 @pytest.fixture
 async def seed_member_socials(db):
@@ -368,3 +374,149 @@ async def test_get_showroom_gift_list_success(client: AsyncClient):
         assert "normal" in data
         assert len(data["normal"]) == 2
         assert data["normal"][0]["gift_name"] == "Gift 1"
+
+
+def _encrypt_idn_payload(plaintext: str, key: str) -> str:
+    iv = b"\x00" * 16
+    data = plaintext.encode("utf-8")
+    padding_len = 16 - len(data) % 16
+    padded = data + bytes([padding_len]) * padding_len
+    cipher = Cipher(
+        algorithms.AES(key.encode("utf-8")), modes.CBC(iv), backend=default_backend()
+    )
+    encryptor = cipher.encryptor()
+    ciphertext = encryptor.update(padded) + encryptor.finalize()
+    payload = {
+        "iv": base64.b64encode(iv).decode(),
+        "value": base64.b64encode(ciphertext).decode(),
+    }
+    return base64.b64encode(json.dumps(payload).encode()).decode()
+
+
+def test_decrypt_idn_value_round_trip():
+    key = "8dDR1neD37MwogoMymJS0ExltZ5vH4SU"
+    plaintext = "https://example.com/live.m3u8?token=abc.def.ghi"
+    encrypted = _encrypt_idn_payload(plaintext, key)
+
+    assert LiveService._decrypt_idn_value(encrypted, key) == plaintext
+
+
+def test_extract_playback_url_accepts_http_and_json():
+    assert (
+        LiveService._extract_playback_url("https://example.com/live.m3u8")
+        == "https://example.com/live.m3u8"
+    )
+    assert (
+        LiveService._extract_playback_url('{"playback_url":"https://example.com"}')
+        == "https://example.com"
+    )
+    assert LiveService._extract_playback_url("CloudFront-Policy=abc") is None
+
+
+@pytest.mark.asyncio
+async def test_get_idn_playback_url_prefers_galaktus():
+    key = "8dDR1neD37MwogoMymJS0ExltZ5vH4SU"
+    galaktus_url = "https://media.example/live.m3u8?token=abc.def.ghi"
+    service = LiveService(MagicMock(), MagicMock(), MagicMock())
+    mock_resp = MagicMock()
+    mock_resp.raise_for_status = MagicMock()
+    mock_resp.json.return_value = {
+        "data": {
+            "playback_url": "https://plain.example/live.m3u8",
+            "galaktus": _encrypt_idn_payload(galaktus_url, key),
+        }
+    }
+    mock_client = MagicMock()
+    mock_client.__aenter__ = AsyncMock(return_value=mock_client)
+    mock_client.__aexit__ = AsyncMock(return_value=None)
+    mock_client.post = AsyncMock(return_value=mock_resp)
+
+    with patch.object(
+        service,
+        "_get_idn_config",
+        AsyncMock(return_value={"auth_token": "token", "aes_key": key}),
+    ), patch("src.live.service.httpx.AsyncClient", return_value=mock_client):
+        url = await service.get_idn_playback_url(
+            "streamer-uuid", "live-slug", fallback_url="https://base.example"
+        )
+
+    assert url == galaktus_url
+
+
+@pytest.mark.asyncio
+async def test_get_idn_playback_url_uses_plain_playback_url():
+    service = LiveService(MagicMock(), MagicMock(), MagicMock())
+    mock_resp = MagicMock()
+    mock_resp.raise_for_status = MagicMock()
+    mock_resp.json.return_value = {
+        "data": {"playback_url": "https://plain.example/live.m3u8"}
+    }
+    mock_client = MagicMock()
+    mock_client.__aenter__ = AsyncMock(return_value=mock_client)
+    mock_client.__aexit__ = AsyncMock(return_value=None)
+    mock_client.post = AsyncMock(return_value=mock_resp)
+
+    with patch.object(
+        service,
+        "_get_idn_config",
+        AsyncMock(return_value={"auth_token": "token", "aes_key": "key"}),
+    ), patch("src.live.service.httpx.AsyncClient", return_value=mock_client):
+        url = await service.get_idn_playback_url(
+            "streamer-uuid", "live-slug", fallback_url="https://base.example"
+        )
+
+    assert url == "https://plain.example/live.m3u8"
+
+
+@pytest.mark.asyncio
+async def test_get_idn_playback_url_decrypts_galaktus():
+    key = "8dDR1neD37MwogoMymJS0ExltZ5vH4SU"
+    playback_url = "https://media.example/live.m3u8?token=abc.def.ghi"
+    service = LiveService(MagicMock(), MagicMock(), MagicMock())
+    mock_resp = MagicMock()
+    mock_resp.raise_for_status = MagicMock()
+    mock_resp.json.return_value = {
+        "galaktus": _encrypt_idn_payload(playback_url, key)
+    }
+    mock_client = MagicMock()
+    mock_client.__aenter__ = AsyncMock(return_value=mock_client)
+    mock_client.__aexit__ = AsyncMock(return_value=None)
+    mock_client.post = AsyncMock(return_value=mock_resp)
+
+    with patch.object(
+        service,
+        "_get_idn_config",
+        AsyncMock(return_value={"auth_token": "token", "aes_key": key}),
+    ), patch("src.live.service.httpx.AsyncClient", return_value=mock_client):
+        url = await service.get_idn_playback_url(
+            "streamer-uuid", "live-slug", fallback_url="https://base.example"
+        )
+
+    assert url == playback_url
+
+
+@pytest.mark.asyncio
+async def test_get_idn_playback_url_falls_back_to_arishem_token():
+    key = "8dDR1neD37MwogoMymJS0ExltZ5vH4SU"
+    token = "header.payload.signature"
+    service = LiveService(MagicMock(), MagicMock(), MagicMock())
+    mock_resp = MagicMock()
+    mock_resp.raise_for_status = MagicMock()
+    mock_resp.json.return_value = {
+        "data": {"arishem": _encrypt_idn_payload(token, key)}
+    }
+    mock_client = MagicMock()
+    mock_client.__aenter__ = AsyncMock(return_value=mock_client)
+    mock_client.__aexit__ = AsyncMock(return_value=None)
+    mock_client.post = AsyncMock(return_value=mock_resp)
+
+    with patch.object(
+        service,
+        "_get_idn_config",
+        AsyncMock(return_value={"auth_token": "token", "aes_key": key}),
+    ), patch("src.live.service.httpx.AsyncClient", return_value=mock_client):
+        url = await service.get_idn_playback_url(
+            "streamer-uuid", "live-slug", fallback_url="https://base.example"
+        )
+
+    assert url == "https://base.example?token=header.payload.signature"

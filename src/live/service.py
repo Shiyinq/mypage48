@@ -4,9 +4,11 @@ import json
 import time
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
-from urllib.parse import quote_plus, urljoin
+from urllib.parse import quote_plus, urljoin, urlparse
 
 import httpx
+from cryptography.hazmat.backends import default_backend
+from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 
 from src.admin.schemas import IDNLivePlusConfig
 from src.admin.service import AdminService
@@ -640,18 +642,93 @@ class LiveService:
             logger.exception(f"Exception in fetch_idn_lives: {str(e)}")
             raise FetchIdnError()
 
-    async def get_idn_playback_token(
-        self, streamer_uuid: str, slug: str
+    @staticmethod
+    def _decrypt_idn_value(encrypted: Any, aes_key: str) -> Optional[str]:
+        """Decrypt an IDN AES-256-CBC payload (``arishem`` or ``galaktus``)."""
+        if isinstance(encrypted, str):
+            value = encrypted.strip()
+            if value.startswith(("http://", "https://")):
+                return value
+
+        if not encrypted or not aes_key:
+            return None
+
+        try:
+            if isinstance(encrypted, str):
+                try:
+                    decoded_str = base64.b64decode(encrypted).decode("utf-8")
+                    payload = json.loads(decoded_str)
+                except Exception:
+                    if not encrypted.startswith("{"):
+                        raise ValueError("Invalid IDN encrypted payload format")
+                    payload = json.loads(encrypted)
+            else:
+                payload = encrypted
+
+            iv = base64.b64decode(payload["iv"])
+            ciphertext = base64.b64decode(payload["value"])
+            cipher = Cipher(
+                algorithms.AES(aes_key.encode("utf-8")),
+                modes.CBC(iv),
+                backend=default_backend(),
+            )
+            decryptor = cipher.decryptor()
+            decrypted_padded = decryptor.update(ciphertext) + decryptor.finalize()
+
+            # Remove PKCS7 padding
+            padding_len = decrypted_padded[-1]
+            if padding_len < 1 or padding_len > 16:
+                raise ValueError("Invalid PKCS7 padding")
+            return decrypted_padded[:-padding_len].decode("utf-8")
+        except Exception as e:
+            logger.error(f"Failed to decrypt IDN payload: {e!r}")
+            return None
+
+    @staticmethod
+    def _extract_playback_url(value: Optional[str]) -> Optional[str]:
+        """Return an HTTP(S) playback URL from a decrypted IDN value."""
+        if not value:
+            return None
+
+        value = value.strip()
+        if value.startswith(("http://", "https://")):
+            return value
+
+        if value.startswith("{"):
+            try:
+                data = json.loads(value)
+            except Exception:
+                return None
+            for key in ("playback_url", "url", "src"):
+                candidate = data.get(key)
+                if isinstance(candidate, str) and candidate.startswith(
+                    ("http://", "https://")
+                ):
+                    return candidate
+
+        return None
+
+    async def get_idn_playback_url(
+        self,
+        streamer_uuid: str,
+        slug: str,
+        fallback_url: Optional[str] = None,
     ) -> Optional[str]:
-        """Fetch AWS IVS playback token for premium streams"""
+        """Fetch the current IDN Live+ playback URL.
+
+        IDN's web player prefers the plain ``playback_url`` from the ``apt``
+        response, otherwise it decrypts ``galaktus`` and loads the result
+        directly. The older ``arishem`` value is only an AWS IVS token, so it
+        must be appended to the base playback URL as a fallback.
+        """
         idn_config = await self._get_idn_config()
         auth_token = idn_config.get("auth_token")
         if not auth_token:
-            logger.warning("IDN_AUTH_TOKEN is missing. Cannot fetch playback token.")
+            logger.warning("IDN_AUTH_TOKEN is missing. Cannot fetch playback URL.")
             return None
 
         if not idn_config.get("enabled", True):
-            logger.info("Playback token skipped (IDN Live+ disabled)")
+            logger.info("Playback URL skipped (IDN Live+ disabled)")
             return None
 
         url = f"https://api.idn.app/api/v1/apt?streamer_uuid={streamer_uuid}&slug={slug}&n=1"
@@ -674,61 +751,64 @@ class LiveService:
             async with httpx.AsyncClient() as client:
                 res = await client.post(url, headers=headers, timeout=10.0)
                 res.raise_for_status()
-                data = res.json()
-                # `arishem` is the primary playback token for IVS, but it is AES-256-CBC encrypted
-                encrypted_arishem = data.get("data", {}).get("arishem")
-                if not encrypted_arishem:
-                    return None
+                body = res.json()
 
-                from cryptography.hazmat.backends import default_backend
-                from cryptography.hazmat.primitives.ciphers import (
-                    Cipher,
-                    algorithms,
-                    modes,
+            if not isinstance(body, dict):
+                return None
+
+            # IDN has returned both a flat body and a ``data`` wrapper.
+            payload = body.get("data")
+            if not isinstance(payload, dict):
+                payload = body
+
+            aes_key = idn_config.get("aes_key") or ""
+
+            # Current IDN player: decrypt ``galaktus`` and load it as the source.
+            encrypted_galaktus = payload.get("galaktus") or body.get("galaktus")
+            decrypted_galaktus = self._decrypt_idn_value(encrypted_galaktus, aes_key)
+            if decrypted_galaktus:
+                playback_url = self._extract_playback_url(decrypted_galaktus)
+                if playback_url:
+                    logger.info(
+                        "IDN Live+ playback URL resolved from galaktus "
+                        f"(host={urlparse(playback_url).hostname}) for {slug}"
+                    )
+                    return playback_url
+                logger.warning(f"Decrypted galaktus is not an HTTP URL for {slug}")
+
+            # Some player versions load the plain playback URL from the response.
+            for source in (payload, body):
+                candidate = source.get("playback_url")
+                if isinstance(candidate, str) and candidate.startswith(
+                    ("http://", "https://")
+                ):
+                    logger.info(
+                        "IDN Live+ playback URL resolved from apt playback_url "
+                        f"(host={urlparse(candidate).hostname}) for {slug}"
+                    )
+                    return candidate
+
+            # Legacy ``arishem``: append the IVS token to the base URL.
+            encrypted_arishem = payload.get("arishem") or body.get("arishem")
+            decrypted_arishem = self._decrypt_idn_value(encrypted_arishem, aes_key)
+            if decrypted_arishem and fallback_url:
+                separator = "&" if "?" in fallback_url else "?"
+                result = (
+                    f"{fallback_url}{separator}"
+                    f"token={quote_plus(decrypted_arishem)}"
                 )
+                logger.info(
+                    "IDN Live+ playback URL resolved from legacy arishem token "
+                    f"(host={urlparse(fallback_url).hostname}) for {slug}"
+                )
+                return result
 
-                try:
-                    # The arishem token is a base64 encoded JSON string
-                    if isinstance(encrypted_arishem, str):
-                        try:
-                            decoded_str = base64.b64decode(encrypted_arishem).decode(
-                                "utf-8"
-                            )
-                            payload = json.loads(decoded_str)
-                        except Exception:
-                            # Fallback if it's not base64 encoded
-                            if encrypted_arishem.startswith("{"):
-                                payload = json.loads(encrypted_arishem)
-                            else:
-                                raise ValueError("Invalid arishem format")
-                    else:
-                        payload = encrypted_arishem
-
-                    iv = base64.b64decode(payload["iv"])
-                    ciphertext = base64.b64decode(payload["value"])
-                    key = (idn_config.get("aes_key") or "").encode("utf-8")
-
-                    # Decrypt using AES-256-CBC
-                    cipher = Cipher(
-                        algorithms.AES(key), modes.CBC(iv), backend=default_backend()
-                    )
-                    decryptor = cipher.decryptor()
-                    decrypted_padded = (
-                        decryptor.update(ciphertext) + decryptor.finalize()
-                    )
-
-                    # Remove PKCS7 padding
-                    padding_len = decrypted_padded[-1]
-                    decrypted = decrypted_padded[:-padding_len].decode("utf-8")
-
-                    return decrypted
-                except Exception as e:
-                    logger.error(
-                        f"Failed to decrypt IDN arishem token for {slug}: {e!r}"
-                    )
-                    return None
+            logger.warning(
+                f"No usable IDN Live+ playback URL in apt response for {slug}"
+            )
+            return None
         except Exception as e:
-            logger.exception(f"Failed to fetch IDN playback token for {slug}: {e!r}")
+            logger.exception(f"Failed to fetch IDN playback URL for {slug}: {e!r}")
             return None
 
     async def get_streaming_url(
@@ -866,23 +946,23 @@ class LiveService:
                                     f"Failed to scrape IDN chat room ID for {id}: {scrape_err!r}"
                                 )
 
-                    # For premium streams, fetch and append the playback auth token
+                    # For premium streams, resolve the current Live+ playback URL.
+                    # Regular IDN lives keep using `live.streaming_url` untouched.
                     streaming_urls = live.streaming_url
-                    if (
-                        live.live_type == "idnliveplus"
-                        and live.streamer_uuid
-                        and streaming_urls
-                    ):
-                        token = await self.get_idn_playback_token(
-                            live.streamer_uuid, id
+                    if live.live_type == "idnliveplus" and live.streamer_uuid:
+                        base_url = streaming_urls[0].url if streaming_urls else None
+                        playback_url = await self.get_idn_playback_url(
+                            live.streamer_uuid, id, fallback_url=base_url
                         )
-                        if token:
-                            # Append the token to the URL
-                            base_url = streaming_urls[0].url
-                            separator = "&" if "?" in base_url else "?"
-                            streaming_urls[
-                                0
-                            ].url = f"{base_url}{separator}token={token}"
+                        if playback_url:
+                            if streaming_urls:
+                                streaming_urls[0].url = playback_url
+                            else:
+                                streaming_urls = [
+                                    LiveStreamingURL(
+                                        url=playback_url, label="HLS", quality=0
+                                    )
+                                ]
 
                     return LiveStreamInfo(
                         streaming_urls=streaming_urls,
