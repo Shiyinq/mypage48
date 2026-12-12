@@ -8,6 +8,14 @@ from .agent.browser import request
 from .utils import slugify
 
 
+class DetailNotAvailable(Exception):
+    """Permanent 'no detail' condition (missing event, HTTP 400/404).
+
+    Raising this skips retries: retrying a definitive client error only wastes
+    time and, when escalating through FlareSolverr, adds needless browser load.
+    """
+
+
 def _get_id_mapping() -> Tuple[Dict[str, str], Dict[str, str]]:
     """Get mapping from current JKT48 ID to legacy app ID and Name to legacy app ID."""
     id_map = {}
@@ -181,11 +189,13 @@ def get_theater_or_event_detail(
         url = f"https://jkt48.com/api/v1/{api_path}/{reference_code}?lang=id"
 
         response = request("GET", url, headers=headers or {}, impersonate="chrome")
+        if response.status_code in (400, 404):
+            raise DetailNotAvailable(f"HTTP {response.status_code}")
         response.raise_for_status()
         data = response.json()
 
         if not data.get("status") or "data" not in data:
-            raise Exception("Show detail not found!")
+            raise DetailNotAvailable("Show detail not found!")
 
         detail = data["data"]
 
@@ -304,6 +314,10 @@ def get_theater_or_event_detail(
             "show": theater_data,
             "members": list(member_map.values()),
         }
+
+    except DetailNotAvailable as e:
+        print(f"Skipping {reference_code}: {e}")
+        return {"show": [], "members": []}
 
     except Exception as e:
         if retry > 10:
