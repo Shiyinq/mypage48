@@ -9,7 +9,7 @@ A robust, modular Python scraper for JKT48 news, members, and schedule data.
 -   **Schedule Scraper**: Fetch current/upcoming events or historical schedules by year.
 -   **MongoDB Sync**: Sync fetched data directly to MongoDB with `--sync`.
 -   **Robust Architecture**: Uses `curl_cffi` to mimic real browser TLS fingerprints.
--   **Automated Cloudflare Bypass**: Integrates with **FlareSolverr** to solve Cloudflare challenges.
+-   **Automated Cloudflare Bypass**: Falls back to **FlareSolverr** (a real browser) to fetch blocked API requests when `curl_cffi` is challenged.
 
 ## Prerequisites
 
@@ -100,9 +100,109 @@ python jkt48scraper.py --schedule --sync
 
 Data is upserted (insert or update) based on unique IDs, so running `--sync` multiple times will never create duplicates.
 
-The scraper's `src/agent/browser.py` will automatically detect 403 errors, contact the FlareSolverr instance to get new cookies, and retry the request.
+## Cloudflare Bypass & Request Flow
+
+_Last updated: 2026-12-12._
+
+Every HTTP call in the scraper goes through one entry point: `src/agent/browser.py::request()`. It uses a two-step **escalation** strategy: a fast path first, then a real browser only when needed.
+
+### Before (old behavior)
+
+_In effect until 2026-12-12; replaced by the current flow below._
+
+```mermaid
+flowchart TD
+    A["curl_cffi hits the API URL"] --> B{"status 200?"}
+    B -->|"yes"| Z["Use data"]
+    B -->|"403"| C["FlareSolverr solves the HOMEPAGE jkt48.com"]
+    C --> D["Save homepage cookies"]
+    D --> E["curl_cffi retries the API with the same cookies"]
+    E --> F{"status 200?"}
+    F -->|"yes"| Z
+    F -->|"no"| G["HTTPError - data lost"]
+```
+
+The homepage is usually **not** challenged (`Challenge not detected!`), so FlareSolverr produced no usable `cf_clearance`. Replaying the old cookies through `curl_cffi` still returned 403.
+
+### Now (new behavior)
+
+```mermaid
+flowchart TD
+    A["curl_cffi hits the API URL"] --> B{"status not in 403, 429, 503?"}
+    B -->|"yes"| Z["Use response"]
+    B -->|"blocked or network error"| C["FlareSolverr loads the SAME API URL in a real browser"]
+    C --> D{"solution.status is 200?"}
+    D -->|"yes"| E["Unwrap pre-tag JSON, save cookies and User-Agent"]
+    E --> Z
+    D -->|"no"| F["Raise error with status and body snippet"]
+```
+
+Key differences:
+
+-   **Which URL FlareSolverr opens**: the actual blocked API URL, not the homepage.
+-   **What is used**: FlareSolverr's response body is used directly instead of being thrown away for another `curl_cffi` retry.
+-   **Why it works**: `cf_clearance` is bound to the browser fingerprint and IP that solved the challenge. Letting a real browser fetch the actual URL keeps that session consistent.
+
+Fresh cookies and the User-Agent from FlareSolverr are written to `data/cookies.json`. Empty values are ignored, so a still-valid `cf_clearance` is never wiped by a partial response.
 
 In production (Docker), FlareSolverr is already included and configured as a service.
+
+### Error handling
+
+-   **Non-2xx** status (for example a Cloudflare block page): `raise_for_status()` raises `HTTPError` with the status and a short body snippet.
+-   **2xx but not JSON** (for example an HTML interstitial): `.json()` raises `JSONDecodeError` with the status and a body snippet.
+-   No partial data is written; saves happen only after a successful parse.
+
+## Caveats & Limits
+
+### Heavy historical runs (`--schedule 2011-2023`)
+
+```bash
+python jkt48scraper.py --schedule 2011-2023
+```
+
+This is a large backfill:
+
+| Source | Approx. requests |
+| --- | --- |
+| Monthly listing | 13 years x 12 months = **156** |
+| Per-event detail | roughly **1,000-3,000** |
+| **Total** | **~1,200-3,000** |
+
+Requests run **sequentially**, so the run time depends on how many escalate to FlareSolverr. Based on the observed logs (each FlareSolverr solve takes about 8-12 s, plus about 1 s for the failed `curl_cffi` attempt and the inter-request sleep):
+
+| Scenario | Per request | Total time (1,200-3,000 requests) |
+| --- | --- | --- |
+| Best: all via `curl_cffi` | ~1 s | **~20-55 min** |
+| Mixed: ~50% escalate | ~5.5 s | **~2-5 h** |
+| Worst: all via FlareSolverr | ~10 s | **~3.5-8.5 h** |
+
+Splitting the backfill per year is far safer. A single year (`--schedule 2011`) is about 210-410 requests:
+
+| Scenario | Total time per year |
+| --- | --- |
+| Best | **~4-8 min** |
+| Worst: all via FlareSolverr | **~35-70 min** |
+
+The daily cron is light: it only runs `--schedule` (current plus next month) and `--news`, about 50-60 requests:
+
+| Scenario | Total time per daily run |
+| --- | --- |
+| Best | **~1 min** |
+| Worst: all via FlareSolverr | **~8-10 min** |
+
+-   Requests are **sequential** (one at a time), so FlareSolverr only runs one browser at a time (about 300-600 MB peak). RAM will not explode from concurrency.
+-   A very long run still risks:
+    -   Cloudflare rate-limiting or IP tightening (more 403s),
+    -   slowly growing FlareSolverr memory over thousands of browser sessions,
+    -   `/tmp` filling up with browser profiles.
+
+Recommendations:
+
+-   Backfill **one year at a time** and skip years whose `data/schedule/events.schedule.<year>.json` already exists.
+-   Prefer running large backfills during off-peak hours.
+-   Add `/tmp` as tmpfs and a memory limit to the FlareSolverr service, and keep `restart: always`.
+-   If the server IP is heavily flagged, route FlareSolverr through a residential proxy (the `proxy` field in its payload).
 
 ## Project Structure
 

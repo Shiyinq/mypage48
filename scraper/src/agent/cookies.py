@@ -38,12 +38,17 @@ def get_cookies_headers() -> Dict[str, str]:
 
 
 def save_cookies_from_response(cookie_data: Dict[str, str]):
-    """Save new cookies/UA to file."""
+    """Save new cookies/UA to file.
+
+    Empty values are ignored so a failed/partial FlareSolverr response can never
+    wipe a still-valid cf_clearance cookie.
+    """
     config = get_config_from_file()
-    # Update fields
-    if "cookies" in cookie_data:
-        config["cookies"] = cookie_data["cookies"]
-    if "user_agent" in cookie_data:
-        config["user_agent"] = cookie_data["user_agent"]
+    cookies = cookie_data.get("cookies")
+    user_agent = cookie_data.get("user_agent")
+    if cookies:
+        config["cookies"] = cookies
+    if user_agent:
+        config["user_agent"] = user_agent
 
     save_config_to_file(config)
