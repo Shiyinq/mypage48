@@ -361,3 +361,81 @@ async def test_public_profile_single_pass_no_duplicate_queries(
     assert counts["members_find_by_names"] == 1
     assert counts["members_find_by_id"] == 0
     assert counts["members_find_by_name"] == 0
+
+
+@pytest.mark.asyncio
+async def test_public_profile_top_two_shots_sorted_by_count_then_latest_date(
+    client: AsyncClient, db, create_user, create_ticket
+):
+    """Top 2-shots sort by highest count, then most recent 2-shot date (not spend)."""
+    _, user_id, _ = await create_user("twoshotorderuser")
+    await db["users"].update_one(
+        {"userId": user_id},
+        {"$set": {"isPublic": True, "publicYear": 2026}},
+    )
+
+    # Abigail: 1x on 2026-02-01 (higher price, older)
+    await create_ticket(
+        user_id,
+        {
+            "title": "Show 1",
+            "date": "2026-02-01",
+            "time": "19:00",
+            "two_shot": {
+                "member_name": "Abigail Rachel",
+                "type": "Birthday",
+                "price": 500000,
+            },
+        },
+    )
+    # Zelda: 1x on 2026-11-20 (lower price, newer -> must beat Abigail)
+    await create_ticket(
+        user_id,
+        {
+            "title": "Show 2",
+            "date": "2026-11-20",
+            "time": "19:00",
+            "two_shot": {
+                "member_name": "Zelda Member",
+                "type": "Roulette",
+                "price": 100000,
+            },
+        },
+    )
+    # Gita: 2x (oldest overall, but highest count -> must be #1)
+    await create_ticket(
+        user_id,
+        {
+            "title": "Show 3",
+            "date": "2026-01-10",
+            "time": "14:00",
+            "two_shot": {
+                "member_name": "Gita Sekar",
+                "type": "Roulette",
+                "price": 100000,
+            },
+        },
+    )
+    await create_ticket(
+        user_id,
+        {
+            "title": "Show 4",
+            "date": "2026-01-11",
+            "time": "19:00",
+            "two_shot": {
+                "member_name": "Gita Sekar",
+                "type": "Roulette",
+                "price": 100000,
+            },
+        },
+    )
+
+    res = await client.get("/api/u/twoshotorderuser")
+    assert res.status_code == 200
+    top_two_shots = res.json()["wrapped"]["topTwoShots"]
+    assert [item["name"] for item in top_two_shots] == [
+        "Gita Sekar",
+        "Zelda Member",
+        "Abigail Rachel",
+    ]
+    assert [item["count"] for item in top_two_shots] == [2, 1, 1]

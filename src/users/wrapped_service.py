@@ -212,6 +212,7 @@ class WrappedService:
 
         two_shot_breakdown = WrappedTwoShotBreakdown()
         two_shot_member_counts: Dict[str, int] = {}
+        two_shot_member_last_date: Dict[str, Tuple[str, str]] = {}
         total_two_shots = 0
         ticket_dates: List[datetime] = []
 
@@ -258,6 +259,13 @@ class WrappedService:
                 two_shot_member_counts[m_name] = (
                     two_shot_member_counts.get(m_name, 0) + 1
                 )
+                ts_sort_key = (
+                    date_str or "",
+                    (t.event.time or "").strip() if t.event else "",
+                )
+                prev_key = two_shot_member_last_date.get(m_name)
+                if prev_key is None or ts_sort_key > prev_key:
+                    two_shot_member_last_date[m_name] = ts_sort_key
                 ts_type = (t.two_shot.type or "").strip().lower()
                 if ts_type == "roulette":
                     two_shot_breakdown.roulette += 1
@@ -350,8 +358,17 @@ class WrappedService:
         top_member_ids = [mid for mid, _ in sorted_members_met[:5]]
 
         sorted_two_shots = sorted(
-            two_shot_member_counts.items(), key=lambda kv: (-kv[1], kv[0].lower())
-        )[:5]
+            two_shot_member_counts.items(),
+            key=lambda kv: kv[0].lower(),
+        )
+        sorted_two_shots.sort(
+            key=lambda kv: (
+                kv[1],
+                two_shot_member_last_date.get(kv[0], ("", "")),
+            ),
+            reverse=True,
+        )
+        sorted_two_shots = sorted_two_shots[:5]
 
         # Batch-fetch ALL needed members by ID once (oshis + topMembersMet)
         needed_member_ids = list(dict.fromkeys(top_member_ids + oshi_id_list))
