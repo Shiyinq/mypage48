@@ -201,11 +201,17 @@ async def test_public_profile_includes_wrapped_stats(
 async def test_public_profile_private_owner_preview(
     client: AsyncClient, db, create_user, create_ticket
 ):
-    """Private profiles return 404 to anonymous & other users, but 200 to owner."""
+    """Private profiles return 404 to others, 200 to owner scoped to current year."""
     _, owner_id, owner_headers = await create_user("privateowner")
     _, _, other_headers = await create_user("othervisitor")
 
-    await create_ticket(owner_id, {"title": "Pajama Drive", "date": "2026-02-01"})
+    current_year = datetime.now().year
+    await create_ticket(
+        owner_id, {"title": "Past Show", "date": f"{current_year - 1}-02-01"}
+    )
+    await create_ticket(
+        owner_id, {"title": "Pajama Drive", "date": f"{current_year}-02-01"}
+    )
 
     res_anon = await client.get("/api/u/privateowner")
     assert res_anon.status_code == 404
@@ -218,7 +224,17 @@ async def test_public_profile_private_owner_preview(
     data = res_owner.json()
     assert data["isPublic"] is False
     assert data["isOwner"] is True
+    assert data["publicYear"] == current_year
     assert data["wrapped"]["totalShows"] == 1
+    assert data["wrapped"]["topShow"] == "Pajama Drive"
+
+    # Even legacy private accounts with publicYear=None default to current year
+    await db["users"].update_one({"userId": owner_id}, {"$set": {"publicYear": None}})
+    res_legacy = await client.get("/api/u/privateowner", headers=owner_headers)
+    assert res_legacy.status_code == 200
+    legacy_data = res_legacy.json()
+    assert legacy_data["publicYear"] == current_year
+    assert legacy_data["wrapped"]["totalShows"] == 1
 
 
 @pytest.mark.asyncio
@@ -336,105 +352,6 @@ async def test_public_profile_single_pass_no_duplicate_queries(
     assert (
         data["wrapped"]["topTwoShots"][0]["imageUrl"] == "https://example.com/gita.jpg"
     )
-
-    assert counts["users_find_one"] == 1
-    assert counts["tickets_get_my_tickets"] == 1
-    assert counts["events_find_wrapped"] == 1
-    assert counts["members_count"] == 1
-    assert counts["members_find_by_ids"] == 1
-    assert counts["members_find_by_names"] == 1
-    assert counts["members_find_by_id"] == 0
-    assert counts["members_find_by_name"] == 0
-
-
-@pytest.mark.asyncio
-async def test_public_profile_single_pass_no_duplicate_queries(
-    client: AsyncClient, db, create_user, create_ticket, monkeypatch
-):
-    """Ensure GET /api/u/{username} queries each collection at most once."""
-    from src.events.repository import EventsRepository
-    from src.members.repository import MemberRepository
-    from src.tickets.service import TicketsService
-    from src.users.repository import UserRepository
-
-    _, user_id, _ = await create_user("singlepassuser")
-    await db["members"].insert_many(
-        [
-            {
-                "id": "m10",
-                "name": "Oline Manuel",
-                "nickname": "Oline",
-                "active": True,
-                "img": "https://example.com/oline.jpg",
-            },
-            {
-                "id": "m11",
-                "name": "Gita Sekar",
-                "nickname": "Gita",
-                "active": True,
-                "img": "https://example.com/gita.jpg",
-            },
-        ]
-    )
-    await db["users"].update_one(
-        {"userId": user_id},
-        {"$set": {"isPublic": True, "publicYear": 2026, "oshiIds": ["m10"]}},
-    )
-    await db["events"].insert_one(
-        {
-            "id": "ev1",
-            "title": "Pajama Drive",
-            "date": datetime(2026, 4, 5, 19, 0),
-            "memberIds": ["m10"],
-        }
-    )
-    await create_ticket(
-        user_id,
-        {
-            "title": "Pajama Drive",
-            "date": "2026-04-05",
-            "two_shot": {
-                "member_name": "Gita Sekar",
-                "type": "Roulette",
-                "price": 100000,
-            },
-        },
-    )
-
-    counts = {
-        "users_find_one": 0,
-        "tickets_get_my_tickets": 0,
-        "events_find_wrapped": 0,
-        "members_count": 0,
-        "members_find_by_ids": 0,
-        "members_find_by_names": 0,
-        "members_find_by_id": 0,
-        "members_find_by_name": 0,
-    }
-
-    def track(cls, attr, key):
-        orig = getattr(cls, attr)
-
-        async def wrapper(*args, **kwargs):
-            counts[key] += 1
-            return await orig(*args, **kwargs)
-
-        monkeypatch.setattr(cls, attr, wrapper)
-
-    track(UserRepository, "find_one", "users_find_one")
-    track(TicketsService, "get_my_tickets", "tickets_get_my_tickets")
-    track(EventsRepository, "find_events_for_wrapped", "events_find_wrapped")
-    track(MemberRepository, "count", "members_count")
-    track(MemberRepository, "find_by_ids", "members_find_by_ids")
-    track(MemberRepository, "find_by_names", "members_find_by_names")
-    track(MemberRepository, "find_by_id", "members_find_by_id")
-    track(MemberRepository, "find_by_name", "members_find_by_name")
-
-    res = await client.get("/api/u/singlepassuser")
-    assert res.status_code == 200
-    data = res.json()
-    assert data["wrapped"]["totalShows"] == 1
-    assert data["wrapped"]["topTwoShots"][0]["imageUrl"] == "https://example.com/gita.jpg"
 
     assert counts["users_find_one"] == 1
     assert counts["tickets_get_my_tickets"] == 1

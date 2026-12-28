@@ -141,10 +141,12 @@ class WrappedService:
         if not user.isPublic and not is_owner:
             raise PublicUserNotFoundError()
 
-        # Handle "This Year" (-1) by converting to current year
-        query_year: Optional[int] = (
-            datetime.now().year if user.publicYear == -1 else user.publicYear
-        )
+        # Handle "This Year" (-1) and private previews with legacy unset publicYear
+        # by defaulting to the current year
+        if user.publicYear == -1 or (not user.isPublic and user.publicYear is None):
+            query_year: Optional[int] = datetime.now().year
+        else:
+            query_year = user.publicYear
         display_year = query_year
 
         # Single fetch: tickets, active member count & avatar in parallel

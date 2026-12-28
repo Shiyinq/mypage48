@@ -92,7 +92,7 @@ class UserInDB(BaseModel):
     # Page48-only account badge: "official_account" or "page48_admin".
     # None means a regular account with no check mark.
     page48AccountType: Optional[str] = Field(default=None)
-    publicYear: Optional[int] = Field(default=None)  # None = All Years
+    publicYear: Optional[int] = Field(default=-1)  # -1 = This Year, None = All Years
     failedLoginAttempts: int = Field(default=0)
     isAccountLocked: bool = Field(default=False)
     accountLockedUntil: Optional[datetime] = Field(default=None)
