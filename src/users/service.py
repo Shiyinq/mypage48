@@ -37,7 +37,6 @@ from src.users.exceptions import (
     ProfileStatsFetchError,
     ProviderUserCreationError,
     PublicStatusUpdateError,
-    PublicUserNotFoundError,
     UserCreationError,
     UserFetchError,
     UsernameAlreadyExistsError,
@@ -51,8 +50,6 @@ from src.users.schemas import (
     ProfileRecentActivity,
     ProfileStats,
     ProviderUserCreateRequest,
-    PublicShowEntry,
-    PublicUserResponse,
     UpdateProfileRequest,
     UserCreated,
     UserCreatedWithEmail,
@@ -61,7 +58,6 @@ from src.users.schemas import (
     UserListItem,
     UserListResponse,
     UserPaginationMeta,
-    UserStats,
 )
 
 logger = create_logger("users_service", __name__)
@@ -409,195 +405,6 @@ class UserService:
         except Exception as e:
             logger.exception(f"Error updating profile: {str(e)}")
             raise UserUpdateError()
-
-    async def get_public_profile(
-        self,
-        username: str,
-    ) -> "PublicUserResponse":
-        """
-        Get a user's public profile by username.
-        Raises PublicUserNotFoundError if user not found or is private.
-        """
-
-        user = await self.get_public_user_by_username(username)
-        if not user:
-            raise PublicUserNotFoundError()
-
-        oshis = []
-        if user.oshiIds:
-            for oshi_id in user.oshiIds:
-                try:
-                    member_detail = await self.member_service.get_member_by_id(
-                        str(oshi_id)
-                    )
-                    member = member_detail.member
-                    oshi_data = OshiResponse(
-                        id=str(oshi_id),
-                        name=member.name,
-                        nickname=member.nickname,
-                        generation=member.generation or "-",
-                        memberType=member.member_type,
-                        profilePicture=member.img,
-                        profilePicture_medium=member.img_medium,
-                        profilePicture_small=member.img_small,
-                        blurHash=member.blurHash,
-                        catchphrase=member.jiko or "-",
-                        socials=member.socials.model_dump() if member.socials else None,
-                    )
-                    oshis.append(oshi_data)
-                except Exception as e:
-                    logger.warning(f"Failed to fetch oshi data for id {oshi_id}: {e}")
-
-        # Calculate Stats
-        stats = None
-
-        # Handle "This Year" option (-1) by converting to current year
-        query_year = user.publicYear
-        display_year = user.publicYear
-
-        if user.publicYear == -1:
-            query_year = datetime.now().year
-            display_year = query_year  # Show the actual year in the UI
-
-        try:
-            # Respect user's public year setting if set
-            tickets = await self.tickets_service.get_my_tickets(user.userId, query_year)
-            total_shows = len(tickets)
-            total_spent = sum(t.price for t in tickets)
-            total_2shots = sum(1 for t in tickets if t.two_shot is not None)
-
-            # Add 2-shot spending to total spent
-            total_spent += sum(
-                t.two_shot.price for t in tickets if t.two_shot and t.two_shot.price
-            )
-
-            # Calculate Seat Stats & Top Show
-            row_counts = {}
-            seat_counts = {}
-            show_counts = {}
-
-            for t in tickets:
-                # Row stats
-                if t.seat and t.seat.section:
-                    row = t.seat.section.strip().upper()[0]
-                    row_counts[row] = row_counts.get(row, 0) + 1
-
-                    # Seat stats
-                    seat_key = f"{row}-{t.seat.number}"
-                    seat_counts[seat_key] = seat_counts.get(seat_key, 0) + 1
-
-                # Show stats
-                if t.event and t.event.title:
-                    show_counts[t.event.title] = show_counts.get(t.event.title, 0) + 1
-
-            top_row = "-"
-            top_row_count = 0
-            if row_counts:
-                # Sort by count desc
-                top_row = max(row_counts, key=row_counts.get)
-                top_row_count = row_counts[top_row]
-
-            top_show = "-"
-            top_show_count = 0
-            if show_counts:
-                top_show = max(show_counts, key=show_counts.get)
-                top_show_count = show_counts[top_show]
-
-            # Recent Activity (Top 5 sorted by date descending)
-            sorted_tickets = sorted(tickets, key=lambda x: x.event.date, reverse=True)
-            recent_activity = []
-            for t in sorted_tickets[:5]:
-                recent_activity.append(
-                    PublicShowEntry(
-                        title=t.event.title,
-                        date=t.event.date,
-                        type="2-Shot" if t.two_shot else "Theater",
-                    )
-                )
-
-            # Top 2-Shots
-            two_shot_counts = {}
-            for t in tickets:
-                if t.two_shot and t.two_shot.member_name:
-                    name = t.two_shot.member_name
-                    if name not in two_shot_counts:
-                        two_shot_counts[name] = {"name": name, "count": 0}
-                        try:
-                            member = (
-                                await self.member_service.get_member_by_name(name)
-                            ).member
-                            two_shot_counts[name].update(
-                                {
-                                    "imageUrl": member.img,
-                                    "imageUrl_medium": member.img_medium,
-                                    "imageUrl_small": member.img_small,
-                                    "blurHash": member.blurHash,
-                                }
-                            )
-                        except Exception:
-                            pass
-
-                    two_shot_counts[name]["count"] += 1
-
-            top_two_shots = sorted(
-                two_shot_counts.values(), key=lambda x: x["count"], reverse=True
-            )[:5]
-
-            # Calculate heatmap data
-            heatmap_data = {}
-            for t in tickets:
-                if t.event and t.event.date:
-                    date_str = t.event.date
-                    if isinstance(date_str, datetime):
-                        date_str = date_str.strftime("%Y-%m-%d")
-                    heatmap_data[date_str] = heatmap_data.get(date_str, 0) + 1
-
-            # Create Stats Object
-            stats = UserStats(
-                totalShows=total_shows,
-                totalTwoShots=total_2shots,
-                totalSpent=total_spent,
-                topRow=top_row,
-                topShow=top_show,
-                topRowCount=top_row_count,
-                topShowCount=top_show_count,
-                rowCounts=row_counts,
-                seatCounts=seat_counts,
-                showCounts=show_counts,
-                topTwoShots=top_two_shots,
-                recentActivity=recent_activity,
-                heatmapData=heatmap_data,
-            )
-        except Exception as e:
-            logger.warning(f"Failed to calculate stats for user {user.userId}: {e}")
-
-        profile_picture = user.profilePicture
-        if profile_picture:
-            variants = await self.storage_service.resolve_image_variants(
-                profile_picture
-            )
-            profile_picture = variants["url"]
-            profile_picture_medium = variants["url_medium"]
-            profile_picture_small = variants["url_small"]
-            blur_hash = variants["blurHash"]
-        else:
-            profile_picture_medium = None
-            profile_picture_small = None
-            blur_hash = None
-
-        return PublicUserResponse(
-            name=user.name,
-            username=user.username,
-            bio=user.bio,
-            profilePicture=profile_picture,
-            profilePicture_medium=profile_picture_medium,
-            profilePicture_small=profile_picture_small,
-            blurHash=blur_hash,
-            oshis=oshis,
-            createdAt=user.createdAt,
-            publicYear=display_year,  # Show actual year for "This Year" option
-            stats=stats,
-        )
 
     async def _get_single_oshi_data(
         self, oshi_id: str, tickets

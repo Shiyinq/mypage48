@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { Ticket, Camera, Armchair, TrendingUp, ListMusic } from 'lucide-svelte';
 	import { useTranslation } from '$lib/i18n/useTranslation';
-	import type { PublicProfileStats } from '$lib/types';
+	import type { WrappedStats } from '$lib/types';
 
 	interface Props {
-		stats: PublicProfileStats;
+		stats: WrappedStats;
 		year?: number | null;
 	}
 

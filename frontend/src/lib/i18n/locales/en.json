@@ -2479,5 +2479,153 @@
 				"empty": "You haven't muted anyone."
 			}
 		}
+	},
+	"wrapped": {
+		"badgeLabel": "JKT48 Theater Wrapped",
+		"allTime": "All Time",
+		"viewWrapped": "View JKT48 Theater Wrapped",
+		"floatingCta": "Wrapped {year}",
+		"backToProfile": "Public Profile",
+		"backHome": "Home",
+		"copyLink": "Copy Link",
+		"copied": "Copied",
+		"linkCopied": "Wrapped link copied to clipboard!",
+		"notFoundTitle": "Wrapped not found",
+		"notFoundDesc": "This user was not found or their public profile is currently private.",
+		"privatePreviewTitle": "Private Preview (Only Visible to You)",
+		"privatePreviewDesc": "Your public profile is currently off. Enable Public Profile in Settings to share this Wrapped link with others.",
+		"openSettings": "Open Settings",
+		"achievements": "Achievements",
+		"personaLabel": "Your Wota Persona",
+		"noData": "No data yet",
+		"noTwoShots": "No 2-Shots recorded in this period",
+		"emptyTitle": "No theater visits in this period yet",
+		"emptyDesc": "Try selecting another year or upload your theater tickets to unlock your JKT48 Theater Wrapped.",
+		"uploadFirstTicket": "Upload Ticket",
+		"kpi": {
+			"shows": "Shows",
+			"theaterTime": "Theater Time",
+			"hoursValue": "~{hours} hrs",
+			"hoursSub": "~{hours} hours inside theater",
+			"membersMet": "Members Met",
+			"membersSub": "out of {total} active members",
+			"uniqueIdols": "unique members seen live",
+			"twoShots": "2-Shots",
+			"twoShotsSub": "{count} unique members",
+			"topRow": "Favorite Row",
+			"topSeat": "Favorite Seat",
+			"topSeatSub": "Lucky seat: {seat}",
+			"rowsExplored": "{count}/10 rows explored"
+		},
+		"mostMet": {
+			"eyebrow": "Most Met in Theater",
+			"title": "Members You Saw Most Live",
+			"topFive": "Top 5 Members Met",
+			"matchedBasis": "Matched across {matched}/{total} shows with lineup data",
+			"metCount": "Met {count}x",
+			"ofShows": "Performed in {pct}% of your attended shows",
+			"ofShowsShort": "{pct}% of your shows",
+			"singleMemberNote": "Add more tickets to unlock your full Top 5 members ranking.",
+			"noLineupData": "No lineup records matched your tickets in this period yet."
+		},
+		"oshiSpotlight": {
+			"title": "Oshi Spotlight",
+			"theaterMeetings": "Met {count}x in theater"
+		},
+		"topSetlists": {
+			"title": "Top Setlists",
+			"unique": "{count} unique setlists",
+			"favorite": "Most Watched"
+		},
+		"topTwoShots": {
+			"title": "Top 2-Shots",
+			"total": "total"
+		},
+		"rhythm": {
+			"title": "Your Theater Rhythm",
+			"peakMonth": "Peak Month",
+			"favoriteDay": "Favorite Day",
+			"monthlyActivity": "Monthly Attendance"
+		},
+		"seatIdentity": {
+			"title": "Row Map & Milestones",
+			"rows": "Rows"
+		},
+		"milestones": {
+			"title": "Milestones & Highlights",
+			"firstShow": "Opening Act",
+			"lastShow": "Curtain Call"
+		},
+		"personas": {
+			"front_row_royalty": {
+				"title": "Front Row Royalty",
+				"desc": "Rows A & B regular — always right in front of the stage spotlight."
+			},
+			"oshi_devotee": {
+				"title": "Oshi Devotee",
+				"desc": "Almost every time you stepped into the theater, your Oshi was on stage."
+			},
+			"two_shot_collector": {
+				"title": "2-Shot Collector",
+				"desc": "A theater trip is never complete without capturing a 2-Shot memory."
+			},
+			"marathon_wota": {
+				"title": "Show Marathoner",
+				"desc": "One show a day isn't enough — you love pulling off double-show days!"
+			},
+			"setlist_loyalist": {
+				"title": "Setlist Loyalist",
+				"desc": "You know every chant, encore, and blocking cue of your go-to setlist."
+			},
+			"weekend_warrior": {
+				"title": "Weekend Warrior",
+				"desc": "Saturdays and Sundays are sacred theater days at FX Sudirman."
+			},
+			"theater_regular": {
+				"title": "Theater Regular",
+				"desc": "FX Sudirman 4th floor practically feels like your second home."
+			},
+			"rising_wota": {
+				"title": "Theater Explorer",
+				"desc": "Every ticket adds a fresh chapter to your JKT48 theater story."
+			}
+		},
+		"months": {
+			"jan": "Jan",
+			"feb": "Feb",
+			"mar": "Mar",
+			"apr": "Apr",
+			"may": "May",
+			"jun": "Jun",
+			"jul": "Jul",
+			"aug": "Aug",
+			"sep": "Sep",
+			"oct": "Oct",
+			"nov": "Nov",
+			"dec": "Dec"
+		},
+		"monthsFull": {
+			"jan": "January",
+			"feb": "February",
+			"mar": "March",
+			"apr": "April",
+			"may": "May",
+			"jun": "June",
+			"jul": "July",
+			"aug": "August",
+			"sep": "September",
+			"oct": "October",
+			"nov": "November",
+			"dec": "December"
+		},
+		"days": {
+			"monday": "Monday",
+			"tuesday": "Tuesday",
+			"wednesday": "Wednesday",
+			"thursday": "Thursday",
+			"friday": "Friday",
+			"saturday": "Saturday",
+			"sunday": "Sunday"
+		}
 	}
 }

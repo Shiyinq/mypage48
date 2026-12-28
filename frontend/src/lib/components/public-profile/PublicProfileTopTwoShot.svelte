@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { Camera } from 'lucide-svelte';
 	import { useTranslation } from '$lib/i18n/useTranslation';
-	import type { PublicProfileStats } from '$lib/types';
+	import type { WrappedStats } from '$lib/types';
 
 	interface Props {
-		topTwoShots?: PublicProfileStats['topTwoShots'];
+		topTwoShots?: WrappedStats['topTwoShots'];
 	}
 
 	let { topTwoShots }: Props = $props();

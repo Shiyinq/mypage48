@@ -1,3 +1,4 @@
+import re
 from typing import List, Optional
 
 from motor.motor_asyncio import AsyncIOMotorDatabase
@@ -64,6 +65,24 @@ class MemberRepository:
 
     async def find_by_id(self, member_id: str) -> Optional[dict]:
         return await self.collection.find_one({"id": member_id})
+
+    async def find_by_ids(self, member_ids: List[str]) -> List[dict]:
+        """Batch fetch members by their string IDs."""
+        if not member_ids:
+            return []
+        cursor = self.collection.find({"id": {"$in": member_ids}})
+        return await cursor.to_list(length=None)
+
+    async def find_by_names(self, names: List[str]) -> List[dict]:
+        """Batch fetch members matching any name or nickname (case-insensitive)."""
+        cleaned = [n.strip() for n in names if n and n.strip()]
+        if not cleaned:
+            return []
+        patterns = [re.compile(f"^{re.escape(n)}$", re.IGNORECASE) for n in cleaned]
+        cursor = self.collection.find(
+            {"$or": [{"name": {"$in": patterns}}, {"nickname": {"$in": patterns}}]}
+        )
+        return await cursor.to_list(length=None)
 
     async def find_by_nickname(self, nickname: str) -> Optional[dict]:
         return await self.collection.find_one(

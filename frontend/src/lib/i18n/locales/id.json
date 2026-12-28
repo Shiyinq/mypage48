@@ -2483,5 +2483,153 @@
 				"empty": "Kamu tidak membisukan siapa pun."
 			}
 		}
+	},
+	"wrapped": {
+		"badgeLabel": "JKT48 Theater Wrapped",
+		"allTime": "All Time",
+		"viewWrapped": "Lihat JKT48 Theater Wrapped",
+		"floatingCta": "Wrapped {year}",
+		"backToProfile": "Profil Publik",
+		"backHome": "Beranda",
+		"copyLink": "Salin Link",
+		"copied": "Tersalin",
+		"linkCopied": "Link Wrapped berhasil disalin!",
+		"notFoundTitle": "Wrapped tidak ditemukan",
+		"notFoundDesc": "Pengguna ini tidak ditemukan atau profil publiknya belum diaktifkan.",
+		"privatePreviewTitle": "Pratinjau Pribadi (Hanya Kamu yang Bisa Melihat)",
+		"privatePreviewDesc": "Profil publikmu masih nonaktif. Aktifkan Public Profile di Pengaturan agar link Wrapped ini bisa dibagikan ke teman.",
+		"openSettings": "Buka Pengaturan",
+		"achievements": "Pencapaian",
+		"personaLabel": "Persona Wota Kamu",
+		"noData": "Belum ada data",
+		"noTwoShots": "Belum ada 2-Shot pada periode ini",
+		"emptyTitle": "Belum ada catatan theater di periode ini",
+		"emptyDesc": "Coba pilih tahun lain atau mulai unggah tiket theater kamu untuk membuka JKT48 Theater Wrapped.",
+		"uploadFirstTicket": "Unggah Tiket",
+		"kpi": {
+			"shows": "Show",
+			"theaterTime": "Waktu Theater",
+			"hoursValue": "~{hours} jam",
+			"hoursSub": "~{hours} jam di dalam theater",
+			"membersMet": "Member Ditemui",
+			"membersSub": "dari {total} member aktif",
+			"uniqueIdols": "member unik ditemui",
+			"twoShots": "2-Shot",
+			"twoShotsSub": "{count} member unik",
+			"topRow": "Baris Favorit",
+			"topSeat": "Kursi Favorit",
+			"topSeatSub": "Kursi favorit: {seat}",
+			"rowsExplored": "{count}/10 baris dijelajahi"
+		},
+		"mostMet": {
+			"eyebrow": "Paling Sering Ditemui di Theater",
+			"title": "Member yang Paling Sering Kamu Temui",
+			"topFive": "Top 5 Member di Theater",
+			"matchedBasis": "Dari {matched}/{total} show dengan data lineup",
+			"metCount": "{count}x Ketemu",
+			"ofShows": "Hadir di {pct}% show yang kamu tonton",
+			"ofShowsShort": "{pct}% dari show kamu",
+			"singleMemberNote": "Tambahkan lebih banyak tiket untuk melihat peringkat lengkap Top 5 member.",
+			"noLineupData": "Belum ada data lineup yang cocok dengan tiket pada periode ini."
+		},
+		"oshiSpotlight": {
+			"title": "Sorotan Oshi",
+			"theaterMeetings": "{count}x ketemu di theater"
+		},
+		"topSetlists": {
+			"title": "Top Setlist",
+			"unique": "{count} setlist unik",
+			"favorite": "Paling Sering"
+		},
+		"topTwoShots": {
+			"title": "Top 2-Shot",
+			"total": "total"
+		},
+		"rhythm": {
+			"title": "Ritme Theater Kamu",
+			"peakMonth": "Bulan Tersibuk",
+			"favoriteDay": "Hari Favorit",
+			"monthlyActivity": "Aktivitas Per Bulan"
+		},
+		"seatIdentity": {
+			"title": "Peta Baris & Momen",
+			"rows": "Baris"
+		},
+		"milestones": {
+			"title": "Momen & Ringkasan",
+			"firstShow": "Show Pembuka",
+			"lastShow": "Show Penutup"
+		},
+		"personas": {
+			"front_row_royalty": {
+				"title": "Penguasa Baris Depan",
+				"desc": "Langganan Row A & B — selalu paling dekat dengan panggung theater."
+			},
+			"oshi_devotee": {
+				"title": "Penjaga Setia Oshi",
+				"desc": "Hampir setiap kali kamu ke theater, Oshi kamu selalu ada di atas panggung."
+			},
+			"two_shot_collector": {
+				"title": "Kolektor 2-Shot",
+				"desc": "Pulang dari theater tidak pernah lengkap tanpa foto kenangan 2-Shot."
+			},
+			"marathon_wota": {
+				"title": "Pejuang Marathon",
+				"desc": "Satu show sehari belum cukup — kamu sering gas 2 show dalam sehari!"
+			},
+			"setlist_loyalist": {
+				"title": "Loyalis Setlist",
+				"desc": "Kamu sudah hafal luar kepala setiap chant dan blocking setlist favoritmu."
+			},
+			"weekend_warrior": {
+				"title": "Pejuang Akhir Pekan",
+				"desc": "Sabtu dan Minggu adalah waktu sakral untuk pulang ke FX Sudirman."
+			},
+			"theater_regular": {
+				"title": "Penghuni Tetap Theater",
+				"desc": "FX Sudirman lantai 4 sudah terasa seperti rumah kedua bagi kamu."
+			},
+			"rising_wota": {
+				"title": "Penjelajah Theater",
+				"desc": "Setiap tiket adalah cerita baru dalam perjalanan JKT48 kamu."
+			}
+		},
+		"months": {
+			"jan": "Jan",
+			"feb": "Feb",
+			"mar": "Mar",
+			"apr": "Apr",
+			"may": "Mei",
+			"jun": "Jun",
+			"jul": "Jul",
+			"aug": "Agu",
+			"sep": "Sep",
+			"oct": "Okt",
+			"nov": "Nov",
+			"dec": "Des"
+		},
+		"monthsFull": {
+			"jan": "Januari",
+			"feb": "Februari",
+			"mar": "Maret",
+			"apr": "April",
+			"may": "Mei",
+			"jun": "Juni",
+			"jul": "Juli",
+			"aug": "Agustus",
+			"sep": "September",
+			"oct": "Oktober",
+			"nov": "November",
+			"dec": "Desember"
+		},
+		"days": {
+			"monday": "Senin",
+			"tuesday": "Selasa",
+			"wednesday": "Rabu",
+			"thursday": "Kamis",
+			"friday": "Jumat",
+			"saturday": "Sabtu",
+			"sunday": "Minggu"
+		}
 	}
 }
