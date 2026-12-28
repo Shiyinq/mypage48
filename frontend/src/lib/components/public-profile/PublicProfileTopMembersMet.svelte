@@ -144,7 +144,7 @@
 	<div
 		class="bg-white/90 dark:bg-zinc-900/90 backdrop-blur-xl border border-white/40 dark:border-white/10 rounded-3xl sm:rounded-[2rem] p-5 sm:p-6 shadow-2xl shadow-red-500/10 dark:shadow-red-950/40 transition-all duration-300 hover:shadow-red-500/15"
 	>
-		<div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+		<div class="flex flex-wrap items-center justify-between gap-2.5 mb-4 sm:mb-5">
 			<h3
 				class="font-black text-[10px] sm:text-xs uppercase tracking-[0.2em] text-gray-400 flex items-center gap-2"
 			>
@@ -152,30 +152,18 @@
 				{t('wrapped.mostMet.eyebrow')}
 			</h3>
 
-			<div class="flex flex-wrap items-center gap-2">
-				{#if wrapped.uniqueMembersMet > 0}
-					<span
-						class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-50 dark:bg-pink-950/30 border border-pink-200/70 dark:border-pink-900/40 text-xs font-bold text-pink-600 dark:text-pink-400"
-					>
-						<Users class="w-3.5 h-3.5" />
-						{wrapped.uniqueMembersMet}
-						{#if wrapped.totalActiveMembers > 0}
-							/ {wrapped.totalActiveMembers}
-						{/if}
-						{t('wrapped.kpi.membersMet')}
-					</span>
-				{/if}
-				{#if wrapped.matchedShowsCount > 0}
-					<span
-						class="px-3 py-1 rounded-full bg-gray-100 dark:bg-zinc-800 text-[11px] font-bold text-gray-500 dark:text-zinc-400"
-					>
-						{t('wrapped.mostMet.matchedBasis', {
-							matched: wrapped.matchedShowsCount,
-							total: wrapped.totalShows
-						})}
-					</span>
-				{/if}
-			</div>
+			{#if wrapped.uniqueMembersMet > 0}
+				<span
+					class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full bg-pink-50 dark:bg-pink-950/30 border border-pink-200/70 dark:border-pink-900/40 text-[11px] sm:text-xs font-bold text-pink-600 dark:text-pink-400"
+				>
+					<Users class="w-3.5 h-3.5" />
+					{wrapped.uniqueMembersMet}
+					{#if wrapped.totalActiveMembers > 0}
+						/ {wrapped.totalActiveMembers}
+					{/if}
+					{t('wrapped.kpi.membersMet')}
+				</span>
+			{/if}
 		</div>
 
 		{#if topMember}
@@ -371,6 +359,16 @@
 					{/if}
 				</div>
 			</div>
+			{#if wrapped.matchedShowsCount > 0}
+				<p
+					class="mt-3.5 text-[11px] font-medium text-gray-400 dark:text-zinc-500 text-center sm:text-right"
+				>
+					{t('wrapped.mostMet.matchedBasis', {
+						matched: wrapped.matchedShowsCount,
+						total: wrapped.totalShows
+					})}
+				</p>
+			{/if}
 		{:else}
 			<div class="flex flex-col items-center justify-center text-center text-gray-400 py-10">
 				<div
