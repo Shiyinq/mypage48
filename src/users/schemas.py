@@ -92,7 +92,7 @@ class UserInDB(BaseModel):
     # Page48-only account badge: "official_account" or "page48_admin".
     # None means a regular account with no check mark.
     page48AccountType: Optional[str] = Field(default=None)
-    publicYear: Optional[int] = Field(default=None)  # None = All Years
+    publicYear: Optional[int] = Field(default=-1)  # -1 = This Year, None = All Years
     failedLoginAttempts: int = Field(default=0)
     isAccountLocked: bool = Field(default=False)
     accountLockedUntil: Optional[datetime] = Field(default=None)
@@ -117,28 +117,6 @@ class UserCreated(UserCreateResponse):
     detail: str = Info.USER_CREATED
 
 
-class PublicShowEntry(BaseModel):
-    title: str
-    date: datetime
-    type: str  # 'Theater' or '2-Shot'
-
-
-class UserStats(BaseModel):
-    totalShows: int
-    totalTwoShots: int
-    totalSpent: float
-    topRow: Optional[str] = None
-    topShow: Optional[str] = None
-    topRowCount: Optional[int] = 0
-    topShowCount: Optional[int] = 0
-    rowCounts: Optional[dict] = None
-    seatCounts: Optional[dict] = None
-    showCounts: Optional[dict] = None
-    topTwoShots: Optional[list[dict]] = None
-    recentActivity: Optional[list[PublicShowEntry]] = None
-    heatmapData: Optional[dict] = None
-
-
 class PublicUserResponse(BaseModel):
     name: str
     username: str
@@ -151,7 +129,106 @@ class PublicUserResponse(BaseModel):
     createdAt: datetime
     lastActiveAt: Optional[datetime] = None
     publicYear: Optional[int] = None
-    stats: Optional[UserStats] = None
+    isPublic: bool = True
+    isOwner: bool = False
+    wrapped: Optional["WrappedStats"] = None
+
+
+class WrappedMemberStat(BaseModel):
+    id: str
+    name: str
+    nickname: Optional[str] = None
+    generation: Optional[str] = None
+    memberType: Optional[str] = None
+    count: int
+    percentageOfShows: float = 0.0
+    isOshi: bool = False
+    imageUrl: Optional[str] = None
+    imageUrl_medium: Optional[str] = None
+    imageUrl_small: Optional[str] = None
+    blurHash: Optional[str] = None
+
+
+class WrappedOshiStat(BaseModel):
+    id: str
+    name: str
+    nickname: Optional[str] = None
+    generation: Optional[str] = None
+    memberType: Optional[str] = None
+    profilePicture: Optional[str] = None
+    profilePicture_medium: Optional[str] = None
+    profilePicture_small: Optional[str] = None
+    blurHash: Optional[str] = None
+    theaterMeetings: int = 0
+    twoShotCount: int = 0
+
+
+class WrappedTwoShotStat(BaseModel):
+    name: str
+    count: int
+    imageUrl: Optional[str] = None
+    imageUrl_medium: Optional[str] = None
+    imageUrl_small: Optional[str] = None
+    blurHash: Optional[str] = None
+
+
+class WrappedTwoShotBreakdown(BaseModel):
+    roulette: int = 0
+    birthday: int = 0
+    graduate: int = 0
+    chekicha: int = 0
+
+
+class WrappedShowHighlight(BaseModel):
+    title: str
+    date: str
+    time: Optional[str] = None
+    seat: Optional[str] = None
+
+
+class WrappedPeakMonth(BaseModel):
+    monthIndex: int  # 1-12
+    count: int
+
+
+class WrappedFavoriteDay(BaseModel):
+    day: str  # Monday..Sunday
+    count: int
+
+
+class WrappedStats(BaseModel):
+    totalShows: int = 0
+    estimatedHours: int = 0
+    totalTwoShots: int = 0
+    topRow: Optional[str] = None
+    topRowCount: int = 0
+    topSeat: Optional[str] = None
+    topSeatCount: int = 0
+    topShow: Optional[str] = None
+    topShowCount: int = 0
+    rowCounts: dict[str, int] = Field(default_factory=dict)
+    seatCounts: dict[str, int] = Field(default_factory=dict)
+    showCounts: dict[str, int] = Field(default_factory=dict)
+    heatmapData: dict[str, int] = Field(default_factory=dict)
+    matchedShowsCount: int = 0
+    uniqueMembersMet: int = 0
+    totalActiveMembers: int = 0
+    twoShotBreakdown: WrappedTwoShotBreakdown = Field(
+        default_factory=WrappedTwoShotBreakdown
+    )
+    topMembersMet: list[WrappedMemberStat] = Field(default_factory=list)
+    oshiSpotlight: list[WrappedOshiStat] = Field(default_factory=list)
+    topTwoShots: list[WrappedTwoShotStat] = Field(default_factory=list)
+    monthlyCounts: list[int] = Field(default_factory=lambda: [0] * 12)
+    peakMonth: Optional[WrappedPeakMonth] = None
+    favoriteDay: Optional[WrappedFavoriteDay] = None
+    firstShow: Optional[WrappedShowHighlight] = None
+    lastShow: Optional[WrappedShowHighlight] = None
+    unlockedAchievements: int = 0
+    totalAchievements: int = 0
+
+
+PublicUserResponse.model_rebuild()
 
 
 class UpdateProfilePictureRequest(BaseModel):

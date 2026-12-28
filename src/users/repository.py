@@ -104,7 +104,7 @@ class UserRepository:
         if is_public:
             update_data["publicYear"] = public_year
         else:
-            update_data["publicYear"] = None
+            update_data["publicYear"] = -1
 
         return await self.collection.update_one(
             {"userId": user_id}, {"$set": update_data}

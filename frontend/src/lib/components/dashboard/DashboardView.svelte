@@ -3,6 +3,7 @@
 	import StatCard from '$lib/components/StatCard.svelte';
 	import TheaterSeatMap from '$lib/components/TheaterSeatMap.svelte';
 	import SEO from '$lib/components/SEO.svelte';
+	import WrappedFloatingButton from '$lib/components/wrapped/WrappedFloatingButton.svelte';
 	import { Ticket as TicketIcon, DollarSign, Armchair, Camera, Users } from 'lucide-svelte';
 	import { useTranslation } from '$lib/i18n/useTranslation';
 	import { slide } from 'svelte/transition';
@@ -423,3 +424,6 @@
 	first={twoShotExtremes.first}
 	last={twoShotExtremes.last}
 />
+
+<!-- Floating Wrapped Access Button -->
+<WrappedFloatingButton />

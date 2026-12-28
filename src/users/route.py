@@ -5,7 +5,9 @@ from fastapi import APIRouter, Depends, Query, Request
 from src.auth.schemas import UserCurrent
 from src.dependencies import (
     get_current_user,
+    get_current_user_optional,
     get_user_service,
+    get_wrapped_service,
     require_admin,
     require_csrf_protection,
 )
@@ -27,6 +29,7 @@ from src.users.schemas import (
     UserListResponse,
 )
 from src.users.service import UserService
+from src.users.wrapped_service import WrappedService
 
 logger = create_logger("users", __name__)
 
@@ -172,9 +175,16 @@ async def update_profile(
 @router.get("/u/{username}", response_model=PublicUserResponse)
 async def get_public_profile(
     username: str,
-    user_service: UserService = Depends(get_user_service),
+    current_user: Optional[UserCurrent] = Depends(get_current_user_optional),
+    wrapped_service: WrappedService = Depends(get_wrapped_service),
 ):
     """
-    Get a user's public profile by username.
+    Get a user's public profile (with consolidated Wrapped stats) by username.
+    Public profiles are visible to everyone; private profiles are only visible
+    to the logged-in owner.
     """
-    return await user_service.get_public_profile(username)
+    viewer_id = current_user.userId if current_user else None
+    return await wrapped_service.get_public_profile(
+        username=username,
+        viewer_user_id=viewer_id,
+    )

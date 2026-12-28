@@ -1420,5 +1420,153 @@
 			"notFound": "",
 			"noChatAtTime": ""
 		}
+	},
+	"wrapped": {
+		"badgeLabel": "",
+		"allTime": "",
+		"viewWrapped": "",
+		"floatingCta": "",
+		"backToProfile": "",
+		"backHome": "",
+		"copyLink": "",
+		"copied": "",
+		"linkCopied": "",
+		"notFoundTitle": "",
+		"notFoundDesc": "",
+		"privatePreviewTitle": "",
+		"privatePreviewDesc": "",
+		"openSettings": "",
+		"achievements": "",
+		"personaLabel": "",
+		"noData": "",
+		"noTwoShots": "",
+		"emptyTitle": "",
+		"emptyDesc": "",
+		"uploadFirstTicket": "",
+		"kpi": {
+			"shows": "",
+			"theaterTime": "",
+			"hoursValue": "",
+			"hoursSub": "",
+			"membersMet": "",
+			"membersSub": "",
+			"uniqueIdols": "",
+			"twoShots": "",
+			"twoShotsSub": "",
+			"topRow": "",
+			"topSeat": "",
+			"topSeatSub": "",
+			"rowsExplored": ""
+		},
+		"mostMet": {
+			"eyebrow": "",
+			"title": "",
+			"topFive": "",
+			"matchedBasis": "",
+			"metCount": "",
+			"ofShows": "",
+			"ofShowsShort": "",
+			"singleMemberNote": "",
+			"noLineupData": ""
+		},
+		"oshiSpotlight": {
+			"title": "",
+			"theaterMeetings": ""
+		},
+		"topSetlists": {
+			"title": "",
+			"unique": "",
+			"favorite": ""
+		},
+		"topTwoShots": {
+			"title": "",
+			"total": ""
+		},
+		"rhythm": {
+			"title": "",
+			"peakMonth": "",
+			"favoriteDay": "",
+			"monthlyActivity": ""
+		},
+		"seatIdentity": {
+			"title": "",
+			"rows": ""
+		},
+		"milestones": {
+			"title": "",
+			"firstShow": "",
+			"lastShow": ""
+		},
+		"personas": {
+			"front_row_royalty": {
+				"title": "",
+				"desc": ""
+			},
+			"oshi_devotee": {
+				"title": "",
+				"desc": ""
+			},
+			"two_shot_collector": {
+				"title": "",
+				"desc": ""
+			},
+			"marathon_wota": {
+				"title": "",
+				"desc": ""
+			},
+			"setlist_loyalist": {
+				"title": "",
+				"desc": ""
+			},
+			"weekend_warrior": {
+				"title": "",
+				"desc": ""
+			},
+			"theater_regular": {
+				"title": "",
+				"desc": ""
+			},
+			"rising_wota": {
+				"title": "",
+				"desc": ""
+			}
+		},
+		"months": {
+			"jan": "",
+			"feb": "",
+			"mar": "",
+			"apr": "",
+			"may": "",
+			"jun": "",
+			"jul": "",
+			"aug": "",
+			"sep": "",
+			"oct": "",
+			"nov": "",
+			"dec": ""
+		},
+		"monthsFull": {
+			"jan": "",
+			"feb": "",
+			"mar": "",
+			"apr": "",
+			"may": "",
+			"jun": "",
+			"jul": "",
+			"aug": "",
+			"sep": "",
+			"oct": "",
+			"nov": "",
+			"dec": ""
+		},
+		"days": {
+			"monday": "",
+			"tuesday": "",
+			"wednesday": "",
+			"thursday": "",
+			"friday": "",
+			"saturday": "",
+			"sunday": ""
+		}
 	}
 }

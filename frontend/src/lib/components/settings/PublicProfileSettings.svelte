@@ -37,9 +37,9 @@
 		const nextStatus = !isPublic;
 		const yearPayload = nextStatus
 			? selectedPublicYearStr === ''
-				? null
+				? -1
 				: parseInt(selectedPublicYearStr, 10)
-			: null;
+			: -1;
 		await updatePublicSettings(nextStatus, yearPayload);
 	};
 
@@ -134,8 +134,8 @@
 							class="p-2 text-xs font-bold bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-700 rounded-xl text-gray-700 dark:text-gray-300 focus:ring-2 focus:ring-purple-500 outline-none cursor-pointer flex-1 sm:flex-none"
 							aria-label={t('settings.publicProfile.allYears')}
 						>
-							<option value="">{t('settings.publicProfile.allYears')}</option>
 							<option value="-1">{t('settings.publicProfile.thisYear')}</option>
+							<option value="">{t('settings.publicProfile.allYears')}</option>
 							{#each availableYears as year}
 								<option value={year.toString()}>{year}</option>
 							{/each}
@@ -164,8 +164,8 @@
 				</div>
 			</div>
 
-			{#if isPublic}
-				<div class="mt-4 pt-4 border-t border-gray-100 dark:border-zinc-700 animate-slide-down">
+			{#if userProfile.data.username}
+				<div class="mt-4 pt-4 border-t border-gray-100 dark:border-zinc-700">
 					<p class="text-[10px] font-black text-gray-400 mb-2 uppercase tracking-widest pl-1">
 						{t('settings.publicProfile.yourLink')}
 					</p>

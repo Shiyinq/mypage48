@@ -1,12 +1,14 @@
 <script lang="ts">
 	import type { PageData } from './$types';
 	import { invalidateAll } from '$app/navigation';
-	import { SEO } from '$lib/components';
-	import { Ticket } from 'lucide-svelte';
+	import { onMount } from 'svelte';
+	import { SEO, SplashScreen } from '$lib/components';
+	import { Ticket, Lock, Settings, ArrowLeft } from 'lucide-svelte';
 	import { useTranslation } from '$lib/i18n/useTranslation';
 	import { spring } from 'svelte/motion';
 	import AppBackground from '$lib/components/common/AppBackground.svelte';
 
+	import { client } from '$lib/apis/client';
 	import { userProfile, showToast } from '$lib/stores';
 	import { logger } from '$lib/utils/logger';
 	import {
@@ -15,11 +17,14 @@
 		getValidationErrorI18nKey
 	} from '$lib/utils/fileValidation';
 	import { getErrorMessage } from '$lib/utils/api';
+	import type { PublicProfileData } from '$lib/types';
 	import ValidationAlertModal from '$lib/components/ValidationAlertModal.svelte';
 	import PublicProfileHeader from '$lib/components/public-profile/PublicProfileHeader.svelte';
 	import PublicProfileStats from '$lib/components/public-profile/PublicProfileStats.svelte';
 	import PublicProfileTopTwoShot from '$lib/components/public-profile/PublicProfileTopTwoShot.svelte';
 	import PublicProfileTopSetlists from '$lib/components/public-profile/PublicProfileTopSetlists.svelte';
+	import PublicProfileTopMembersMet from '$lib/components/public-profile/PublicProfileTopMembersMet.svelte';
+	import PublicProfileWrappedInsights from '$lib/components/public-profile/PublicProfileWrappedInsights.svelte';
 	import PublicProfileSeatMap from '$lib/components/public-profile/PublicProfileSeatMap.svelte';
 	import ImageCropperModal from '$lib/components/common/ImageCropperModal.svelte';
 	import { HeatmapCalendar } from '$lib/components/dashboard';
@@ -31,7 +36,35 @@
 	let { data }: Props = $props();
 
 	const { t } = useTranslation();
-	let { profile } = $derived(data);
+
+	let clientProfile = $state<PublicProfileData | null>(null);
+	let hasCheckedAuth = $state(false);
+	let notFound = $state(false);
+
+	let profile = $derived(clientProfile ?? data.profile);
+	let isLoadingAuth = $derived(data.needsClientAuth && !profile && !hasCheckedAuth && !notFound);
+
+	$effect(() => {
+		// Reset client override when navigating between profiles
+		void data.username;
+		clientProfile = null;
+		hasCheckedAuth = false;
+		notFound = false;
+	});
+
+	onMount(async () => {
+		if (data.needsClientAuth && !data.profile) {
+			try {
+				const res = await client<PublicProfileData>(`/u/${encodeURIComponent(data.username)}`);
+				clientProfile = res;
+				notFound = false;
+			} catch {
+				notFound = true;
+			} finally {
+				hasCheckedAuth = true;
+			}
+		}
+	});
 
 	let fileInput: HTMLInputElement | undefined = $state();
 
@@ -118,8 +151,8 @@
 	let seatStats = $state({});
 
 	$effect(() => {
-		if (profile?.stats) {
-			const counts = profile.stats.rowCounts || {};
+		if (profile?.wrapped) {
+			const counts = profile.wrapped.rowCounts || {};
 			const maxCount = Math.max(...Object.values(counts).map(Number), 0);
 			const uniqueVisited = Object.keys(counts).length;
 
@@ -128,7 +161,7 @@
 				maxCount,
 				uniqueVisited
 			};
-			seatStats = profile.stats.seatCounts || {};
+			seatStats = profile.wrapped.seatCounts || {};
 		}
 	});
 
@@ -137,8 +170,10 @@
 </script>
 
 <SEO
-	title={`${profile.name} (@${profile.username})`}
-	description={`Check out ${profile.name}'s JKT48 theater journey!`}
+	title={profile ? `${profile.name} (@${profile.username})` : 'Public Profile'}
+	description={profile
+		? `Check out ${profile.name}'s JKT48 theater journey!`
+		: 'JKT48 theater journey on MyPage48'}
 />
 
 <svelte:window bind:scrollY />
@@ -148,74 +183,146 @@
 >
 	<AppBackground hideDecorationsOnMobile={true} interactive={true} bind:mouse bind:scrollY />
 
-	<div class="relative max-w-6xl mx-auto p-4 md:p-8 pb-24 z-10 animate-fade-in space-y-8">
-		<!-- Hidden File Input -->
-		<input
-			type="file"
-			accept="image/*"
-			class="hidden"
-			bind:this={fileInput}
-			onchange={handleFileSelect}
-		/>
-
-		<!-- Header Section -->
-		<PublicProfileHeader
-			{profile}
-			isCurrentUser={!!(userProfile.data && userProfile.data.username === profile.username)}
-			isUploading={userProfile.isUpdatingAvatar}
-			ontriggerUpload={() => fileInput?.click()}
-		/>
-
-		<!-- Stats Section -->
-		{#if profile.stats}
-			<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6 items-stretch">
-				<PublicProfileStats stats={profile.stats} year={profile.publicYear} />
-				<PublicProfileTopTwoShot topTwoShots={profile.stats.topTwoShots} />
-				<div class="md:col-span-2 lg:col-span-1">
-					<PublicProfileTopSetlists showCounts={profile.stats.showCounts} />
+	{#if isLoadingAuth}
+		<div class="relative z-10">
+			<SplashScreen />
+		</div>
+	{:else}
+		<div class="relative max-w-6xl mx-auto p-4 md:p-8 pb-24 z-10 animate-fade-in space-y-8">
+			{#if notFound || !profile}
+				<div
+					class="min-h-[70vh] flex flex-col items-center justify-center text-center max-w-md mx-auto"
+				>
+					<div
+						class="w-16 h-16 rounded-3xl bg-white/90 dark:bg-zinc-900/90 border border-gray-200 dark:border-zinc-800 shadow-lg flex items-center justify-center mb-5"
+					>
+						<Lock class="w-7 h-7 text-red-500" />
+					</div>
+					<h1 class="text-2xl font-black text-gray-900 dark:text-white mb-2">
+						{t('wrapped.notFoundTitle')}
+					</h1>
+					<p class="text-sm text-gray-500 dark:text-zinc-400 mb-6 leading-relaxed">
+						{t('wrapped.notFoundDesc')}
+					</p>
+					<a
+						href="/"
+						class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full idol-gradient text-sm font-bold text-white shadow-lg shadow-red-500/25 hover:brightness-110 transition-all"
+					>
+						<ArrowLeft class="w-4 h-4" />
+						{t('wrapped.backHome')}
+					</a>
 				</div>
-			</div>
+			{:else}
+				<!-- Hidden File Input -->
+				<input
+					type="file"
+					accept="image/*"
+					class="hidden"
+					bind:this={fileInput}
+					onchange={handleFileSelect}
+				/>
 
-			<!-- Theater Seat Map -->
-			<div class="animate-on-scroll">
-				<PublicProfileSeatMap {rowStats} {seatStats} />
-			</div>
+				<!-- Private Preview Notice (Owner Only) -->
+				{#if profile.isOwner && profile.isPublic === false}
+					<div
+						class="p-4 rounded-2xl bg-amber-50/90 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+					>
+						<div class="flex items-start gap-3">
+							<Lock class="w-4 h-4 text-amber-600 dark:text-amber-400 flex-shrink-0 mt-0.5" />
+							<div>
+								<p class="text-xs font-bold text-amber-900 dark:text-amber-200">
+									{t('wrapped.privatePreviewTitle')}
+								</p>
+								<p class="text-xs text-amber-700 dark:text-amber-300/80 mt-0.5">
+									{t('wrapped.privatePreviewDesc')}
+								</p>
+							</div>
+						</div>
+						<a
+							href="/settings"
+							class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-xs font-bold text-white transition-colors whitespace-nowrap shadow-sm"
+						>
+							<Settings class="w-3.5 h-3.5" />
+							{t('wrapped.openSettings')}
+						</a>
+					</div>
+				{/if}
 
-			<!-- Heatmap -->
-			{#if profile.stats.heatmapData && Object.keys(profile.stats.heatmapData).length > 0}
-				{@const heatmapYears = Array.from(
-					new Set(Object.keys(profile.stats.heatmapData).map((d) => parseInt(d.substring(0, 4))))
-				).sort((a, b) => b - a)}
-				<div class="animate-on-scroll flex flex-col gap-6">
-					{#each heatmapYears.length > 0 ? heatmapYears : [new Date().getFullYear()] as year}
-						<HeatmapCalendar
-							{year}
-							data={profile.stats.heatmapData}
-							isLoading={false}
-							variant="public"
-						/>
-					{/each}
+				<!-- Header Section -->
+				<PublicProfileHeader
+					{profile}
+					isCurrentUser={!!(userProfile.data && userProfile.data.username === profile.username)}
+					isUploading={userProfile.isUpdatingAvatar}
+					ontriggerUpload={() => fileInput?.click()}
+				/>
+
+				<!-- Consolidated Wrapped Stats Section -->
+				{#if profile.wrapped}
+					<!-- Summary, Top 2-Shot, Top Show FIRST -->
+					<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6 items-stretch">
+						<PublicProfileStats stats={profile.wrapped} year={profile.publicYear} />
+						<PublicProfileTopTwoShot topTwoShots={profile.wrapped.topTwoShots} />
+						<div class="md:col-span-2 lg:col-span-1">
+							<PublicProfileTopSetlists showCounts={profile.wrapped.showCounts} />
+						</div>
+					</div>
+
+					<!-- Wrapped Insights: Oshi Spotlight & Top Members Met in Theater -->
+					<div class="animate-on-scroll">
+						<PublicProfileTopMembersMet wrapped={profile.wrapped} />
+					</div>
+
+					<!-- Wrapped Insights: Theater Rhythm, First/Last Show & 2-Shot Breakdown -->
+					<div class="animate-on-scroll">
+						<PublicProfileWrappedInsights wrapped={profile.wrapped} />
+					</div>
+
+					<!-- Theater Seat Map -->
+					<div class="animate-on-scroll">
+						<PublicProfileSeatMap {rowStats} {seatStats} />
+					</div>
+
+					<!-- Heatmap -->
+					{#if profile.wrapped.heatmapData && Object.keys(profile.wrapped.heatmapData).length > 0}
+						{@const heatmapYears = Array.from(
+							new Set(
+								Object.keys(profile.wrapped.heatmapData).map((d) => parseInt(d.substring(0, 4)))
+							)
+						).sort((a, b) => b - a)}
+						<div class="animate-on-scroll flex flex-col gap-6">
+							{#each heatmapYears.length > 0 ? heatmapYears : [new Date().getFullYear()] as year}
+								<HeatmapCalendar
+									{year}
+									data={profile.wrapped.heatmapData}
+									isLoading={false}
+									variant="public"
+								/>
+							{/each}
+						</div>
+					{/if}
+				{/if}
+
+				<!-- Footer / Watermark -->
+				<div class="text-center mt-16 pb-8 opacity-60 hover:opacity-100 transition-opacity">
+					<a href="/" class="inline-flex flex-col items-center gap-2 group cursor-pointer">
+						<div
+							class="w-10 h-10 rounded-xl idol-gradient flex items-center justify-center text-white shadow-lg group-hover:scale-110 transition-transform duration-300"
+						>
+							<Ticket class="w-5 h-5" />
+						</div>
+						<div class="flex flex-col">
+							<span class="text-xs font-bold uppercase tracking-wider text-gray-400">
+								Generated by
+							</span>
+							<span class="text-lg font-black tracking-tight text-gray-900 dark:text-white">
+								MyPage<span class="text-red-500">48</span>
+							</span>
+						</div>
+					</a>
 				</div>
 			{/if}
-		{/if}
-
-		<!-- Footer / Watermark -->
-		<div class="text-center mt-16 pb-8 opacity-60 hover:opacity-100 transition-opacity">
-			<a href="/" class="inline-flex flex-col items-center gap-2 group cursor-pointer">
-				<div
-					class="w-10 h-10 rounded-xl idol-gradient flex items-center justify-center text-white shadow-lg group-hover:scale-110 transition-transform duration-300"
-				>
-					<Ticket class="w-5 h-5" />
-				</div>
-				<div class="flex flex-col">
-					<span class="text-xs font-bold uppercase tracking-wider text-gray-400">Generated by</span>
-					<span class="text-lg font-black tracking-tight text-gray-900 dark:text-white">
-						MyPage<span class="text-red-500">48</span>
-					</span>
-				</div>
-			</a>
 		</div>
-	</div>
+	{/if}
 </div>
 
 <!-- Profile Picture Preview Modal -->

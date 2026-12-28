@@ -62,6 +62,7 @@ from src.tickets.repository import TicketsRepository
 from src.tickets.service import TicketsService
 from src.users.repository import UserRepository
 from src.users.service import UserService
+from src.users.wrapped_service import WrappedService
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="api/auth/signin")
 logger = create_logger("dependencies", __name__)
@@ -417,6 +418,24 @@ def get_memories_service(
 
 def get_setlists_repository(db=Depends(get_db)) -> SetlistsRepository:
     return SetlistsRepository(db)
+
+
+def get_wrapped_service(
+    user_repo: UserRepository = Depends(get_user_repository),
+    tickets_service: TicketsService = Depends(get_tickets_service),
+    events_repo: EventsRepository = Depends(get_events_repository),
+    member_service: MemberService = Depends(get_member_service),
+    achievements_service: AchievementsService = Depends(get_achievements_service),
+    storage_service: StorageService = Depends(get_storage_service),
+) -> WrappedService:
+    return WrappedService(
+        user_repo,
+        tickets_service,
+        events_repo,
+        member_service,
+        achievements_service,
+        storage_service,
+    )
 
 
 def get_setlists_service(

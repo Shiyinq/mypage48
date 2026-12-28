@@ -284,6 +284,21 @@ class EventsRepository:
         cursor = self.collection.find(query, projection)
         return await cursor.to_list(length=None)
 
+    async def find_events_for_wrapped(
+        self, start_date: datetime, end_date: datetime
+    ) -> List[dict]:
+        """Find events in a date range with minimal fields needed for Wrapped stats."""
+        query = {"date": {"$gte": start_date, "$lte": end_date}}
+        projection = {
+            "_id": 0,
+            "title": 1,
+            "date": 1,
+            "memberIds": 1,
+            "setlistId": 1,
+        }
+        cursor = self.collection.find(query, projection)
+        return await cursor.to_list(length=None)
+
     async def get_member_event_stats(self, member_id: str) -> dict:
         pipeline = [
             {"$match": {"memberIds": member_id}},

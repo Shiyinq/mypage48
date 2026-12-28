@@ -85,7 +85,8 @@ export async function client<T>(
 		'/page48/posts/',
 		'/page48/users/',
 		'/page48/tags/',
-		'/link/resolve'
+		'/link/resolve',
+		'/u/'
 	];
 
 	const isPublic = publicEndpoints.some((p) => endpoint.startsWith(p));

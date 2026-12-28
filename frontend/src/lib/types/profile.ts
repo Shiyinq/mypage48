@@ -77,35 +77,102 @@ export interface PublicProfileData {
 	blurHash?: string | null;
 	oshis: UserOshi[];
 	publicYear?: number | null;
+	isPublic?: boolean;
+	isOwner?: boolean;
+	wrapped?: WrappedStats | null;
 }
 
 /**
- * Public profile recent activity item with type field.
+ * Single-page JKT48 Theater Wrapped types.
  */
-export interface PublicRecentActivity {
+export interface WrappedMemberStat {
+	id: string;
+	name: string;
+	nickname?: string | null;
+	generation?: string | null;
+	memberType?: string | null;
+	count: number;
+	percentageOfShows: number;
+	isOshi: boolean;
+	imageUrl?: string | null;
+	imageUrl_medium?: string | null;
+	imageUrl_small?: string | null;
+	blurHash?: string | null;
+}
+
+export interface WrappedOshiStat {
+	id: string;
+	name: string;
+	nickname?: string | null;
+	generation?: string | null;
+	memberType?: string | null;
+	profilePicture?: string | null;
+	profilePicture_medium?: string | null;
+	profilePicture_small?: string | null;
+	blurHash?: string | null;
+	theaterMeetings: number;
+	twoShotCount: number;
+}
+
+export interface WrappedTwoShotStat {
+	name: string;
+	count: number;
+	imageUrl?: string | null;
+	imageUrl_medium?: string | null;
+	imageUrl_small?: string | null;
+	blurHash?: string | null;
+}
+
+export interface WrappedTwoShotBreakdown {
+	roulette: number;
+	birthday: number;
+	graduate: number;
+	chekicha: number;
+}
+
+export interface WrappedShowHighlight {
 	title: string;
 	date: string;
-	type: 'Theater' | '2-Shot';
+	time?: string | null;
+	seat?: string | null;
 }
 
-/**
- * Public profile stats for the stats component.
- */
-export interface PublicProfileStats {
+export interface WrappedPeakMonth {
+	monthIndex: number;
+	count: number;
+}
+
+export interface WrappedFavoriteDay {
+	day: string;
+	count: number;
+}
+
+export interface WrappedStats {
 	totalShows: number;
+	estimatedHours: number;
 	totalTwoShots: number;
-	topRow: string | null;
-	topRowCount?: number;
-	topShow: string | null;
-	topShowCount?: number;
-	showCounts?: Record<string, number>;
-	topTwoShots?: Array<{
-		name: string;
-		count: number;
-		imageUrl?: string | null;
-		imageUrl_medium?: string | null;
-		imageUrl_small?: string | null;
-		blurHash?: string | null;
-	}>;
-	heatmapData?: Record<string, number>;
+	topRow?: string | null;
+	topRowCount: number;
+	topSeat?: string | null;
+	topSeatCount: number;
+	topShow?: string | null;
+	topShowCount: number;
+	rowCounts: Record<string, number>;
+	seatCounts: Record<string, number>;
+	showCounts: Record<string, number>;
+	heatmapData: Record<string, number>;
+	matchedShowsCount: number;
+	uniqueMembersMet: number;
+	totalActiveMembers: number;
+	twoShotBreakdown: WrappedTwoShotBreakdown;
+	topMembersMet: WrappedMemberStat[];
+	oshiSpotlight: WrappedOshiStat[];
+	topTwoShots: WrappedTwoShotStat[];
+	monthlyCounts: number[];
+	peakMonth?: WrappedPeakMonth | null;
+	favoriteDay?: WrappedFavoriteDay | null;
+	firstShow?: WrappedShowHighlight | null;
+	lastShow?: WrappedShowHighlight | null;
+	unlockedAchievements: number;
+	totalAchievements: number;
 }

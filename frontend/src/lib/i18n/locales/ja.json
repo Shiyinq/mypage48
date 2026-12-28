@@ -2477,5 +2477,153 @@
 				"empty": "ミュートしているユーザーはいません。"
 			}
 		}
+	},
+	"wrapped": {
+		"badgeLabel": "JKT48 Theater Wrapped",
+		"allTime": "全期間",
+		"viewWrapped": "JKT48 Theater Wrappedを見る",
+		"floatingCta": "Wrapped {year}",
+		"backToProfile": "公開プロフィール",
+		"backHome": "ホーム",
+		"copyLink": "リンクをコピー",
+		"copied": "コピー済み",
+		"linkCopied": "Wrappedのリンクをコピーしました！",
+		"notFoundTitle": "Wrappedが見つかりません",
+		"notFoundDesc": "ユーザーが存在しないか、公開プロフィールが非公開に設定されています。",
+		"privatePreviewTitle": "非公開プレビュー（本人のみ閲覧可能）",
+		"privatePreviewDesc": "現在プロフィールは非公開です。シェアするには設定から公開プロフィールを有効にしてください。",
+		"openSettings": "設定を開く",
+		"achievements": "実績",
+		"personaLabel": "あなたのヲタタイプ",
+		"noData": "データなし",
+		"noTwoShots": "この期間の2-Shot記録はありません",
+		"emptyTitle": "この期間の劇場観覧記録がありません",
+		"emptyDesc": "別の年を選択するか、劇場チケットを登録してJKT48 Theater Wrappedを作成しましょう。",
+		"uploadFirstTicket": "チケットを登録",
+		"kpi": {
+			"shows": "公演数",
+			"theaterTime": "劇場滞在時間",
+			"hoursValue": "約{hours}時間",
+			"hoursSub": "劇場滞在 約{hours}時間",
+			"membersMet": "会ったメンバー",
+			"membersSub": "現役メンバー{total}人中",
+			"uniqueIdols": "人のメンバーと対面",
+			"twoShots": "2-Shot",
+			"twoShotsSub": "{count}人のメンバー",
+			"topRow": "最多の列",
+			"topSeat": "最多座席",
+			"topSeatSub": "最多座席: {seat}",
+			"rowsExplored": "{count}/10列を制覇"
+		},
+		"mostMet": {
+			"eyebrow": "劇場で一番会ったメンバー",
+			"title": "劇場で最も多く会ったメンバー",
+			"topFive": "劇場対面ランキング Top 5",
+			"matchedBasis": "出演情報一致 {matched}/{total}公演",
+			"metCount": "{count}回対面",
+			"ofShows": "観覧した公演の{pct}%に出演",
+			"ofShowsShort": "観覧公演の{pct}%",
+			"singleMemberNote": "チケットをさらに登録するとTop 5ランキングが表示されます。",
+			"noLineupData": "この期間のチケットに一致する出演情報がありません。"
+		},
+		"oshiSpotlight": {
+			"title": "推しスポットライト",
+			"theaterMeetings": "劇場で{count}回対面"
+		},
+		"topSetlists": {
+			"title": "Top セットリスト",
+			"unique": "{count}種類の公演",
+			"favorite": "最多観覧"
+		},
+		"topTwoShots": {
+			"title": "Top 2-Shot",
+			"total": "合計"
+		},
+		"rhythm": {
+			"title": "劇場観覧リズム",
+			"peakMonth": "最多の月",
+			"favoriteDay": "お気に入りの曜日",
+			"monthlyActivity": "月別観覧数"
+		},
+		"seatIdentity": {
+			"title": "列マップ＆マイルストーン",
+			"rows": "列"
+		},
+		"milestones": {
+			"title": "マイルストーン＆ハイライト",
+			"firstShow": "最初の公演",
+			"lastShow": "最後の公演"
+		},
+		"personas": {
+			"front_row_royalty": {
+				"title": "最前エリアの常連",
+				"desc": "A・B列の常連！ステージのすぐそばで熱気を感じる特等席の主。"
+			},
+			"oshi_devotee": {
+				"title": "一途な推し守護者",
+				"desc": "劇場に足を運ぶたび、ほとんど毎回推しがステージに立っていました。"
+			},
+			"two_shot_collector": {
+				"title": "2-Shotコレクター",
+				"desc": "劇場帰りは2-Shotの思い出写真なしでは終われません。"
+			},
+			"marathon_wota": {
+				"title": "公演マラソン王",
+				"desc": "1日1公演じゃ物足りない！ダブル観覧をこなすタフなファン。"
+			},
+			"setlist_loyalist": {
+				"title": "セトリ職人",
+				"desc": "お気に入り公演のコールも立ち位置も完全に把握済み。"
+			},
+			"weekend_warrior": {
+				"title": "週末劇場戦士",
+				"desc": "土日といえばFX Sudirmanの劇場へ通うのが定番スタイル。"
+			},
+			"theater_regular": {
+				"title": "劇場の主",
+				"desc": "FX Sudirman 4階はもはや第二のホームグラウンド。"
+			},
+			"rising_wota": {
+				"title": "シアター探検家",
+				"desc": "1枚1枚のチケットがあなたのJKT48ストーリーを彩っています。"
+			}
+		},
+		"months": {
+			"jan": "1月",
+			"feb": "2月",
+			"mar": "3月",
+			"apr": "4月",
+			"may": "5月",
+			"jun": "6月",
+			"jul": "7月",
+			"aug": "8月",
+			"sep": "9月",
+			"oct": "10月",
+			"nov": "11月",
+			"dec": "12月"
+		},
+		"monthsFull": {
+			"jan": "1月",
+			"feb": "2月",
+			"mar": "3月",
+			"apr": "4月",
+			"may": "5月",
+			"jun": "6月",
+			"jul": "7月",
+			"aug": "8月",
+			"sep": "9月",
+			"oct": "10月",
+			"nov": "11月",
+			"dec": "12月"
+		},
+		"days": {
+			"monday": "月曜日",
+			"tuesday": "火曜日",
+			"wednesday": "水曜日",
+			"thursday": "木曜日",
+			"friday": "金曜日",
+			"saturday": "土曜日",
+			"sunday": "日曜日"
+		}
 	}
 }
