@@ -164,8 +164,8 @@
 				</div>
 			</div>
 
-			{#if isPublic}
-				<div class="mt-4 pt-4 border-t border-gray-100 dark:border-zinc-700 animate-slide-down">
+			{#if userProfile.data.username}
+				<div class="mt-4 pt-4 border-t border-gray-100 dark:border-zinc-700">
 					<p class="text-[10px] font-black text-gray-400 mb-2 uppercase tracking-widest pl-1">
 						{t('settings.publicProfile.yourLink')}
 					</p>
