@@ -2505,7 +2505,7 @@
 			"theaterTime": "劇場滞在時間",
 			"hoursValue": "約{hours}時間",
 			"hoursSub": "劇場滞在 約{hours}時間",
-			"membersMet": "会ったメンバー",
+			"membersMet": "メンバー",
 			"membersSub": "現役メンバー{total}人中",
 			"uniqueIdols": "人のメンバーと対面",
 			"twoShots": "2-Shot",

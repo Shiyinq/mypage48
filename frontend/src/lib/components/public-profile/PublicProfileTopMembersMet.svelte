@@ -15,6 +15,15 @@
 
 	let topMember = $derived(wrapped.topMembersMet?.[0] ?? null);
 	let otherTopMembers = $derived(wrapped.topMembersMet?.slice(1, 5) ?? []);
+	let oshiCount = $derived(wrapped.oshiSpotlight?.length ?? 0);
+	let oshiGridClass = $derived.by(() => {
+		if (oshiCount === 1) return 'grid-cols-1';
+		if (oshiCount === 2) return 'grid-cols-1 sm:grid-cols-2';
+		if (oshiCount === 3) return 'grid-cols-1 sm:grid-cols-3';
+		if (oshiCount === 4) return 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4';
+		return 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-5';
+	});
+	let usePortraitCards = $derived(oshiCount >= 3);
 
 	function rankBadgeStyle(rankIndex: number): string {
 		if (rankIndex === 0)
@@ -30,7 +39,10 @@
 	<!-- Oshi Spotlight (above Most Met in Theater) -->
 	{#if wrapped.oshiSpotlight && wrapped.oshiSpotlight.length > 0}
 		<div
-			class="bg-white/90 dark:bg-zinc-900/90 backdrop-blur-xl border border-white/40 dark:border-white/10 rounded-3xl sm:rounded-[2rem] p-5 sm:p-6 shadow-2xl shadow-pink-500/10 dark:shadow-pink-950/40 transition-all duration-300 hover:shadow-pink-500/15"
+			class="bg-white/90 dark:bg-zinc-900/90 backdrop-blur-xl border border-white/40 dark:border-white/10 rounded-3xl sm:rounded-[2rem] p-5 sm:p-6 shadow-2xl shadow-pink-500/10 dark:shadow-pink-950/40 transition-all duration-300 hover:shadow-pink-500/15 {oshiCount ===
+			1
+				? 'max-w-xl mx-auto'
+				: ''}"
 		>
 			<h3
 				class="font-black text-[10px] sm:text-xs uppercase tracking-[0.2em] text-gray-400 mb-4 flex items-center gap-2"
@@ -39,53 +51,89 @@
 				{t('wrapped.oshiSpotlight.title')}
 			</h3>
 
-			<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+			<div class="grid {oshiGridClass} gap-3">
 				{#each wrapped.oshiSpotlight as oshi}
 					<div
-						class="flex items-center gap-3 sm:gap-3.5 p-3 sm:p-3.5 rounded-2xl bg-pink-50/50 dark:bg-pink-950/15 border border-pink-100/80 dark:border-pink-900/25"
+						class="flex items-center gap-3 p-3 sm:p-3.5 rounded-2xl bg-pink-50/50 dark:bg-pink-950/15 border border-pink-100/80 dark:border-pink-900/25 {usePortraitCards
+							? 'sm:flex-col sm:text-center sm:gap-2.5 sm:p-4'
+							: 'sm:justify-between'}"
 					>
 						<div
-							class="w-11 h-11 sm:w-14 sm:h-14 rounded-full p-0.5 bg-gradient-to-tr from-pink-400 via-rose-500 to-red-500 flex-shrink-0"
+							class="flex items-center gap-3 min-w-0 {usePortraitCards
+								? 'sm:flex-col sm:gap-2.5 sm:w-full'
+								: 'flex-1'}"
 						>
 							<div
-								class="w-full h-full rounded-full overflow-hidden border-2 border-white dark:border-zinc-900 bg-gray-100 dark:bg-zinc-800"
+								class="w-11 h-11 {usePortraitCards
+									? 'sm:w-16 sm:h-16'
+									: 'sm:w-12 sm:h-12'} rounded-full p-0.5 bg-gradient-to-tr from-pink-400 via-rose-500 to-red-500 flex-shrink-0"
 							>
-								{#if oshi.profilePicture}
-									<OptimizedImage
-										src={getExternalMediaUrl(oshi.profilePicture)}
-										srcMedium={getExternalMediaUrl(oshi.profilePicture_medium)}
-										srcSmall={getExternalMediaUrl(oshi.profilePicture_small)}
-										alt={oshi.name}
-										blurHash={oshi.blurHash}
-										sizes="56px"
-										class="w-full h-full object-cover object-top"
-									/>
-								{:else}
-									<div
-										class="w-full h-full flex items-center justify-center font-black text-pink-400"
+								<div
+									class="w-full h-full rounded-full overflow-hidden border-2 border-white dark:border-zinc-900 bg-gray-100 dark:bg-zinc-800"
+								>
+									{#if oshi.profilePicture}
+										<OptimizedImage
+											src={getExternalMediaUrl(oshi.profilePicture)}
+											srcMedium={getExternalMediaUrl(oshi.profilePicture_medium)}
+											srcSmall={getExternalMediaUrl(oshi.profilePicture_small)}
+											alt={oshi.name}
+											blurHash={oshi.blurHash}
+											sizes="64px"
+											class="w-full h-full object-cover object-top"
+										/>
+									{:else}
+										<div
+											class="w-full h-full flex items-center justify-center font-black text-pink-400"
+										>
+											{oshi.name.charAt(0)}
+										</div>
+									{/if}
+								</div>
+							</div>
+							<div class="min-w-0 {usePortraitCards ? 'w-full' : 'flex-1'}">
+								<p class="text-sm font-black text-gray-900 dark:text-white truncate">
+									{oshi.name}
+								</p>
+								<div
+									class="flex flex-wrap items-center gap-1.5 mt-1.5 {usePortraitCards
+										? 'sm:justify-center'
+										: 'sm:hidden'}"
+								>
+									<span
+										class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-100/80 dark:bg-red-900/30 text-[11px] font-bold text-red-600 dark:text-red-400"
 									>
-										{oshi.name.charAt(0)}
-									</div>
-								{/if}
+										<Ticket class="w-3 h-3 flex-shrink-0" />
+										{t('wrapped.oshiSpotlight.theaterMeetings', {
+											count: oshi.theaterMeetings
+										})}
+									</span>
+									<span
+										class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-pink-100/80 dark:bg-pink-900/30 text-[11px] font-bold text-pink-600 dark:text-pink-400"
+									>
+										<Camera class="w-3 h-3 flex-shrink-0" />
+										{oshi.twoShotCount}x
+									</span>
+								</div>
 							</div>
 						</div>
-						<div class="min-w-0 flex-1">
-							<p class="text-sm font-black text-gray-900 dark:text-white truncate">{oshi.name}</p>
-							<div class="flex flex-wrap items-center gap-1.5 mt-1.5">
+						{#if !usePortraitCards}
+							<div class="hidden sm:flex flex-wrap items-center justify-end gap-1.5 flex-shrink-0">
 								<span
-									class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-100/80 dark:bg-red-900/30 text-[11px] font-bold text-red-600 dark:text-red-400"
+									class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-red-100/80 dark:bg-red-900/30 text-[11px] font-bold text-red-600 dark:text-red-400"
 								>
-									<Ticket class="w-3 h-3" />
-									{t('wrapped.oshiSpotlight.theaterMeetings', { count: oshi.theaterMeetings })}
+									<Ticket class="w-3 h-3 flex-shrink-0" />
+									{t('wrapped.oshiSpotlight.theaterMeetings', {
+										count: oshi.theaterMeetings
+									})}
 								</span>
 								<span
-									class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-pink-100/80 dark:bg-pink-900/30 text-[11px] font-bold text-pink-600 dark:text-pink-400"
+									class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-pink-100/80 dark:bg-pink-900/30 text-[11px] font-bold text-pink-600 dark:text-pink-400"
 								>
-									<Camera class="w-3 h-3" />
+									<Camera class="w-3 h-3 flex-shrink-0" />
 									{oshi.twoShotCount}x
 								</span>
 							</div>
-						</div>
+						{/if}
 					</div>
 				{/each}
 			</div>
@@ -96,7 +144,7 @@
 	<div
 		class="bg-white/90 dark:bg-zinc-900/90 backdrop-blur-xl border border-white/40 dark:border-white/10 rounded-3xl sm:rounded-[2rem] p-5 sm:p-6 shadow-2xl shadow-red-500/10 dark:shadow-red-950/40 transition-all duration-300 hover:shadow-red-500/15"
 	>
-		<div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+		<div class="flex flex-wrap items-center justify-between gap-2.5 mb-4 sm:mb-5">
 			<h3
 				class="font-black text-[10px] sm:text-xs uppercase tracking-[0.2em] text-gray-400 flex items-center gap-2"
 			>
@@ -104,30 +152,18 @@
 				{t('wrapped.mostMet.eyebrow')}
 			</h3>
 
-			<div class="flex flex-wrap items-center gap-2">
-				{#if wrapped.uniqueMembersMet > 0}
-					<span
-						class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-50 dark:bg-pink-950/30 border border-pink-200/70 dark:border-pink-900/40 text-xs font-bold text-pink-600 dark:text-pink-400"
-					>
-						<Users class="w-3.5 h-3.5" />
-						{wrapped.uniqueMembersMet}
-						{#if wrapped.totalActiveMembers > 0}
-							/ {wrapped.totalActiveMembers}
-						{/if}
-						{t('wrapped.kpi.membersMet')}
-					</span>
-				{/if}
-				{#if wrapped.matchedShowsCount > 0}
-					<span
-						class="px-3 py-1 rounded-full bg-gray-100 dark:bg-zinc-800 text-[11px] font-bold text-gray-500 dark:text-zinc-400"
-					>
-						{t('wrapped.mostMet.matchedBasis', {
-							matched: wrapped.matchedShowsCount,
-							total: wrapped.totalShows
-						})}
-					</span>
-				{/if}
-			</div>
+			{#if wrapped.uniqueMembersMet > 0}
+				<span
+					class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full bg-pink-50 dark:bg-pink-950/30 border border-pink-200/70 dark:border-pink-900/40 text-[11px] sm:text-xs font-bold text-pink-600 dark:text-pink-400"
+				>
+					<Users class="w-3.5 h-3.5" />
+					{wrapped.uniqueMembersMet}
+					{#if wrapped.totalActiveMembers > 0}
+						/ {wrapped.totalActiveMembers}
+					{/if}
+					{t('wrapped.kpi.membersMet')}
+				</span>
+			{/if}
 		</div>
 
 		{#if topMember}
@@ -323,6 +359,16 @@
 					{/if}
 				</div>
 			</div>
+			{#if wrapped.matchedShowsCount > 0}
+				<p
+					class="mt-3.5 text-[11px] font-medium text-gray-400 dark:text-zinc-500 text-center sm:text-right"
+				>
+					{t('wrapped.mostMet.matchedBasis', {
+						matched: wrapped.matchedShowsCount,
+						total: wrapped.totalShows
+					})}
+				</p>
+			{/if}
 		{:else}
 			<div class="flex flex-col items-center justify-center text-center text-gray-400 py-10">
 				<div

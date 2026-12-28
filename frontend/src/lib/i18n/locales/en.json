@@ -2507,7 +2507,7 @@
 			"theaterTime": "Theater Time",
 			"hoursValue": "~{hours} hrs",
 			"hoursSub": "~{hours} hours inside theater",
-			"membersMet": "Members Met",
+			"membersMet": "Members",
 			"membersSub": "out of {total} active members",
 			"uniqueIdols": "unique members seen live",
 			"twoShots": "2-Shots",

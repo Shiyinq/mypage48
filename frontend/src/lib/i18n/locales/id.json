@@ -2511,7 +2511,7 @@
 			"theaterTime": "Waktu Theater",
 			"hoursValue": "~{hours} jam",
 			"hoursSub": "~{hours} jam di dalam theater",
-			"membersMet": "Member Ditemui",
+			"membersMet": "Member",
 			"membersSub": "dari {total} member aktif",
 			"uniqueIdols": "member unik ditemui",
 			"twoShots": "2-Shot",
