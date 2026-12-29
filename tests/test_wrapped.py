@@ -475,8 +475,8 @@ async def test_public_profile_style_default_and_update(
     assert me_res.status_code == 200
     assert me_res.json()["profile"]["publicStyle"] == "diary"
 
-    # Supports "magazine" and "receipt" themes as well
-    for style in ("magazine", "receipt"):
+    # Supports "magazine", "receipt", and "idol" themes as well
+    for style in ("magazine", "receipt", "idol"):
         style_patch = await client.patch(
             "/api/users/profile",
             json={"publicStyle": style},

@@ -5,6 +5,7 @@
 		BookOpen,
 		BookMarked,
 		ReceiptText,
+		Crown,
 		Check,
 		X,
 		ChevronLeft,
@@ -41,6 +42,8 @@
 			return 'bg-[#161618] dark:bg-[#27272a] shadow-lg shadow-black/25';
 		if (activeStyle === 'receipt')
 			return 'bg-[#1f1f23] dark:bg-[#2a2a30] shadow-lg shadow-black/25';
+		if (activeStyle === 'idol')
+			return 'bg-gradient-to-r from-[#b8152f] to-[#d41c38] shadow-lg shadow-[#b8152f]/30';
 		return 'idol-gradient shadow-lg shadow-red-500/30';
 	});
 
@@ -110,6 +113,25 @@
 									<span class="whitespace-nowrap">{t('wrapped.style.default')}</span>
 								</span>
 								{#if activeStyle === 'default'}
+									<Check class="w-3.5 h-3.5 text-white flex-shrink-0" />
+								{/if}
+							</button>
+
+							<button
+								type="button"
+								tabindex={showMenu && !isSaving ? 0 : -1}
+								onclick={() => handleSelect('idol')}
+								aria-pressed={activeStyle === 'idol'}
+								class="group w-full flex items-center justify-between gap-3 px-2.5 py-2 rounded-xl text-xs font-bold text-white transition-colors cursor-pointer {activeStyle ===
+								'idol'
+									? 'bg-white/20'
+									: 'hover:bg-white/15 active:bg-white/20'}"
+							>
+								<span class="flex items-center gap-2">
+									<Crown class="w-3.5 h-3.5 text-amber-200 flex-shrink-0" />
+									<span class="whitespace-nowrap">{t('wrapped.style.idol')}</span>
+								</span>
+								{#if activeStyle === 'idol'}
 									<Check class="w-3.5 h-3.5 text-white flex-shrink-0" />
 								{/if}
 							</button>

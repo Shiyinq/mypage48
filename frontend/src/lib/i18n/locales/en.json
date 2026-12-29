@@ -2512,6 +2512,7 @@
 			"diary": "Diary",
 			"magazine": "Magazine",
 			"receipt": "Receipt",
+			"idol": "Idol",
 			"footerRecordedIn": "Recorded in",
 			"saved": "Profile theme updated!",
 			"saveError": "Failed to save profile theme."

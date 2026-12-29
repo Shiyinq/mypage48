@@ -15,6 +15,7 @@
 	let isDiary = $derived(style === 'diary');
 	let isMagazine = $derived(style === 'magazine');
 	let isReceipt = $derived(style === 'receipt');
+	let isIdol = $derived(style === 'idol');
 
 	let topSetlists = $derived(
 		Object.entries(showCounts || {})
@@ -37,6 +38,10 @@
 			if (index === 0) return 'mag-badge-accent';
 			return 'mag-badge-solid';
 		}
+		if (isIdol) {
+			if (index === 0) return 'idol-crest-badge';
+			return 'bg-[var(--idol-gold-soft)] text-[var(--idol-gold)] border border-[var(--idol-gold-border)]';
+		}
 		if (index === 0)
 			return 'bg-yellow-100 text-yellow-600 dark:bg-yellow-900/30 dark:text-yellow-500';
 		if (index === 1) return 'bg-gray-200 text-gray-600 dark:bg-zinc-800 dark:text-gray-400';
@@ -53,7 +58,9 @@
 			? 'mag-card p-5 sm:p-6 flex flex-col h-full'
 			: isReceipt
 				? 'rcpt-slip p-5 sm:p-6 flex flex-col h-full'
-				: 'bg-white/90 dark:bg-zinc-900/90 backdrop-blur-xl border border-white/40 dark:border-white/10 rounded-3xl sm:rounded-[2rem] p-5 sm:p-6 flex flex-col h-full shadow-2xl shadow-red-500/10 dark:shadow-red-950/40 transition-all duration-300 hover:shadow-red-500/15'}
+				: isIdol
+					? 'idol-card p-6 flex flex-col h-full'
+					: 'bg-white/90 dark:bg-zinc-900/90 backdrop-blur-xl border border-white/40 dark:border-white/10 rounded-3xl sm:rounded-[2rem] p-5 sm:p-6 flex flex-col h-full shadow-2xl shadow-red-500/10 dark:shadow-red-950/40 transition-all duration-300 hover:shadow-red-500/15'}
 >
 	{#if isDiary}
 		<DiaryFastener variant="clip" tone="bronze" class="-top-3 right-6 -rotate-6" />
@@ -66,7 +73,9 @@
 				? 'mag-section-header justify-between'
 				: isReceipt
 					? 'rcpt-section-title justify-between'
-					: 'font-black text-[10px] sm:text-xs uppercase tracking-[0.2em] text-gray-400'}"
+					: isIdol
+						? 'idol-section-header justify-between text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.18em] text-[var(--idol-ink)]'
+						: 'font-black text-[10px] sm:text-xs uppercase tracking-[0.2em] text-gray-400'}"
 	>
 		{#if isMagazine}
 			<span class="flex items-center gap-2">
@@ -77,6 +86,12 @@
 		{:else if isReceipt}
 			<span>{t('profile.publicActivity.topSetlists')}</span>
 			<span class="text-[9px] text-[var(--rcpt-ink-muted)]">#03</span>
+		{:else if isIdol}
+			<span class="flex items-center gap-2">
+				<ListMusic class="w-3.5 h-3.5 text-[var(--idol-accent)]" />
+				{t('profile.publicActivity.topSetlists')}
+			</span>
+			<span class="idol-jp-sub">✦ セットリスト</span>
 		{:else}
 			<ListMusic class="w-4 h-4 {isDiary ? 'text-[var(--diary-sage)]' : 'text-red-500'}" />
 			{t('profile.publicActivity.topSetlists')}
@@ -117,7 +132,9 @@
 								? 'py-3 px-1.5 first:pt-1'
 								: isMagazine
 									? 'py-3 first:pt-0.5'
-									: 'p-2.5 rounded-2xl bg-red-50/40 dark:bg-red-950/10 border border-red-100/50 dark:border-red-900/20'}"
+									: isIdol
+										? 'idol-tile p-2.5'
+										: 'p-2.5 rounded-2xl bg-red-50/40 dark:bg-red-950/10 border border-red-100/50 dark:border-red-900/20'}"
 						>
 							<div
 								class="flex-shrink-0 flex items-center justify-center w-7 h-7 font-black text-xs {isMagazine
@@ -133,7 +150,9 @@
 										? 'diary-serif font-bold text-[var(--diary-ink)]'
 										: isMagazine
 											? 'mag-editorial-serif font-bold text-[var(--mag-ink)]'
-											: 'font-bold text-gray-900 dark:text-gray-100'}"
+											: isIdol
+												? 'idol-serif font-bold text-[var(--idol-ink)]'
+												: 'font-bold text-gray-900 dark:text-gray-100'}"
 								>
 									{setlist.title}
 								</p>
@@ -142,7 +161,9 @@
 										? 'text-[var(--diary-ink-muted)]'
 										: isMagazine
 											? 'text-[11px] uppercase tracking-wider text-[var(--mag-ink-muted)]'
-											: 'text-gray-400'}"
+											: isIdol
+												? 'text-[var(--idol-ink-muted)]'
+												: 'text-gray-400'}"
 								>
 									<Eye class="w-3 h-3" />
 									{t('profile.publicActivity.watchedTimes', { count: setlist.count })}

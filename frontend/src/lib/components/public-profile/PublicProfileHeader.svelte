@@ -37,6 +37,7 @@
 	let isDiary = $derived(style === 'diary');
 	let isMagazine = $derived(style === 'magazine');
 	let isReceipt = $derived(style === 'receipt');
+	let isIdol = $derived(style === 'idol');
 
 	const { t } = useTranslation();
 
@@ -92,7 +93,9 @@
 			? 'mag-card mag-card-accent mb-6 sm:mb-8'
 			: isReceipt
 				? 'rcpt-slip mb-6 sm:mb-8'
-				: 'relative rounded-3xl sm:rounded-[2rem] bg-white/95 dark:bg-zinc-900/95 backdrop-blur-xl border border-white/70 dark:border-white/10 mb-6 sm:mb-8 shadow-2xl shadow-red-500/10 dark:shadow-red-950/40 transition-all duration-300 hover:shadow-red-500/15'}
+				: isIdol
+					? 'idol-card mb-6 sm:mb-8 overflow-visible'
+					: 'relative rounded-3xl sm:rounded-[2rem] bg-white/95 dark:bg-zinc-900/95 backdrop-blur-xl border border-white/70 dark:border-white/10 mb-6 sm:mb-8 shadow-2xl shadow-red-500/10 dark:shadow-red-950/40 transition-all duration-300 hover:shadow-red-500/15'}
 	role="region"
 >
 	{#if isDiary}
@@ -110,6 +113,15 @@
 			</span>
 			<span class="whitespace-nowrap text-[var(--mag-accent)]">MYPAGE48 ARCHIVE</span>
 		</div>
+	{:else if isIdol}
+		<!-- Idol Tartan Top Band + School Idol Ribbon Bow -->
+		<div class="rounded-t-[16px] overflow-hidden">
+			<div class="idol-tartan-strip"></div>
+		</div>
+		<DiaryFastener
+			variant="bow"
+			class="absolute -top-3.5 left-1/2 -translate-x-1/2 drop-shadow-sm"
+		/>
 	{:else if !isReceipt}
 		<!-- Background decoration (subtle uniform soft glow) -->
 		<div class="absolute inset-0 rounded-3xl sm:rounded-[2rem] overflow-hidden pointer-events-none">
@@ -127,7 +139,9 @@
 				? 'border-b-2 border-[var(--mag-rule)] py-5 sm:py-6'
 				: isReceipt
 					? 'flex-col gap-2 py-5 border-b border-dashed border-[var(--rcpt-border-strong)]'
-					: 'border-b border-gray-100 dark:border-zinc-800/80'}"
+					: isIdol
+						? 'flex-col gap-1.5 pt-6 sm:pt-7 pb-4 sm:pb-5 border-b border-[var(--idol-gold-border)]'
+						: 'border-b border-gray-100 dark:border-zinc-800/80'}"
 	>
 		{#if isDiary}
 			<div class="inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-2 leading-none">
@@ -205,6 +219,37 @@
 				</div>
 			</div>
 			<div class="w-full rcpt-rule-double"></div>
+		{:else if isIdol}
+			<p class="idol-jp-sub uppercase tracking-[0.22em]">✦ JKT48 劇場 • FAN MEMORY ARCHIVE ✦</p>
+			<div
+				class="inline-flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5 leading-none"
+			>
+				<span
+					class="idol-display text-2xl sm:text-3xl md:text-[2.15rem] font-bold tracking-tight text-[var(--idol-ink)] whitespace-nowrap"
+				>
+					{t('profile.publicActivity.theaterBrand')}
+				</span>
+				{#if !profile.publicYear || isWrappedSeason}
+					<span
+						class="idol-display italic text-2xl sm:text-3xl md:text-[2.15rem] font-bold text-[var(--idol-accent)] whitespace-nowrap"
+					>
+						Wrapped
+					</span>
+				{/if}
+				{#if profile.publicYear}
+					<span
+						class="idol-crest-badge px-3 py-1 rounded-full idol-display text-base sm:text-xl font-bold tracking-wider tabular-nums leading-none whitespace-nowrap"
+					>
+						{profile.publicYear}
+					</span>
+				{:else}
+					<span
+						class="idol-crest-badge px-3 py-1 rounded-full text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.16em] leading-none whitespace-nowrap"
+					>
+						{t('profile.publicActivity.allTimeBadge')}
+					</span>
+				{/if}
+			</div>
 		{:else}
 			<div
 				class="inline-flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5 text-xl sm:text-3xl md:text-[2rem] font-black tracking-tight leading-none"
@@ -394,6 +439,59 @@
 							{/if}
 						</div>
 					</div>
+				{:else if isIdol}
+					<!-- Official Namashashin / Photopack Frame -->
+					<div class="idol-photocard p-1.5 pb-2 relative">
+						<div
+							class="w-24 h-28 sm:w-28 sm:h-32 rounded-[3px] overflow-hidden bg-[var(--idol-surface-soft)] relative border border-[var(--idol-border)]"
+						>
+							{#if profile.profilePicture}
+								<OptimizedImage
+									src={profile.profilePicture}
+									srcMedium={profile.profilePicture_medium}
+									srcSmall={profile.profilePicture_small}
+									alt={profile.name}
+									blurHash={profile.blurHash}
+									sizes="112px"
+									class="w-full h-full object-cover"
+								/>
+							{:else}
+								<div
+									class="w-full h-full flex items-center justify-center text-[var(--idol-ink-muted)]"
+								>
+									<User class="w-10 h-10 sm:w-11 sm:h-11" />
+								</div>
+							{/if}
+
+							{#if isCurrentUser}
+								<button
+									type="button"
+									class="absolute inset-0 bg-black/50 flex items-center justify-center transition-opacity cursor-pointer disabled:cursor-not-allowed {isUploading
+										? 'opacity-100'
+										: 'opacity-0 group-hover/avatar:opacity-100 focus-visible:opacity-100'}"
+									onclick={() => ontriggerUpload?.()}
+									disabled={isUploading}
+									aria-label="Change profile picture"
+								>
+									{#if isUploading}
+										<div class="flex flex-col items-center gap-1">
+											<LoaderCircle class="w-6 h-6 sm:w-7 sm:h-7 text-white animate-spin" />
+											<span class="text-[8px] text-white font-bold uppercase tracking-widest">
+												{t('common.loading')}
+											</span>
+										</div>
+									{:else}
+										<Camera class="w-6 h-6 sm:w-7 sm:h-7 text-white" />
+									{/if}
+								</button>
+							{/if}
+						</div>
+						<p
+							class="text-[9px] font-extrabold uppercase tracking-[0.18em] text-[var(--idol-gold)] text-center mt-1.5 leading-none"
+						>
+							★ JKT48 FAN ★
+						</p>
+					</div>
 				{:else}
 					<div
 						class="w-24 h-24 sm:w-28 sm:h-28 rounded-full p-1 bg-gradient-to-tr from-red-500/80 via-pink-400/80 to-rose-300/80 shadow-lg shadow-red-500/15"
@@ -453,7 +551,9 @@
 								? 'bg-[var(--mag-surface)] border border-[var(--mag-rule)]'
 								: isReceipt
 									? 'bg-[var(--rcpt-paper)] border border-[var(--rcpt-border-strong)]'
-									: 'bg-white dark:bg-zinc-900 border border-gray-100 dark:border-zinc-700'}"
+									: isIdol
+										? 'bg-[var(--idol-surface)] border border-[var(--idol-gold)]'
+										: 'bg-white dark:bg-zinc-900 border border-gray-100 dark:border-zinc-700'}"
 					>
 						<button
 							type="button"
@@ -463,7 +563,9 @@
 									? 'border-[var(--mag-accent)]'
 									: isReceipt
 										? 'border-[var(--rcpt-accent)]'
-										: 'border-pink-400'}"
+										: isIdol
+											? 'border-[var(--idol-accent)]'
+											: 'border-pink-400'}"
 						>
 							<OptimizedImage
 								src={getExternalMediaUrl(profile.oshis[0].profilePicture)}
@@ -496,7 +598,9 @@
 							? 'text-2xl sm:text-4xl mag-display font-bold text-[var(--mag-ink)]'
 							: isReceipt
 								? 'text-xl sm:text-2xl font-extrabold uppercase tracking-wider text-[var(--rcpt-ink)]'
-								: 'text-2xl sm:text-3xl font-black text-gray-900 dark:text-white'}"
+								: isIdol
+									? 'text-2xl sm:text-3xl idol-display font-bold text-[var(--idol-ink)]'
+									: 'text-2xl sm:text-3xl font-black text-gray-900 dark:text-white'}"
 				>
 					{profile.name}
 				</h1>
@@ -509,7 +613,9 @@
 								? 'text-xs uppercase tracking-[0.18em] text-[var(--mag-ink-muted)]'
 								: isReceipt
 									? 'text-xs text-[var(--rcpt-ink-muted)]'
-									: 'text-gray-500 dark:text-zinc-400'}"
+									: isIdol
+										? 'text-xs tracking-wider text-[var(--idol-ink-muted)]'
+										: 'text-gray-500 dark:text-zinc-400'}"
 					>
 						@{profile.username}
 					</p>
@@ -525,7 +631,9 @@
 										? 'bg-[var(--mag-accent-soft)] text-[var(--mag-accent)] rounded-[2px] border border-[var(--mag-accent)]/40 uppercase tracking-wider text-[11px]'
 										: isReceipt
 											? 'bg-[var(--rcpt-accent-soft)] text-[var(--rcpt-accent)] rounded-[2px] border border-dashed border-[var(--rcpt-accent)]/50 text-[11px]'
-											: 'bg-pink-50 dark:bg-pink-900/20 text-pink-600 dark:text-pink-400 rounded-full border border-pink-100 dark:border-pink-900/30'}"
+											: isIdol
+												? 'bg-[var(--idol-accent-soft)] text-[var(--idol-accent)] rounded-full border border-[var(--idol-gold-border)]'
+												: 'bg-pink-50 dark:bg-pink-900/20 text-pink-600 dark:text-pink-400 rounded-full border border-pink-100 dark:border-pink-900/30'}"
 								onclick={() => {
 									flyingIconsComponent?.burst(3);
 								}}
@@ -542,7 +650,9 @@
 											? 'text-[var(--mag-accent)] fill-[var(--mag-accent)]'
 											: isReceipt
 												? 'text-[var(--rcpt-accent)] fill-[var(--rcpt-accent)]'
-												: 'text-pink-500 fill-pink-500'}"
+												: isIdol
+													? 'text-[var(--idol-accent)] fill-[var(--idol-accent)]'
+													: 'text-pink-500 fill-pink-500'}"
 								/>
 								<span class="z-10 relative">{profile.oshis[0].name}</span>
 
@@ -562,7 +672,9 @@
 										? 'bg-[var(--mag-accent-soft)] rounded-[2px] border border-[var(--mag-accent)]/40'
 										: isReceipt
 											? 'bg-[var(--rcpt-accent-soft)] rounded-[2px] border border-dashed border-[var(--rcpt-accent)]/50'
-											: 'bg-pink-50 dark:bg-pink-900/20 rounded-full border border-pink-100/80 dark:border-pink-900/30'}"
+											: isIdol
+												? 'bg-[var(--idol-accent-soft)] rounded-full border border-[var(--idol-gold-border)]'
+												: 'bg-pink-50 dark:bg-pink-900/20 rounded-full border border-pink-100/80 dark:border-pink-900/30'}"
 								onclick={() => {
 									flyingIconsComponent?.burst(3);
 								}}
@@ -589,7 +701,9 @@
 												? 'text-[var(--mag-accent)] fill-[var(--mag-accent)]'
 												: isReceipt
 													? 'text-[var(--rcpt-accent)] fill-[var(--rcpt-accent)]'
-													: 'text-pink-500 fill-pink-500'}"
+													: isIdol
+														? 'text-[var(--idol-accent)] fill-[var(--idol-accent)]'
+														: 'text-pink-500 fill-pink-500'}"
 									/>
 									<div
 										class="absolute top-full left-1/2 -translate-x-1/2 mt-2 px-2.5 py-1 bg-gray-800 text-white text-[10px] font-medium rounded shadow-lg opacity-0 invisible group-hover/heart:opacity-100 group-hover/heart:visible group-focus/heart:opacity-100 group-focus/heart:visible transition-all z-50 text-center whitespace-nowrap pointer-events-none"
@@ -650,7 +764,9 @@
 						? 'md:border-l md:border-[var(--mag-rule-soft)]'
 						: isReceipt
 							? 'md:border-l md:border-dashed md:border-[var(--rcpt-border-strong)]'
-							: 'md:border-l md:border-red-100/80 dark:md:border-zinc-800'}"
+							: isIdol
+								? 'md:border-l md:border-[var(--idol-gold-border)]'
+								: 'md:border-l md:border-red-100/80 dark:md:border-zinc-800'}"
 			>
 				{#if isEditingBio}
 					<div class="flex flex-col gap-2">
@@ -663,7 +779,9 @@
 										? 'rounded-[2px] border-[var(--mag-rule)] bg-[var(--mag-surface-alt)] text-[var(--mag-ink)] focus:ring-2 focus:ring-[var(--mag-accent)]'
 										: isReceipt
 											? 'rounded-[3px] border-[var(--rcpt-border-strong)] bg-[var(--rcpt-paper-alt)] text-[var(--rcpt-ink)] focus:ring-2 focus:ring-[var(--rcpt-accent)]'
-											: 'border-gray-200 dark:border-zinc-700 bg-white dark:bg-zinc-800/70 text-gray-900 dark:text-white focus:ring-2 focus:ring-red-500 focus:border-transparent'}"
+											: isIdol
+												? 'rounded-xl border-[var(--idol-gold-border)] bg-[var(--idol-surface-alt)] text-[var(--idol-ink)] focus:ring-2 focus:ring-[var(--idol-accent)]'
+												: 'border-gray-200 dark:border-zinc-700 bg-white dark:bg-zinc-800/70 text-gray-900 dark:text-white focus:ring-2 focus:ring-red-500 focus:border-transparent'}"
 								placeholder={t('settings.publicProfile.bioPlaceholder')}
 								rows="3"
 								maxlength="300"
@@ -709,7 +827,9 @@
 								? 'mag-pullquote py-1'
 								: isReceipt
 									? 'rcpt-box px-3.5 py-2.5'
-									: ''}"
+									: isIdol
+										? 'idol-tile px-4 py-3 border-[var(--idol-gold-border)]'
+										: ''}"
 					>
 						{#if isReceipt}
 							<p
@@ -729,7 +849,9 @@
 									<Quote
 										class="w-5 h-5 flex-shrink-0 mt-1 {isDiary
 											? 'text-[var(--diary-accent)]/50'
-											: 'text-red-300 dark:text-red-500/40'}"
+											: isIdol
+												? 'text-[var(--idol-gold)]/75'
+												: 'text-red-300 dark:text-red-500/40'}"
 									/>
 								{/if}
 								<p
@@ -739,7 +861,9 @@
 											? 'text-base sm:text-lg italic mag-editorial-serif text-[var(--mag-ink-secondary)] leading-relaxed'
 											: isReceipt
 												? 'text-xs sm:text-[13px] text-[var(--rcpt-ink-secondary)] leading-relaxed'
-												: 'text-sm sm:text-[15px] italic text-gray-600 dark:text-zinc-300 font-medium leading-relaxed'} {isBioExpanded
+												: isIdol
+													? 'text-sm sm:text-[15px] italic idol-serif text-[var(--idol-ink-secondary)] leading-relaxed'
+													: 'text-sm sm:text-[15px] italic text-gray-600 dark:text-zinc-300 font-medium leading-relaxed'} {isBioExpanded
 										? 'line-clamp-none'
 										: 'line-clamp-3 md:group-hover/bio:line-clamp-none'}"
 								>
@@ -754,7 +878,9 @@
 										? 'mag-editorial-serif text-[var(--mag-ink-muted)]'
 										: isReceipt
 											? 'text-xs not-italic text-[var(--rcpt-ink-muted)]'
-											: 'text-gray-400'}"
+											: isIdol
+												? 'idol-serif text-[var(--idol-ink-muted)]'
+												: 'text-gray-400'}"
 							>
 								{t('settings.publicProfile.noBio')}
 							</p>
@@ -769,7 +895,9 @@
 										? 'rounded-[2px] text-[var(--mag-ink-muted)] hover:text-[var(--mag-accent)] bg-[var(--mag-surface)] border-[var(--mag-rule-soft)]'
 										: isReceipt
 											? 'rounded-[2px] text-[var(--rcpt-ink-muted)] hover:text-[var(--rcpt-accent)] bg-[var(--rcpt-paper)] border-[var(--rcpt-border-strong)]'
-											: 'text-gray-400 hover:text-red-500 bg-white/80 dark:bg-zinc-900/80 border-gray-200/70 dark:border-zinc-700'}"
+											: isIdol
+												? 'text-[var(--idol-gold)] hover:text-[var(--idol-accent)] bg-[var(--idol-surface)] border-[var(--idol-gold-border)]'
+												: 'text-gray-400 hover:text-red-500 bg-white/80 dark:bg-zinc-900/80 border-gray-200/70 dark:border-zinc-700'}"
 								onclick={() => (isEditingBio = true)}
 								title="Edit Bio"
 								aria-label="Edit Bio"

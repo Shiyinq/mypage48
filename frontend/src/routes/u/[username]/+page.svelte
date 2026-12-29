@@ -11,6 +11,7 @@
 	import '$lib/styles/wrapped-diary.css';
 	import '$lib/styles/wrapped-magazine.css';
 	import '$lib/styles/wrapped-receipt.css';
+	import '$lib/styles/wrapped-idol.css';
 	import { startCircularViewTransition } from '$lib/utils/view-transition';
 
 	import { client } from '$lib/apis/client';
@@ -57,6 +58,7 @@
 	let isDiary = $derived(activeStyle === 'diary');
 	let isMagazine = $derived(activeStyle === 'magazine');
 	let isReceipt = $derived(activeStyle === 'receipt');
+	let isIdol = $derived(activeStyle === 'idol');
 	let isPaperTheme = $derived(activeStyle !== 'default');
 	let isLoadingAuth = $derived(data.needsClientAuth && !profile && !hasCheckedAuth && !notFound);
 	let isCurrentUser = $derived(
@@ -289,7 +291,9 @@
 			? 'z-[1] wrapped-magazine selection:bg-[#d91b24]/20'
 			: isReceipt
 				? 'z-[1] wrapped-receipt selection:bg-[#c91d24]/20'
-				: 'bg-gradient-to-b from-pink-50/50 via-white to-white dark:from-zinc-950 dark:via-zinc-950 dark:to-zinc-900 selection:bg-red-500/20'}"
+				: isIdol
+					? 'z-[1] wrapped-idol selection:bg-[#d41c38]/20'
+					: 'bg-gradient-to-b from-pink-50/50 via-white to-white dark:from-zinc-950 dark:via-zinc-950 dark:to-zinc-900 selection:bg-red-500/20'}"
 >
 	{#if !isPaperTheme}
 		<AppBackground hideDecorationsOnMobile={true} interactive={true} bind:mouse bind:scrollY />
@@ -542,6 +546,21 @@
 								MYPAGE<span class="text-[var(--rcpt-accent)]">48</span
 								>-{profile.username.toUpperCase()}-{profile.publicYear || 'ALL'}
 							</span>
+						</a>
+					{:else if isIdol}
+						<a
+							href="/"
+							class="idol-card overflow-hidden inline-flex flex-col items-center group cursor-pointer"
+						>
+							<div aria-hidden="true" class="idol-tartan-strip"></div>
+							<div class="px-7 py-3.5 flex flex-col items-center gap-1">
+								<span class="idol-jp-sub whitespace-nowrap">✦ 劇場メモリー • FAN ARCHIVE ✦</span>
+								<span
+									class="idol-display text-xl font-extrabold tracking-tight text-[var(--idol-ink)]"
+								>
+									MyPage<span class="text-[var(--idol-accent)]">48</span>
+								</span>
+							</div>
 						</a>
 					{:else}
 						<a href="/" class="inline-flex flex-col items-center gap-2 group cursor-pointer">

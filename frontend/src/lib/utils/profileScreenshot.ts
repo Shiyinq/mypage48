@@ -378,9 +378,13 @@ export async function capturePublicProfileScreenshot(
 						? isDark
 							? '#111113'
 							: '#e6e4de'
-						: isDark
-							? '#09090b'
-							: '#ffffff';
+						: wrappedStyle === 'idol'
+							? isDark
+								? '#170b10'
+								: '#fdf5f6'
+							: isDark
+								? '#09090b'
+								: '#ffffff';
 		const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
 		// Render at crisp 3x resolution (~3480px wide) so zooming stays sharp,
 		// bounded by browser canvas memory/dimension limits (stricter on iOS WebKit)

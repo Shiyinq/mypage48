@@ -15,6 +15,7 @@
 	let isDiary = $derived(style === 'diary');
 	let isMagazine = $derived(style === 'magazine');
 	let isReceipt = $derived(style === 'receipt');
+	let isIdol = $derived(style === 'idol');
 
 	function rankStyle(index: number): string {
 		if (isDiary) {
@@ -29,6 +30,10 @@
 		if (isMagazine) {
 			if (index === 0) return 'mag-badge-accent';
 			return 'mag-badge-solid';
+		}
+		if (isIdol) {
+			if (index === 0) return 'idol-crest-badge';
+			return 'bg-[var(--idol-gold-soft)] text-[var(--idol-gold)] border border-[var(--idol-gold-border)]';
 		}
 		if (index === 0)
 			return 'bg-yellow-100 text-yellow-600 dark:bg-yellow-900/30 dark:text-yellow-500';
@@ -46,7 +51,9 @@
 			? 'mag-card p-5 sm:p-6 flex flex-col h-full'
 			: isReceipt
 				? 'rcpt-slip p-5 sm:p-6 flex flex-col h-full'
-				: 'bg-white/90 dark:bg-zinc-900/90 backdrop-blur-xl border border-white/40 dark:border-white/10 rounded-3xl sm:rounded-[2rem] p-5 sm:p-6 flex flex-col h-full shadow-2xl shadow-pink-500/10 dark:shadow-pink-950/40 transition-all duration-300 hover:shadow-pink-500/15'}
+				: isIdol
+					? 'idol-card p-6 flex flex-col h-full'
+					: 'bg-white/90 dark:bg-zinc-900/90 backdrop-blur-xl border border-white/40 dark:border-white/10 rounded-3xl sm:rounded-[2rem] p-5 sm:p-6 flex flex-col h-full shadow-2xl shadow-pink-500/10 dark:shadow-pink-950/40 transition-all duration-300 hover:shadow-pink-500/15'}
 >
 	{#if isDiary}
 		<DiaryFastener variant="clip" tone="rose" class="-top-3 right-6 -rotate-6" />
@@ -59,7 +66,9 @@
 				? 'mag-section-header justify-between'
 				: isReceipt
 					? 'rcpt-section-title justify-between'
-					: 'font-black text-[10px] sm:text-xs uppercase tracking-[0.2em] text-gray-400'}"
+					: isIdol
+						? 'idol-section-header justify-between text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.18em] text-[var(--idol-ink)]'
+						: 'font-black text-[10px] sm:text-xs uppercase tracking-[0.2em] text-gray-400'}"
 	>
 		{#if isMagazine}
 			<span class="flex items-center gap-2">
@@ -70,6 +79,12 @@
 		{:else if isReceipt}
 			<span>{t('profile.publicActivity.topTwoShotMembers')}</span>
 			<span class="text-[9px] text-[var(--rcpt-ink-muted)]">#02</span>
+		{:else if isIdol}
+			<span class="flex items-center gap-2">
+				<Camera class="w-3.5 h-3.5 text-[var(--idol-accent)]" />
+				{t('profile.publicActivity.topTwoShotMembers')}
+			</span>
+			<span class="idol-jp-sub">✦ ツーショット</span>
 		{:else}
 			<Camera class="w-4 h-4 {isDiary ? 'text-[var(--diary-rose)]' : 'text-pink-500'}" />
 			{t('profile.publicActivity.topTwoShotMembers')}
@@ -126,7 +141,9 @@
 								? 'diary-note-inset p-2.5'
 								: isMagazine
 									? 'py-2.5 first:pt-0.5'
-									: 'p-2.5 rounded-2xl bg-pink-50/40 dark:bg-pink-950/10 border border-pink-100/50 dark:border-pink-900/20'}"
+									: isIdol
+										? 'idol-tile p-2.5'
+										: 'p-2.5 rounded-2xl bg-pink-50/40 dark:bg-pink-950/10 border border-pink-100/50 dark:border-pink-900/20'}"
 						>
 							<div
 								class="flex-shrink-0 flex items-center justify-center w-7 h-7 font-black text-xs {isMagazine
@@ -178,6 +195,24 @@
 										</div>
 									{/if}
 								</div>
+							{:else if isIdol}
+								<div class="idol-photocard p-0.5 flex-shrink-0">
+									<div class="w-9 h-9 rounded-[3px] overflow-hidden bg-[var(--idol-surface-soft)]">
+										{#if twoshot.imageUrl}
+											<img
+												src={twoshot.imageUrl_small || twoshot.imageUrl}
+												alt={twoshot.name}
+												class="w-full h-full object-cover"
+											/>
+										{:else}
+											<div
+												class="w-full h-full flex items-center justify-center text-sm font-bold text-[var(--idol-accent)]"
+											>
+												{twoshot.name.charAt(0)}
+											</div>
+										{/if}
+									</div>
+								</div>
 							{:else}
 								<div
 									class="w-10 h-10 rounded-full overflow-hidden bg-gradient-to-br from-pink-50 to-pink-100 dark:from-pink-900/20 dark:to-zinc-800 flex-shrink-0 ring-2 ring-white dark:ring-zinc-800 shadow-sm"
@@ -204,7 +239,9 @@
 										? 'diary-serif font-bold text-[var(--diary-ink)]'
 										: isMagazine
 											? 'mag-editorial-serif font-bold text-[var(--mag-ink)]'
-											: 'font-bold text-gray-900 dark:text-gray-100'}"
+											: isIdol
+												? 'idol-serif font-bold text-[var(--idol-ink)]'
+												: 'font-bold text-gray-900 dark:text-gray-100'}"
 									title={twoshot.name}
 								>
 									{twoshot.name}
@@ -214,7 +251,9 @@
 										? 'diary-handwriting text-base leading-none text-[var(--diary-rose)]'
 										: isMagazine
 											? 'text-[11px] uppercase tracking-wider text-[var(--mag-accent)]'
-											: 'text-xs text-pink-500'}"
+											: isIdol
+												? 'text-xs text-[var(--idol-accent)]'
+												: 'text-xs text-pink-500'}"
 								>
 									<Camera class="w-3 h-3" />
 									{twoshot.count}x
@@ -232,7 +271,9 @@
 						? 'text-[var(--mag-ink-muted)]'
 						: isReceipt
 							? 'text-[var(--rcpt-ink-muted)]'
-							: 'text-gray-400'}"
+							: isIdol
+								? 'text-[var(--idol-ink-muted)]'
+								: 'text-gray-400'}"
 			>
 				<div
 					class="w-14 h-14 rounded-2xl mb-3 flex items-center justify-center {isDiary
@@ -241,7 +282,9 @@
 							? 'rounded-[2px] bg-[var(--mag-surface-alt)] border border-[var(--mag-rule-soft)]'
 							: isReceipt
 								? 'rounded-[2px] bg-[var(--rcpt-paper-alt)] border border-dashed border-[var(--rcpt-border-strong)]'
-								: 'bg-pink-50 dark:bg-pink-900/20'}"
+								: isIdol
+									? 'bg-[var(--idol-accent-soft)] border border-[var(--idol-gold-border)]'
+									: 'bg-pink-50 dark:bg-pink-900/20'}"
 				>
 					<Camera
 						class="w-7 h-7 opacity-40 {isDiary
@@ -250,7 +293,9 @@
 								? 'text-[var(--mag-accent)]'
 								: isReceipt
 									? 'text-[var(--rcpt-ink)]'
-									: 'text-pink-500'}"
+									: isIdol
+										? 'text-[var(--idol-accent)]'
+										: 'text-pink-500'}"
 					/>
 				</div>
 				<p class="text-xs font-bold uppercase tracking-wide opacity-60">

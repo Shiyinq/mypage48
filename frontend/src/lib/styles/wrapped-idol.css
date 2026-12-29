@@ -1,0 +1,256 @@
+/* ==========================================================================
+   MyPage48 Public Profile Wrapped — Idol / 48-Plaid Photopack Theme
+   Scoped strictly under `.wrapped-idol` and `.dark .wrapped-idol`.
+   ========================================================================== */
+
+.wrapped-idol {
+	--idol-canvas: #fdf5f6;
+	--idol-surface: #ffffff;
+	--idol-surface-alt: #fff7f8;
+	--idol-surface-soft: #fcecef;
+	--idol-ink: #231826;
+	--idol-ink-secondary: #624e5d;
+	--idol-ink-muted: #937b8c;
+	--idol-accent: #d41c38;
+	--idol-accent-deep: #9e1229;
+	--idol-accent-soft: rgba(212, 28, 56, 0.08);
+	--idol-gold: #c18f35;
+	--idol-gold-light: #e7c57c;
+	--idol-gold-soft: rgba(193, 143, 53, 0.12);
+	--idol-navy: #24355e;
+	--idol-navy-soft: rgba(36, 53, 94, 0.08);
+	--idol-border: #ebcbd1;
+	--idol-gold-border: rgba(193, 143, 53, 0.45);
+	--idol-shadow: 0 10px 28px rgba(158, 18, 41, 0.09), 0 2px 6px rgba(35, 24, 38, 0.04);
+	--idol-seat-empty: #f9edf0;
+	--idol-seat-border: #e8cbd2;
+	--idol-heatmap-empty: #f3e2e6;
+
+	background-color: var(--idol-canvas);
+	/* Authentic subtle 48-Group Idol Tartan Plaid */
+	background-image:
+		repeating-linear-gradient(
+			90deg,
+			rgba(212, 28, 56, 0.055) 0px,
+			rgba(212, 28, 56, 0.055) 14px,
+			transparent 14px,
+			transparent 28px,
+			rgba(36, 53, 94, 0.045) 28px,
+			rgba(36, 53, 94, 0.045) 31px,
+			transparent 31px,
+			transparent 42px,
+			rgba(193, 143, 53, 0.13) 42px,
+			rgba(193, 143, 53, 0.13) 43.5px,
+			transparent 43.5px,
+			transparent 56px
+		),
+		repeating-linear-gradient(
+			0deg,
+			rgba(212, 28, 56, 0.05) 0px,
+			rgba(212, 28, 56, 0.05) 14px,
+			transparent 14px,
+			transparent 28px,
+			rgba(36, 53, 94, 0.04) 28px,
+			rgba(36, 53, 94, 0.04) 31px,
+			transparent 31px,
+			transparent 42px,
+			rgba(193, 143, 53, 0.12) 42px,
+			rgba(193, 143, 53, 0.12) 43.5px,
+			transparent 43.5px,
+			transparent 56px
+		);
+	color: var(--idol-ink);
+}
+
+.dark .wrapped-idol {
+	/* Velvet Burgundy Theater Curtain & Champagne Gold */
+	--idol-canvas: #170b10;
+	--idol-surface: #221118;
+	--idol-surface-alt: #2a161f;
+	--idol-surface-soft: #331b25;
+	--idol-ink: #fbf1f4;
+	--idol-ink-secondary: #d4bac3;
+	--idol-ink-muted: #9d7f8b;
+	--idol-accent: #ff4765;
+	--idol-accent-deep: #d41c38;
+	--idol-accent-soft: rgba(255, 71, 101, 0.15);
+	--idol-gold: #e4ba66;
+	--idol-gold-light: #f4d694;
+	--idol-gold-soft: rgba(228, 186, 102, 0.14);
+	--idol-navy: #9bb1e8;
+	--idol-navy-soft: rgba(155, 177, 232, 0.14);
+	--idol-border: rgba(232, 168, 182, 0.22);
+	--idol-gold-border: rgba(228, 186, 102, 0.34);
+	--idol-shadow: 0 12px 32px rgba(0, 0, 0, 0.48), 0 2px 6px rgba(0, 0, 0, 0.32);
+	--idol-seat-empty: #2c1720;
+	--idol-seat-border: rgba(232, 168, 182, 0.2);
+	--idol-heatmap-empty: #311a23;
+
+	background-image:
+		repeating-linear-gradient(
+			90deg,
+			rgba(212, 28, 56, 0.1) 0px,
+			rgba(212, 28, 56, 0.1) 14px,
+			transparent 14px,
+			transparent 28px,
+			rgba(155, 177, 232, 0.05) 28px,
+			rgba(155, 177, 232, 0.05) 31px,
+			transparent 31px,
+			transparent 42px,
+			rgba(228, 186, 102, 0.11) 42px,
+			rgba(228, 186, 102, 0.11) 43.5px,
+			transparent 43.5px,
+			transparent 56px
+		),
+		repeating-linear-gradient(
+			0deg,
+			rgba(212, 28, 56, 0.08) 0px,
+			rgba(212, 28, 56, 0.08) 14px,
+			transparent 14px,
+			transparent 28px,
+			rgba(155, 177, 232, 0.045) 28px,
+			rgba(155, 177, 232, 0.045) 31px,
+			transparent 31px,
+			transparent 42px,
+			rgba(228, 186, 102, 0.1) 42px,
+			rgba(228, 186, 102, 0.1) 43.5px,
+			transparent 43.5px,
+			transparent 56px
+		);
+}
+
+/* Typography helpers */
+.wrapped-idol .idol-display {
+	font-family: 'Playfair Display', Georgia, serif;
+}
+
+.wrapped-idol .idol-serif {
+	font-family: 'Lora', Georgia, serif;
+}
+
+/* Official Photopack / Trading Card Container with Double Gold-Crimson Frame */
+.wrapped-idol .idol-card {
+	position: relative;
+	background-color: var(--idol-surface);
+	border: 1.5px solid var(--idol-border);
+	border-radius: 18px;
+	box-shadow:
+		inset 0 0 0 4px var(--idol-surface),
+		inset 0 0 0 5px var(--idol-gold-border),
+		var(--idol-shadow);
+}
+
+/* Iconic Tartan Trim Strip for Hero / Footer */
+.wrapped-idol .idol-tartan-strip {
+	height: 8px;
+	width: 100%;
+	background-color: #b8152f;
+	background-image: repeating-linear-gradient(
+		90deg,
+		rgba(255, 255, 255, 0.18) 0px,
+		rgba(255, 255, 255, 0.18) 10px,
+		transparent 10px,
+		transparent 22px,
+		rgba(22, 34, 68, 0.52) 22px,
+		rgba(22, 34, 68, 0.52) 28px,
+		transparent 28px,
+		transparent 34px,
+		rgba(244, 214, 148, 0.72) 34px,
+		rgba(244, 214, 148, 0.72) 36px,
+		transparent 36px,
+		transparent 46px
+	);
+}
+
+/* Inset Blush Tile */
+.wrapped-idol .idol-tile {
+	background-color: var(--idol-surface-alt);
+	border: 1px solid var(--idol-border);
+	border-radius: 12px;
+}
+
+/* Official Namashashin / Photopack Portrait Frame */
+.wrapped-idol .idol-photocard {
+	background-color: var(--idol-surface);
+	border: 1.5px solid var(--idol-gold);
+	border-radius: 6px;
+	box-shadow:
+		0 8px 20px rgba(158, 18, 41, 0.12),
+		0 2px 5px rgba(35, 24, 38, 0.06);
+}
+
+.dark .wrapped-idol .idol-photocard {
+	box-shadow:
+		0 10px 24px rgba(0, 0, 0, 0.45),
+		0 0 0 1px rgba(228, 186, 102, 0.2);
+}
+
+/* Senbatsu Gold Crest Pill */
+.wrapped-idol .idol-crest-badge {
+	background: linear-gradient(135deg, #c61734 0%, #e02946 100%);
+	color: #ffffff;
+	border: 1.5px solid var(--idol-gold-light);
+	box-shadow: 0 3px 10px rgba(198, 23, 52, 0.25);
+}
+
+/* Section Header with subtle gold divider & Japanese subtitle */
+.wrapped-idol .idol-section-header {
+	border-bottom: 1px solid var(--idol-gold-border);
+	padding-bottom: 0.65rem;
+}
+
+.wrapped-idol .idol-jp-sub {
+	font-size: 9px;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	color: var(--idol-gold);
+}
+
+/* ==========================================================================
+   Shared Component Overrides inside `.wrapped-idol`
+   ========================================================================== */
+
+.wrapped-idol .row-label {
+	color: var(--idol-navy);
+	background: var(--idol-surface-soft);
+	border: 1px solid var(--idol-border);
+	border-radius: 5px;
+}
+
+.wrapped-idol .map-seat {
+	background-color: var(--idol-seat-empty);
+	border-color: var(--idol-seat-border);
+	border-radius: 5px;
+}
+
+.wrapped-idol .map-seat .seat-id,
+.wrapped-idol .map-seat .seat-count {
+	color: var(--idol-ink-muted);
+}
+
+.wrapped-idol .map-seat.active {
+	background-color: rgba(212, 28, 56, var(--intensity, 0.55));
+	border-color: rgba(193, 143, 53, 0.65);
+}
+
+.dark .wrapped-idol .map-seat.active {
+	background-color: rgba(255, 71, 101, var(--intensity, 0.6));
+	border-color: rgba(228, 186, 102, 0.55);
+}
+
+.wrapped-idol .map-seat.active .seat-id {
+	color: #ffffff;
+}
+
+.wrapped-idol .map-seat.active .seat-count {
+	color: rgba(255, 255, 255, 0.92);
+}
+
+.wrapped-idol .heatmap-cell-empty {
+	background-color: var(--idol-heatmap-empty) !important;
+}
+
+.wrapped-idol .heatmap-month-label,
+.wrapped-idol .heatmap-day-text {
+	color: var(--idol-ink-muted) !important;
+}

@@ -15,6 +15,7 @@
 	let isDiary = $derived(style === 'diary');
 	let isMagazine = $derived(style === 'magazine');
 	let isReceipt = $derived(style === 'receipt');
+	let isIdol = $derived(style === 'idol');
 
 	let monthShortNames = $derived([
 		t('wrapped.months.jan'),
@@ -76,7 +77,9 @@
 				? 'mag-card p-5 sm:p-6'
 				: isReceipt
 					? 'rcpt-slip p-5 sm:p-6'
-					: 'bg-white/90 dark:bg-zinc-900/90 backdrop-blur-xl border border-white/40 dark:border-white/10 rounded-3xl sm:rounded-[2rem] p-5 sm:p-6 shadow-2xl shadow-red-500/10 dark:shadow-red-950/40 transition-all duration-300 hover:shadow-red-500/15'} flex flex-col justify-between"
+					: isIdol
+						? 'idol-card p-6'
+						: 'bg-white/90 dark:bg-zinc-900/90 backdrop-blur-xl border border-white/40 dark:border-white/10 rounded-3xl sm:rounded-[2rem] p-5 sm:p-6 shadow-2xl shadow-red-500/10 dark:shadow-red-950/40 transition-all duration-300 hover:shadow-red-500/15'} flex flex-col justify-between"
 	>
 		{#if isDiary}
 			<DiaryFastener variant="clip" tone="brass" class="-top-3 right-6 rotate-6" />
@@ -90,7 +93,9 @@
 						? 'mag-section-header justify-between'
 						: isReceipt
 							? 'rcpt-section-title justify-between'
-							: 'font-black text-[10px] sm:text-xs uppercase tracking-[0.2em] text-gray-400'}"
+							: isIdol
+								? 'idol-section-header justify-between text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.18em] text-[var(--idol-ink)]'
+								: 'font-black text-[10px] sm:text-xs uppercase tracking-[0.2em] text-gray-400'}"
 			>
 				{#if isMagazine}
 					<span class="flex items-center gap-2">
@@ -101,6 +106,12 @@
 				{:else if isReceipt}
 					<span>{t('wrapped.rhythm.title')}</span>
 					<span class="text-[9px] text-[var(--rcpt-ink-muted)]">#05</span>
+				{:else if isIdol}
+					<span class="flex items-center gap-2">
+						<Flame class="w-3.5 h-3.5 text-[var(--idol-accent)]" />
+						{t('wrapped.rhythm.title')}
+					</span>
+					<span class="idol-jp-sub">✦ リズム</span>
 				{:else}
 					<Flame class="w-4 h-4 {isDiary ? 'text-[var(--diary-accent)]' : 'text-red-500'}" />
 					{t('wrapped.rhythm.title')}
@@ -115,7 +126,9 @@
 							? 'mag-cell'
 							: isReceipt
 								? 'rcpt-box'
-								: 'rounded-2xl bg-red-50/60 dark:bg-red-950/20 border border-red-100/80 dark:border-red-900/25'}"
+								: isIdol
+									? 'idol-tile'
+									: 'rounded-2xl bg-red-50/60 dark:bg-red-950/20 border border-red-100/80 dark:border-red-900/25'}"
 				>
 					<div
 						class="text-[10px] font-black uppercase tracking-wider {isDiary
@@ -124,7 +137,9 @@
 								? 'text-[var(--mag-accent)]'
 								: isReceipt
 									? 'text-[var(--rcpt-accent)]'
-									: 'text-red-500 dark:text-red-400'}"
+									: isIdol
+										? 'text-[var(--idol-accent)]'
+										: 'text-red-500 dark:text-red-400'}"
 					>
 						{t('wrapped.rhythm.peakMonth')}
 					</div>
@@ -135,7 +150,9 @@
 								? 'text-lg sm:text-xl mag-display font-bold text-[var(--mag-ink)]'
 								: isReceipt
 									? 'text-base sm:text-lg font-extrabold uppercase text-[var(--rcpt-ink)]'
-									: 'text-lg sm:text-xl font-black text-gray-900 dark:text-white'}"
+									: isIdol
+										? 'text-lg sm:text-xl idol-display font-bold text-[var(--idol-ink)]'
+										: 'text-lg sm:text-xl font-black text-gray-900 dark:text-white'}"
 					>
 						{wrapped.peakMonth ? monthFullNames[wrapped.peakMonth.monthIndex - 1] : '-'}
 					</div>
@@ -147,7 +164,9 @@
 									? 'text-[var(--mag-ink-muted)]'
 									: isReceipt
 										? 'text-[var(--rcpt-ink-muted)]'
-										: 'text-gray-500 dark:text-zinc-400'}"
+										: isIdol
+											? 'text-[var(--idol-ink-muted)]'
+											: 'text-gray-500 dark:text-zinc-400'}"
 						>
 							{wrapped.peakMonth.count}x {t('wrapped.kpi.shows')}
 						</div>
@@ -161,7 +180,9 @@
 							? 'mag-cell'
 							: isReceipt
 								? 'rcpt-box'
-								: 'rounded-2xl bg-purple-50/60 dark:bg-purple-950/20 border border-purple-100/80 dark:border-purple-900/25'}"
+								: isIdol
+									? 'idol-tile'
+									: 'rounded-2xl bg-purple-50/60 dark:bg-purple-950/20 border border-purple-100/80 dark:border-purple-900/25'}"
 				>
 					<div
 						class="text-[10px] font-black uppercase tracking-wider {isDiary
@@ -170,7 +191,9 @@
 								? 'text-[var(--mag-ink)]'
 								: isReceipt
 									? 'text-[var(--rcpt-ink-secondary)]'
-									: 'text-purple-600 dark:text-purple-400'}"
+									: isIdol
+										? 'text-[var(--idol-navy)]'
+										: 'text-purple-600 dark:text-purple-400'}"
 					>
 						{t('wrapped.rhythm.favoriteDay')}
 					</div>
@@ -181,7 +204,9 @@
 								? 'text-lg sm:text-xl mag-display font-bold text-[var(--mag-ink)]'
 								: isReceipt
 									? 'text-base sm:text-lg font-extrabold uppercase text-[var(--rcpt-ink)]'
-									: 'text-lg sm:text-xl font-black text-gray-900 dark:text-white'}"
+									: isIdol
+										? 'text-lg sm:text-xl idol-display font-bold text-[var(--idol-ink)]'
+										: 'text-lg sm:text-xl font-black text-gray-900 dark:text-white'}"
 					>
 						{getDayLabel(wrapped.favoriteDay?.day)}
 					</div>
@@ -193,7 +218,9 @@
 									? 'text-[var(--mag-ink-muted)]'
 									: isReceipt
 										? 'text-[var(--rcpt-ink-muted)]'
-										: 'text-gray-500 dark:text-zinc-400'}"
+										: isIdol
+											? 'text-[var(--idol-ink-muted)]'
+											: 'text-gray-500 dark:text-zinc-400'}"
 						>
 							{wrapped.favoriteDay.count}x {t('wrapped.kpi.shows')}
 						</div>
@@ -211,7 +238,9 @@
 						? 'text-[var(--mag-ink-muted)]'
 						: isReceipt
 							? 'text-[var(--rcpt-ink-muted)]'
-							: 'text-gray-400'}"
+							: isIdol
+								? 'text-[var(--idol-ink-muted)]'
+								: 'text-gray-400'}"
 			>
 				{t('wrapped.rhythm.monthlyActivity')}
 			</div>
@@ -222,7 +251,9 @@
 						? 'px-2 pb-1 border-b border-[var(--mag-rule)] bg-[var(--mag-surface-alt)]/50'
 						: isReceipt
 							? 'px-2 pb-1 rcpt-box'
-							: ''}"
+							: isIdol
+								? 'px-2 pb-1 idol-tile'
+								: ''}"
 			>
 				{#each wrapped.monthlyCounts as count, idx}
 					{@const heightPct =
@@ -251,11 +282,17 @@
 												: count > 0
 													? 'bg-[var(--rcpt-ink)]/75'
 													: 'bg-[var(--rcpt-border)]'
-											: isPeak
-												? 'idol-gradient shadow-md shadow-red-500/30'
-												: count > 0
-													? 'bg-red-200 dark:bg-red-900/50'
-													: 'bg-gray-100 dark:bg-zinc-800'}"
+											: isIdol
+												? isPeak
+													? 'bg-[var(--idol-accent)]'
+													: count > 0
+														? 'bg-[var(--idol-accent)]/35'
+														: 'bg-[var(--idol-border)]/70'
+												: isPeak
+													? 'idol-gradient shadow-md shadow-red-500/30'
+													: count > 0
+														? 'bg-red-200 dark:bg-red-900/50'
+														: 'bg-gray-100 dark:bg-zinc-800'}"
 								style="height: {heightPct}%"
 								title={`${monthFullNames[idx]}: ${count}`}
 							></div>
@@ -273,9 +310,13 @@
 										? isPeak
 											? 'text-[var(--rcpt-accent)]'
 											: 'text-[var(--rcpt-ink-muted)]'
-										: isPeak
-											? 'text-red-600 dark:text-red-400'
-											: 'text-gray-400'}"
+										: isIdol
+											? isPeak
+												? 'text-[var(--idol-accent)]'
+												: 'text-[var(--idol-ink-muted)]'
+											: isPeak
+												? 'text-red-600 dark:text-red-400'
+												: 'text-gray-400'}"
 						>
 							{monthShortNames[idx]}
 						</span>
@@ -293,7 +334,9 @@
 				? 'mag-card p-5 sm:p-6'
 				: isReceipt
 					? 'rcpt-slip p-5 sm:p-6'
-					: 'bg-white/90 dark:bg-zinc-900/90 backdrop-blur-xl border border-white/40 dark:border-white/10 rounded-3xl sm:rounded-[2rem] p-5 sm:p-6 shadow-2xl shadow-red-500/10 dark:shadow-red-950/40 transition-all duration-300 hover:shadow-red-500/15'} flex flex-col justify-between gap-4"
+					: isIdol
+						? 'idol-card p-6'
+						: 'bg-white/90 dark:bg-zinc-900/90 backdrop-blur-xl border border-white/40 dark:border-white/10 rounded-3xl sm:rounded-[2rem] p-5 sm:p-6 shadow-2xl shadow-red-500/10 dark:shadow-red-950/40 transition-all duration-300 hover:shadow-red-500/15'} flex flex-col justify-between gap-4"
 	>
 		{#if isDiary}
 			<DiaryFastener variant="clip" tone="amber" class="-top-3 right-6 -rotate-6" />
@@ -307,7 +350,9 @@
 						? 'mag-section-header justify-between'
 						: isReceipt
 							? 'rcpt-section-title justify-between'
-							: 'font-black text-[10px] sm:text-xs uppercase tracking-[0.2em] text-gray-400'}"
+							: isIdol
+								? 'idol-section-header justify-between text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.18em] text-[var(--idol-ink)]'
+								: 'font-black text-[10px] sm:text-xs uppercase tracking-[0.2em] text-gray-400'}"
 			>
 				{#if isMagazine}
 					<span class="flex items-center gap-2">
@@ -318,6 +363,12 @@
 				{:else if isReceipt}
 					<span>{t('wrapped.milestones.title')}</span>
 					<span class="text-[9px] text-[var(--rcpt-ink-muted)]">#06</span>
+				{:else if isIdol}
+					<span class="flex items-center gap-2">
+						<Trophy class="w-3.5 h-3.5 text-[var(--idol-gold)]" />
+						{t('wrapped.milestones.title')}
+					</span>
+					<span class="idol-jp-sub">✦ マイルストーン</span>
 				{:else}
 					<Trophy class="w-4 h-4 {isDiary ? 'text-[var(--diary-amber)]' : 'text-amber-500'}" />
 					{t('wrapped.milestones.title')}
@@ -333,7 +384,9 @@
 							? 'mag-cell'
 							: isReceipt
 								? 'rcpt-box'
-								: 'rounded-2xl bg-red-50/50 dark:bg-red-950/15 border border-red-100/70 dark:border-red-900/25'}"
+								: isIdol
+									? 'idol-tile'
+									: 'rounded-2xl bg-red-50/50 dark:bg-red-950/15 border border-red-100/70 dark:border-red-900/25'}"
 				>
 					<div
 						class="text-[9px] font-black uppercase tracking-wider {isDiary
@@ -342,7 +395,9 @@
 								? 'text-[var(--mag-accent)]'
 								: isReceipt
 									? 'text-[var(--rcpt-ink-muted)]'
-									: 'text-red-500'}"
+									: isIdol
+										? 'text-[var(--idol-accent)]'
+										: 'text-red-500'}"
 					>
 						<Clock class="w-3 h-3 inline mr-0.5" />
 						{t('wrapped.kpi.theaterTime')}
@@ -354,7 +409,9 @@
 								? 'mag-display font-extrabold text-[var(--mag-ink)]'
 								: isReceipt
 									? 'text-sm sm:text-base font-extrabold text-[var(--rcpt-ink)]'
-									: 'font-black text-gray-900 dark:text-white'}"
+									: isIdol
+										? 'idol-display font-extrabold text-[var(--idol-ink)]'
+										: 'font-black text-gray-900 dark:text-white'}"
 					>
 						{t('wrapped.kpi.hoursValue', { hours: wrapped.estimatedHours })}
 					</div>
@@ -367,7 +424,9 @@
 							? 'mag-cell'
 							: isReceipt
 								? 'rcpt-box'
-								: 'rounded-2xl bg-amber-50/50 dark:bg-amber-950/15 border border-amber-100/70 dark:border-amber-900/25'}"
+								: isIdol
+									? 'idol-tile'
+									: 'rounded-2xl bg-amber-50/50 dark:bg-amber-950/15 border border-amber-100/70 dark:border-amber-900/25'}"
 				>
 					<div
 						class="text-[9px] font-black uppercase tracking-wider {isDiary
@@ -376,7 +435,9 @@
 								? 'text-[var(--mag-ink-muted)]'
 								: isReceipt
 									? 'text-[var(--rcpt-ink-muted)]'
-									: 'text-amber-600'}"
+									: isIdol
+										? 'text-[var(--idol-gold)]'
+										: 'text-amber-600'}"
 					>
 						<Armchair class="w-3 h-3 inline mr-0.5" />
 						{wrapped.topSeat ? t('wrapped.kpi.topSeat') : t('wrapped.kpi.topRow')}
@@ -388,7 +449,9 @@
 								? 'mag-display font-extrabold text-[var(--mag-ink)]'
 								: isReceipt
 									? 'text-sm sm:text-base font-extrabold text-[var(--rcpt-accent)]'
-									: 'font-black text-gray-900 dark:text-white'}"
+									: isIdol
+										? 'idol-display font-extrabold text-[var(--idol-ink)]'
+										: 'font-black text-gray-900 dark:text-white'}"
 					>
 						{wrapped.topSeat || wrapped.topRow || '-'}
 					</div>
@@ -401,7 +464,9 @@
 							? 'mag-cell'
 							: isReceipt
 								? 'rcpt-box'
-								: 'rounded-2xl bg-purple-50/50 dark:bg-purple-950/15 border border-purple-100/70 dark:border-purple-900/25'}"
+								: isIdol
+									? 'idol-tile'
+									: 'rounded-2xl bg-purple-50/50 dark:bg-purple-950/15 border border-purple-100/70 dark:border-purple-900/25'}"
 				>
 					<div
 						class="text-[9px] font-black uppercase tracking-wider {isDiary
@@ -410,7 +475,9 @@
 								? 'text-[var(--mag-ink-muted)]'
 								: isReceipt
 									? 'text-[var(--rcpt-ink-muted)]'
-									: 'text-purple-600'}"
+									: isIdol
+										? 'text-[var(--idol-navy)]'
+										: 'text-purple-600'}"
 					>
 						<Trophy class="w-3 h-3 inline mr-0.5" />
 						{t('wrapped.achievements')}
@@ -422,7 +489,9 @@
 								? 'mag-display font-extrabold text-[var(--mag-ink)]'
 								: isReceipt
 									? 'text-sm sm:text-base font-extrabold text-[var(--rcpt-ink)]'
-									: 'font-black text-gray-900 dark:text-white'}"
+									: isIdol
+										? 'idol-display font-extrabold text-[var(--idol-ink)]'
+										: 'font-black text-gray-900 dark:text-white'}"
 					>
 						{wrapped.unlockedAchievements}/{wrapped.totalAchievements}
 					</div>
@@ -440,7 +509,9 @@
 									? 'mag-cell border-l-2 border-l-[var(--mag-ink)]'
 									: isReceipt
 										? 'rcpt-ticket'
-										: 'rounded-2xl bg-gray-50/90 dark:bg-zinc-800/50 border border-gray-100 dark:border-zinc-800'}"
+										: isIdol
+											? 'idol-tile border-l-2 border-l-[var(--idol-gold)]'
+											: 'rounded-2xl bg-gray-50/90 dark:bg-zinc-800/50 border border-gray-100 dark:border-zinc-800'}"
 						>
 							<div
 								class="text-[10px] font-black uppercase tracking-wider flex items-center gap-1.5 mb-1 {isDiary
@@ -449,7 +520,9 @@
 										? 'text-[var(--mag-ink-muted)]'
 										: isReceipt
 											? 'text-[var(--rcpt-ink-secondary)]'
-											: 'text-emerald-600 dark:text-emerald-400'}"
+											: isIdol
+												? 'text-[var(--idol-gold)]'
+												: 'text-emerald-600 dark:text-emerald-400'}"
 							>
 								<Calendar class="w-3 h-3" />
 								{t('wrapped.milestones.firstShow')}
@@ -461,7 +534,9 @@
 										? 'text-sm mag-editorial-serif font-bold text-[var(--mag-ink)]'
 										: isReceipt
 											? 'text-xs font-extrabold uppercase text-[var(--rcpt-ink)]'
-											: 'text-sm font-black text-gray-900 dark:text-white'}"
+											: isIdol
+												? 'text-sm idol-serif font-bold text-[var(--idol-ink)]'
+												: 'text-sm font-black text-gray-900 dark:text-white'}"
 								title={wrapped.firstShow.title}
 							>
 								{wrapped.firstShow.title}
@@ -486,7 +561,9 @@
 										? 'mt-1.5 text-[var(--mag-ink-muted)] text-[10px] uppercase tracking-wider'
 										: isReceipt
 											? 'text-[var(--rcpt-ink-muted)] text-[10px]'
-											: 'mt-1.5 text-gray-500 dark:text-zinc-400'}"
+											: isIdol
+												? 'mt-1.5 text-[var(--idol-ink-muted)]'
+												: 'mt-1.5 text-gray-500 dark:text-zinc-400'}"
 							>
 								{formatShortDate(wrapped.firstShow.date)}
 								{#if wrapped.firstShow.seat}
@@ -504,7 +581,9 @@
 									? 'mag-cell border-l-2 border-l-[var(--mag-accent)]'
 									: isReceipt
 										? 'rcpt-ticket'
-										: 'rounded-2xl bg-gray-50/90 dark:bg-zinc-800/50 border border-gray-100 dark:border-zinc-800'}"
+										: isIdol
+											? 'idol-tile border-l-2 border-l-[var(--idol-accent)]'
+											: 'rounded-2xl bg-gray-50/90 dark:bg-zinc-800/50 border border-gray-100 dark:border-zinc-800'}"
 						>
 							<div
 								class="text-[10px] font-black uppercase tracking-wider flex items-center gap-1.5 mb-1 {isDiary
@@ -513,7 +592,9 @@
 										? 'text-[var(--mag-accent)]'
 										: isReceipt
 											? 'text-[var(--rcpt-accent)]'
-											: 'text-red-500 dark:text-red-400'}"
+											: isIdol
+												? 'text-[var(--idol-accent)]'
+												: 'text-red-500 dark:text-red-400'}"
 							>
 								<Clock class="w-3 h-3" />
 								{t('wrapped.milestones.lastShow')}
@@ -525,7 +606,9 @@
 										? 'text-sm mag-editorial-serif font-bold text-[var(--mag-ink)]'
 										: isReceipt
 											? 'text-xs font-extrabold uppercase text-[var(--rcpt-ink)]'
-											: 'text-sm font-black text-gray-900 dark:text-white'}"
+											: isIdol
+												? 'text-sm idol-serif font-bold text-[var(--idol-ink)]'
+												: 'text-sm font-black text-gray-900 dark:text-white'}"
 								title={wrapped.lastShow.title}
 							>
 								{wrapped.lastShow.title}
@@ -550,7 +633,9 @@
 										? 'mt-1.5 text-[var(--mag-ink-muted)] text-[10px] uppercase tracking-wider'
 										: isReceipt
 											? 'text-[var(--rcpt-ink-muted)] text-[10px]'
-											: 'mt-1.5 text-gray-500 dark:text-zinc-400'}"
+											: isIdol
+												? 'mt-1.5 text-[var(--idol-ink-muted)]'
+												: 'mt-1.5 text-gray-500 dark:text-zinc-400'}"
 							>
 								{formatShortDate(wrapped.lastShow.date)}
 								{#if wrapped.lastShow.seat}
@@ -568,7 +653,9 @@
 							? 'text-[var(--mag-ink-muted)]'
 							: isReceipt
 								? 'text-[var(--rcpt-ink-muted)]'
-								: 'text-gray-400'}"
+								: isIdol
+									? 'text-[var(--idol-ink-muted)]'
+									: 'text-gray-400'}"
 				>
 					<div
 						class="w-12 h-12 rounded-2xl mb-2.5 flex items-center justify-center {isDiary
@@ -577,7 +664,9 @@
 								? 'rounded-[2px] bg-[var(--mag-surface-alt)] border border-[var(--mag-rule-soft)]'
 								: isReceipt
 									? 'rounded-[2px] bg-[var(--rcpt-paper-alt)] border border-dashed border-[var(--rcpt-border-strong)]'
-									: 'bg-red-50 dark:bg-red-900/20'}"
+									: isIdol
+										? 'bg-[var(--idol-accent-soft)] border border-[var(--idol-gold-border)]'
+										: 'bg-red-50 dark:bg-red-900/20'}"
 					>
 						<Calendar
 							class="w-6 h-6 opacity-40 {isDiary
@@ -586,7 +675,9 @@
 									? 'text-[var(--mag-accent)]'
 									: isReceipt
 										? 'text-[var(--rcpt-ink)]'
-										: 'text-red-500'}"
+										: isIdol
+											? 'text-[var(--idol-accent)]'
+											: 'text-red-500'}"
 						/>
 					</div>
 					<p class="text-xs font-bold uppercase tracking-wide opacity-60">
@@ -604,7 +695,9 @@
 					? 'border-[var(--mag-rule)]'
 					: isReceipt
 						? 'border-dashed border-[var(--rcpt-border-strong)]'
-						: 'border-gray-100 dark:border-zinc-800'}"
+						: isIdol
+							? 'border-[var(--idol-gold-border)]'
+							: 'border-gray-100 dark:border-zinc-800'}"
 		>
 			<div
 				class="text-[10px] font-bold uppercase tracking-widest mb-2 flex items-center gap-1.5 {isDiary
@@ -613,7 +706,9 @@
 						? 'text-[var(--mag-ink-muted)]'
 						: isReceipt
 							? 'text-[var(--rcpt-ink-muted)]'
-							: 'text-gray-400'}"
+							: isIdol
+								? 'text-[var(--idol-ink-muted)]'
+								: 'text-gray-400'}"
 			>
 				<Camera
 					class="w-3 h-3 {isDiary
@@ -622,7 +717,9 @@
 							? 'text-[var(--mag-accent)]'
 							: isReceipt
 								? 'text-[var(--rcpt-accent)]'
-								: 'text-pink-500'}"
+								: isIdol
+									? 'text-[var(--idol-accent)]'
+									: 'text-pink-500'}"
 				/>
 				2-Shot Breakdown
 			</div>
@@ -635,7 +732,9 @@
 								? 'mag-cell'
 								: isReceipt
 									? 'rcpt-box'
-									: 'rounded-xl bg-pink-50/50 dark:bg-pink-950/15 border border-pink-100/60 dark:border-pink-900/20'}"
+									: isIdol
+										? 'idol-tile'
+										: 'rounded-xl bg-pink-50/50 dark:bg-pink-950/15 border border-pink-100/60 dark:border-pink-900/20'}"
 					>
 						<div
 							class="text-sm {isDiary
@@ -644,7 +743,9 @@
 									? 'mag-display font-extrabold text-[var(--mag-ink)]'
 									: isReceipt
 										? 'font-extrabold text-[var(--rcpt-ink)]'
-										: 'font-black text-gray-900 dark:text-white'}"
+										: isIdol
+											? 'idol-display font-extrabold text-[var(--idol-ink)]'
+											: 'font-black text-gray-900 dark:text-white'}"
 						>
 							{item.value}
 						</div>
@@ -655,7 +756,9 @@
 									? 'text-[var(--mag-ink-muted)]'
 									: isReceipt
 										? 'text-[var(--rcpt-ink-muted)]'
-										: 'text-gray-400'}"
+										: isIdol
+											? 'text-[var(--idol-ink-muted)]'
+											: 'text-gray-400'}"
 						>
 							{item.label}
 						</div>

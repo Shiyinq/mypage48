@@ -1,6 +1,6 @@
 <script lang="ts">
 	interface Props {
-		variant?: 'clip' | 'pin' | 'ribbon';
+		variant?: 'clip' | 'pin' | 'ribbon' | 'bow';
 		tone?: 'brass' | 'bronze' | 'crimson' | 'rose' | 'sage' | 'amber';
 		size?: 'sm' | 'md';
 		class?: string;
@@ -68,7 +68,86 @@
 	let clipColors = $derived(clipPalette[tone] ?? clipPalette.brass);
 </script>
 
-{#if variant === 'ribbon'}
+{#if variant === 'bow'}
+	<div aria-hidden="true" class="pointer-events-none select-none z-20 {className}">
+		<svg
+			width="46"
+			height="30"
+			viewBox="0 0 46 30"
+			fill="none"
+			xmlns="http://www.w3.org/2000/svg"
+			class="overflow-visible"
+		>
+			<defs>
+				<linearGradient
+					id="bow-red-{uid}"
+					x1="4"
+					y1="2"
+					x2="42"
+					y2="26"
+					gradientUnits="userSpaceOnUse"
+				>
+					<stop offset="0%" stop-color="#e32744" />
+					<stop offset="50%" stop-color="#be1531" />
+					<stop offset="100%" stop-color="#960f26" />
+				</linearGradient>
+				<linearGradient
+					id="bow-gold-{uid}"
+					x1="18"
+					y1="7"
+					x2="28"
+					y2="17"
+					gradientUnits="userSpaceOnUse"
+				>
+					<stop offset="0%" stop-color="#f7df9d" />
+					<stop offset="55%" stop-color="#d4a448" />
+					<stop offset="100%" stop-color="#9d7023" />
+				</linearGradient>
+			</defs>
+			<!-- Ribbon tails -->
+			<path d="M19 14 L11 27 L16 24.5 L20 28 L22.5 15 Z" fill="#9d1028" />
+			<path d="M27 14 L35 27 L30 24.5 L26 28 L23.5 15 Z" fill="#9d1028" />
+			<!-- Left & right bow loops -->
+			<path
+				d="M22 12 C16 4, 4 4.5, 4 12.5 C4 19.5, 15.5 19, 22 13.5 Z"
+				fill="url(#bow-red-{uid})"
+				stroke="#f2cf82"
+				stroke-width="0.9"
+			/>
+			<path
+				d="M24 12 C30 4, 42 4.5, 42 12.5 C42 19.5, 30.5 19, 24 13.5 Z"
+				fill="url(#bow-red-{uid})"
+				stroke="#f2cf82"
+				stroke-width="0.9"
+			/>
+			<!-- Subtle inner pleat -->
+			<path
+				d="M19 12.5 L10 11"
+				stroke="rgba(255,235,210,0.4)"
+				stroke-width="0.8"
+				stroke-linecap="round"
+			/>
+			<path
+				d="M27 12.5 L36 11"
+				stroke="rgba(255,235,210,0.4)"
+				stroke-width="0.8"
+				stroke-linecap="round"
+			/>
+			<!-- Center knot with gold crest gem -->
+			<rect
+				x="19.5"
+				y="8.5"
+				width="7"
+				height="8"
+				rx="2.5"
+				fill="url(#bow-gold-{uid})"
+				stroke="#8c6018"
+				stroke-width="0.6"
+			/>
+			<path d="M23 10.6 L24.2 12.5 L23 14.4 L21.8 12.5 Z" fill="#fff7e2" />
+		</svg>
+	</div>
+{:else if variant === 'ribbon'}
 	<div aria-hidden="true" class="diary-fastener pointer-events-none select-none z-20 {className}">
 		<svg
 			viewBox="0 0 28 58"

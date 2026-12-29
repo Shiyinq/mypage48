@@ -32,7 +32,7 @@ export interface UserOshi {
 	pastSchedule?: OshiShow[];
 }
 
-export type PublicProfileStyle = 'default' | 'diary' | 'magazine' | 'receipt';
+export type PublicProfileStyle = 'default' | 'diary' | 'magazine' | 'receipt' | 'idol';
 
 export interface User {
 	userId?: string;

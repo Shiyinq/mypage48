@@ -23,8 +23,17 @@
 	let isDiary = $derived(variant === 'public' && publicStyle === 'diary');
 	let isMagazine = $derived(variant === 'public' && publicStyle === 'magazine');
 	let isReceipt = $derived(variant === 'public' && publicStyle === 'receipt');
+	let isIdol = $derived(variant === 'public' && publicStyle === 'idol');
 	let heatmapRgb = $derived(
-		isDiary ? '188, 58, 50' : isMagazine ? '217, 27, 36' : isReceipt ? '201, 29, 36' : '227, 0, 15'
+		isDiary
+			? '188, 58, 50'
+			: isMagazine
+				? '217, 27, 36'
+				: isReceipt
+					? '201, 29, 36'
+					: isIdol
+						? '212, 28, 56'
+						: '227, 0, 15'
 	);
 
 	const { t } = useTranslation();
@@ -196,7 +205,9 @@
 				? 'mag-card p-5 sm:p-6 relative'
 				: isReceipt
 					? 'rcpt-slip p-5 sm:p-6 relative'
-					: 'bg-white/90 dark:bg-zinc-900/90 backdrop-blur-xl border border-white/40 dark:border-white/10 rounded-3xl sm:rounded-[2rem] p-5 sm:p-6 relative overflow-hidden shadow-2xl shadow-red-500/10 dark:shadow-red-950/40 transition-all duration-300 hover:shadow-red-500/15'
+					: isIdol
+						? 'idol-card p-6 relative'
+						: 'bg-white/90 dark:bg-zinc-900/90 backdrop-blur-xl border border-white/40 dark:border-white/10 rounded-3xl sm:rounded-[2rem] p-5 sm:p-6 relative overflow-hidden shadow-2xl shadow-red-500/10 dark:shadow-red-950/40 transition-all duration-300 hover:shadow-red-500/15'
 		: 'glass-panel p-4 sm:p-6 rounded-3xl'}"
 >
 	{#if isDiary}
@@ -209,7 +220,9 @@
 				? 'border-b border-[var(--mag-rule)] pb-3'
 				: isReceipt
 					? 'border-b border-dashed border-[var(--rcpt-border-strong)] pb-3'
-					: ''}"
+					: isIdol
+						? 'idol-section-header'
+						: ''}"
 		>
 			<h3
 				class="text-[10px] sm:text-xs uppercase flex items-center gap-2 {isDiary
@@ -218,16 +231,27 @@
 						? 'font-extrabold tracking-[0.22em] text-[var(--mag-ink)]'
 						: isReceipt
 							? 'font-extrabold tracking-[0.14em] text-[var(--rcpt-ink)]'
-							: 'font-black tracking-[0.2em] text-gray-400'}"
+							: isIdol
+								? 'font-extrabold tracking-[0.18em] text-[var(--idol-ink)]'
+								: 'font-black tracking-[0.2em] text-gray-400'}"
 			>
 				{#if isMagazine}
 					<span class="mag-issue-index">08</span>
 				{:else if !isReceipt}
-					<LayoutGrid class="w-4 h-4 {isDiary ? 'text-[var(--diary-accent)]' : 'text-red-500'}" />
+					<LayoutGrid
+						class="w-4 h-4 {isDiary
+							? 'text-[var(--diary-accent)]'
+							: isIdol
+								? 'text-[var(--idol-accent)]'
+								: 'text-red-500'}"
+					/>
 				{/if}
 				{t('dashboard.heatmap.title')}
 				{year}
 			</h3>
+			{#if isIdol}
+				<span class="idol-jp-sub">✦ 観覧カレンダー</span>
+			{/if}
 		</div>
 	{:else}
 		<div class="mb-4 sm:mb-6">
