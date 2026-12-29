@@ -529,6 +529,10 @@
 			"weeksAgo": ""
 		},
 		"publicActivity": {
+			"wrapped": "",
+			"allTime": "",
+			"theaterBrand": "",
+			"allTimeBadge": "",
 			"summary": "",
 			"yearSummary": "",
 			"yearSummaryBadge": "",

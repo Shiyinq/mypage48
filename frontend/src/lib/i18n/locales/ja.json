@@ -596,6 +596,8 @@
 		"publicActivity": {
 			"wrapped": "JKT48劇場 Wrapped {year}",
 			"allTime": "JKT48劇場 Wrapped",
+			"theaterBrand": "JKT48劇場",
+			"allTimeBadge": "全期間",
 			"summary": "まとめ",
 			"yearSummary": "{year}年まとめ",
 			"yearSummaryBadge": "JKT48劇場 {year}",
