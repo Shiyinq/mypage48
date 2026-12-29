@@ -1436,6 +1436,14 @@
 		"privatePreviewTitle": "",
 		"privatePreviewDesc": "",
 		"openSettings": "",
+		"screenshot": {
+			"label": "",
+			"capturing": "",
+			"lightMode": "",
+			"darkMode": "",
+			"success": "",
+			"error": ""
+		},
 		"achievements": "",
 		"personaLabel": "",
 		"noData": "",

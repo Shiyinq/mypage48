@@ -2495,6 +2495,14 @@
 		"privatePreviewTitle": "Private Preview (Only Visible to You)",
 		"privatePreviewDesc": "Your public profile is currently off. Enable Public Profile in Settings to share this Wrapped link with others.",
 		"openSettings": "Open Settings",
+		"screenshot": {
+			"label": "Download Image",
+			"capturing": "Downloading...",
+			"lightMode": "Light Version",
+			"darkMode": "Dark Version",
+			"success": "Image downloaded!",
+			"error": "Failed to capture image. Please try again."
+		},
 		"achievements": "Achievements",
 		"personaLabel": "Your Wota Persona",
 		"noData": "No data yet",

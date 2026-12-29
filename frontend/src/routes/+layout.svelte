@@ -370,7 +370,9 @@
 			<div class="hidden">Nothing to show</div>
 		{/if}
 		<!-- If mounted && !$isAuthenticated && !isPublicPage: render nothing, redirect will happen -->
-		<ScrollToTop />
+		{#if !$page.url.pathname.startsWith('/u/')}
+			<ScrollToTop />
+		{/if}
 		<ReloadPrompt />
 	</div>
 {/if}

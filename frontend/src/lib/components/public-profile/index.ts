@@ -5,3 +5,4 @@ export { default as PublicProfileTopTwoShot } from './PublicProfileTopTwoShot.sv
 export { default as PublicProfileTopSetlists } from './PublicProfileTopSetlists.svelte';
 export { default as PublicProfileTopMembersMet } from './PublicProfileTopMembersMet.svelte';
 export { default as PublicProfileWrappedInsights } from './PublicProfileWrappedInsights.svelte';
+export { default as PublicProfileDownloadButton } from './PublicProfileDownloadButton.svelte';
