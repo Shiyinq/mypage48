@@ -209,7 +209,7 @@
 					{profile.name}
 				</h1>
 
-				<div class="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 mt-1.5">
+				<div class="flex flex-col items-center sm:items-start gap-2 mt-1">
 					<p class="text-sm font-bold text-gray-500 dark:text-zinc-400">
 						@{profile.username}
 					</p>
