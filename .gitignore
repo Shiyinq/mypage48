@@ -15,3 +15,4 @@ umami_data/
 *.zip
 temp_backup_*
 scratch/
+tmp/
