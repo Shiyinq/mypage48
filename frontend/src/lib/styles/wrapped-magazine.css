@@ -1,0 +1,173 @@
+/* ==========================================================================
+   MyPage48 Public Profile Wrapped — Magazine / Editorial (Idol Photobook)
+   Scoped strictly under `.wrapped-magazine` and `.dark .wrapped-magazine`.
+   ========================================================================== */
+
+.wrapped-magazine {
+	--mag-canvas: #f8f7f3;
+	--mag-surface: #ffffff;
+	--mag-surface-alt: #f3f1ec;
+	--mag-ink: #121212;
+	--mag-ink-secondary: #4a4a4e;
+	--mag-ink-muted: #76767c;
+	--mag-rule: #18181b;
+	--mag-rule-soft: #d9d6ce;
+	--mag-accent: #d91b24;
+	--mag-accent-soft: rgba(217, 27, 36, 0.08);
+	--mag-seat-empty: #f0eee8;
+	--mag-seat-border: #d6d3cb;
+	--mag-heatmap-empty: #e8e5de;
+
+	background-color: var(--mag-canvas);
+	background-image: linear-gradient(to right, rgba(18, 18, 18, 0.03) 1px, transparent 1px);
+	background-size: 96px 100%;
+	color: var(--mag-ink);
+}
+
+.dark .wrapped-magazine {
+	--mag-canvas: #101012;
+	--mag-surface: #17171a;
+	--mag-surface-alt: #1e1e22;
+	--mag-ink: #f5f4f0;
+	--mag-ink-secondary: #b5b5bc;
+	--mag-ink-muted: #7e7e86;
+	--mag-rule: rgba(245, 244, 240, 0.28);
+	--mag-rule-soft: rgba(245, 244, 240, 0.12);
+	--mag-accent: #ff3b45;
+	--mag-accent-soft: rgba(255, 59, 69, 0.14);
+	--mag-seat-empty: #222226;
+	--mag-seat-border: rgba(245, 244, 240, 0.14);
+	--mag-heatmap-empty: #26262b;
+
+	background-image: linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+}
+
+/* Typography helpers */
+.wrapped-magazine .mag-display {
+	font-family: 'Playfair Display', Georgia, serif;
+}
+
+.wrapped-magazine .mag-editorial-serif {
+	font-family: 'Lora', Georgia, serif;
+}
+
+/* Editorial Card Sheet — sharp corners, bold top rule, fine hairline border */
+.wrapped-magazine .mag-card {
+	position: relative;
+	background-color: var(--mag-surface);
+	border: 1px solid var(--mag-rule-soft);
+	border-top: 2.5px solid var(--mag-rule);
+	border-radius: 2px;
+	box-shadow: 0 2px 12px rgba(18, 18, 18, 0.04);
+}
+
+.dark .wrapped-magazine .mag-card {
+	box-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
+}
+
+.wrapped-magazine .mag-card-accent {
+	border-top-color: var(--mag-accent);
+}
+
+.wrapped-magazine .mag-section-header {
+	font-size: 10px;
+	font-weight: 800;
+	letter-spacing: 0.22em;
+	text-transform: uppercase;
+	color: var(--mag-ink);
+	border-bottom: 1px solid var(--mag-rule);
+	padding-bottom: 0.65rem;
+}
+
+.wrapped-magazine .mag-issue-index {
+	font-family: 'JetBrains Mono', monospace;
+	font-size: 10px;
+	font-weight: 700;
+	color: var(--mag-accent);
+	letter-spacing: 0.08em;
+}
+
+.wrapped-magazine .mag-cell {
+	background-color: var(--mag-surface-alt);
+	border: 1px solid var(--mag-rule-soft);
+	border-radius: 2px;
+}
+
+.wrapped-magazine .mag-photo-frame {
+	padding: 4px;
+	background-color: var(--mag-surface);
+	border: 1px solid var(--mag-rule);
+	border-radius: 0;
+}
+
+.wrapped-magazine .mag-pullquote {
+	border-left: 3px solid var(--mag-accent);
+	padding-left: 1rem;
+}
+
+.wrapped-magazine .mag-badge-solid {
+	background-color: var(--mag-ink);
+	color: var(--mag-surface);
+	border-radius: 2px;
+}
+
+.wrapped-magazine .mag-badge-accent {
+	background-color: var(--mag-accent);
+	color: #ffffff;
+	border-radius: 2px;
+}
+
+/* ==========================================================================
+   Shared Component Overrides inside `.wrapped-magazine`
+   ========================================================================== */
+
+.wrapped-magazine .row-label {
+	color: var(--mag-ink);
+	background: var(--mag-surface-alt);
+	border: 1px solid var(--mag-rule-soft);
+	border-radius: 1px;
+	font-family: 'JetBrains Mono', monospace;
+}
+
+.wrapped-magazine .map-seat {
+	background-color: var(--mag-seat-empty);
+	border-color: var(--mag-seat-border);
+	border-radius: 1px;
+}
+
+.wrapped-magazine .map-seat .seat-id,
+.wrapped-magazine .map-seat .seat-count {
+	color: var(--mag-ink-muted);
+}
+
+.wrapped-magazine .map-seat.active {
+	background-color: rgba(217, 27, 36, var(--intensity, 0.55));
+	border-color: rgba(180, 18, 26, var(--intensity, 0.72));
+}
+
+.dark .wrapped-magazine .map-seat.active {
+	background-color: rgba(255, 59, 69, var(--intensity, 0.6));
+	border-color: rgba(255, 59, 69, var(--intensity, 0.8));
+}
+
+.wrapped-magazine .map-seat.active .seat-id {
+	color: #ffffff;
+}
+
+.wrapped-magazine .map-seat.active .seat-count {
+	color: rgba(255, 255, 255, 0.92);
+}
+
+.wrapped-magazine .heatmap-cell {
+	border-radius: 1px !important;
+}
+
+.wrapped-magazine .heatmap-cell-empty {
+	background-color: var(--mag-heatmap-empty) !important;
+}
+
+.wrapped-magazine .heatmap-month-label,
+.wrapped-magazine .heatmap-day-text {
+	color: var(--mag-ink-muted) !important;
+	font-family: 'JetBrains Mono', monospace;
+}

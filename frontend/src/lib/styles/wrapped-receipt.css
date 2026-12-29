@@ -1,0 +1,217 @@
+/* ==========================================================================
+   MyPage48 Public Profile Wrapped — Receipt / Ticket Roll Theme
+   Scoped strictly under `.wrapped-receipt` and `.dark .wrapped-receipt`.
+   ========================================================================== */
+
+.wrapped-receipt {
+	--rcpt-canvas: #e6e4de;
+	--rcpt-paper: #fcfcfa;
+	--rcpt-paper-alt: #f4f2ec;
+	--rcpt-ink: #19191b;
+	--rcpt-ink-secondary: #525258;
+	--rcpt-ink-muted: #84848c;
+	--rcpt-border: #d0cdc5;
+	--rcpt-border-strong: #9e9b93;
+	--rcpt-accent: #c91d24;
+	--rcpt-accent-soft: rgba(201, 29, 36, 0.09);
+	--rcpt-shadow: 0 10px 24px rgba(24, 24, 27, 0.09), 0 2px 5px rgba(24, 24, 27, 0.06);
+	--rcpt-seat-empty: #eeece6;
+	--rcpt-seat-border: #d2cfc7;
+	--rcpt-heatmap-empty: #e5e2da;
+
+	background-color: var(--rcpt-canvas);
+	background-image: radial-gradient(rgba(25, 25, 27, 0.08) 1px, transparent 1px);
+	background-size: 18px 18px;
+	color: var(--rcpt-ink);
+	font-family: 'JetBrains Mono', monospace;
+}
+
+.dark .wrapped-receipt {
+	--rcpt-canvas: #111113;
+	--rcpt-paper: #1b1b1f;
+	--rcpt-paper-alt: #232328;
+	--rcpt-ink: #f1f0eb;
+	--rcpt-ink-secondary: #b2b2ba;
+	--rcpt-ink-muted: #7b7b84;
+	--rcpt-border: rgba(241, 240, 235, 0.14);
+	--rcpt-border-strong: rgba(241, 240, 235, 0.28);
+	--rcpt-accent: #f05258;
+	--rcpt-accent-soft: rgba(240, 82, 88, 0.15);
+	--rcpt-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.32);
+	--rcpt-seat-empty: #26262c;
+	--rcpt-seat-border: rgba(241, 240, 235, 0.14);
+	--rcpt-heatmap-empty: #2a2a30;
+
+	background-image: radial-gradient(rgba(241, 240, 235, 0.07) 1px, transparent 1px);
+}
+
+.wrapped-receipt .rcpt-mono {
+	font-family: 'JetBrains Mono', monospace;
+}
+
+/* Thermal Receipt Slip with Pure-CSS Serrated Zig-Zag Top & Bottom Edges */
+.wrapped-receipt .rcpt-slip {
+	position: relative;
+	background-color: var(--rcpt-paper);
+	border-left: 1px solid var(--rcpt-border);
+	border-right: 1px solid var(--rcpt-border);
+	box-shadow: var(--rcpt-shadow);
+}
+
+.wrapped-receipt .rcpt-slip::before,
+.wrapped-receipt .rcpt-slip::after {
+	content: '';
+	position: absolute;
+	left: -1px;
+	right: -1px;
+	height: 7px;
+	pointer-events: none;
+	background-size: 14px 7px;
+	background-repeat: repeat-x;
+}
+
+.wrapped-receipt .rcpt-slip::before {
+	top: -7px;
+	background-image:
+		linear-gradient(135deg, transparent 50%, var(--rcpt-paper) 50%),
+		linear-gradient(225deg, transparent 50%, var(--rcpt-paper) 50%);
+}
+
+.wrapped-receipt .rcpt-slip::after {
+	bottom: -7px;
+	background-image:
+		linear-gradient(315deg, transparent 50%, var(--rcpt-paper) 50%),
+		linear-gradient(45deg, transparent 50%, var(--rcpt-paper) 50%);
+}
+
+/* Dashed thermal rules */
+.wrapped-receipt .rcpt-rule {
+	border-top: 1.5px dashed var(--rcpt-border-strong);
+}
+
+.wrapped-receipt .rcpt-rule-double {
+	border-top: 1.5px dashed var(--rcpt-border-strong);
+	border-bottom: 1.5px dashed var(--rcpt-border-strong);
+	height: 5px;
+}
+
+.wrapped-receipt .rcpt-section-title {
+	font-family: 'JetBrains Mono', monospace;
+	font-size: 11px;
+	font-weight: 800;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--rcpt-ink);
+	border-bottom: 1.5px dashed var(--rcpt-border-strong);
+	padding-bottom: 0.6rem;
+}
+
+.wrapped-receipt .rcpt-box {
+	background-color: var(--rcpt-paper-alt);
+	border: 1px dashed var(--rcpt-border-strong);
+	border-radius: 3px;
+}
+
+.wrapped-receipt .rcpt-leader {
+	flex: 1;
+	border-bottom: 1.5px dotted var(--rcpt-border-strong);
+	margin: 0 8px 4px;
+	min-width: 14px;
+}
+
+/* Receipt Ticket Stub with Die-Cut Notches */
+.wrapped-receipt .rcpt-ticket {
+	background-color: var(--rcpt-paper-alt);
+	border: 1px solid var(--rcpt-border-strong);
+	border-radius: 4px;
+	position: relative;
+}
+
+.wrapped-receipt .rcpt-ticket-perforation {
+	display: flex;
+	align-items: center;
+	margin: 0.45rem -0.875rem;
+}
+
+.wrapped-receipt .rcpt-notch-left,
+.wrapped-receipt .rcpt-notch-right {
+	width: 9px;
+	height: 15px;
+	background-color: var(--rcpt-paper);
+	border: 1px solid var(--rcpt-border-strong);
+	flex-shrink: 0;
+}
+
+.wrapped-receipt .rcpt-notch-left {
+	margin-left: -1px;
+	border-left: 0;
+	border-radius: 0 9999px 9999px 0;
+}
+
+.wrapped-receipt .rcpt-notch-right {
+	margin-right: -1px;
+	border-right: 0;
+	border-radius: 9999px 0 0 9999px;
+}
+
+.wrapped-receipt .rcpt-ticket-dash {
+	flex: 1;
+	border-top: 1.5px dashed var(--rcpt-border-strong);
+	margin: 0 6px;
+}
+
+/* ==========================================================================
+   Shared Component Overrides inside `.wrapped-receipt`
+   ========================================================================== */
+
+.wrapped-receipt .row-label {
+	color: var(--rcpt-ink);
+	background: var(--rcpt-paper-alt);
+	border: 1px dashed var(--rcpt-border-strong);
+	border-radius: 2px;
+	font-family: 'JetBrains Mono', monospace;
+}
+
+.wrapped-receipt .map-seat {
+	background-color: var(--rcpt-seat-empty);
+	border-color: var(--rcpt-seat-border);
+	border-radius: 2px;
+}
+
+.wrapped-receipt .map-seat .seat-id,
+.wrapped-receipt .map-seat .seat-count {
+	color: var(--rcpt-ink-muted);
+	font-family: 'JetBrains Mono', monospace;
+}
+
+.wrapped-receipt .map-seat.active {
+	background-color: rgba(201, 29, 36, var(--intensity, 0.55));
+	border-color: rgba(166, 20, 26, var(--intensity, 0.72));
+}
+
+.dark .wrapped-receipt .map-seat.active {
+	background-color: rgba(240, 82, 88, var(--intensity, 0.6));
+	border-color: rgba(240, 82, 88, var(--intensity, 0.8));
+}
+
+.wrapped-receipt .map-seat.active .seat-id {
+	color: #ffffff;
+}
+
+.wrapped-receipt .map-seat.active .seat-count {
+	color: rgba(255, 255, 255, 0.92);
+}
+
+.wrapped-receipt .heatmap-cell {
+	border-radius: 1px !important;
+}
+
+.wrapped-receipt .heatmap-cell-empty {
+	background-color: var(--rcpt-heatmap-empty) !important;
+}
+
+.wrapped-receipt .heatmap-month-label,
+.wrapped-receipt .heatmap-day-text {
+	color: var(--rcpt-ink-muted) !important;
+	font-family: 'JetBrains Mono', monospace;
+}

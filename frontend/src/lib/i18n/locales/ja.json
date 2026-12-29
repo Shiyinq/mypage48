@@ -2503,6 +2503,18 @@
 			"success": "画像を保存しました！",
 			"error": "画像の保存に失敗しました。もう一度お試しください。"
 		},
+		"style": {
+			"label": "テーマ",
+			"saving": "適用中...",
+			"default": "デフォルト",
+			"diary": "ダイアリー",
+			"magazine": "マガジン",
+			"receipt": "レシート",
+			"idol": "アイドル",
+			"footerRecordedIn": "記録：",
+			"saved": "プロフィールテーマを保存しました！",
+			"saveError": "テーマの保存に失敗しました。"
+		},
 		"achievements": "実績",
 		"personaLabel": "あなたのヲタタイプ",
 		"noData": "データなし",

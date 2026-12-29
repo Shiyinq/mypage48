@@ -1448,6 +1448,18 @@
 			"success": "",
 			"error": ""
 		},
+		"style": {
+			"label": "",
+			"saving": "",
+			"default": "",
+			"diary": "",
+			"magazine": "",
+			"receipt": "",
+			"idol": "",
+			"footerRecordedIn": "",
+			"saved": "",
+			"saveError": ""
+		},
 		"achievements": "",
 		"personaLabel": "",
 		"noData": "",

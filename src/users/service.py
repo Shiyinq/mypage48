@@ -372,6 +372,10 @@ class UserService:
             if request.bio is not None:
                 update_data["bio"] = request.bio
 
+            # Handle Public Profile Style Update
+            if request.publicStyle is not None:
+                update_data["publicStyle"] = request.publicStyle
+
             if len(update_data) > 1:  # More than just updatedAt
                 try:
                     await self.repository.update_one(
@@ -612,6 +616,7 @@ class UserService:
                 "ofcStatus": current_user.ofcStatus,
                 "isPublic": current_user.isPublic,
                 "publicYear": current_user.publicYear,
+                "publicStyle": getattr(current_user, "publicStyle", "default"),
                 "isBanned": ban_is_active(
                     current_user.page48Banned, current_user.page48BannedUntil
                 ),

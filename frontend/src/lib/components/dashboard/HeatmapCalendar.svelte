@@ -1,15 +1,40 @@
 <script lang="ts">
 	import { useTranslation } from '$lib/i18n/useTranslation';
 	import { LayoutGrid } from 'lucide-svelte';
+	import type { PublicProfileStyle } from '$lib/types';
+	import DiaryFastener from '$lib/components/public-profile/DiaryFastener.svelte';
 
 	interface Props {
 		year: number;
 		data?: Record<string, number>;
 		isLoading?: boolean;
 		variant?: 'dashboard' | 'public';
+		publicStyle?: PublicProfileStyle;
 	}
 
-	let { year, data = {}, isLoading = false, variant = 'dashboard' }: Props = $props();
+	let {
+		year,
+		data = {},
+		isLoading = false,
+		variant = 'dashboard',
+		publicStyle = 'default'
+	}: Props = $props();
+
+	let isDiary = $derived(variant === 'public' && publicStyle === 'diary');
+	let isMagazine = $derived(variant === 'public' && publicStyle === 'magazine');
+	let isReceipt = $derived(variant === 'public' && publicStyle === 'receipt');
+	let isIdol = $derived(variant === 'public' && publicStyle === 'idol');
+	let heatmapRgb = $derived(
+		isDiary
+			? '188, 58, 50'
+			: isMagazine
+				? '217, 27, 36'
+				: isReceipt
+					? '201, 29, 36'
+					: isIdol
+						? '212, 28, 56'
+						: '227, 0, 15'
+	);
 
 	const { t } = useTranslation();
 
@@ -174,18 +199,59 @@
 
 <div
 	class="w-full {variant === 'public'
-		? 'bg-white/90 dark:bg-zinc-900/90 backdrop-blur-xl border border-white/40 dark:border-white/10 rounded-3xl sm:rounded-[2rem] p-5 sm:p-6 relative overflow-hidden shadow-2xl shadow-red-500/10 dark:shadow-red-950/40 transition-all duration-300 hover:shadow-red-500/15'
+		? isDiary
+			? 'diary-paper-card p-5 sm:p-6 pt-6 relative'
+			: isMagazine
+				? 'mag-card p-5 sm:p-6 relative'
+				: isReceipt
+					? 'rcpt-slip p-5 sm:p-6 relative'
+					: isIdol
+						? 'idol-card p-6 relative'
+						: 'bg-white/90 dark:bg-zinc-900/90 backdrop-blur-xl border border-white/40 dark:border-white/10 rounded-3xl sm:rounded-[2rem] p-5 sm:p-6 relative overflow-hidden shadow-2xl shadow-red-500/10 dark:shadow-red-950/40 transition-all duration-300 hover:shadow-red-500/15'
 		: 'glass-panel p-4 sm:p-6 rounded-3xl'}"
 >
+	{#if isDiary}
+		<DiaryFastener variant="pin" tone="crimson" class="-top-2.5 left-1/2 -translate-x-1/2" />
+	{/if}
+
 	{#if variant === 'public'}
-		<div class="flex items-center justify-between mb-5">
+		<div
+			class="flex items-center justify-between mb-5 {isMagazine
+				? 'border-b border-[var(--mag-rule)] pb-3'
+				: isReceipt
+					? 'border-b border-dashed border-[var(--rcpt-border-strong)] pb-3'
+					: isIdol
+						? 'idol-section-header'
+						: ''}"
+		>
 			<h3
-				class="font-black text-[10px] sm:text-xs uppercase tracking-[0.2em] text-gray-400 flex items-center gap-2"
+				class="text-[10px] sm:text-xs uppercase flex items-center gap-2 {isDiary
+					? 'diary-section-eyebrow font-bold'
+					: isMagazine
+						? 'font-extrabold tracking-[0.22em] text-[var(--mag-ink)]'
+						: isReceipt
+							? 'font-extrabold tracking-[0.14em] text-[var(--rcpt-ink)]'
+							: isIdol
+								? 'font-extrabold tracking-[0.18em] text-[var(--idol-ink)]'
+								: 'font-black tracking-[0.2em] text-gray-400'}"
 			>
-				<LayoutGrid class="w-4 h-4 text-red-500" />
+				{#if isMagazine}
+					<span class="mag-issue-index">08</span>
+				{:else if !isReceipt}
+					<LayoutGrid
+						class="w-4 h-4 {isDiary
+							? 'text-[var(--diary-accent)]'
+							: isIdol
+								? 'text-[var(--idol-accent)]'
+								: 'text-red-500'}"
+					/>
+				{/if}
 				{t('dashboard.heatmap.title')}
 				{year}
 			</h3>
+			{#if isIdol}
+				<span class="idol-jp-sub">✦ 観覧カレンダー</span>
+			{/if}
 		</div>
 	{:else}
 		<div class="mb-4 sm:mb-6">
@@ -265,7 +331,7 @@
 									{:else}
 										<div
 											class="heatmap-cell heatmap-cell-filled cursor-pointer"
-											style="background-color: rgba(227, 0, 15, {getIntensity(day.count)});"
+											style="background-color: rgba({heatmapRgb}, {getIntensity(day.count)});"
 											role="button"
 											tabindex="0"
 											onclick={() => handleCellClick(day)}
@@ -299,10 +365,10 @@
 				<span>{t('dashboard.heatmap.less')}</span>
 				<div class="flex gap-1">
 					<div class="legend-box heatmap-cell-empty"></div>
-					<div class="legend-box" style="background-color: rgba(227, 0, 15, 0.25);"></div>
-					<div class="legend-box" style="background-color: rgba(227, 0, 15, 0.5);"></div>
-					<div class="legend-box" style="background-color: rgba(227, 0, 15, 0.75);"></div>
-					<div class="legend-box" style="background-color: rgba(227, 0, 15, 1);"></div>
+					<div class="legend-box" style="background-color: rgba({heatmapRgb}, 0.25);"></div>
+					<div class="legend-box" style="background-color: rgba({heatmapRgb}, 0.5);"></div>
+					<div class="legend-box" style="background-color: rgba({heatmapRgb}, 0.75);"></div>
+					<div class="legend-box" style="background-color: rgba({heatmapRgb}, 1);"></div>
 				</div>
 				<span>{t('dashboard.heatmap.more')}</span>
 			</div>

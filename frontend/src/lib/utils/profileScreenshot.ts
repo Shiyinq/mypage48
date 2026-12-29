@@ -364,6 +364,27 @@ export async function capturePublicProfileScreenshot(
 
 	try {
 		const isDark = theme === 'dark';
+		const wrappedStyle = element.getAttribute('data-wrapped-style') || 'default';
+		const backgroundColor =
+			wrappedStyle === 'diary'
+				? isDark
+					? '#1a1512'
+					: '#f6efe2'
+				: wrappedStyle === 'magazine'
+					? isDark
+						? '#101012'
+						: '#f8f7f3'
+					: wrappedStyle === 'receipt'
+						? isDark
+							? '#111113'
+							: '#e6e4de'
+						: wrappedStyle === 'idol'
+							? isDark
+								? '#170b10'
+								: '#fdf5f6'
+							: isDark
+								? '#09090b'
+								: '#ffffff';
 		const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
 		// Render at crisp 3x resolution (~3480px wide) so zooming stays sharp,
 		// bounded by browser canvas memory/dimension limits (stricter on iOS WebKit)
@@ -381,7 +402,7 @@ export async function capturePublicProfileScreenshot(
 			scale,
 			width: DESKTOP_CAPTURE_WIDTH,
 			height,
-			backgroundColor: isDark ? '#09090b' : '#ffffff',
+			backgroundColor,
 			maximumCanvasSize: 16384,
 			fetchFn,
 			features: {

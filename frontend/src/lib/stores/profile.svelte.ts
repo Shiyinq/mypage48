@@ -1,4 +1,4 @@
-import type { UserWithProfileStats } from '$lib/types';
+import type { PublicProfileStyle, UserWithProfileStats } from '$lib/types';
 import { auth } from '$lib/apis/auth';
 import { client } from '$lib/apis/client';
 import { logger } from '$lib/utils/logger';
@@ -176,13 +176,14 @@ function createUserProfileStore() {
 		},
 
 		/**
-		 * Update user profile information (name, username, email, bio)
+		 * Update user profile information (name, username, email, bio, publicStyle)
 		 */
 		updateProfile: async (payload: {
 			name?: string;
 			username?: string;
 			email?: string;
 			bio?: string;
+			publicStyle?: PublicProfileStyle;
 		}) => {
 			await client('/users/profile', {
 				method: 'PATCH',

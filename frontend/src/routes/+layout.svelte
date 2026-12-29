@@ -343,9 +343,11 @@
 				<div class="hidden md:block">
 					<Header />
 				</div>
-				<div class="block md:hidden">
-					<MobileHeader />
-				</div>
+				{#if !$page.url.pathname.startsWith('/u/')}
+					<div class="block md:hidden">
+						<MobileHeader />
+					</div>
+				{/if}
 			{/if}
 			<main class="flex-1 w-full relative">
 				{#if isOffline}

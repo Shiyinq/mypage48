@@ -32,6 +32,8 @@ export interface UserOshi {
 	pastSchedule?: OshiShow[];
 }
 
+export type PublicProfileStyle = 'default' | 'diary' | 'magazine' | 'receipt' | 'idol';
+
 export interface User {
 	userId?: string;
 	email: string;
@@ -51,6 +53,7 @@ export interface User {
 	oshis?: UserOshi[];
 	isPublic?: boolean;
 	publicYear?: number | null;
+	publicStyle?: PublicProfileStyle;
 	provider?: string;
 	isEmailVerified?: boolean;
 	isAdmin?: boolean;

@@ -2509,6 +2509,18 @@
 			"success": "Gambar berhasil diunduh!",
 			"error": "Gagal mengunduh gambar. Silakan coba lagi."
 		},
+		"style": {
+			"label": "Tema",
+			"saving": "Menerapkan...",
+			"default": "Default",
+			"diary": "Diary",
+			"magazine": "Majalah",
+			"receipt": "Struk Tiket",
+			"idol": "Idol",
+			"footerRecordedIn": "Dicatat di",
+			"saved": "Tema profil berhasil disimpan!",
+			"saveError": "Gagal menyimpan tema profil."
+		},
 		"achievements": "Pencapaian",
 		"personaLabel": "Persona Wota Kamu",
 		"noData": "Belum ada data",

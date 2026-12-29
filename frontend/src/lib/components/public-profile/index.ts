@@ -6,3 +6,4 @@ export { default as PublicProfileTopSetlists } from './PublicProfileTopSetlists.
 export { default as PublicProfileTopMembersMet } from './PublicProfileTopMembersMet.svelte';
 export { default as PublicProfileWrappedInsights } from './PublicProfileWrappedInsights.svelte';
 export { default as PublicProfileDownloadButton } from './PublicProfileDownloadButton.svelte';
+export { default as PublicProfileStyleSwitcher } from './PublicProfileStyleSwitcher.svelte';

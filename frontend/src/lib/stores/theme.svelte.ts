@@ -58,6 +58,7 @@ export const theme = {
 		if (!browser) return;
 
 		const current = getInitialTheme();
+		currentTheme = current;
 		this.apply(current);
 
 		// Listen to system preference changes when on 'auto'
