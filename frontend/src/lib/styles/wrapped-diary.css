@@ -1,0 +1,285 @@
+/* ==========================================================================
+   MyPage48 Public Profile Wrapped — Warm Paper Scrapbook Diary Theme
+   Scoped strictly under `.wrapped-diary` (light) and `.dark .wrapped-diary`
+   so the default Wrapped aesthetic and rest of the app remain untouched.
+   ========================================================================== */
+
+.wrapped-diary {
+	--diary-canvas: #f6efe2;
+	--diary-canvas-deep: #ede1cc;
+	--diary-dot: rgba(138, 107, 78, 0.2);
+	--diary-paper: #fffdf7;
+	--diary-paper-alt: #fbf5e8;
+	--diary-paper-soft: #f5ecdc;
+	--diary-ink: #38281e;
+	--diary-ink-secondary: #6e5746;
+	--diary-ink-muted: #98806d;
+	--diary-border: #e1d4be;
+	--diary-border-strong: #cfbda0;
+	--diary-line: rgba(162, 134, 102, 0.18);
+	--diary-accent: #bc3a32;
+	--diary-accent-soft: rgba(188, 58, 50, 0.1);
+	--diary-rose: #c4566e;
+	--diary-rose-soft: rgba(196, 86, 110, 0.1);
+	--diary-amber: #b87922;
+	--diary-amber-soft: rgba(184, 121, 34, 0.11);
+	--diary-plum: #7d5789;
+	--diary-plum-soft: rgba(125, 87, 137, 0.1);
+	--diary-sage: #587854;
+	--diary-sage-soft: rgba(88, 120, 84, 0.11);
+	--diary-polaroid-bg: #ffffff;
+	--diary-polaroid-border: #e9dfd0;
+	--diary-shadow: 0 8px 24px rgba(78, 53, 32, 0.09), 0 1px 3px rgba(78, 53, 32, 0.06);
+	--diary-shadow-hover: 0 12px 28px rgba(78, 53, 32, 0.13), 0 2px 5px rgba(78, 53, 32, 0.07);
+	--diary-polaroid-shadow: 0 10px 22px rgba(72, 48, 28, 0.14), 0 2px 6px rgba(72, 48, 28, 0.08);
+	--diary-seat-empty: #f3eadb;
+	--diary-seat-border: #dfd1bb;
+	--diary-heatmap-empty: #eae0cf;
+
+	background-color: var(--diary-canvas);
+	background-image:
+		radial-gradient(circle at 12% 8%, rgba(226, 178, 128, 0.16) 0%, transparent 45%),
+		radial-gradient(circle at 88% 22%, rgba(214, 144, 144, 0.11) 0%, transparent 42%),
+		radial-gradient(circle at 50% 96%, rgba(196, 164, 124, 0.15) 0%, transparent 50%),
+		radial-gradient(var(--diary-dot) 1.15px, transparent 1.15px);
+	background-size:
+		100% 100%,
+		100% 100%,
+		100% 100%,
+		22px 22px;
+	color: var(--diary-ink);
+}
+
+.dark .wrapped-diary {
+	--diary-canvas: #1a1512;
+	--diary-canvas-deep: #130f0c;
+	--diary-dot: rgba(218, 191, 156, 0.13);
+	--diary-paper: #241d19;
+	--diary-paper-alt: #2b231e;
+	--diary-paper-soft: #312822;
+	--diary-ink: #f3eadc;
+	--diary-ink-secondary: #c5b39f;
+	--diary-ink-muted: #93806d;
+	--diary-border: rgba(218, 190, 154, 0.16);
+	--diary-border-strong: rgba(218, 190, 154, 0.28);
+	--diary-line: rgba(218, 190, 154, 0.11);
+	--diary-accent: #e56b61;
+	--diary-accent-soft: rgba(229, 107, 97, 0.14);
+	--diary-rose: #e38298;
+	--diary-rose-soft: rgba(227, 130, 152, 0.14);
+	--diary-amber: #e2aa56;
+	--diary-amber-soft: rgba(226, 170, 86, 0.14);
+	--diary-plum: #be97cb;
+	--diary-plum-soft: rgba(190, 151, 203, 0.14);
+	--diary-sage: #91b68b;
+	--diary-sage-soft: rgba(145, 182, 139, 0.14);
+	--diary-polaroid-bg: #2e2620;
+	--diary-polaroid-border: rgba(228, 204, 172, 0.22);
+	--diary-shadow: 0 10px 28px rgba(0, 0, 0, 0.36), 0 1px 3px rgba(0, 0, 0, 0.28);
+	--diary-shadow-hover: 0 14px 32px rgba(0, 0, 0, 0.44), 0 2px 6px rgba(0, 0, 0, 0.32);
+	--diary-polaroid-shadow: 0 12px 26px rgba(0, 0, 0, 0.44), 0 2px 6px rgba(0, 0, 0, 0.32);
+	--diary-seat-empty: #2c241e;
+	--diary-seat-border: rgba(218, 190, 154, 0.16);
+	--diary-heatmap-empty: #322923;
+
+	background-image:
+		radial-gradient(circle at 12% 8%, rgba(214, 148, 86, 0.08) 0%, transparent 45%),
+		radial-gradient(circle at 88% 22%, rgba(208, 104, 108, 0.07) 0%, transparent 42%),
+		radial-gradient(circle at 50% 96%, rgba(168, 126, 86, 0.07) 0%, transparent 50%),
+		radial-gradient(var(--diary-dot) 1.15px, transparent 1.15px);
+}
+
+/* Typography helpers */
+.wrapped-diary .diary-handwriting {
+	font-family: 'Caveat', cursive;
+}
+
+.wrapped-diary .diary-serif {
+	font-family: 'Lora', Georgia, serif;
+}
+
+/* Paper Sheet Card */
+.wrapped-diary .diary-paper-card {
+	position: relative;
+	background-color: var(--diary-paper);
+	border: 1px solid var(--diary-border);
+	border-radius: 16px;
+	box-shadow: var(--diary-shadow);
+	transition:
+		box-shadow 0.25s ease,
+		transform 0.25s ease;
+}
+
+.wrapped-diary .diary-paper-card:hover {
+	box-shadow: var(--diary-shadow-hover);
+}
+
+/* Subtle inner stitched/ruled frame accent for featured header */
+.wrapped-diary .diary-paper-card-hero {
+	background-image: linear-gradient(
+		180deg,
+		rgba(255, 255, 255, 0.25) 0%,
+		transparent 35%,
+		rgba(182, 148, 108, 0.04) 100%
+	);
+}
+
+.dark .wrapped-diary .diary-paper-card-hero {
+	background-image: linear-gradient(
+		180deg,
+		rgba(255, 240, 220, 0.03) 0%,
+		transparent 35%,
+		rgba(0, 0, 0, 0.08) 100%
+	);
+}
+
+/* Sticky Note / Index Inset */
+.wrapped-diary .diary-note-inset {
+	background-color: var(--diary-paper-alt);
+	border: 1px dashed var(--diary-border-strong);
+	border-radius: 12px;
+}
+
+/* Ruled Notebook Lines */
+.wrapped-diary .diary-ruled-note {
+	background-image: repeating-linear-gradient(
+		to bottom,
+		transparent 0px,
+		transparent 27px,
+		var(--diary-line) 27px,
+		var(--diary-line) 28px
+	);
+	line-height: 28px;
+}
+
+/* Vintage Fasteners (Paperclips & Push-Pins) */
+.wrapped-diary .diary-fastener {
+	position: absolute;
+	pointer-events: none;
+}
+
+/* Polaroid Photo Frame */
+.wrapped-diary .diary-polaroid {
+	background-color: var(--diary-polaroid-bg);
+	border: 1px solid var(--diary-polaroid-border);
+	border-radius: 4px;
+	box-shadow: var(--diary-polaroid-shadow);
+	transition: transform 0.3s ease;
+}
+
+/* Vintage Rubber Stamp Badge */
+.wrapped-diary .diary-stamp {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border: 2px solid var(--diary-accent);
+	color: var(--diary-accent);
+	background-color: var(--diary-accent-soft);
+	border-radius: 6px;
+	box-shadow: inset 0 0 0 1px var(--diary-accent-soft);
+	transform: rotate(-2deg);
+}
+
+/* Ticket Stub Card */
+.wrapped-diary .diary-ticket-stub {
+	background-color: var(--diary-paper-alt);
+	border: 1px solid var(--diary-border-strong);
+	border-radius: 10px;
+	position: relative;
+}
+
+.wrapped-diary .diary-ticket-perforation {
+	display: flex;
+	align-items: center;
+	margin: 0.45rem -0.875rem;
+}
+
+.wrapped-diary .diary-ticket-notch-left,
+.wrapped-diary .diary-ticket-notch-right {
+	width: 9px;
+	height: 16px;
+	background-color: var(--diary-paper);
+	border: 1px solid var(--diary-border-strong);
+	flex-shrink: 0;
+}
+
+.wrapped-diary .diary-ticket-notch-left {
+	margin-left: -1px;
+	border-left: 0;
+	border-radius: 0 9999px 9999px 0;
+}
+
+.wrapped-diary .diary-ticket-notch-right {
+	margin-right: -1px;
+	border-right: 0;
+	border-radius: 9999px 0 0 9999px;
+}
+
+.wrapped-diary .diary-ticket-dash {
+	flex: 1;
+	border-top: 1.5px dashed var(--diary-border-strong);
+	margin: 0 6px;
+}
+
+/* Ink Section Heading */
+.wrapped-diary .diary-section-eyebrow {
+	color: var(--diary-ink-secondary);
+	font-family: 'Lora', Georgia, serif;
+	letter-spacing: 0.14em;
+}
+
+/* ==========================================================================
+   Shared Component Overrides inside `.wrapped-diary`
+   ========================================================================== */
+
+/* Theater Seat Map Diary Styling */
+.wrapped-diary .row-label {
+	color: var(--diary-ink-secondary);
+	background: var(--diary-paper-soft);
+	border: 1px solid var(--diary-border);
+	border-radius: 4px;
+}
+
+.wrapped-diary .map-seat {
+	background-color: var(--diary-seat-empty);
+	border-color: var(--diary-seat-border);
+	border-radius: 4px;
+}
+
+.wrapped-diary .map-seat .seat-id,
+.wrapped-diary .map-seat .seat-count {
+	color: var(--diary-ink-muted);
+}
+
+.wrapped-diary .map-seat.active {
+	background-color: rgba(188, 58, 50, var(--intensity, 0.5));
+	border-color: rgba(154, 42, 36, var(--intensity, 0.65));
+}
+
+.dark .wrapped-diary .map-seat.active {
+	background-color: rgba(229, 107, 97, var(--intensity, 0.55));
+	border-color: rgba(229, 107, 97, var(--intensity, 0.72));
+}
+
+.wrapped-diary .map-seat.active .seat-id {
+	color: #fffdf7;
+}
+
+.wrapped-diary .map-seat.active .seat-count {
+	color: rgba(255, 253, 247, 0.92);
+}
+
+.wrapped-diary .map-seat:hover {
+	border-color: var(--diary-accent);
+	box-shadow: 0 4px 12px rgba(188, 58, 50, 0.2);
+}
+
+/* Heatmap Calendar Diary Styling */
+.wrapped-diary .heatmap-cell-empty {
+	background-color: var(--diary-heatmap-empty) !important;
+}
+
+.wrapped-diary .heatmap-month-label,
+.wrapped-diary .heatmap-day-text {
+	color: var(--diary-ink-muted) !important;
+}

@@ -1,15 +1,18 @@
 <script lang="ts">
 	import type { PageData } from './$types';
+	import { browser } from '$app/environment';
 	import { invalidateAll } from '$app/navigation';
-	import { onMount } from 'svelte';
+	import { flushSync, onDestroy, onMount } from 'svelte';
 	import { SEO, SplashScreen } from '$lib/components';
-	import { Ticket, Lock, Settings, ArrowLeft } from 'lucide-svelte';
+	import { Ticket, Lock, Settings, ArrowLeft, BookOpen } from 'lucide-svelte';
 	import { useTranslation } from '$lib/i18n/useTranslation';
 	import { spring } from 'svelte/motion';
 	import AppBackground from '$lib/components/common/AppBackground.svelte';
+	import '$lib/styles/wrapped-diary.css';
+	import { startCircularViewTransition } from '$lib/utils/view-transition';
 
 	import { client } from '$lib/apis/client';
-	import { userProfile, showToast } from '$lib/stores';
+	import { userProfile, showToast, theme } from '$lib/stores';
 	import { logger } from '$lib/utils/logger';
 	import {
 		validateImageFile,
@@ -17,7 +20,7 @@
 		getValidationErrorI18nKey
 	} from '$lib/utils/fileValidation';
 	import { getErrorMessage } from '$lib/utils/api';
-	import type { PublicProfileData } from '$lib/types';
+	import type { PublicProfileData, PublicProfileStyle } from '$lib/types';
 	import ValidationAlertModal from '$lib/components/ValidationAlertModal.svelte';
 	import PublicProfileHeader from '$lib/components/public-profile/PublicProfileHeader.svelte';
 	import PublicProfileStats from '$lib/components/public-profile/PublicProfileStats.svelte';
@@ -27,6 +30,7 @@
 	import PublicProfileWrappedInsights from '$lib/components/public-profile/PublicProfileWrappedInsights.svelte';
 	import PublicProfileSeatMap from '$lib/components/public-profile/PublicProfileSeatMap.svelte';
 	import PublicProfileDownloadButton from '$lib/components/public-profile/PublicProfileDownloadButton.svelte';
+	import PublicProfileStyleSwitcher from '$lib/components/public-profile/PublicProfileStyleSwitcher.svelte';
 	import ImageCropperModal from '$lib/components/common/ImageCropperModal.svelte';
 	import { HeatmapCalendar } from '$lib/components/dashboard';
 
@@ -41,8 +45,14 @@
 	let clientProfile = $state<PublicProfileData | null>(null);
 	let hasCheckedAuth = $state(false);
 	let notFound = $state(false);
+	let styleOverride = $state<PublicProfileStyle | null>(null);
+	let isSavingStyle = $state(false);
 
 	let profile = $derived(clientProfile ?? data.profile);
+	let activeStyle = $derived<PublicProfileStyle>(
+		styleOverride ?? profile?.publicStyle ?? 'default'
+	);
+	let isDiary = $derived(activeStyle === 'diary');
 	let isLoadingAuth = $derived(data.needsClientAuth && !profile && !hasCheckedAuth && !notFound);
 	let isCurrentUser = $derived(
 		!!(
@@ -58,7 +68,81 @@
 		clientProfile = null;
 		hasCheckedAuth = false;
 		notFound = false;
+		styleOverride = null;
 	});
+
+	// Default Diary mode to Light theme even if the user's app theme is Dark,
+	// while still respecting any manual switch back to Dark afterwards.
+	let wasDiary = false;
+
+	$effect(() => {
+		if (!browser) return;
+		if (isDiary && !wasDiary) {
+			wasDiary = true;
+			if (document.documentElement.classList.contains('dark')) {
+				theme.setTemporary('light', true);
+			}
+		} else if (!isDiary && wasDiary) {
+			wasDiary = false;
+			theme.clearTemporary(true);
+		}
+	});
+
+	onDestroy(() => {
+		theme.clearTemporary(false);
+	});
+
+	async function handleStyleChange(nextStyle: PublicProfileStyle) {
+		if (nextStyle === activeStyle || isSavingStyle) return;
+		const previousStyle = activeStyle;
+
+		// Update wasDiary before flushSync so the reactive $effect does not
+		// trigger a second nested startViewTransition that aborts this one.
+		wasDiary = nextStyle === 'diary';
+
+		startCircularViewTransition(() => {
+			if (nextStyle === 'diary') {
+				if (document.documentElement.classList.contains('dark')) {
+					theme.setTemporary('light', false);
+				}
+			} else {
+				theme.clearTemporary(false);
+			}
+
+			flushSync(() => {
+				styleOverride = nextStyle;
+			});
+		});
+
+		if (isCurrentUser && profile) {
+			isSavingStyle = true;
+			try {
+				await userProfile.updateProfile({ publicStyle: nextStyle });
+				profile.publicStyle = nextStyle;
+				showToast(t('wrapped.style.saved'), 'success');
+			} catch (error) {
+				wasDiary = previousStyle === 'diary';
+				startCircularViewTransition(() => {
+					if (previousStyle === 'diary') {
+						if (document.documentElement.classList.contains('dark')) {
+							theme.setTemporary('light', false);
+						}
+					} else {
+						theme.clearTemporary(false);
+					}
+					flushSync(() => {
+						styleOverride = previousStyle;
+					});
+				});
+				logger.error('Failed to save public profile style', error, {
+					context: 'PublicProfilePage'
+				});
+				showToast(t('wrapped.style.saveError'), 'error');
+			} finally {
+				isSavingStyle = false;
+			}
+		}
+	}
 
 	onMount(async () => {
 		if (data.needsClientAuth && !data.profile) {
@@ -191,9 +275,14 @@
 
 <div
 	bind:this={captureRef}
-	class="min-h-screen relative overflow-hidden bg-gradient-to-b from-pink-50/50 via-white to-white dark:from-zinc-950 dark:via-zinc-950 dark:to-zinc-900 selection:bg-red-500/20"
+	data-wrapped-style={activeStyle}
+	class="min-h-screen relative overflow-hidden {isDiary
+		? 'z-[1] wrapped-diary selection:bg-[#bc3a32]/20'
+		: 'bg-gradient-to-b from-pink-50/50 via-white to-white dark:from-zinc-950 dark:via-zinc-950 dark:to-zinc-900 selection:bg-red-500/20'}"
 >
-	<AppBackground hideDecorationsOnMobile={true} interactive={true} bind:mouse bind:scrollY />
+	{#if !isDiary}
+		<AppBackground hideDecorationsOnMobile={true} interactive={true} bind:mouse bind:scrollY />
+	{/if}
 
 	{#if isLoadingAuth}
 		<div class="relative z-10">
@@ -268,6 +357,7 @@
 				<!-- Header Section -->
 				<PublicProfileHeader
 					{profile}
+					style={activeStyle}
 					{isCurrentUser}
 					isUploading={userProfile.isUpdatingAvatar}
 					ontriggerUpload={() => fileInput?.click()}
@@ -277,26 +367,36 @@
 				{#if profile.wrapped}
 					<!-- Summary, Top 2-Shot, Top Show FIRST -->
 					<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6 items-stretch">
-						<PublicProfileStats stats={profile.wrapped} year={profile.publicYear} />
-						<PublicProfileTopTwoShot topTwoShots={profile.wrapped.topTwoShots} />
+						<PublicProfileStats
+							stats={profile.wrapped}
+							year={profile.publicYear}
+							style={activeStyle}
+						/>
+						<PublicProfileTopTwoShot
+							topTwoShots={profile.wrapped.topTwoShots}
+							style={activeStyle}
+						/>
 						<div class="md:col-span-2 lg:col-span-1">
-							<PublicProfileTopSetlists showCounts={profile.wrapped.showCounts} />
+							<PublicProfileTopSetlists
+								showCounts={profile.wrapped.showCounts}
+								style={activeStyle}
+							/>
 						</div>
 					</div>
 
 					<!-- Wrapped Insights: Oshi Spotlight & Top Members Met in Theater -->
 					<div class="animate-on-scroll">
-						<PublicProfileTopMembersMet wrapped={profile.wrapped} />
+						<PublicProfileTopMembersMet wrapped={profile.wrapped} style={activeStyle} />
 					</div>
 
 					<!-- Wrapped Insights: Theater Rhythm, First/Last Show & 2-Shot Breakdown -->
 					<div class="animate-on-scroll">
-						<PublicProfileWrappedInsights wrapped={profile.wrapped} />
+						<PublicProfileWrappedInsights wrapped={profile.wrapped} style={activeStyle} />
 					</div>
 
 					<!-- Theater Seat Map -->
 					<div class="animate-on-scroll">
-						<PublicProfileSeatMap {rowStats} {seatStats} />
+						<PublicProfileSeatMap {rowStats} {seatStats} style={activeStyle} />
 					</div>
 
 					<!-- Heatmap -->
@@ -313,6 +413,7 @@
 									data={profile.wrapped.heatmapData}
 									isLoading={false}
 									variant="public"
+									diary={isDiary}
 								/>
 							{/each}
 						</div>
@@ -322,38 +423,78 @@
 				<!-- Footer / Watermark -->
 				<div
 					data-screenshot-footer="true"
-					class="text-center mt-16 pb-8 opacity-60 hover:opacity-100 transition-opacity"
+					class="text-center mt-16 pb-8 {isDiary
+						? 'opacity-85 hover:opacity-100'
+						: 'opacity-60 hover:opacity-100'} transition-opacity"
 				>
-					<a href="/" class="inline-flex flex-col items-center gap-2 group cursor-pointer">
-						<div
-							class="w-10 h-10 rounded-xl idol-gradient flex items-center justify-center text-white shadow-lg group-hover:scale-110 transition-transform duration-300"
+					{#if isDiary}
+						<a
+							href="/"
+							class="inline-flex flex-col items-center gap-2 group cursor-pointer px-5 py-3 rounded-xl border border-dashed border-[var(--diary-border-strong)] bg-[var(--diary-paper)]/70"
 						>
-							<Ticket class="w-5 h-5" />
-						</div>
-						<div class="flex flex-col">
-							<span
-								class="text-xs font-bold uppercase tracking-wider text-gray-400 whitespace-nowrap"
+							<div
+								class="w-9 h-9 rounded-lg bg-[var(--diary-accent-soft)] border border-[var(--diary-accent)]/30 flex items-center justify-center text-[var(--diary-accent)] group-hover:scale-110 transition-transform duration-300"
 							>
-								Generated by
-							</span>
-							<span class="text-lg font-black tracking-tight text-gray-900 dark:text-white">
-								MyPage<span class="text-red-500">48</span>
-							</span>
-						</div>
-					</a>
+								<BookOpen class="w-4 h-4" />
+							</div>
+							<div class="flex flex-col">
+								<span
+									class="diary-handwriting text-base font-bold text-[var(--diary-ink-muted)] leading-none whitespace-nowrap"
+								>
+									{t('wrapped.style.footerRecordedIn')}
+								</span>
+								<span class="diary-serif text-lg font-bold tracking-tight text-[var(--diary-ink)]">
+									MyPage<span class="text-[var(--diary-accent)]">48</span>
+								</span>
+							</div>
+						</a>
+					{:else}
+						<a href="/" class="inline-flex flex-col items-center gap-2 group cursor-pointer">
+							<div
+								class="w-10 h-10 rounded-xl idol-gradient flex items-center justify-center text-white shadow-lg group-hover:scale-110 transition-transform duration-300"
+							>
+								<Ticket class="w-5 h-5" />
+							</div>
+							<div class="flex flex-col">
+								<span
+									class="text-xs font-bold uppercase tracking-wider text-gray-400 whitespace-nowrap"
+								>
+									Generated by
+								</span>
+								<span class="text-lg font-black tracking-tight text-gray-900 dark:text-white">
+									MyPage<span class="text-red-500">48</span>
+								</span>
+							</div>
+						</a>
+					{/if}
 				</div>
 			{/if}
 		</div>
 	{/if}
 </div>
 
-<!-- Bottom-Right Collapsible Download Image Button (Owner Only) -->
-{#if profile && isCurrentUser && !notFound && !isLoadingAuth}
-	<PublicProfileDownloadButton
-		targetEl={captureRef}
-		username={profile.username}
-		publicYear={profile.publicYear}
-	/>
+<!-- Bottom-Right Floating Dock: Style Switcher above Download Image Button -->
+{#if profile && !notFound && !isLoadingAuth}
+	<div
+		data-screenshot-ignore="true"
+		class="fixed z-[40] bottom-24 md:bottom-6 right-0 flex flex-col items-end gap-2 pointer-events-none"
+	>
+		<PublicProfileStyleSwitcher
+			{activeStyle}
+			isSaving={isSavingStyle}
+			onchange={handleStyleChange}
+		/>
+
+		{#if isCurrentUser}
+			<PublicProfileDownloadButton
+				standalone={false}
+				targetEl={captureRef}
+				username={profile.username}
+				publicYear={profile.publicYear}
+				wrappedStyle={activeStyle}
+			/>
+		{/if}
+	</div>
 {/if}
 
 <!-- Profile Picture Preview Modal -->

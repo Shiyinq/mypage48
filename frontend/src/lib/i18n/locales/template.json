@@ -1448,6 +1448,15 @@
 			"success": "",
 			"error": ""
 		},
+		"style": {
+			"label": "",
+			"saving": "",
+			"default": "",
+			"diary": "",
+			"footerRecordedIn": "",
+			"saved": "",
+			"saveError": ""
+		},
 		"achievements": "",
 		"personaLabel": "",
 		"noData": "",

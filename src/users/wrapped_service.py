@@ -587,6 +587,7 @@ class WrappedService:
             oshis=oshis,
             createdAt=user.createdAt,
             publicYear=display_year,
+            publicStyle=user.publicStyle,
             isPublic=user.isPublic,
             isOwner=is_owner,
             wrapped=wrapped,

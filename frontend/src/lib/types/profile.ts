@@ -2,7 +2,7 @@
  * Profile-related types for user profiles.
  */
 
-import type { User, UserOshi } from './auth';
+import type { PublicProfileStyle, User, UserOshi } from './auth';
 
 export interface RankInfo {
 	current: string;
@@ -77,6 +77,7 @@ export interface PublicProfileData {
 	blurHash?: string | null;
 	oshis: UserOshi[];
 	publicYear?: number | null;
+	publicStyle?: PublicProfileStyle;
 	isPublic?: boolean;
 	isOwner?: boolean;
 	wrapped?: WrappedStats | null;

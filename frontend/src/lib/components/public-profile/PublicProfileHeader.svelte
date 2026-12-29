@@ -5,25 +5,36 @@
 		Heart,
 		LoaderCircle,
 		Sparkles,
+		BookOpen,
 		PencilLine,
 		Check,
 		X,
 		Quote
 	} from 'lucide-svelte';
 	import { useTranslation } from '$lib/i18n/useTranslation';
-	import type { PublicProfileData } from '$lib/types';
+	import type { PublicProfileData, PublicProfileStyle } from '$lib/types';
 	import { getExternalMediaUrl } from '$lib/utils/media';
 	import { OptimizedImage, FlyingOshiIcons } from '$lib/components/common';
 	import { userProfile, showToast } from '$lib/stores';
+	import DiaryFastener from './DiaryFastener.svelte';
 
 	interface Props {
 		profile: PublicProfileData;
+		style?: PublicProfileStyle;
 		isCurrentUser?: boolean;
 		isUploading?: boolean;
 		ontriggerUpload?: () => void;
 	}
 
-	let { profile, isCurrentUser = false, isUploading = false, ontriggerUpload }: Props = $props();
+	let {
+		profile,
+		style = 'default',
+		isCurrentUser = false,
+		isUploading = false,
+		ontriggerUpload
+	}: Props = $props();
+
+	let isDiary = $derived(style === 'diary');
 
 	const { t } = useTranslation();
 
@@ -73,46 +84,84 @@
 </script>
 
 <div
-	class="relative rounded-3xl sm:rounded-[2rem] bg-white/95 dark:bg-zinc-900/95 backdrop-blur-xl border border-white/70 dark:border-white/10 mb-6 sm:mb-8 shadow-2xl shadow-red-500/10 dark:shadow-red-950/40 transition-all duration-300 hover:shadow-red-500/15"
+	class={isDiary
+		? 'diary-paper-card diary-paper-card-hero mb-6 sm:mb-8'
+		: 'relative rounded-3xl sm:rounded-[2rem] bg-white/95 dark:bg-zinc-900/95 backdrop-blur-xl border border-white/70 dark:border-white/10 mb-6 sm:mb-8 shadow-2xl shadow-red-500/10 dark:shadow-red-950/40 transition-all duration-300 hover:shadow-red-500/15'}
 	role="region"
 >
-	<!-- Background decoration (subtle uniform soft glow) -->
-	<div class="absolute inset-0 rounded-3xl sm:rounded-[2rem] overflow-hidden pointer-events-none">
-		<div
-			class="absolute top-0 right-0 w-64 h-64 bg-red-500/[0.06] rounded-full blur-3xl -mr-16 -mt-16 pointer-events-none"
-		></div>
-	</div>
+	{#if isDiary}
+		<!-- Decorative Vintage Corner Pins & Ribbon Bookmark -->
+		<DiaryFastener variant="pin" tone="crimson" class="top-3 left-3.5 sm:top-3.5 sm:left-4" />
+		<DiaryFastener variant="ribbon" class="-top-[3px] right-11 sm:right-14" />
+		<DiaryFastener variant="pin" tone="brass" class="top-3 right-3.5 sm:top-3.5 sm:right-4" />
+	{:else}
+		<!-- Background decoration (subtle uniform soft glow) -->
+		<div class="absolute inset-0 rounded-3xl sm:rounded-[2rem] overflow-hidden pointer-events-none">
+			<div
+				class="absolute top-0 right-0 w-64 h-64 bg-red-500/[0.06] rounded-full blur-3xl -mr-16 -mt-16 pointer-events-none"
+			></div>
+		</div>
+	{/if}
 
 	<!-- Integrated Wrapped Title Header Strip (same crisp elevated card surface) -->
 	<div
-		class="relative z-10 mx-6 sm:mx-7 md:mx-8 py-4 sm:py-5 border-b border-gray-100 dark:border-zinc-800/80 flex items-center justify-center"
+		class="relative z-10 mx-6 sm:mx-7 md:mx-8 py-4 sm:py-5 flex items-center justify-center {isDiary
+			? 'border-b border-dashed border-[var(--diary-border-strong)] pt-6 sm:pt-7 px-8 sm:px-14'
+			: 'border-b border-gray-100 dark:border-zinc-800/80'}"
 	>
-		<div
-			class="inline-flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5 text-xl sm:text-3xl md:text-[2rem] font-black tracking-tight leading-none"
-		>
-			<Sparkles
-				class="w-5 h-5 sm:w-6 sm:h-6 text-red-500 fill-red-500/20 dark:text-red-400 dark:fill-red-400/20 flex-shrink-0"
-			/>
-			<span class="text-gray-900 dark:text-white whitespace-nowrap">
-				{t('profile.publicActivity.theaterBrand')}
-			</span>
-			{#if !profile.publicYear || isWrappedSeason}
-				<span class="text-red-600 dark:text-red-400 whitespace-nowrap">Wrapped</span>
-			{/if}
-			{#if profile.publicYear}
+		{#if isDiary}
+			<div class="inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-2 leading-none">
+				<BookOpen class="w-5 h-5 sm:w-6 sm:h-6 text-[var(--diary-accent)] flex-shrink-0" />
 				<span
-					class="inline-flex items-center px-3 py-1 sm:px-3.5 sm:py-1 rounded-xl idol-gradient text-white shadow-md shadow-red-500/25 text-lg sm:text-2xl md:text-[1.65rem] font-black tracking-tight tabular-nums leading-none whitespace-nowrap"
+					class="diary-handwriting text-3xl sm:text-4xl md:text-[2.65rem] font-bold text-[var(--diary-ink)] whitespace-nowrap"
 				>
-					{profile.publicYear}
+					{t('profile.publicActivity.theaterBrand')}
+					{#if !profile.publicYear || isWrappedSeason}
+						<span class="text-[var(--diary-accent)]">Wrapped</span>
+					{/if}
 				</span>
-			{:else}
-				<span
-					class="inline-flex items-center px-3 py-1 rounded-xl idol-gradient text-white shadow-md shadow-red-500/25 text-xs sm:text-sm font-extrabold uppercase tracking-wider leading-none whitespace-nowrap"
-				>
-					{t('profile.publicActivity.allTimeBadge')}
+				{#if profile.publicYear}
+					<span
+						class="diary-stamp px-3 py-0.5 sm:px-3.5 sm:py-1 diary-serif text-base sm:text-xl font-bold tracking-wider tabular-nums leading-none whitespace-nowrap"
+					>
+						{profile.publicYear}
+					</span>
+				{:else}
+					<span
+						class="diary-stamp px-3 py-1 text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.18em] leading-none whitespace-nowrap"
+					>
+						{t('profile.publicActivity.allTimeBadge')}
+					</span>
+				{/if}
+			</div>
+		{:else}
+			<div
+				class="inline-flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5 text-xl sm:text-3xl md:text-[2rem] font-black tracking-tight leading-none"
+			>
+				<Sparkles
+					class="w-5 h-5 sm:w-6 sm:h-6 text-red-500 fill-red-500/20 dark:text-red-400 dark:fill-red-400/20 flex-shrink-0"
+				/>
+				<span class="text-gray-900 dark:text-white whitespace-nowrap">
+					{t('profile.publicActivity.theaterBrand')}
 				</span>
-			{/if}
-		</div>
+				{#if !profile.publicYear || isWrappedSeason}
+					<span class="text-red-600 dark:text-red-400 whitespace-nowrap">Wrapped</span>
+				{/if}
+				{#if profile.publicYear}
+					<span
+						class="inline-flex items-center px-3 py-1 sm:px-3.5 sm:py-1 rounded-xl idol-gradient text-white shadow-md shadow-red-500/25 text-lg sm:text-2xl md:text-[1.65rem] font-black tracking-tight tabular-nums leading-none whitespace-nowrap"
+					>
+						{profile.publicYear}
+					</span>
+				{:else}
+					<span
+						class="inline-flex items-center px-3 py-1 rounded-xl idol-gradient text-white shadow-md shadow-red-500/25 text-xs sm:text-sm font-extrabold uppercase tracking-wider leading-none whitespace-nowrap"
+					>
+						{t('profile.publicActivity.allTimeBadge')}
+					</span>
+				{/if}
+			</div>
+		{/if}
 	</div>
 
 	<div
@@ -122,62 +171,127 @@
 		<div class="flex flex-col sm:flex-row items-center gap-5 sm:gap-6 flex-shrink-0">
 			<!-- Avatar (scoped group/avatar so camera overlay ONLY shows on direct avatar hover) -->
 			<div class="relative group/avatar flex-shrink-0">
-				<div
-					class="w-24 h-24 sm:w-28 sm:h-28 rounded-full p-1 bg-gradient-to-tr from-red-500/80 via-pink-400/80 to-rose-300/80 shadow-lg shadow-red-500/15"
-				>
-					<div
-						class="w-full h-full rounded-full border-2 border-white dark:border-zinc-900 overflow-hidden bg-gray-100 dark:bg-zinc-800 relative"
-					>
-						{#if profile.profilePicture}
-							<OptimizedImage
-								src={profile.profilePicture}
-								srcMedium={profile.profilePicture_medium}
-								srcSmall={profile.profilePicture_small}
-								alt={profile.name}
-								blurHash={profile.blurHash}
-								sizes="112px"
-								class="w-full h-full object-cover"
-							/>
-						{:else}
-							<div class="w-full h-full flex items-center justify-center text-gray-400">
-								<User class="w-10 h-10 sm:w-11 sm:h-11" />
-							</div>
-						{/if}
+				{#if isDiary}
+					<!-- Polaroid Instant Photo Avatar -->
+					<div class="diary-polaroid p-2 pb-2.5 -rotate-2 hover:rotate-0 relative">
+						<DiaryFastener
+							variant="clip"
+							tone="brass"
+							size="sm"
+							class="-top-3 right-2.5 rotate-6"
+						/>
+						<div
+							class="w-24 h-24 sm:w-28 sm:h-28 rounded-[2px] overflow-hidden bg-[var(--diary-paper-soft)] relative border border-[var(--diary-border)]"
+						>
+							{#if profile.profilePicture}
+								<OptimizedImage
+									src={profile.profilePicture}
+									srcMedium={profile.profilePicture_medium}
+									srcSmall={profile.profilePicture_small}
+									alt={profile.name}
+									blurHash={profile.blurHash}
+									sizes="112px"
+									class="w-full h-full object-cover"
+								/>
+							{:else}
+								<div
+									class="w-full h-full flex items-center justify-center text-[var(--diary-ink-muted)]"
+								>
+									<User class="w-10 h-10 sm:w-11 sm:h-11" />
+								</div>
+							{/if}
 
-						<!-- Edit Overlay -->
-						{#if isCurrentUser}
-							<button
-								type="button"
-								class="absolute inset-0 bg-black/50 flex items-center justify-center transition-opacity cursor-pointer disabled:cursor-not-allowed {isUploading
-									? 'opacity-100'
-									: 'opacity-0 group-hover/avatar:opacity-100 focus-visible:opacity-100'}"
-								onclick={() => ontriggerUpload?.()}
-								disabled={isUploading}
-								aria-label="Change profile picture"
-							>
-								{#if isUploading}
-									<div class="flex flex-col items-center gap-1">
-										<LoaderCircle class="w-6 h-6 sm:w-7 sm:h-7 text-white animate-spin" />
-										<span class="text-[8px] text-white font-bold uppercase tracking-widest">
-											{t('common.loading')}
-										</span>
-									</div>
-								{:else}
-									<Camera class="w-6 h-6 sm:w-7 sm:h-7 text-white" />
-								{/if}
-							</button>
-						{/if}
+							{#if isCurrentUser}
+								<button
+									type="button"
+									class="absolute inset-0 bg-black/50 flex items-center justify-center transition-opacity cursor-pointer disabled:cursor-not-allowed {isUploading
+										? 'opacity-100'
+										: 'opacity-0 group-hover/avatar:opacity-100 focus-visible:opacity-100'}"
+									onclick={() => ontriggerUpload?.()}
+									disabled={isUploading}
+									aria-label="Change profile picture"
+								>
+									{#if isUploading}
+										<div class="flex flex-col items-center gap-1">
+											<LoaderCircle class="w-6 h-6 sm:w-7 sm:h-7 text-white animate-spin" />
+											<span class="text-[8px] text-white font-bold uppercase tracking-widest">
+												{t('common.loading')}
+											</span>
+										</div>
+									{:else}
+										<Camera class="w-6 h-6 sm:w-7 sm:h-7 text-white" />
+									{/if}
+								</button>
+							{/if}
+						</div>
+						<p
+							class="diary-handwriting text-sm sm:text-base font-bold text-[var(--diary-ink-secondary)] text-center mt-1.5 leading-none truncate max-w-[96px] sm:max-w-[112px]"
+						>
+							@{profile.username}
+						</p>
 					</div>
-				</div>
+				{:else}
+					<div
+						class="w-24 h-24 sm:w-28 sm:h-28 rounded-full p-1 bg-gradient-to-tr from-red-500/80 via-pink-400/80 to-rose-300/80 shadow-lg shadow-red-500/15"
+					>
+						<div
+							class="w-full h-full rounded-full border-2 border-white dark:border-zinc-900 overflow-hidden bg-gray-100 dark:bg-zinc-800 relative"
+						>
+							{#if profile.profilePicture}
+								<OptimizedImage
+									src={profile.profilePicture}
+									srcMedium={profile.profilePicture_medium}
+									srcSmall={profile.profilePicture_small}
+									alt={profile.name}
+									blurHash={profile.blurHash}
+									sizes="112px"
+									class="w-full h-full object-cover"
+								/>
+							{:else}
+								<div class="w-full h-full flex items-center justify-center text-gray-400">
+									<User class="w-10 h-10 sm:w-11 sm:h-11" />
+								</div>
+							{/if}
+
+							<!-- Edit Overlay -->
+							{#if isCurrentUser}
+								<button
+									type="button"
+									class="absolute inset-0 bg-black/50 flex items-center justify-center transition-opacity cursor-pointer disabled:cursor-not-allowed {isUploading
+										? 'opacity-100'
+										: 'opacity-0 group-hover/avatar:opacity-100 focus-visible:opacity-100'}"
+									onclick={() => ontriggerUpload?.()}
+									disabled={isUploading}
+									aria-label="Change profile picture"
+								>
+									{#if isUploading}
+										<div class="flex flex-col items-center gap-1">
+											<LoaderCircle class="w-6 h-6 sm:w-7 sm:h-7 text-white animate-spin" />
+											<span class="text-[8px] text-white font-bold uppercase tracking-widest">
+												{t('common.loading')}
+											</span>
+										</div>
+									{:else}
+										<Camera class="w-6 h-6 sm:w-7 sm:h-7 text-white" />
+									{/if}
+								</button>
+							{/if}
+						</div>
+					</div>
+				{/if}
 
 				<!-- Single Oshi Avatar overlay -->
 				{#if profile.oshis && profile.oshis.length === 1}
 					<div
-						class="absolute -bottom-1 -right-1 bg-white dark:bg-zinc-900 rounded-full p-0.5 shadow-md border border-gray-100 dark:border-zinc-700 flex items-center justify-center aspect-square"
+						class="absolute -bottom-1 -right-1 rounded-full p-0.5 shadow-md flex items-center justify-center aspect-square {isDiary
+							? 'bg-[var(--diary-polaroid-bg)] border border-[var(--diary-border-strong)]'
+							: 'bg-white dark:bg-zinc-900 border border-gray-100 dark:border-zinc-700'}"
 					>
 						<button
 							type="button"
-							class="block p-0 m-0 shrink-0 w-8 h-8 sm:w-9 sm:h-9 rounded-full overflow-hidden border-2 border-pink-400 bg-gray-100 dark:bg-zinc-800 cursor-help group/oshi relative focus:outline-none aspect-square flex items-center justify-center"
+							class="block p-0 m-0 shrink-0 w-8 h-8 sm:w-9 sm:h-9 rounded-full overflow-hidden border-2 bg-gray-100 dark:bg-zinc-800 cursor-help group/oshi relative focus:outline-none aspect-square flex items-center justify-center {isDiary
+								? 'border-[var(--diary-rose)]'
+								: 'border-pink-400'}"
 						>
 							<OptimizedImage
 								src={getExternalMediaUrl(profile.oshis[0].profilePicture)}
@@ -204,13 +318,19 @@
 			<!-- Name + Handle + Oshi -->
 			<div class="text-center sm:text-left min-w-0">
 				<h1
-					class="text-2xl sm:text-3xl font-black text-gray-900 dark:text-white leading-tight tracking-tight"
+					class="text-2xl sm:text-3xl leading-tight tracking-tight {isDiary
+						? 'diary-serif font-bold text-[var(--diary-ink)]'
+						: 'font-black text-gray-900 dark:text-white'}"
 				>
 					{profile.name}
 				</h1>
 
 				<div class="flex flex-col items-center sm:items-start gap-2 mt-1">
-					<p class="text-sm font-bold text-gray-500 dark:text-zinc-400">
+					<p
+						class="text-sm font-bold {isDiary
+							? 'text-[var(--diary-ink-muted)]'
+							: 'text-gray-500 dark:text-zinc-400'}"
+					>
 						@{profile.username}
 					</p>
 
@@ -219,7 +339,9 @@
 							<!-- svelte-ignore a11y_no_static_element_interactions -->
 							<!-- svelte-ignore a11y_click_events_have_key_events -->
 							<div
-								class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-pink-50 dark:bg-pink-900/20 text-pink-600 dark:text-pink-400 text-xs font-bold rounded-full border border-pink-100 dark:border-pink-900/30 relative cursor-pointer"
+								class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold relative cursor-pointer {isDiary
+									? 'bg-[var(--diary-rose-soft)] text-[var(--diary-rose)] rounded-lg border border-dashed border-[var(--diary-rose)]/45'
+									: 'bg-pink-50 dark:bg-pink-900/20 text-pink-600 dark:text-pink-400 rounded-full border border-pink-100 dark:border-pink-900/30'}"
 								onclick={() => {
 									flyingIconsComponent?.burst(3);
 								}}
@@ -229,7 +351,11 @@
 								ontouchend={() => (isHoveringBadge = false)}
 								ontouchcancel={() => (isHoveringBadge = false)}
 							>
-								<Heart class="w-3.5 h-3.5 text-pink-500 fill-pink-500 z-10 relative" />
+								<Heart
+									class="w-3.5 h-3.5 z-10 relative {isDiary
+										? 'text-[var(--diary-rose)] fill-[var(--diary-rose)]'
+										: 'text-pink-500 fill-pink-500'}"
+								/>
 								<span class="z-10 relative">{profile.oshis[0].name}</span>
 
 								<FlyingOshiIcons
@@ -242,7 +368,9 @@
 							<!-- svelte-ignore a11y_no_static_element_interactions -->
 							<!-- svelte-ignore a11y_click_events_have_key_events -->
 							<div
-								class="inline-flex items-center gap-2 pr-1.5 pl-2.5 py-0.5 bg-pink-50 dark:bg-pink-900/20 rounded-full border border-pink-100/80 dark:border-pink-900/30 transition-all duration-300 relative cursor-pointer"
+								class="inline-flex items-center gap-2 pr-1.5 pl-2.5 py-0.5 transition-all duration-300 relative cursor-pointer {isDiary
+									? 'bg-[var(--diary-rose-soft)] rounded-lg border border-dashed border-[var(--diary-rose)]/45'
+									: 'bg-pink-50 dark:bg-pink-900/20 rounded-full border border-pink-100/80 dark:border-pink-900/30'}"
 								onclick={() => {
 									flyingIconsComponent?.burst(3);
 								}}
@@ -262,7 +390,11 @@
 									type="button"
 									class="group/heart relative cursor-help focus:outline-none z-10"
 								>
-									<Heart class="w-3.5 h-3.5 text-pink-500 fill-pink-500" />
+									<Heart
+										class="w-3.5 h-3.5 {isDiary
+											? 'text-[var(--diary-rose)] fill-[var(--diary-rose)]'
+											: 'text-pink-500 fill-pink-500'}"
+									/>
 									<div
 										class="absolute top-full left-1/2 -translate-x-1/2 mt-2 px-2.5 py-1 bg-gray-800 text-white text-[10px] font-medium rounded shadow-lg opacity-0 invisible group-hover/heart:opacity-100 group-hover/heart:visible group-focus/heart:opacity-100 group-focus/heart:visible transition-all z-50 text-center whitespace-nowrap pointer-events-none"
 									>
@@ -316,14 +448,18 @@
 		<!-- Right: Bio (clean divider on desktop, vertically centered) -->
 		{#if profile.bio || isCurrentUser || isEditingBio}
 			<div
-				class="flex-1 min-w-0 w-full md:border-l md:border-red-100/80 dark:md:border-zinc-800 md:pl-8"
+				class="flex-1 min-w-0 w-full md:pl-8 {isDiary
+					? 'md:border-l md:border-dashed md:border-[var(--diary-border-strong)]'
+					: 'md:border-l md:border-red-100/80 dark:md:border-zinc-800'}"
 			>
 				{#if isEditingBio}
 					<div class="flex flex-col gap-2">
 						<div class="relative">
 							<textarea
 								bind:value={bioValue}
-								class="w-full px-4 py-3 text-sm rounded-2xl border border-gray-200 dark:border-zinc-700 bg-white dark:bg-zinc-800/70 text-gray-900 dark:text-white focus:ring-2 focus:ring-red-500 focus:border-transparent outline-none resize-none transition-all duration-300"
+								class="w-full px-4 py-3 text-sm rounded-2xl border outline-none resize-none transition-all duration-300 {isDiary
+									? 'border-[var(--diary-border-strong)] bg-[var(--diary-paper-alt)] text-[var(--diary-ink)] focus:ring-2 focus:ring-[var(--diary-accent)]'
+									: 'border-gray-200 dark:border-zinc-700 bg-white dark:bg-zinc-800/70 text-gray-900 dark:text-white focus:ring-2 focus:ring-red-500 focus:border-transparent'}"
 								placeholder={t('settings.publicProfile.bioPlaceholder')}
 								rows="3"
 								maxlength="300"
@@ -362,7 +498,11 @@
 						</div>
 					</div>
 				{:else}
-					<div class="relative group/bio">
+					<div
+						class="relative group/bio {isDiary
+							? 'diary-ruled-note px-3.5 py-2 rounded-xl bg-[var(--diary-paper-alt)]/60 border border-[var(--diary-border)]'
+							: ''}"
+					>
 						{#if profile.bio}
 							<!-- svelte-ignore a11y_click_events_have_key_events -->
 							<!-- svelte-ignore a11y_no_static_element_interactions -->
@@ -370,9 +510,15 @@
 								class="flex items-start gap-3 cursor-pointer md:cursor-auto"
 								onclick={() => (isBioExpanded = !isBioExpanded)}
 							>
-								<Quote class="w-5 h-5 text-red-300 dark:text-red-500/40 flex-shrink-0 mt-0.5" />
+								<Quote
+									class="w-5 h-5 flex-shrink-0 mt-1 {isDiary
+										? 'text-[var(--diary-accent)]/50'
+										: 'text-red-300 dark:text-red-500/40'}"
+								/>
 								<p
-									class="text-sm sm:text-[15px] text-gray-600 dark:text-zinc-300 italic font-medium leading-relaxed whitespace-pre-wrap flex-1 pr-7 {isBioExpanded
+									class="text-sm sm:text-[15px] italic whitespace-pre-wrap flex-1 pr-7 {isDiary
+										? 'diary-serif text-[var(--diary-ink-secondary)] leading-[28px]'
+										: 'text-gray-600 dark:text-zinc-300 font-medium leading-relaxed'} {isBioExpanded
 										? 'line-clamp-none'
 										: 'line-clamp-3 md:group-hover/bio:line-clamp-none'}"
 								>
@@ -380,7 +526,11 @@
 								</p>
 							</div>
 						{:else if isCurrentUser}
-							<p class="text-sm text-gray-400 italic font-medium pr-7">
+							<p
+								class="text-sm italic font-medium pr-7 {isDiary
+									? 'diary-serif text-[var(--diary-ink-muted)]'
+									: 'text-gray-400'}"
+							>
 								{t('settings.publicProfile.noBio')}
 							</p>
 						{/if}
@@ -388,7 +538,9 @@
 						{#if isCurrentUser}
 							<button
 								type="button"
-								class="absolute top-0 right-0 p-1.5 text-gray-400 hover:text-red-500 md:opacity-0 md:group-hover/bio:opacity-100 focus-visible:opacity-100 transition-all duration-200 bg-white/80 dark:bg-zinc-900/80 rounded-full border border-gray-200/70 dark:border-zinc-700 cursor-pointer"
+								class="absolute top-1.5 right-1.5 p-1.5 md:opacity-0 md:group-hover/bio:opacity-100 focus-visible:opacity-100 transition-all duration-200 rounded-full border cursor-pointer {isDiary
+									? 'text-[var(--diary-ink-muted)] hover:text-[var(--diary-accent)] bg-[var(--diary-paper)] border-[var(--diary-border-strong)]'
+									: 'text-gray-400 hover:text-red-500 bg-white/80 dark:bg-zinc-900/80 border-gray-200/70 dark:border-zinc-700'}"
 								onclick={() => (isEditingBio = true)}
 								title="Edit Bio"
 								aria-label="Edit Bio"

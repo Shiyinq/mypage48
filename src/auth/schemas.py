@@ -1,5 +1,5 @@
 from datetime import datetime
-from typing import List, Optional
+from typing import List, Literal, Optional
 
 from pydantic import BaseModel, model_serializer, model_validator
 
@@ -58,6 +58,7 @@ class UserLoginBase(BaseModel):
     bio: str | None = None
     isPublic: bool = False
     publicYear: int | None = None
+    publicStyle: Literal["default", "diary"] = "default"
     # Page48-only ban; unrelated to the MyPage48 login lockout (`isAccountLocked`).
     page48Banned: bool = False
     page48BannedUntil: datetime | None = None

@@ -364,6 +364,14 @@ export async function capturePublicProfileScreenshot(
 
 	try {
 		const isDark = theme === 'dark';
+		const isDiary = element.getAttribute('data-wrapped-style') === 'diary';
+		const backgroundColor = isDiary
+			? isDark
+				? '#1a1512'
+				: '#f6efe2'
+			: isDark
+				? '#09090b'
+				: '#ffffff';
 		const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
 		// Render at crisp 3x resolution (~3480px wide) so zooming stays sharp,
 		// bounded by browser canvas memory/dimension limits (stricter on iOS WebKit)
@@ -381,7 +389,7 @@ export async function capturePublicProfileScreenshot(
 			scale,
 			width: DESKTOP_CAPTURE_WIDTH,
 			height,
-			backgroundColor: isDark ? '#09090b' : '#ffffff',
+			backgroundColor,
 			maximumCanvasSize: 16384,
 			fetchFn,
 			features: {

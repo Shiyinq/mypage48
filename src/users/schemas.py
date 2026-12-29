@@ -1,5 +1,5 @@
 from datetime import datetime
-from typing import Optional
+from typing import Literal, Optional
 from uuid import uuid4
 
 from pydantic import BaseModel, EmailStr, Field, field_validator, model_validator
@@ -8,6 +8,8 @@ from src.achievements.schemas import RankInfo
 from src.auth.schemas import OshiResponse
 from src.users.constants import ErrorCode, Info
 from src.utils import cleanse_image_url, validate_image_path, validate_password_strength
+
+PublicProfileStyle = Literal["default", "diary"]
 
 
 class UserCreateRequest(BaseModel):
@@ -93,6 +95,7 @@ class UserInDB(BaseModel):
     # None means a regular account with no check mark.
     page48AccountType: Optional[str] = Field(default=None)
     publicYear: Optional[int] = Field(default=-1)  # -1 = This Year, None = All Years
+    publicStyle: PublicProfileStyle = Field(default="default")
     failedLoginAttempts: int = Field(default=0)
     isAccountLocked: bool = Field(default=False)
     accountLockedUntil: Optional[datetime] = Field(default=None)
@@ -103,6 +106,11 @@ class UserInDB(BaseModel):
     page48BanReason: Optional[str] = Field(default=None)
     page48BannedBy: Optional[str] = Field(default=None)
     page48BannedAt: Optional[datetime] = Field(default=None)
+
+    @field_validator("publicStyle", mode="before")
+    @classmethod
+    def default_public_style(cls, v):
+        return v or "default"
 
 
 class UserCreateResponse(BaseModel):
@@ -129,6 +137,7 @@ class PublicUserResponse(BaseModel):
     createdAt: datetime
     lastActiveAt: Optional[datetime] = None
     publicYear: Optional[int] = None
+    publicStyle: PublicProfileStyle = "default"
     isPublic: bool = True
     isOwner: bool = False
     wrapped: Optional["WrappedStats"] = None
@@ -283,6 +292,7 @@ class UpdateProfileRequest(BaseModel):
     username: Optional[str] = Field(None, max_length=50)
     email: Optional[EmailStr] = None
     bio: Optional[str] = Field(None, max_length=300)
+    publicStyle: Optional[PublicProfileStyle] = None
 
 
 class MessageResponse(BaseModel):

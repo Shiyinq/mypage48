@@ -2505,6 +2505,15 @@
 			"success": "Image downloaded!",
 			"error": "Failed to capture image. Please try again."
 		},
+		"style": {
+			"label": "Theme",
+			"saving": "Applying...",
+			"default": "Default",
+			"diary": "Diary",
+			"footerRecordedIn": "Recorded in",
+			"saved": "Profile theme updated!",
+			"saveError": "Failed to save profile theme."
+		},
 		"achievements": "Achievements",
 		"personaLabel": "Your Wota Persona",
 		"noData": "No data yet",

@@ -439,3 +439,46 @@ async def test_public_profile_top_two_shots_sorted_by_count_then_latest_date(
         "Abigail Rachel",
     ]
     assert [item["count"] for item in top_two_shots] == [2, 1, 1]
+
+
+@pytest.mark.asyncio
+async def test_public_profile_style_default_and_update(
+    client: AsyncClient, db, create_user
+):
+    """Test publicStyle defaults to 'default', updates to 'diary', and validates."""
+    token, user_id, _ = await create_user("diaryuser", full_name="Diary Fan")
+    headers = {"Authorization": f"Bearer {token}"}
+    await db["users"].update_one(
+        {"userId": user_id},
+        {"$set": {"isPublic": True, "publicYear": 2026}},
+    )
+
+    # Defaults to "default"
+    res = await client.get("/api/u/diaryuser")
+    assert res.status_code == 200
+    assert res.json()["publicStyle"] == "default"
+
+    # Owner updates style to "diary"
+    patch_res = await client.patch(
+        "/api/users/profile",
+        json={"publicStyle": "diary"},
+        headers=headers,
+    )
+    assert patch_res.status_code == 200
+
+    # Public profile and owner profile both reflect "diary"
+    res_after = await client.get("/api/u/diaryuser")
+    assert res_after.status_code == 200
+    assert res_after.json()["publicStyle"] == "diary"
+
+    me_res = await client.get("/api/users/profile", headers=headers)
+    assert me_res.status_code == 200
+    assert me_res.json()["profile"]["publicStyle"] == "diary"
+
+    # Invalid style is rejected with 422
+    bad_res = await client.patch(
+        "/api/users/profile",
+        json={"publicStyle": "neon-9000"},
+        headers=headers,
+    )
+    assert bad_res.status_code == 422
