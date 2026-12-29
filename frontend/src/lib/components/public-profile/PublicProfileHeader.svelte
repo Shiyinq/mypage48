@@ -230,7 +230,7 @@
 								ontouchcancel={() => (isHoveringBadge = false)}
 							>
 								<Heart class="w-3.5 h-3.5 text-pink-500 fill-pink-500 z-10 relative" />
-								<span class="z-10 relative">Oshi: {profile.oshis[0].name}</span>
+								<span class="z-10 relative">{profile.oshis[0].name}</span>
 
 								<FlyingOshiIcons
 									bind:this={flyingIconsComponent}
