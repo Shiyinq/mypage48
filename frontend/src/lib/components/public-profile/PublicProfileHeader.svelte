@@ -73,17 +73,51 @@
 </script>
 
 <div
-	class="relative rounded-3xl sm:rounded-[2rem] bg-white/90 dark:bg-zinc-900/90 backdrop-blur-xl border border-white/40 dark:border-white/10 p-6 sm:p-7 md:p-8 mb-6 sm:mb-8 shadow-2xl shadow-red-500/10 dark:shadow-red-950/40 transition-all duration-300 hover:shadow-red-500/15"
+	class="relative rounded-3xl sm:rounded-[2rem] bg-white/95 dark:bg-zinc-900/95 backdrop-blur-xl border border-white/70 dark:border-white/10 mb-6 sm:mb-8 shadow-2xl shadow-red-500/10 dark:shadow-red-950/40 transition-all duration-300 hover:shadow-red-500/15"
 	role="region"
 >
-	<!-- Background decoration (exact match to original crisp white card) -->
+	<!-- Background decoration (subtle uniform soft glow) -->
 	<div class="absolute inset-0 rounded-3xl sm:rounded-[2rem] overflow-hidden pointer-events-none">
 		<div
-			class="absolute top-0 right-0 w-64 h-64 bg-red-500/10 rounded-full blur-3xl -mr-16 -mt-16 pointer-events-none"
+			class="absolute top-0 right-0 w-64 h-64 bg-red-500/[0.06] rounded-full blur-3xl -mr-16 -mt-16 pointer-events-none"
 		></div>
 	</div>
 
-	<div class="relative z-10 flex flex-col md:flex-row md:items-center gap-6 md:gap-8">
+	<!-- Integrated Wrapped Title Header Strip (same crisp elevated card surface) -->
+	<div
+		class="relative z-10 mx-6 sm:mx-7 md:mx-8 py-4 sm:py-4.5 border-b border-gray-100 dark:border-zinc-800/80 flex items-center justify-center"
+	>
+		<div
+			class="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-lg sm:text-2xl font-black tracking-tight leading-none"
+		>
+			<Sparkles
+				class="w-4 h-4 sm:w-5 sm:h-5 text-red-500 fill-red-500/20 dark:text-red-400 dark:fill-red-400/20 flex-shrink-0"
+			/>
+			<span class="text-gray-900 dark:text-white whitespace-nowrap">
+				{t('profile.publicActivity.theaterBrand')}
+			</span>
+			{#if !profile.publicYear || isWrappedSeason}
+				<span class="text-red-600 dark:text-red-400 whitespace-nowrap">Wrapped</span>
+			{/if}
+			{#if profile.publicYear}
+				<span
+					class="inline-flex items-center px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-lg sm:rounded-xl idol-gradient text-white shadow-md shadow-red-500/25 text-base sm:text-xl font-black tracking-tight tabular-nums leading-none whitespace-nowrap"
+				>
+					{profile.publicYear}
+				</span>
+			{:else}
+				<span
+					class="inline-flex items-center px-2.5 py-1 rounded-lg sm:rounded-xl idol-gradient text-white shadow-md shadow-red-500/25 text-[11px] sm:text-xs font-extrabold uppercase tracking-wider leading-none whitespace-nowrap"
+				>
+					{t('profile.publicActivity.allTimeBadge')}
+				</span>
+			{/if}
+		</div>
+	</div>
+
+	<div
+		class="relative z-10 p-6 sm:p-7 md:p-8 flex flex-col md:flex-row md:items-center gap-6 md:gap-8"
+	>
 		<!-- Left: Avatar + Identity -->
 		<div class="flex flex-col sm:flex-row items-center gap-5 sm:gap-6 flex-shrink-0">
 			<!-- Avatar (scoped group/avatar so camera overlay ONLY shows on direct avatar hover) -->
@@ -167,32 +201,8 @@
 				{/if}
 			</div>
 
-			<!-- Eyebrow Badge + Name + Handle + Oshi -->
+			<!-- Name + Handle + Oshi -->
 			<div class="text-center sm:text-left min-w-0">
-				<!-- Integrated JKT48 Wrapped Eyebrow -->
-				<div class="mb-2 flex justify-center sm:justify-start">
-					<span
-						class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-50 dark:bg-red-950/40 border border-red-200/70 dark:border-red-900/40"
-					>
-						<Sparkles
-							class="w-3 h-3 text-red-500 fill-red-500 dark:text-red-400 dark:fill-red-400"
-						/>
-						<span
-							class="text-[10px] font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-red-600 to-pink-600 dark:from-red-400 dark:to-pink-400 uppercase tracking-wider"
-						>
-							{#if profile.publicYear}
-								{#if isWrappedSeason}
-									{t('profile.publicActivity.wrapped', { year: profile.publicYear })}
-								{:else}
-									{t('profile.publicActivity.yearSummaryBadge', { year: profile.publicYear })}
-								{/if}
-							{:else}
-								{t('profile.publicActivity.allTime')}
-							{/if}
-						</span>
-					</span>
-				</div>
-
 				<h1
 					class="text-2xl sm:text-3xl font-black text-gray-900 dark:text-white leading-tight tracking-tight"
 				>

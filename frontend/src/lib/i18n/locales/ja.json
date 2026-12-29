@@ -596,6 +596,8 @@
 		"publicActivity": {
 			"wrapped": "JKT48劇場 Wrapped {year}",
 			"allTime": "JKT48劇場 Wrapped",
+			"theaterBrand": "JKT48劇場",
+			"allTimeBadge": "全期間",
 			"summary": "まとめ",
 			"yearSummary": "{year}年まとめ",
 			"yearSummaryBadge": "JKT48劇場 {year}",
@@ -2493,6 +2495,14 @@
 		"privatePreviewTitle": "非公開プレビュー（本人のみ閲覧可能）",
 		"privatePreviewDesc": "現在プロフィールは非公開です。シェアするには設定から公開プロフィールを有効にしてください。",
 		"openSettings": "設定を開く",
+		"screenshot": {
+			"label": "画像をダウンロード",
+			"capturing": "ダウンロード中...",
+			"lightMode": "ライト版",
+			"darkMode": "ダーク版",
+			"success": "画像を保存しました！",
+			"error": "画像の保存に失敗しました。もう一度お試しください。"
+		},
 		"achievements": "実績",
 		"personaLabel": "あなたのヲタタイプ",
 		"noData": "データなし",

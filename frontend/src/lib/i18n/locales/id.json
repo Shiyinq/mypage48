@@ -596,6 +596,8 @@
 		"publicActivity": {
 			"wrapped": "JKT48 Theater Wrapped {year}",
 			"allTime": "JKT48 Theater Wrapped",
+			"theaterBrand": "JKT48 Theater",
+			"allTimeBadge": "Semua Tahun",
 			"summary": "Ringkasan",
 			"yearSummary": "Ringkasan {year}",
 			"yearSummaryBadge": "JKT48 Theater {year}",
@@ -2499,6 +2501,14 @@
 		"privatePreviewTitle": "Pratinjau Pribadi (Hanya Kamu yang Bisa Melihat)",
 		"privatePreviewDesc": "Profil publikmu masih nonaktif. Aktifkan Public Profile di Pengaturan agar link Wrapped ini bisa dibagikan ke teman.",
 		"openSettings": "Buka Pengaturan",
+		"screenshot": {
+			"label": "Download Gambar",
+			"capturing": "Mengunduh...",
+			"lightMode": "Versi Terang",
+			"darkMode": "Versi Gelap",
+			"success": "Gambar berhasil diunduh!",
+			"error": "Gagal mengunduh gambar. Silakan coba lagi."
+		},
 		"achievements": "Pencapaian",
 		"personaLabel": "Persona Wota Kamu",
 		"noData": "Belum ada data",

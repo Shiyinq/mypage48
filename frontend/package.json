@@ -55,6 +55,7 @@
 		"lottie-web": "^5.13.0",
 		"lucide-svelte": "^0.562.0",
 		"marked": "^17.0.6",
+		"modern-screenshot": "^4.7.0",
 		"qrcode": "^1.5.4",
 		"zod": "^4.3.5"
 	}

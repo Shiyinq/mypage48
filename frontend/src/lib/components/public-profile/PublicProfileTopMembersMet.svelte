@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Sparkles, Users, Crown, Heart, Ticket, Camera } from 'lucide-svelte';
+	import { UserCheck, Users, Crown, Heart, Ticket, Camera } from 'lucide-svelte';
 	import { useTranslation } from '$lib/i18n/useTranslation';
 	import { getExternalMediaUrl } from '$lib/utils/media';
 	import { OptimizedImage } from '$lib/components/common';
@@ -148,7 +148,7 @@
 			<h3
 				class="font-black text-[10px] sm:text-xs uppercase tracking-[0.2em] text-gray-400 flex items-center gap-2"
 			>
-				<Sparkles class="w-4 h-4 text-red-500" />
+				<UserCheck class="w-4 h-4 text-red-500" />
 				{t('wrapped.mostMet.eyebrow')}
 			</h3>
 
