@@ -99,13 +99,13 @@
 			>
 				{#if isMagazine}
 					<span class="flex items-center gap-2">
-						<span class="mag-issue-index">05</span>
+						<span class="mag-issue-index">06</span>
 						{t('wrapped.rhythm.title')}
 					</span>
 					<Flame class="w-3.5 h-3.5 text-[var(--mag-accent)]" />
 				{:else if isReceipt}
 					<span>{t('wrapped.rhythm.title')}</span>
-					<span class="text-[9px] text-[var(--rcpt-ink-muted)]">#05</span>
+					<span class="text-[9px] text-[var(--rcpt-ink-muted)]">#06</span>
 				{:else if isIdol}
 					<span class="flex items-center gap-2">
 						<Flame class="w-3.5 h-3.5 text-[var(--idol-accent)]" />
@@ -356,13 +356,13 @@
 			>
 				{#if isMagazine}
 					<span class="flex items-center gap-2">
-						<span class="mag-issue-index">06</span>
+						<span class="mag-issue-index">07</span>
 						{t('wrapped.milestones.title')}
 					</span>
 					<Trophy class="w-3.5 h-3.5 text-[var(--mag-accent)]" />
 				{:else if isReceipt}
 					<span>{t('wrapped.milestones.title')}</span>
-					<span class="text-[9px] text-[var(--rcpt-ink-muted)]">#06</span>
+					<span class="text-[9px] text-[var(--rcpt-ink-muted)]">#07</span>
 				{:else if isIdol}
 					<span class="flex items-center gap-2">
 						<Trophy class="w-3.5 h-3.5 text-[var(--idol-gold)]" />

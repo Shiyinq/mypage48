@@ -236,7 +236,7 @@
 								: 'font-black tracking-[0.2em] text-gray-400'}"
 			>
 				{#if isMagazine}
-					<span class="mag-issue-index">08</span>
+					<span class="mag-issue-index">09</span>
 				{:else if !isReceipt}
 					<LayoutGrid
 						class="w-4 h-4 {isDiary

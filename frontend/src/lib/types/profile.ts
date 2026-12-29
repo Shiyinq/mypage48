@@ -101,6 +101,12 @@ export interface WrappedMemberStat {
 	blurHash?: string | null;
 }
 
+export interface WrappedTeamStat {
+	team: string;
+	count: number;
+	percentageOfShows: number;
+}
+
 export interface WrappedOshiStat {
 	id: string;
 	name: string;
@@ -163,10 +169,12 @@ export interface WrappedStats {
 	showCounts: Record<string, number>;
 	heatmapData: Record<string, number>;
 	matchedShowsCount: number;
+	matchedTeamShowsCount: number;
 	uniqueMembersMet: number;
 	totalActiveMembers: number;
 	twoShotBreakdown: WrappedTwoShotBreakdown;
 	topMembersMet: WrappedMemberStat[];
+	topTeams: WrappedTeamStat[];
 	oshiSpotlight: WrappedOshiStat[];
 	topTwoShots: WrappedTwoShotStat[];
 	monthlyCounts: number[];

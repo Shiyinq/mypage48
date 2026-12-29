@@ -21,6 +21,7 @@ from src.users.schemas import (
     WrappedPeakMonth,
     WrappedShowHighlight,
     WrappedStats,
+    WrappedTeamStat,
     WrappedTwoShotBreakdown,
     WrappedTwoShotStat,
 )
@@ -29,6 +30,8 @@ logger = create_logger("wrapped_service", __name__)
 
 DAYS_ORDER = list(DashboardConstants.DAYS)
 THEATER_ROWS = set(DashboardConstants.THEATER_ROWS)
+TEAM_TYPES_ORDER = ("LOVE", "DREAM", "PASSION", "TRAINEE", "JKT48")
+TEAM_TYPES_RANK = {team: idx for idx, team in enumerate(TEAM_TYPES_ORDER)}
 
 
 class WrappedService:
@@ -312,9 +315,11 @@ class WrappedService:
                     day=best_day, count=day_counts[best_day]
                 )
 
-        # Single batch events query for Theater Member Meetings
+        # Single batch events query for Theater Member Meetings & Team Breakdown
         member_meeting_counts: Dict[str, int] = {}
         matched_shows_count = 0
+        team_counts: Dict[str, int] = {}
+        matched_team_shows_count = 0
 
         if ticket_dates:
             min_dt = min(ticket_dates) - timedelta(days=1)
@@ -346,6 +351,39 @@ class WrappedService:
                         member_meeting_counts[m_id] = (
                             member_meeting_counts.get(m_id, 0) + 1
                         )
+
+                raw_data = matched_evt.get("raw_data")
+                detail = raw_data.get("detail") if isinstance(raw_data, dict) else None
+                raw_team = (
+                    detail.get("jkt48_member_type")
+                    if isinstance(detail, dict)
+                    else None
+                )
+                team_type = (
+                    raw_team.strip().upper() if isinstance(raw_team, str) else ""
+                )
+                if team_type in TEAM_TYPES_RANK:
+                    matched_team_shows_count += 1
+                    team_counts[team_type] = team_counts.get(team_type, 0) + 1
+
+        sorted_teams = sorted(
+            team_counts.items(),
+            key=lambda kv: (-kv[1], TEAM_TYPES_RANK[kv[0]]),
+        )
+        top_teams: List[WrappedTeamStat] = []
+        for team_name, count in sorted_teams:
+            pct = (
+                round((count / matched_team_shows_count) * 100, 1)
+                if matched_team_shows_count > 0
+                else 0.0
+            )
+            top_teams.append(
+                WrappedTeamStat(
+                    team=team_name,
+                    count=count,
+                    percentageOfShows=pct,
+                )
+            )
 
         unique_members_met = len(member_meeting_counts)
         oshi_id_list = [str(oid) for oid in (user.oshiIds or [])]
@@ -561,10 +599,12 @@ class WrappedService:
             showCounts=show_counts,
             heatmapData=heatmap_data,
             matchedShowsCount=matched_shows_count,
+            matchedTeamShowsCount=matched_team_shows_count,
             uniqueMembersMet=unique_members_met,
             totalActiveMembers=total_active_members,
             twoShotBreakdown=two_shot_breakdown,
             topMembersMet=top_members_met,
+            topTeams=top_teams,
             oshiSpotlight=oshi_spotlight,
             topTwoShots=top_two_shots,
             monthlyCounts=monthly_counts,

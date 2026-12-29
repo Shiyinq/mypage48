@@ -158,6 +158,12 @@ class WrappedMemberStat(BaseModel):
     blurHash: Optional[str] = None
 
 
+class WrappedTeamStat(BaseModel):
+    team: str
+    count: int
+    percentageOfShows: float = 0.0
+
+
 class WrappedOshiStat(BaseModel):
     id: str
     name: str
@@ -220,12 +226,14 @@ class WrappedStats(BaseModel):
     showCounts: dict[str, int] = Field(default_factory=dict)
     heatmapData: dict[str, int] = Field(default_factory=dict)
     matchedShowsCount: int = 0
+    matchedTeamShowsCount: int = 0
     uniqueMembersMet: int = 0
     totalActiveMembers: int = 0
     twoShotBreakdown: WrappedTwoShotBreakdown = Field(
         default_factory=WrappedTwoShotBreakdown
     )
     topMembersMet: list[WrappedMemberStat] = Field(default_factory=list)
+    topTeams: list[WrappedTeamStat] = Field(default_factory=list)
     oshiSpotlight: list[WrappedOshiStat] = Field(default_factory=list)
     topTwoShots: list[WrappedTwoShotStat] = Field(default_factory=list)
     monthlyCounts: list[int] = Field(default_factory=lambda: [0] * 12)

@@ -29,6 +29,7 @@
 	import PublicProfileTopTwoShot from '$lib/components/public-profile/PublicProfileTopTwoShot.svelte';
 	import PublicProfileTopSetlists from '$lib/components/public-profile/PublicProfileTopSetlists.svelte';
 	import PublicProfileTopMembersMet from '$lib/components/public-profile/PublicProfileTopMembersMet.svelte';
+	import PublicProfileTopTeams from '$lib/components/public-profile/PublicProfileTopTeams.svelte';
 	import PublicProfileWrappedInsights from '$lib/components/public-profile/PublicProfileWrappedInsights.svelte';
 	import PublicProfileSeatMap from '$lib/components/public-profile/PublicProfileSeatMap.svelte';
 	import PublicProfileDownloadButton from '$lib/components/public-profile/PublicProfileDownloadButton.svelte';
@@ -364,6 +365,11 @@
 					<!-- Wrapped Insights: Oshi Spotlight & Top Members Met in Theater -->
 					<div class="animate-on-scroll">
 						<PublicProfileTopMembersMet wrapped={profile.wrapped} style={activeStyle} />
+					</div>
+
+					<!-- Wrapped Insights: Most Watched Teams -->
+					<div class="animate-on-scroll">
+						<PublicProfileTopTeams wrapped={profile.wrapped} style={activeStyle} />
 					</div>
 
 					<!-- Wrapped Insights: Theater Rhythm, First/Last Show & 2-Shot Breakdown -->
