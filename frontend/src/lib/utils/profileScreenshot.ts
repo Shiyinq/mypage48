@@ -270,26 +270,30 @@ async function mountDesktopCloneInIframe(
 		await nextFrame(iframeWin);
 		await nextFrame(iframeWin);
 
-		// Prevent SVG foreignObject subpixel rounding from wrapping single-line
-		// headings, badges, and short labels (e.g. "MOST MET IN THEATER", "THEATER SEAT MAP", "Gen 10")
+		// Prevent SVG foreignObject subpixel rounding (especially on mobile browsers) from wrapping
+		// single-line headings, icon+text pills, and short labels (e.g. "64 / 58 Member", "MOST MET IN THEATER")
 		const singleLineCandidates = clone.querySelectorAll<HTMLElement>('h1, h2, h3, h4, p, span, a');
 		for (const el of singleLineCandidates) {
-			if (
-				el.children.length > 0 &&
-				el.tagName !== 'H1' &&
-				el.tagName !== 'H2' &&
-				el.tagName !== 'H3'
-			) {
+			const hasNonSvgChildren = Array.from(el.children).some(
+				(child) => child.tagName.toLowerCase() !== 'svg'
+			);
+			if (hasNonSvgChildren && el.tagName !== 'H1' && el.tagName !== 'H2' && el.tagName !== 'H3') {
 				continue;
 			}
 			const cs = iframeWin.getComputedStyle(el);
-			if (cs.display === 'none' || cs.whiteSpace === 'nowrap') continue;
+			if (cs.display === 'none') continue;
 			const rect = el.getBoundingClientRect();
 			const fontSize = parseFloat(cs.fontSize) || 14;
 			const lineHeight = parseFloat(cs.lineHeight) || fontSize * 1.25;
-			if (rect.height > 0 && rect.height <= lineHeight * 1.45) {
+			const isSingleLine = rect.height > 0 && rect.height <= lineHeight * 1.45;
+			if (cs.whiteSpace === 'nowrap' || isSingleLine) {
 				el.style.whiteSpace = 'nowrap';
-				if (cs.overflowX !== 'hidden') {
+				const isShrinkToFit =
+					cs.display === 'inline' ||
+					cs.display === 'inline-flex' ||
+					cs.display === 'inline-block' ||
+					(cs.display === 'flex' && cs.justifyContent !== 'space-between');
+				if (cs.overflowX !== 'hidden' && isShrinkToFit) {
 					el.setAttribute('data-screenshot-nowrap', 'true');
 				}
 			}
