@@ -9,7 +9,7 @@ from src.auth.schemas import OshiResponse
 from src.users.constants import ErrorCode, Info
 from src.utils import cleanse_image_url, validate_image_path, validate_password_strength
 
-PublicProfileStyle = Literal["default", "diary"]
+PublicProfileStyle = Literal["default", "diary", "magazine", "receipt"]
 
 
 class UserCreateRequest(BaseModel):

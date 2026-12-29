@@ -9,6 +9,8 @@
 	import { spring } from 'svelte/motion';
 	import AppBackground from '$lib/components/common/AppBackground.svelte';
 	import '$lib/styles/wrapped-diary.css';
+	import '$lib/styles/wrapped-magazine.css';
+	import '$lib/styles/wrapped-receipt.css';
 	import { startCircularViewTransition } from '$lib/utils/view-transition';
 
 	import { client } from '$lib/apis/client';
@@ -53,6 +55,9 @@
 		styleOverride ?? profile?.publicStyle ?? 'default'
 	);
 	let isDiary = $derived(activeStyle === 'diary');
+	let isMagazine = $derived(activeStyle === 'magazine');
+	let isReceipt = $derived(activeStyle === 'receipt');
+	let isPaperTheme = $derived(activeStyle !== 'default');
 	let isLoadingAuth = $derived(data.needsClientAuth && !profile && !hasCheckedAuth && !notFound);
 	let isCurrentUser = $derived(
 		!!(
@@ -71,19 +76,19 @@
 		styleOverride = null;
 	});
 
-	// Default Diary mode to Light theme even if the user's app theme is Dark,
-	// while still respecting any manual switch back to Dark afterwards.
-	let wasDiary = false;
+	// Default paper-based themes (Diary, Magazine, Receipt) to Light mode even if the
+	// user's app theme is Dark, while still respecting any manual switch back to Dark.
+	let wasPaperTheme = false;
 
 	$effect(() => {
 		if (!browser) return;
-		if (isDiary && !wasDiary) {
-			wasDiary = true;
+		if (isPaperTheme && !wasPaperTheme) {
+			wasPaperTheme = true;
 			if (document.documentElement.classList.contains('dark')) {
 				theme.setTemporary('light', true);
 			}
-		} else if (!isDiary && wasDiary) {
-			wasDiary = false;
+		} else if (!isPaperTheme && wasPaperTheme) {
+			wasPaperTheme = false;
 			theme.clearTemporary(true);
 		}
 	});
@@ -93,15 +98,16 @@
 	});
 
 	async function handleStyleChange(nextStyle: PublicProfileStyle) {
-		if (nextStyle === activeStyle || isSavingStyle) return;
+		if (!isCurrentUser || nextStyle === activeStyle || isSavingStyle) return;
 		const previousStyle = activeStyle;
+		const nextIsPaper = nextStyle !== 'default';
 
-		// Update wasDiary before flushSync so the reactive $effect does not
+		// Update wasPaperTheme before flushSync so the reactive $effect does not
 		// trigger a second nested startViewTransition that aborts this one.
-		wasDiary = nextStyle === 'diary';
+		wasPaperTheme = nextIsPaper;
 
 		startCircularViewTransition(() => {
-			if (nextStyle === 'diary') {
+			if (nextIsPaper) {
 				if (document.documentElement.classList.contains('dark')) {
 					theme.setTemporary('light', false);
 				}
@@ -121,9 +127,10 @@
 				profile.publicStyle = nextStyle;
 				showToast(t('wrapped.style.saved'), 'success');
 			} catch (error) {
-				wasDiary = previousStyle === 'diary';
+				const prevIsPaper = previousStyle !== 'default';
+				wasPaperTheme = prevIsPaper;
 				startCircularViewTransition(() => {
-					if (previousStyle === 'diary') {
+					if (prevIsPaper) {
 						if (document.documentElement.classList.contains('dark')) {
 							theme.setTemporary('light', false);
 						}
@@ -278,9 +285,13 @@
 	data-wrapped-style={activeStyle}
 	class="min-h-screen relative overflow-hidden {isDiary
 		? 'z-[1] wrapped-diary selection:bg-[#bc3a32]/20'
-		: 'bg-gradient-to-b from-pink-50/50 via-white to-white dark:from-zinc-950 dark:via-zinc-950 dark:to-zinc-900 selection:bg-red-500/20'}"
+		: isMagazine
+			? 'z-[1] wrapped-magazine selection:bg-[#d91b24]/20'
+			: isReceipt
+				? 'z-[1] wrapped-receipt selection:bg-[#c91d24]/20'
+				: 'bg-gradient-to-b from-pink-50/50 via-white to-white dark:from-zinc-950 dark:via-zinc-950 dark:to-zinc-900 selection:bg-red-500/20'}"
 >
-	{#if !isDiary}
+	{#if !isPaperTheme}
 		<AppBackground hideDecorationsOnMobile={true} interactive={true} bind:mouse bind:scrollY />
 	{/if}
 
@@ -291,7 +302,9 @@
 	{:else}
 		<div
 			data-screenshot-content="true"
-			class="relative max-w-6xl mx-auto p-4 md:p-8 pb-24 z-10 animate-fade-in space-y-8"
+			class="relative max-w-6xl mx-auto p-4 md:p-8 pb-24 z-10 animate-fade-in {isReceipt
+				? 'space-y-9'
+				: 'space-y-8'}"
 		>
 			{#if notFound || !profile}
 				<div
@@ -366,7 +379,11 @@
 				<!-- Consolidated Wrapped Stats Section -->
 				{#if profile.wrapped}
 					<!-- Summary, Top 2-Shot, Top Show FIRST -->
-					<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6 items-stretch">
+					<div
+						class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 items-stretch {isReceipt
+							? 'gap-9 lg:gap-6'
+							: 'gap-5 lg:gap-6'}"
+					>
 						<PublicProfileStats
 							stats={profile.wrapped}
 							year={profile.publicYear}
@@ -413,7 +430,7 @@
 									data={profile.wrapped.heatmapData}
 									isLoading={false}
 									variant="public"
-									diary={isDiary}
+									publicStyle={activeStyle}
 								/>
 							{/each}
 						</div>
@@ -423,8 +440,8 @@
 				<!-- Footer / Watermark -->
 				<div
 					data-screenshot-footer="true"
-					class="text-center mt-16 pb-8 {isDiary
-						? 'opacity-85 hover:opacity-100'
+					class="text-center mt-16 pb-8 {isPaperTheme
+						? 'opacity-90 hover:opacity-100'
 						: 'opacity-60 hover:opacity-100'} transition-opacity"
 				>
 					{#if isDiary}
@@ -447,6 +464,84 @@
 									MyPage<span class="text-[var(--diary-accent)]">48</span>
 								</span>
 							</div>
+						</a>
+					{:else if isMagazine}
+						<a
+							href="/"
+							class="inline-flex flex-col items-center gap-1.5 group cursor-pointer px-8 py-4 border-y-2 border-[var(--mag-rule)]"
+						>
+							<span
+								class="text-[10px] font-bold uppercase tracking-[0.28em] text-[var(--mag-ink-muted)] whitespace-nowrap"
+							>
+								PUBLISHED BY • PRINT EDITION
+							</span>
+							<span
+								class="mag-display text-2xl font-extrabold tracking-tight text-[var(--mag-ink)]"
+							>
+								MyPage<span class="text-[var(--mag-accent)]">48</span>
+							</span>
+						</a>
+					{:else if isReceipt}
+						<a
+							href="/"
+							class="rcpt-slip inline-flex flex-col items-center gap-2.5 group cursor-pointer px-7 py-5"
+						>
+							<span
+								class="text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--rcpt-ink-muted)] whitespace-nowrap"
+							>
+								*** THANK YOU FOR VISITING ***
+							</span>
+							<!-- Decorative Thermal Barcode -->
+							<svg
+								aria-hidden="true"
+								width="180"
+								height="34"
+								viewBox="0 0 180 34"
+								class="text-[var(--rcpt-ink)]"
+							>
+								<g fill="currentColor">
+									<rect x="4" y="0" width="2" height="34" />
+									<rect x="8" y="0" width="1" height="34" />
+									<rect x="12" y="0" width="3" height="34" />
+									<rect x="18" y="0" width="1.5" height="34" />
+									<rect x="22" y="0" width="2" height="34" />
+									<rect x="27" y="0" width="4" height="34" />
+									<rect x="33" y="0" width="1" height="34" />
+									<rect x="37" y="0" width="2.5" height="34" />
+									<rect x="42" y="0" width="1" height="34" />
+									<rect x="46" y="0" width="3" height="34" />
+									<rect x="52" y="0" width="1.5" height="34" />
+									<rect x="56" y="0" width="2" height="34" />
+									<rect x="61" y="0" width="1" height="34" />
+									<rect x="65" y="0" width="4" height="34" />
+									<rect x="72" y="0" width="2" height="34" />
+									<rect x="77" y="0" width="1" height="34" />
+									<rect x="81" y="0" width="3" height="34" />
+									<rect x="87" y="0" width="1.5" height="34" />
+									<rect x="91" y="0" width="2.5" height="34" />
+									<rect x="96" y="0" width="1" height="34" />
+									<rect x="100" y="0" width="3.5" height="34" />
+									<rect x="106" y="0" width="1.5" height="34" />
+									<rect x="110" y="0" width="2" height="34" />
+									<rect x="115" y="0" width="1" height="34" />
+									<rect x="119" y="0" width="4" height="34" />
+									<rect x="126" y="0" width="1.5" height="34" />
+									<rect x="130" y="0" width="2.5" height="34" />
+									<rect x="135" y="0" width="1" height="34" />
+									<rect x="139" y="0" width="3" height="34" />
+									<rect x="145" y="0" width="2" height="34" />
+									<rect x="150" y="0" width="1" height="34" />
+									<rect x="154" y="0" width="3" height="34" />
+									<rect x="160" y="0" width="1.5" height="34" />
+									<rect x="165" y="0" width="2.5" height="34" />
+									<rect x="171" y="0" width="1" height="34" />
+									<rect x="174" y="0" width="2" height="34" />
+								</g>
+							</svg>
+							<span class="text-xs font-extrabold tracking-[0.18em] text-[var(--rcpt-ink)]">
+								MYPAGE<span class="text-[var(--rcpt-accent)]">48</span
+								>-{profile.username.toUpperCase()}-{profile.publicYear || 'ALL'}
+							</span>
 						</a>
 					{:else}
 						<a href="/" class="inline-flex flex-col items-center gap-2 group cursor-pointer">
@@ -473,8 +568,8 @@
 	{/if}
 </div>
 
-<!-- Bottom-Right Floating Dock: Style Switcher above Download Image Button -->
-{#if profile && !notFound && !isLoadingAuth}
+<!-- Bottom-Right Floating Dock: Theme Switcher above Download Image Button (Owner Only) -->
+{#if profile && isCurrentUser && !notFound && !isLoadingAuth}
 	<div
 		data-screenshot-ignore="true"
 		class="fixed z-[40] bottom-24 md:bottom-6 right-0 flex flex-col items-end gap-2 pointer-events-none"
@@ -485,15 +580,13 @@
 			onchange={handleStyleChange}
 		/>
 
-		{#if isCurrentUser}
-			<PublicProfileDownloadButton
-				standalone={false}
-				targetEl={captureRef}
-				username={profile.username}
-				publicYear={profile.publicYear}
-				wrappedStyle={activeStyle}
-			/>
-		{/if}
+		<PublicProfileDownloadButton
+			standalone={false}
+			targetEl={captureRef}
+			username={profile.username}
+			publicYear={profile.publicYear}
+			wrappedStyle={activeStyle}
+		/>
 	</div>
 {/if}
 

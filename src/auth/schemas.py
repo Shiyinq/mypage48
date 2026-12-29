@@ -58,7 +58,7 @@ class UserLoginBase(BaseModel):
     bio: str | None = None
     isPublic: bool = False
     publicYear: int | None = None
-    publicStyle: Literal["default", "diary"] = "default"
+    publicStyle: Literal["default", "diary", "magazine", "receipt"] = "default"
     # Page48-only ban; unrelated to the MyPage48 login lockout (`isAccountLocked`).
     page48Banned: bool = False
     page48BannedUntil: datetime | None = None

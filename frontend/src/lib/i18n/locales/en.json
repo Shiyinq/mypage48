@@ -2510,6 +2510,8 @@
 			"saving": "Applying...",
 			"default": "Default",
 			"diary": "Diary",
+			"magazine": "Magazine",
+			"receipt": "Receipt",
 			"footerRecordedIn": "Recorded in",
 			"saved": "Profile theme updated!",
 			"saveError": "Failed to save profile theme."

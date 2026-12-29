@@ -26,7 +26,15 @@
 		standalone = true
 	}: Props = $props();
 
-	let isDiary = $derived(wrappedStyle === 'diary');
+	let surfaceClass = $derived.by(() => {
+		if (wrappedStyle === 'diary')
+			return 'bg-[#bc3a32] dark:bg-[#d85d54] shadow-lg shadow-[#bc3a32]/25';
+		if (wrappedStyle === 'magazine')
+			return 'bg-[#161618] dark:bg-[#27272a] shadow-lg shadow-black/25';
+		if (wrappedStyle === 'receipt')
+			return 'bg-[#1f1f23] dark:bg-[#2a2a30] shadow-lg shadow-black/25';
+		return 'idol-gradient shadow-lg shadow-red-500/30';
+	});
 
 	const { t } = useTranslation();
 
@@ -43,7 +51,7 @@
 			// Let the dropdown close & label cross-fade finish smoothly at 60fps before heavy DOM cloning
 			await new Promise((resolve) => setTimeout(resolve, 220));
 			const yearSuffix = publicYear ? `${publicYear}` : 'all-time';
-			const styleSuffix = wrappedStyle === 'diary' ? '-diary' : '';
+			const styleSuffix = wrappedStyle === 'default' ? '' : `-${wrappedStyle}`;
 			const safeUsername = username.replace(/[^a-zA-Z0-9_-]/g, '');
 			await capturePublicProfileScreenshot(
 				targetEl,
@@ -84,9 +92,7 @@
 		<button
 			type="button"
 			onclick={() => (isCollapsed = false)}
-			class="group flex items-center gap-1 pl-2 pr-2 py-2 rounded-l-full text-white border border-r-0 border-white/25 transition-all duration-300 hover:pr-3 hover:brightness-105 cursor-pointer {isDiary
-				? 'bg-[#bc3a32] dark:bg-[#d85d54] shadow-lg shadow-[#bc3a32]/25'
-				: 'idol-gradient shadow-lg shadow-red-500/30'}"
+			class="group flex items-center gap-1 pl-2 pr-2 py-2 rounded-l-full text-white border border-r-0 border-white/25 transition-all duration-300 hover:pr-3 hover:brightness-105 cursor-pointer {surfaceClass}"
 			aria-label={t('wrapped.screenshot.label')}
 			title={t('wrapped.screenshot.label')}
 		>
@@ -97,9 +103,8 @@
 		</button>
 	{:else}
 		<div
-			class="flex flex-col rounded-[18px] text-white border border-white/20 overflow-hidden transition-transform duration-300 {isDiary
-				? 'bg-[#bc3a32] dark:bg-[#d85d54] shadow-lg shadow-[#bc3a32]/25'
-				: 'idol-gradient shadow-lg shadow-red-500/30'} {showMenu || isCapturing
+			class="flex flex-col rounded-[18px] text-white border border-white/20 overflow-hidden transition-transform duration-300 {surfaceClass} {showMenu ||
+			isCapturing
 				? ''
 				: 'hover:scale-[1.03]'}"
 		>

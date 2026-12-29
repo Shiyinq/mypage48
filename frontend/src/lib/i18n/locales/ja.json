@@ -2508,6 +2508,8 @@
 			"saving": "適用中...",
 			"default": "デフォルト",
 			"diary": "ダイアリー",
+			"magazine": "マガジン",
+			"receipt": "レシート",
 			"footerRecordedIn": "記録：",
 			"saved": "プロフィールテーマを保存しました！",
 			"saveError": "テーマの保存に失敗しました。"

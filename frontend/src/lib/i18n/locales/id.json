@@ -2514,6 +2514,8 @@
 			"saving": "Menerapkan...",
 			"default": "Default",
 			"diary": "Diary",
+			"magazine": "Majalah",
+			"receipt": "Struk Tiket",
 			"footerRecordedIn": "Dicatat di",
 			"saved": "Tema profil berhasil disimpan!",
 			"saveError": "Gagal menyimpan tema profil."

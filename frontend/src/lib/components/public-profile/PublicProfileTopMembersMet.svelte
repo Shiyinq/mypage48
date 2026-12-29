@@ -15,6 +15,8 @@
 
 	const { t } = useTranslation();
 	let isDiary = $derived(style === 'diary');
+	let isMagazine = $derived(style === 'magazine');
+	let isReceipt = $derived(style === 'receipt');
 
 	let topMember = $derived(wrapped.topMembersMet?.[0] ?? null);
 	let otherTopMembers = $derived(wrapped.topMembersMet?.slice(1, 5) ?? []);
@@ -38,6 +40,12 @@
 				return 'bg-[var(--diary-accent-soft)] text-[var(--diary-accent)] border border-[var(--diary-accent)]/35';
 			return 'bg-[var(--diary-rose-soft)] text-[var(--diary-rose)] border border-[var(--diary-rose)]/35';
 		}
+		if (isMagazine) {
+			return rankIndex === 0 ? 'mag-badge-accent' : 'mag-badge-solid';
+		}
+		if (isReceipt) {
+			return 'bg-[var(--rcpt-paper)] text-[var(--rcpt-ink)] border border-[var(--rcpt-border-strong)]';
+		}
 		if (rankIndex === 0)
 			return 'bg-yellow-100 text-yellow-600 dark:bg-yellow-900/30 dark:text-yellow-500';
 		if (rankIndex === 1) return 'bg-gray-200 text-gray-600 dark:bg-zinc-800 dark:text-gray-400';
@@ -47,15 +55,19 @@
 	}
 </script>
 
-<div class="space-y-6">
+<div class="flex flex-col {isReceipt ? 'gap-9' : 'gap-6'}">
 	<!-- Oshi Spotlight (above Most Met in Theater) -->
 	{#if wrapped.oshiSpotlight && wrapped.oshiSpotlight.length > 0}
 		<div
 			class="{isDiary
 				? 'diary-paper-card p-5 sm:p-6 pt-6'
-				: 'bg-white/90 dark:bg-zinc-900/90 backdrop-blur-xl border border-white/40 dark:border-white/10 rounded-3xl sm:rounded-[2rem] p-5 sm:p-6 shadow-2xl shadow-pink-500/10 dark:shadow-pink-950/40 transition-all duration-300 hover:shadow-pink-500/15'} {oshiCount ===
+				: isMagazine
+					? 'mag-card mag-card-accent p-5 sm:p-6'
+					: isReceipt
+						? 'rcpt-slip p-5 sm:p-6'
+						: 'bg-white/90 dark:bg-zinc-900/90 backdrop-blur-xl border border-white/40 dark:border-white/10 rounded-3xl sm:rounded-[2rem] p-5 sm:p-6 shadow-2xl shadow-pink-500/10 dark:shadow-pink-950/40 transition-all duration-300 hover:shadow-pink-500/15'} {oshiCount ===
 			1
-				? 'max-w-xl mx-auto'
+				? 'w-full max-w-xl mx-auto'
 				: ''}"
 		>
 			{#if isDiary}
@@ -67,16 +79,31 @@
 			{/if}
 
 			<h3
-				class="text-[10px] sm:text-xs uppercase mb-4 flex items-center gap-2 {isDiary
-					? 'diary-section-eyebrow font-bold'
-					: 'font-black tracking-[0.2em] text-gray-400'}"
+				class="mb-4 flex items-center gap-2 {isDiary
+					? 'text-[10px] sm:text-xs uppercase diary-section-eyebrow font-bold'
+					: isMagazine
+						? 'mag-section-header justify-between'
+						: isReceipt
+							? 'rcpt-section-title justify-between'
+							: 'font-black text-[10px] sm:text-xs uppercase tracking-[0.2em] text-gray-400'}"
 			>
-				<Heart
-					class="w-4 h-4 {isDiary
-						? 'text-[var(--diary-rose)] fill-[var(--diary-rose)]'
-						: 'text-pink-500 fill-pink-500'}"
-				/>
-				{t('wrapped.oshiSpotlight.title')}
+				{#if isMagazine}
+					<span class="flex items-center gap-2">
+						<span class="mag-issue-index">OSHI</span>
+						{t('wrapped.oshiSpotlight.title')}
+					</span>
+					<Heart class="w-3.5 h-3.5 text-[var(--mag-accent)] fill-[var(--mag-accent)]" />
+				{:else if isReceipt}
+					<span>{t('wrapped.oshiSpotlight.title')}</span>
+					<span class="text-[9px] text-[var(--rcpt-accent)]">★ VIP</span>
+				{:else}
+					<Heart
+						class="w-4 h-4 {isDiary
+							? 'text-[var(--diary-rose)] fill-[var(--diary-rose)]'
+							: 'text-pink-500 fill-pink-500'}"
+					/>
+					{t('wrapped.oshiSpotlight.title')}
+				{/if}
 			</h3>
 
 			<div class="grid {oshiGridClass} gap-3">
@@ -84,7 +111,11 @@
 					<div
 						class="flex items-center gap-3 p-3 sm:p-3.5 {isDiary
 							? 'diary-note-inset'
-							: 'rounded-2xl bg-pink-50/50 dark:bg-pink-950/15 border border-pink-100/80 dark:border-pink-900/25'} {usePortraitCards
+							: isMagazine
+								? 'mag-cell'
+								: isReceipt
+									? 'rcpt-box'
+									: 'rounded-2xl bg-pink-50/50 dark:bg-pink-950/15 border border-pink-100/80 dark:border-pink-900/25'} {usePortraitCards
 							? 'sm:flex-col sm:text-center sm:gap-2.5 sm:p-4'
 							: 'sm:justify-between'}"
 					>
@@ -125,6 +156,34 @@
 										{/if}
 									</div>
 								</div>
+							{:else if isMagazine || isReceipt}
+								<div
+									class="p-0.5 flex-shrink-0 {isMagazine
+										? 'border border-[var(--mag-rule)] bg-[var(--mag-surface)]'
+										: 'border border-dashed border-[var(--rcpt-border-strong)] bg-[var(--rcpt-paper)]'}"
+								>
+									<div
+										class="w-11 h-11 {usePortraitCards
+											? 'sm:w-16 sm:h-16'
+											: 'sm:w-12 sm:h-12'} overflow-hidden bg-gray-100 dark:bg-zinc-800"
+									>
+										{#if oshi.profilePicture}
+											<OptimizedImage
+												src={getExternalMediaUrl(oshi.profilePicture)}
+												srcMedium={getExternalMediaUrl(oshi.profilePicture_medium)}
+												srcSmall={getExternalMediaUrl(oshi.profilePicture_small)}
+												alt={oshi.name}
+												blurHash={oshi.blurHash}
+												sizes="64px"
+												class="w-full h-full object-cover object-top"
+											/>
+										{:else}
+											<div class="w-full h-full flex items-center justify-center font-bold">
+												{oshi.name.charAt(0)}
+											</div>
+										{/if}
+									</div>
+								</div>
 							{:else}
 								<div
 									class="w-11 h-11 {usePortraitCards
@@ -158,7 +217,11 @@
 								<p
 									class="text-sm truncate {isDiary
 										? 'diary-serif font-bold text-[var(--diary-ink)]'
-										: 'font-black text-gray-900 dark:text-white'}"
+										: isMagazine
+											? 'mag-display font-bold text-[var(--mag-ink)]'
+											: isReceipt
+												? 'font-extrabold uppercase text-[var(--rcpt-ink)] text-xs'
+												: 'font-black text-gray-900 dark:text-white'}"
 								>
 									{oshi.name}
 								</p>
@@ -170,7 +233,11 @@
 									<span
 										class="inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-bold whitespace-nowrap {isDiary
 											? 'rounded-md bg-[var(--diary-accent-soft)] text-[var(--diary-accent)] border border-dashed border-[var(--diary-accent)]/35'
-											: 'rounded-full bg-red-100/80 dark:bg-red-900/30 text-red-600 dark:text-red-400'}"
+											: isMagazine
+												? 'rounded-[2px] bg-[var(--mag-accent)] text-white text-[10px]'
+												: isReceipt
+													? 'rounded-[2px] border border-[var(--rcpt-accent)] text-[var(--rcpt-accent)] text-[10px]'
+													: 'rounded-full bg-red-100/80 dark:bg-red-900/30 text-red-600 dark:text-red-400'}"
 									>
 										<Ticket class="w-3 h-3 flex-shrink-0" />
 										{t('wrapped.oshiSpotlight.theaterMeetings', {
@@ -180,7 +247,11 @@
 									<span
 										class="inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-bold whitespace-nowrap {isDiary
 											? 'rounded-md bg-[var(--diary-rose-soft)] text-[var(--diary-rose)] border border-dashed border-[var(--diary-rose)]/35'
-											: 'rounded-full bg-pink-100/80 dark:bg-pink-900/30 text-pink-600 dark:text-pink-400'}"
+											: isMagazine
+												? 'rounded-[2px] bg-[var(--mag-ink)] text-[var(--mag-surface)] text-[10px]'
+												: isReceipt
+													? 'rounded-[2px] border border-[var(--rcpt-border-strong)] text-[var(--rcpt-ink)] text-[10px]'
+													: 'rounded-full bg-pink-100/80 dark:bg-pink-900/30 text-pink-600 dark:text-pink-400'}"
 									>
 										<Camera class="w-3 h-3 flex-shrink-0" />
 										{oshi.twoShotCount}x
@@ -189,11 +260,20 @@
 							</div>
 						</div>
 						{#if !usePortraitCards}
-							<div class="hidden sm:flex flex-wrap items-center justify-end gap-1.5 flex-shrink-0">
+							<div
+								class="hidden sm:flex items-center justify-end gap-1.5 flex-shrink-0 {oshiCount ===
+								1
+									? 'flex-nowrap'
+									: 'flex-wrap md:flex-nowrap'}"
+							>
 								<span
 									class="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold whitespace-nowrap {isDiary
 										? 'rounded-md bg-[var(--diary-accent-soft)] text-[var(--diary-accent)] border border-dashed border-[var(--diary-accent)]/35'
-										: 'rounded-full bg-red-100/80 dark:bg-red-900/30 text-red-600 dark:text-red-400'}"
+										: isMagazine
+											? 'rounded-[2px] bg-[var(--mag-accent)] text-white text-[10px] uppercase tracking-wider'
+											: isReceipt
+												? 'rounded-[2px] border border-[var(--rcpt-accent)] text-[var(--rcpt-accent)] text-[10px]'
+												: 'rounded-full bg-red-100/80 dark:bg-red-900/30 text-red-600 dark:text-red-400'}"
 								>
 									<Ticket class="w-3 h-3 flex-shrink-0" />
 									{t('wrapped.oshiSpotlight.theaterMeetings', {
@@ -203,7 +283,11 @@
 								<span
 									class="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold whitespace-nowrap {isDiary
 										? 'rounded-md bg-[var(--diary-rose-soft)] text-[var(--diary-rose)] border border-dashed border-[var(--diary-rose)]/35'
-										: 'rounded-full bg-pink-100/80 dark:bg-pink-900/30 text-pink-600 dark:text-pink-400'}"
+										: isMagazine
+											? 'rounded-[2px] bg-[var(--mag-ink)] text-[var(--mag-surface)] text-[10px] uppercase tracking-wider'
+											: isReceipt
+												? 'rounded-[2px] border border-[var(--rcpt-border-strong)] text-[var(--rcpt-ink)] text-[10px]'
+												: 'rounded-full bg-pink-100/80 dark:bg-pink-900/30 text-pink-600 dark:text-pink-400'}"
 								>
 									<Camera class="w-3 h-3 flex-shrink-0" />
 									{oshi.twoShotCount}x
@@ -220,19 +304,37 @@
 	<div
 		class={isDiary
 			? 'diary-paper-card p-5 sm:p-6 pt-6'
-			: 'bg-white/90 dark:bg-zinc-900/90 backdrop-blur-xl border border-white/40 dark:border-white/10 rounded-3xl sm:rounded-[2rem] p-5 sm:p-6 shadow-2xl shadow-red-500/10 dark:shadow-red-950/40 transition-all duration-300 hover:shadow-red-500/15'}
+			: isMagazine
+				? 'mag-card p-5 sm:p-6'
+				: isReceipt
+					? 'rcpt-slip p-5 sm:p-6'
+					: 'bg-white/90 dark:bg-zinc-900/90 backdrop-blur-xl border border-white/40 dark:border-white/10 rounded-3xl sm:rounded-[2rem] p-5 sm:p-6 shadow-2xl shadow-red-500/10 dark:shadow-red-950/40 transition-all duration-300 hover:shadow-red-500/15'}
 	>
 		{#if isDiary}
 			<DiaryFastener variant="pin" tone="brass" class="-top-2.5 left-1/2 -translate-x-1/2" />
 		{/if}
 
-		<div class="flex flex-wrap items-center justify-between gap-2.5 mb-4 sm:mb-5">
+		<div
+			class="flex flex-wrap items-center justify-between gap-2.5 mb-4 sm:mb-5 {isMagazine
+				? 'border-b border-[var(--mag-rule)] pb-3'
+				: isReceipt
+					? 'border-b border-dashed border-[var(--rcpt-border-strong)] pb-3'
+					: ''}"
+		>
 			<h3
 				class="text-[10px] sm:text-xs uppercase flex items-center gap-2 {isDiary
 					? 'diary-section-eyebrow font-bold'
-					: 'font-black tracking-[0.2em] text-gray-400'}"
+					: isMagazine
+						? 'font-extrabold tracking-[0.22em] text-[var(--mag-ink)]'
+						: isReceipt
+							? 'font-extrabold tracking-[0.14em] text-[var(--rcpt-ink)]'
+							: 'font-black tracking-[0.2em] text-gray-400'}"
 			>
-				<UserCheck class="w-4 h-4 {isDiary ? 'text-[var(--diary-accent)]' : 'text-red-500'}" />
+				{#if isMagazine}
+					<span class="mag-issue-index">04</span>
+				{:else if !isReceipt}
+					<UserCheck class="w-4 h-4 {isDiary ? 'text-[var(--diary-accent)]' : 'text-red-500'}" />
+				{/if}
 				{t('wrapped.mostMet.eyebrow')}
 			</h3>
 
@@ -240,7 +342,11 @@
 				<span
 					class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-bold whitespace-nowrap flex-shrink-0 {isDiary
 						? 'rounded-lg bg-[var(--diary-rose-soft)] border border-dashed border-[var(--diary-rose)]/45 text-[var(--diary-rose)]'
-						: 'rounded-full bg-pink-50 dark:bg-pink-950/30 border border-pink-200/70 dark:border-pink-900/40 text-pink-600 dark:text-pink-400'}"
+						: isMagazine
+							? 'mag-badge-solid text-[10px] uppercase tracking-wider'
+							: isReceipt
+								? 'rounded-[2px] border border-dashed border-[var(--rcpt-border-strong)] text-[var(--rcpt-ink)] text-[10px]'
+								: 'rounded-full bg-pink-50 dark:bg-pink-950/30 border border-pink-200/70 dark:border-pink-900/40 text-pink-600 dark:text-pink-400'}"
 				>
 					<Users class="w-3.5 h-3.5 flex-shrink-0" />
 					{wrapped.uniqueMembersMet}
@@ -254,11 +360,15 @@
 
 		{#if topMember}
 			<div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-5 items-stretch">
-				<!-- #1 Member Spotlight (Polaroid Keepsake in Diary Mode!) -->
+				<!-- #1 Member Spotlight -->
 				<div
 					class="lg:col-span-5 flex flex-row sm:flex-col items-center sm:text-center sm:justify-center gap-4 sm:gap-0 {isDiary
 						? 'diary-note-inset p-4 sm:p-6 relative'
-						: 'rounded-2xl p-4 sm:p-6 bg-gradient-to-br from-red-50 via-pink-50/70 to-white dark:from-red-950/30 dark:via-pink-950/15 dark:to-zinc-900 border border-red-100 dark:border-red-900/30'}"
+						: isMagazine
+							? 'mag-cell p-4 sm:p-6 relative border-t-2 border-t-[var(--mag-accent)]'
+							: isReceipt
+								? 'rcpt-box p-4 sm:p-6 relative'
+								: 'rounded-2xl p-4 sm:p-6 bg-gradient-to-br from-red-50 via-pink-50/70 to-white dark:from-red-950/30 dark:via-pink-950/15 dark:to-zinc-900 border border-red-100 dark:border-red-900/30'}"
 				>
 					<div class="relative sm:mb-4 flex-shrink-0">
 						{#if isDiary}
@@ -297,6 +407,62 @@
 								>
 									<Crown class="w-2.5 h-2.5 sm:w-3 sm:h-3 flex-shrink-0" />
 									#1
+								</div>
+							</div>
+						{:else if isMagazine}
+							<div class="mag-photo-frame relative">
+								<div class="w-20 h-24 sm:w-28 sm:h-32 overflow-hidden bg-[var(--mag-surface-alt)]">
+									{#if topMember.imageUrl}
+										<OptimizedImage
+											src={getExternalMediaUrl(topMember.imageUrl)}
+											srcMedium={getExternalMediaUrl(topMember.imageUrl_medium)}
+											srcSmall={getExternalMediaUrl(topMember.imageUrl_small)}
+											alt={topMember.name}
+											blurHash={topMember.blurHash}
+											sizes="112px"
+											class="w-full h-full object-cover object-top"
+										/>
+									{:else}
+										<div
+											class="w-full h-full flex items-center justify-center text-2xl sm:text-3xl font-bold text-[var(--mag-accent)]"
+										>
+											{topMember.name.charAt(0)}
+										</div>
+									{/if}
+								</div>
+								<div
+									class="absolute -top-2 -left-2 mag-badge-accent px-2 py-0.5 font-extrabold text-[10px] tracking-widest whitespace-nowrap"
+								>
+									#01
+								</div>
+							</div>
+						{:else if isReceipt}
+							<div
+								class="p-1.5 border border-dashed border-[var(--rcpt-border-strong)] bg-[var(--rcpt-paper)] relative"
+							>
+								<div class="w-20 h-20 sm:w-24 sm:h-24 overflow-hidden bg-[var(--rcpt-paper-alt)]">
+									{#if topMember.imageUrl}
+										<OptimizedImage
+											src={getExternalMediaUrl(topMember.imageUrl)}
+											srcMedium={getExternalMediaUrl(topMember.imageUrl_medium)}
+											srcSmall={getExternalMediaUrl(topMember.imageUrl_small)}
+											alt={topMember.name}
+											blurHash={topMember.blurHash}
+											sizes="96px"
+											class="w-full h-full object-cover object-top"
+										/>
+									{:else}
+										<div
+											class="w-full h-full flex items-center justify-center text-2xl font-bold text-[var(--rcpt-ink)]"
+										>
+											{topMember.name.charAt(0)}
+										</div>
+									{/if}
+								</div>
+								<div
+									class="absolute -top-2 -left-2 px-1.5 py-0.5 bg-[var(--rcpt-accent)] text-white font-extrabold text-[10px] whitespace-nowrap"
+								>
+									#01
 								</div>
 							</div>
 						{:else}
@@ -338,7 +504,11 @@
 						<h4
 							class="text-base sm:text-xl leading-tight sm:mt-1 truncate {isDiary
 								? 'diary-serif font-bold text-[var(--diary-ink)]'
-								: 'font-black text-gray-900 dark:text-white'}"
+								: isMagazine
+									? 'mag-display text-lg sm:text-2xl font-bold text-[var(--mag-ink)]'
+									: isReceipt
+										? 'font-extrabold uppercase text-sm sm:text-base text-[var(--rcpt-ink)]'
+										: 'font-black text-gray-900 dark:text-white'}"
 						>
 							{topMember.name}
 						</h4>
@@ -348,7 +518,11 @@
 								<span
 									class="text-[11px] sm:text-xs font-bold {isDiary
 										? 'text-[var(--diary-ink-muted)]'
-										: 'text-gray-500 dark:text-zinc-400'}"
+										: isMagazine
+											? 'text-[var(--mag-ink-muted)] uppercase tracking-wider text-[10px]'
+											: isReceipt
+												? 'text-[var(--rcpt-ink-muted)] text-[10px]'
+												: 'text-gray-500 dark:text-zinc-400'}"
 								>
 									Gen {topMember.generation}
 								</span>
@@ -357,12 +531,20 @@
 								<span
 									class="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-black uppercase tracking-wider whitespace-nowrap {isDiary
 										? 'rounded-md bg-[var(--diary-rose-soft)] border border-dashed border-[var(--diary-rose)]/45 text-[var(--diary-rose)]'
-										: 'rounded-full bg-pink-100 dark:bg-pink-900/30 border border-pink-200 dark:border-pink-800/40 text-pink-600 dark:text-pink-400'}"
+										: isMagazine
+											? 'mag-badge-accent'
+											: isReceipt
+												? 'border border-[var(--rcpt-accent)] text-[var(--rcpt-accent)]'
+												: 'rounded-full bg-pink-100 dark:bg-pink-900/30 border border-pink-200 dark:border-pink-800/40 text-pink-600 dark:text-pink-400'}"
 								>
 									<Heart
 										class="w-2.5 h-2.5 flex-shrink-0 {isDiary
 											? 'fill-[var(--diary-rose)] text-[var(--diary-rose)]'
-											: 'fill-pink-500 text-pink-500'}"
+											: isMagazine
+												? 'fill-white text-white'
+												: isReceipt
+													? 'fill-[var(--rcpt-accent)] text-[var(--rcpt-accent)]'
+													: 'fill-pink-500 text-pink-500'}"
 									/>
 									Oshi
 								</span>
@@ -372,14 +554,22 @@
 						<div
 							class="mt-1.5 sm:mt-2.5 {isDiary
 								? 'diary-handwriting text-2xl sm:text-3xl font-bold text-[var(--diary-accent)] leading-none'
-								: 'text-xl sm:text-2xl font-black tracking-tight idol-text-gradient'}"
+								: isMagazine
+									? 'mag-display text-2xl sm:text-3xl font-extrabold text-[var(--mag-accent)] leading-none'
+									: isReceipt
+										? 'text-lg sm:text-xl font-extrabold text-[var(--rcpt-accent)] leading-none'
+										: 'text-xl sm:text-2xl font-black tracking-tight idol-text-gradient'}"
 						>
 							{t('wrapped.mostMet.metCount', { count: topMember.count })}
 						</div>
 						<p
 							class="text-[11px] sm:text-xs font-semibold mt-0.5 sm:mt-1 {isDiary
 								? 'text-[var(--diary-ink-secondary)]'
-								: 'text-gray-500 dark:text-zinc-400'}"
+								: isMagazine
+									? 'text-[var(--mag-ink-muted)] uppercase tracking-wider text-[10px]'
+									: isReceipt
+										? 'text-[var(--rcpt-ink-muted)] text-[10px]'
+										: 'text-gray-500 dark:text-zinc-400'}"
 						>
 							{t('wrapped.mostMet.ofShows', { pct: Math.round(topMember.percentageOfShows) })}
 						</p>
@@ -394,27 +584,40 @@
 								<div
 									class="relative p-2.5 sm:p-4 flex flex-row sm:flex-col items-center sm:items-stretch sm:justify-between gap-3 transition-all duration-200 {isDiary
 										? 'diary-note-inset'
-										: 'rounded-2xl bg-red-50/40 dark:bg-red-950/10 border border-red-100/70 dark:border-red-900/20 hover:bg-red-50/70 dark:hover:bg-red-950/20'}"
+										: isMagazine
+											? 'mag-cell'
+											: isReceipt
+												? 'rcpt-box'
+												: 'rounded-2xl bg-red-50/40 dark:bg-red-950/10 border border-red-100/70 dark:border-red-900/20 hover:bg-red-50/70 dark:hover:bg-red-950/20'}"
 								>
 									<!-- Desktop Top Row: Rank Badge + Oshi Tag -->
 									<div class="hidden sm:flex items-center justify-between gap-2">
 										<span
-											class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full font-black text-xs {rankBadgeStyle(
-												idx + 1
-											)}"
+											class="inline-flex items-center justify-center px-2.5 py-0.5 font-black text-xs {isMagazine ||
+											isReceipt
+												? 'rounded-[2px] text-[10px]'
+												: 'rounded-full'} {rankBadgeStyle(idx + 1)}"
 										>
-											#{idx + 2}
+											{isMagazine || isReceipt ? `#0${idx + 2}` : `#${idx + 2}`}
 										</span>
 										{#if member.isOshi}
 											<span
 												class="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-bold whitespace-nowrap {isDiary
 													? 'rounded-md bg-[var(--diary-rose-soft)] text-[var(--diary-rose)] border border-dashed border-[var(--diary-rose)]/40'
-													: 'rounded-full bg-pink-100 dark:bg-pink-900/30 text-pink-600 dark:text-pink-400'}"
+													: isMagazine
+														? 'mag-badge-accent'
+														: isReceipt
+															? 'border border-[var(--rcpt-accent)] text-[var(--rcpt-accent)]'
+															: 'rounded-full bg-pink-100 dark:bg-pink-900/30 text-pink-600 dark:text-pink-400'}"
 											>
 												<Heart
 													class="w-2.5 h-2.5 flex-shrink-0 {isDiary
 														? 'fill-[var(--diary-rose)] text-[var(--diary-rose)]'
-														: 'fill-pink-500 text-pink-500'}"
+														: isMagazine
+															? 'fill-white text-white'
+															: isReceipt
+																? 'fill-[var(--rcpt-accent)] text-[var(--rcpt-accent)]'
+																: 'fill-pink-500 text-pink-500'}"
 												/>
 												Oshi
 											</span>
@@ -423,9 +626,10 @@
 
 									<!-- Mobile Rank Circle -->
 									<div
-										class="sm:hidden w-7 h-7 rounded-full flex items-center justify-center font-black text-xs flex-shrink-0 {rankBadgeStyle(
-											idx + 1
-										)}"
+										class="sm:hidden w-7 h-7 flex items-center justify-center font-black text-xs flex-shrink-0 {isMagazine ||
+										isReceipt
+											? 'rounded-[2px] text-[10px]'
+											: 'rounded-full'} {rankBadgeStyle(idx + 1)}"
 									>
 										{idx + 2}
 									</div>
@@ -462,6 +666,30 @@
 													{/if}
 												</div>
 											</div>
+										{:else if isMagazine || isReceipt}
+											<div
+												class="w-10 h-10 sm:w-12 sm:h-12 overflow-hidden flex-shrink-0 {isMagazine
+													? 'border border-[var(--mag-rule-soft)] bg-[var(--mag-surface)]'
+													: 'border border-[var(--rcpt-border-strong)] bg-[var(--rcpt-paper)]'}"
+											>
+												{#if member.imageUrl}
+													<OptimizedImage
+														src={getExternalMediaUrl(member.imageUrl)}
+														srcMedium={getExternalMediaUrl(member.imageUrl_medium)}
+														srcSmall={getExternalMediaUrl(member.imageUrl_small)}
+														alt={member.name}
+														blurHash={member.blurHash}
+														sizes="56px"
+														class="w-full h-full object-cover object-top"
+													/>
+												{:else}
+													<div
+														class="w-full h-full flex items-center justify-center text-sm font-bold"
+													>
+														{member.name.charAt(0)}
+													</div>
+												{/if}
+											</div>
 										{:else}
 											<div
 												class="w-10 h-10 sm:w-14 sm:h-14 rounded-full overflow-hidden bg-gray-100 dark:bg-zinc-800 ring-2 ring-white dark:ring-zinc-800 shadow-sm flex-shrink-0"
@@ -489,9 +717,13 @@
 										<div class="min-w-0 flex-1">
 											<div class="flex items-center gap-1.5">
 												<p
-													class="text-sm sm:text-base leading-tight truncate {isDiary
-														? 'diary-serif font-bold text-[var(--diary-ink)]'
-														: 'font-bold sm:font-black text-gray-900 dark:text-white'}"
+													class="leading-tight truncate {isDiary
+														? 'text-sm sm:text-base diary-serif font-bold text-[var(--diary-ink)]'
+														: isMagazine
+															? 'text-sm sm:text-base mag-editorial-serif font-bold text-[var(--mag-ink)]'
+															: isReceipt
+																? 'text-xs sm:text-sm font-extrabold text-[var(--rcpt-ink)]'
+																: 'text-sm sm:text-base font-bold sm:font-black text-gray-900 dark:text-white'}"
 													title={member.name}
 												>
 													{member.name}
@@ -500,7 +732,11 @@
 													<Heart
 														class="sm:hidden w-3.5 h-3.5 flex-shrink-0 {isDiary
 															? 'text-[var(--diary-rose)] fill-[var(--diary-rose)]'
-															: 'text-pink-500 fill-pink-500'}"
+															: isMagazine
+																? 'text-[var(--mag-accent)] fill-[var(--mag-accent)]'
+																: isReceipt
+																	? 'text-[var(--rcpt-accent)] fill-[var(--rcpt-accent)]'
+																	: 'text-pink-500 fill-pink-500'}"
 													/>
 												{/if}
 											</div>
@@ -508,7 +744,11 @@
 												<p
 													class="text-[11px] font-semibold sm:font-bold mt-0.5 {isDiary
 														? 'text-[var(--diary-ink-muted)]'
-														: 'text-gray-400'}"
+														: isMagazine
+															? 'text-[var(--mag-ink-muted)] uppercase text-[10px]'
+															: isReceipt
+																? 'text-[var(--rcpt-ink-muted)] text-[10px]'
+																: 'text-gray-400'}"
 												>
 													Gen {member.generation}
 												</p>
@@ -521,14 +761,22 @@
 										<div
 											class="leading-none {isDiary
 												? 'diary-handwriting text-lg font-bold text-[var(--diary-accent)]'
-												: 'text-sm font-black idol-text-gradient'}"
+												: isMagazine
+													? 'mag-display text-base font-extrabold text-[var(--mag-accent)]'
+													: isReceipt
+														? 'text-xs font-extrabold text-[var(--rcpt-accent)]'
+														: 'text-sm font-black idol-text-gradient'}"
 										>
 											{member.count}x
 										</div>
 										<div
 											class="text-[10px] font-semibold mt-0.5 {isDiary
 												? 'text-[var(--diary-ink-muted)]'
-												: 'text-gray-400'}"
+												: isMagazine
+													? 'text-[var(--mag-ink-muted)]'
+													: isReceipt
+														? 'text-[var(--rcpt-ink-muted)]'
+														: 'text-gray-400'}"
 										>
 											{Math.round(member.percentageOfShows)}%
 										</div>
@@ -538,19 +786,31 @@
 									<div
 										class="hidden sm:flex items-baseline justify-between pt-2.5 border-t {isDiary
 											? 'border-dashed border-[var(--diary-border-strong)]'
-											: 'border-red-100/70 dark:border-red-900/20'}"
+											: isMagazine
+												? 'border-[var(--mag-rule-soft)]'
+												: isReceipt
+													? 'border-dashed border-[var(--rcpt-border-strong)]'
+													: 'border-red-100/70 dark:border-red-900/20'}"
 									>
 										<span
 											class="leading-none {isDiary
 												? 'diary-handwriting text-xl font-bold text-[var(--diary-accent)]'
-												: 'text-lg font-black idol-text-gradient'}"
+												: isMagazine
+													? 'mag-display text-lg font-extrabold text-[var(--mag-accent)]'
+													: isReceipt
+														? 'text-sm font-extrabold text-[var(--rcpt-accent)]'
+														: 'text-lg font-black idol-text-gradient'}"
 										>
 											{t('wrapped.mostMet.metCount', { count: member.count })}
 										</span>
 										<span
 											class="text-[11px] font-bold {isDiary
 												? 'text-[var(--diary-ink-muted)]'
-												: 'text-gray-400'}"
+												: isMagazine
+													? 'text-[var(--mag-ink-muted)] text-[10px]'
+													: isReceipt
+														? 'text-[var(--rcpt-ink-muted)] text-[10px]'
+														: 'text-gray-400'}"
 										>
 											{t('wrapped.mostMet.ofShowsShort', {
 												pct: Math.round(member.percentageOfShows)
@@ -564,7 +824,11 @@
 						<div
 							class="h-full flex items-center justify-center p-6 text-center text-xs {isDiary
 								? 'diary-note-inset text-[var(--diary-ink-secondary)]'
-								: 'rounded-2xl bg-gray-50 dark:bg-zinc-800/50 border border-gray-100 dark:border-zinc-800 text-gray-500 dark:text-zinc-400'}"
+								: isMagazine
+									? 'mag-cell text-[var(--mag-ink-secondary)]'
+									: isReceipt
+										? 'rcpt-box text-[var(--rcpt-ink-secondary)]'
+										: 'rounded-2xl bg-gray-50 dark:bg-zinc-800/50 border border-gray-100 dark:border-zinc-800 text-gray-500 dark:text-zinc-400'}"
 						>
 							{t('wrapped.mostMet.singleMemberNote')}
 						</div>
@@ -575,7 +839,11 @@
 				<p
 					class="mt-3.5 text-[11px] font-medium text-center sm:text-right {isDiary
 						? 'diary-serif italic text-[var(--diary-ink-muted)]'
-						: 'text-gray-400 dark:text-zinc-500'}"
+						: isMagazine
+							? 'text-[var(--mag-ink-muted)] uppercase tracking-wider text-[10px]'
+							: isReceipt
+								? 'text-[var(--rcpt-ink-muted)] text-[10px]'
+								: 'text-gray-400 dark:text-zinc-500'}"
 				>
 					{t('wrapped.mostMet.matchedBasis', {
 						matched: wrapped.matchedShowsCount,
@@ -587,15 +855,29 @@
 			<div
 				class="flex flex-col items-center justify-center text-center py-10 {isDiary
 					? 'text-[var(--diary-ink-muted)]'
-					: 'text-gray-400'}"
+					: isMagazine
+						? 'text-[var(--mag-ink-muted)]'
+						: isReceipt
+							? 'text-[var(--rcpt-ink-muted)]'
+							: 'text-gray-400'}"
 			>
 				<div
 					class="w-14 h-14 rounded-2xl mb-3 flex items-center justify-center {isDiary
 						? 'bg-[var(--diary-accent-soft)] border border-dashed border-[var(--diary-accent)]/30'
-						: 'bg-red-50 dark:bg-red-900/20'}"
+						: isMagazine
+							? 'rounded-[2px] bg-[var(--mag-surface-alt)] border border-[var(--mag-rule-soft)]'
+							: isReceipt
+								? 'rounded-[2px] bg-[var(--rcpt-paper-alt)] border border-dashed border-[var(--rcpt-border-strong)]'
+								: 'bg-red-50 dark:bg-red-900/20'}"
 				>
 					<Users
-						class="w-7 h-7 opacity-40 {isDiary ? 'text-[var(--diary-accent)]' : 'text-red-500'}"
+						class="w-7 h-7 opacity-40 {isDiary
+							? 'text-[var(--diary-accent)]'
+							: isMagazine
+								? 'text-[var(--mag-accent)]'
+								: isReceipt
+									? 'text-[var(--rcpt-ink)]'
+									: 'text-red-500'}"
 					/>
 				</div>
 				<p class="text-xs font-bold uppercase tracking-wide opacity-60">
