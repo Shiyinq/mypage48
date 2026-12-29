@@ -340,11 +340,44 @@
 								</button>
 							{/if}
 						</div>
-						<p
-							class="diary-handwriting text-sm sm:text-base font-bold text-[var(--diary-ink-secondary)] text-center mt-1.5 leading-none truncate max-w-[96px] sm:max-w-[112px]"
+						<div
+							aria-hidden="true"
+							class="flex items-center justify-center gap-1.5 mt-1.5 leading-none select-none"
 						>
-							@{profile.username}
-						</p>
+							<svg
+								width="10"
+								height="10"
+								viewBox="0 0 12 12"
+								fill="none"
+								class="text-[var(--diary-rose)] flex-shrink-0"
+							>
+								<path
+									d="M6 10.2C5.8 10.2 1.5 7.4 1.5 4.2C1.5 2.7 2.6 1.6 4 1.6C4.9 1.6 5.6 2.1 6 2.8C6.4 2.1 7.1 1.6 8 1.6C9.4 1.6 10.5 2.7 10.5 4.2C10.5 7.4 6.2 10.2 6 10.2Z"
+									fill="currentColor"
+									fill-opacity="0.22"
+									stroke="currentColor"
+									stroke-width="1.2"
+									stroke-linejoin="round"
+								/>
+							</svg>
+							<span
+								class="diary-handwriting text-sm sm:text-[15px] font-bold text-[var(--diary-ink-secondary)]"
+							>
+								memories
+							</span>
+							<svg
+								width="9"
+								height="9"
+								viewBox="0 0 12 12"
+								fill="none"
+								class="text-[var(--diary-amber)] flex-shrink-0"
+							>
+								<path
+									d="M6 1L7.2 4.8L11 6L7.2 7.2L6 11L4.8 7.2L1 6L4.8 4.8L6 1Z"
+									fill="currentColor"
+								/>
+							</svg>
+						</div>
 					</div>
 				{:else if isMagazine}
 					<!-- Sharp Editorial Photobook Portrait -->
