@@ -1,8 +1,7 @@
 <script lang="ts">
 	import type { PageData } from './$types';
-	import { browser } from '$app/environment';
 	import { invalidateAll } from '$app/navigation';
-	import { flushSync, onDestroy, onMount } from 'svelte';
+	import { flushSync, onMount } from 'svelte';
 	import { SEO, SplashScreen } from '$lib/components';
 	import { Ticket, Lock, Settings, ArrowLeft, BookOpen } from 'lucide-svelte';
 	import { useTranslation } from '$lib/i18n/useTranslation';
@@ -15,7 +14,7 @@
 	import { startCircularViewTransition } from '$lib/utils/view-transition';
 
 	import { client } from '$lib/apis/client';
-	import { userProfile, showToast, theme } from '$lib/stores';
+	import { userProfile, showToast } from '$lib/stores';
 	import { logger } from '$lib/utils/logger';
 	import {
 		validateImageFile,
@@ -78,45 +77,11 @@
 		styleOverride = null;
 	});
 
-	// Default paper-based themes (Diary, Magazine, Receipt) to Light mode even if the
-	// user's app theme is Dark, while still respecting any manual switch back to Dark.
-	let wasPaperTheme = false;
-
-	$effect(() => {
-		if (!browser) return;
-		if (isPaperTheme && !wasPaperTheme) {
-			wasPaperTheme = true;
-			if (document.documentElement.classList.contains('dark')) {
-				theme.setTemporary('light', true);
-			}
-		} else if (!isPaperTheme && wasPaperTheme) {
-			wasPaperTheme = false;
-			theme.clearTemporary(true);
-		}
-	});
-
-	onDestroy(() => {
-		theme.clearTemporary(false);
-	});
-
 	async function handleStyleChange(nextStyle: PublicProfileStyle) {
 		if (!isCurrentUser || nextStyle === activeStyle || isSavingStyle) return;
 		const previousStyle = activeStyle;
-		const nextIsPaper = nextStyle !== 'default';
-
-		// Update wasPaperTheme before flushSync so the reactive $effect does not
-		// trigger a second nested startViewTransition that aborts this one.
-		wasPaperTheme = nextIsPaper;
 
 		startCircularViewTransition(() => {
-			if (nextIsPaper) {
-				if (document.documentElement.classList.contains('dark')) {
-					theme.setTemporary('light', false);
-				}
-			} else {
-				theme.clearTemporary(false);
-			}
-
 			flushSync(() => {
 				styleOverride = nextStyle;
 			});
@@ -129,16 +94,7 @@
 				profile.publicStyle = nextStyle;
 				showToast(t('wrapped.style.saved'), 'success');
 			} catch (error) {
-				const prevIsPaper = previousStyle !== 'default';
-				wasPaperTheme = prevIsPaper;
 				startCircularViewTransition(() => {
-					if (prevIsPaper) {
-						if (document.documentElement.classList.contains('dark')) {
-							theme.setTemporary('light', false);
-						}
-					} else {
-						theme.clearTemporary(false);
-					}
 					flushSync(() => {
 						styleOverride = previousStyle;
 					});

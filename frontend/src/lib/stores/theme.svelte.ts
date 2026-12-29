@@ -18,11 +18,10 @@ function getInitialTheme(): Theme {
 
 // Shared Rune State for Theme
 let currentTheme = $state<Theme>(getInitialTheme());
-let temporaryTheme = $state<'light' | 'dark' | null>(null);
 
 export const theme = {
 	get value() {
-		return temporaryTheme ?? currentTheme;
+		return currentTheme;
 	},
 
 	apply(selectedTheme: Theme): void {
@@ -47,7 +46,6 @@ export const theme = {
 	set(newTheme: Theme): void {
 		if (!browser) return;
 
-		temporaryTheme = null;
 		localStorage.setItem(THEME_KEY, newTheme);
 		currentTheme = newTheme;
 
@@ -56,48 +54,17 @@ export const theme = {
 		});
 	},
 
-	/**
-	 * Temporarily override the visual theme for a specific page/mode without
-	 * persisting to localStorage. Cleared automatically if the user manually
-	 * selects a theme via `set()` or when `clearTemporary()` is called.
-	 */
-	setTemporary(override: 'light' | 'dark', animate = true): void {
-		if (!browser) return;
-
-		temporaryTheme = override;
-		if (animate) {
-			startCircularViewTransition(() => {
-				this.apply(override);
-			});
-		} else {
-			this.apply(override);
-		}
-	},
-
-	clearTemporary(animate = true): void {
-		if (!browser || temporaryTheme === null) return;
-
-		temporaryTheme = null;
-		if (animate) {
-			startCircularViewTransition(() => {
-				this.apply(currentTheme);
-			});
-		} else {
-			this.apply(currentTheme);
-		}
-	},
-
 	init(): void {
 		if (!browser) return;
 
 		const current = getInitialTheme();
 		currentTheme = current;
-		this.apply(temporaryTheme ?? current);
+		this.apply(current);
 
 		// Listen to system preference changes when on 'auto'
 		const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
 		mediaQuery.addEventListener('change', () => {
-			if (localStorage.getItem(THEME_KEY) === 'auto' && temporaryTheme === null) {
+			if (localStorage.getItem(THEME_KEY) === 'auto') {
 				this.apply('auto');
 			}
 		});
