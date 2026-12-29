@@ -100,7 +100,7 @@
 										: 'sm:hidden'}"
 								>
 									<span
-										class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-100/80 dark:bg-red-900/30 text-[11px] font-bold text-red-600 dark:text-red-400"
+										class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-100/80 dark:bg-red-900/30 text-[11px] font-bold text-red-600 dark:text-red-400 whitespace-nowrap"
 									>
 										<Ticket class="w-3 h-3 flex-shrink-0" />
 										{t('wrapped.oshiSpotlight.theaterMeetings', {
@@ -108,7 +108,7 @@
 										})}
 									</span>
 									<span
-										class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-pink-100/80 dark:bg-pink-900/30 text-[11px] font-bold text-pink-600 dark:text-pink-400"
+										class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-pink-100/80 dark:bg-pink-900/30 text-[11px] font-bold text-pink-600 dark:text-pink-400 whitespace-nowrap"
 									>
 										<Camera class="w-3 h-3 flex-shrink-0" />
 										{oshi.twoShotCount}x
@@ -119,7 +119,7 @@
 						{#if !usePortraitCards}
 							<div class="hidden sm:flex flex-wrap items-center justify-end gap-1.5 flex-shrink-0">
 								<span
-									class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-red-100/80 dark:bg-red-900/30 text-[11px] font-bold text-red-600 dark:text-red-400"
+									class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-red-100/80 dark:bg-red-900/30 text-[11px] font-bold text-red-600 dark:text-red-400 whitespace-nowrap"
 								>
 									<Ticket class="w-3 h-3 flex-shrink-0" />
 									{t('wrapped.oshiSpotlight.theaterMeetings', {
@@ -127,7 +127,7 @@
 									})}
 								</span>
 								<span
-									class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-pink-100/80 dark:bg-pink-900/30 text-[11px] font-bold text-pink-600 dark:text-pink-400"
+									class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-pink-100/80 dark:bg-pink-900/30 text-[11px] font-bold text-pink-600 dark:text-pink-400 whitespace-nowrap"
 								>
 									<Camera class="w-3 h-3 flex-shrink-0" />
 									{oshi.twoShotCount}x
@@ -154,9 +154,9 @@
 
 			{#if wrapped.uniqueMembersMet > 0}
 				<span
-					class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full bg-pink-50 dark:bg-pink-950/30 border border-pink-200/70 dark:border-pink-900/40 text-[11px] sm:text-xs font-bold text-pink-600 dark:text-pink-400"
+					class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full bg-pink-50 dark:bg-pink-950/30 border border-pink-200/70 dark:border-pink-900/40 text-[11px] sm:text-xs font-bold text-pink-600 dark:text-pink-400 whitespace-nowrap flex-shrink-0"
 				>
-					<Users class="w-3.5 h-3.5" />
+					<Users class="w-3.5 h-3.5 flex-shrink-0" />
 					{wrapped.uniqueMembersMet}
 					{#if wrapped.totalActiveMembers > 0}
 						/ {wrapped.totalActiveMembers}
@@ -199,9 +199,9 @@
 							</div>
 						</div>
 						<div
-							class="absolute -bottom-1.5 sm:-bottom-2 left-1/2 -translate-x-1/2 px-2 sm:px-2.5 py-0.5 rounded-full bg-yellow-400 text-zinc-950 font-black text-[10px] sm:text-xs shadow-md flex items-center gap-0.5 sm:gap-1"
+							class="absolute -bottom-1.5 sm:-bottom-2 left-1/2 -translate-x-1/2 px-2 sm:px-2.5 py-0.5 rounded-full bg-yellow-400 text-zinc-950 font-black text-[10px] sm:text-xs shadow-md flex items-center gap-0.5 sm:gap-1 whitespace-nowrap"
 						>
-							<Crown class="w-2.5 h-2.5 sm:w-3 sm:h-3" />
+							<Crown class="w-2.5 h-2.5 sm:w-3 sm:h-3 flex-shrink-0" />
 							#1
 						</div>
 					</div>
@@ -221,9 +221,9 @@
 							{/if}
 							{#if topMember.isOshi}
 								<span
-									class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-pink-100 dark:bg-pink-900/30 border border-pink-200 dark:border-pink-800/40 text-[10px] font-black uppercase tracking-wider text-pink-600 dark:text-pink-400"
+									class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-pink-100 dark:bg-pink-900/30 border border-pink-200 dark:border-pink-800/40 text-[10px] font-black uppercase tracking-wider text-pink-600 dark:text-pink-400 whitespace-nowrap"
 								>
-									<Heart class="w-2.5 h-2.5 fill-pink-500 text-pink-500" />
+									<Heart class="w-2.5 h-2.5 fill-pink-500 text-pink-500 flex-shrink-0" />
 									Oshi
 								</span>
 							{/if}
@@ -261,9 +261,9 @@
 										</span>
 										{#if member.isOshi}
 											<span
-												class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-pink-100 dark:bg-pink-900/30 text-[10px] font-bold text-pink-600 dark:text-pink-400"
+												class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-pink-100 dark:bg-pink-900/30 text-[10px] font-bold text-pink-600 dark:text-pink-400 whitespace-nowrap"
 											>
-												<Heart class="w-2.5 h-2.5 fill-pink-500 text-pink-500" />
+												<Heart class="w-2.5 h-2.5 fill-pink-500 text-pink-500 flex-shrink-0" />
 												Oshi
 											</span>
 										{/if}
