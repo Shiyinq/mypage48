@@ -85,13 +85,13 @@
 
 	<!-- Integrated Wrapped Title Header Strip (same crisp elevated card surface) -->
 	<div
-		class="relative z-10 mx-6 sm:mx-7 md:mx-8 py-4 sm:py-4.5 border-b border-gray-100 dark:border-zinc-800/80 flex items-center justify-center"
+		class="relative z-10 mx-6 sm:mx-7 md:mx-8 py-4 sm:py-5 border-b border-gray-100 dark:border-zinc-800/80 flex items-center justify-center"
 	>
 		<div
-			class="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-lg sm:text-2xl font-black tracking-tight leading-none"
+			class="inline-flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5 text-xl sm:text-3xl md:text-[2rem] font-black tracking-tight leading-none"
 		>
 			<Sparkles
-				class="w-4 h-4 sm:w-5 sm:h-5 text-red-500 fill-red-500/20 dark:text-red-400 dark:fill-red-400/20 flex-shrink-0"
+				class="w-5 h-5 sm:w-6 sm:h-6 text-red-500 fill-red-500/20 dark:text-red-400 dark:fill-red-400/20 flex-shrink-0"
 			/>
 			<span class="text-gray-900 dark:text-white whitespace-nowrap">
 				{t('profile.publicActivity.theaterBrand')}
@@ -101,13 +101,13 @@
 			{/if}
 			{#if profile.publicYear}
 				<span
-					class="inline-flex items-center px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-lg sm:rounded-xl idol-gradient text-white shadow-md shadow-red-500/25 text-base sm:text-xl font-black tracking-tight tabular-nums leading-none whitespace-nowrap"
+					class="inline-flex items-center px-3 py-1 sm:px-3.5 sm:py-1 rounded-xl idol-gradient text-white shadow-md shadow-red-500/25 text-lg sm:text-2xl md:text-[1.65rem] font-black tracking-tight tabular-nums leading-none whitespace-nowrap"
 				>
 					{profile.publicYear}
 				</span>
 			{:else}
 				<span
-					class="inline-flex items-center px-2.5 py-1 rounded-lg sm:rounded-xl idol-gradient text-white shadow-md shadow-red-500/25 text-[11px] sm:text-xs font-extrabold uppercase tracking-wider leading-none whitespace-nowrap"
+					class="inline-flex items-center px-3 py-1 rounded-xl idol-gradient text-white shadow-md shadow-red-500/25 text-xs sm:text-sm font-extrabold uppercase tracking-wider leading-none whitespace-nowrap"
 				>
 					{t('profile.publicActivity.allTimeBadge')}
 				</span>

@@ -230,7 +230,7 @@
 						</div>
 
 						<div
-							class="mt-1.5 sm:mt-3 text-xl sm:text-4xl font-black tracking-tight idol-text-gradient"
+							class="mt-1.5 sm:mt-2.5 text-xl sm:text-2xl font-black tracking-tight idol-text-gradient"
 						>
 							{t('wrapped.mostMet.metCount', { count: topMember.count })}
 						</div>
