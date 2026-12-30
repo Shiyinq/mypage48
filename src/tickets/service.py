@@ -12,7 +12,7 @@ from src.image_validation import (
 from src.image_validation import validate_base64_image
 from src.logging_config import create_logger
 from src.storage.service import StorageService
-from src.tickets.constants import Info
+from src.tickets.constants import MAX_TICKET_IMAGE_SIZE_BYTES, Info
 from src.tickets.exceptions import (
     ImageTooLargeError,
     InvalidImageError,
@@ -28,6 +28,8 @@ from src.tickets.repository import TicketsRepository
 from src.tickets.schemas import (
     MessageResponse,
     PaginationMeta,
+    TicketBatchCreateRequest,
+    TicketBatchCreateResponse,
     TicketCreateRequest,
     TicketInDB,
     TicketPaginationResponse,
@@ -86,7 +88,9 @@ class TicketsService:
             # Storage filenames skip validation
             if url and url.startswith("data:"):
                 try:
-                    validate_base64_image(url)
+                    validate_base64_image(
+                        url, max_size_bytes=MAX_TICKET_IMAGE_SIZE_BYTES
+                    )
                 except ImageTooLargeValidationError:
                     raise ImageTooLargeError()
                 except InvalidImageTypeValidationError:
@@ -117,6 +121,48 @@ class TicketsService:
             raise
         except Exception as e:
             logger.exception(f"Error creating ticket: {str(e)}")
+            raise TicketCreationError()
+
+    async def create_tickets_batch(
+        self, user_id: str, data: TicketBatchCreateRequest
+    ) -> TicketBatchCreateResponse:
+        try:
+            for ticket_data in data.tickets:
+                two_shot_image = (
+                    ticket_data.two_shot.imageUrl if ticket_data.two_shot else None
+                )
+                self._validate_images(ticket_data.imageUrl, two_shot_image)
+
+            now = datetime.now(timezone.utc)
+            tickets_in_db = [
+                TicketInDB(
+                    **ticket_data.model_dump(),
+                    user_id=user_id,
+                    created_at=now,
+                    updated_at=now,
+                )
+                for ticket_data in data.tickets
+            ]
+            result = await self.repository.create_tickets_batch(tickets_in_db)
+
+            ticket_dicts = []
+            for ticket_in_db, inserted_id in zip(tickets_in_db, result.inserted_ids):
+                ticket_dict = ticket_in_db.model_dump()
+                ticket_dict["_id"] = inserted_id
+                ticket_dicts.append(ticket_dict)
+
+            resolved = await asyncio.gather(
+                *(self._resolve_ticket(t) for t in ticket_dicts)
+            )
+            responses = [TicketResponse(**t) for t in resolved]
+            return TicketBatchCreateResponse(
+                tickets=responses,
+                created_count=len(responses),
+            )
+        except (ImageTooLargeError, InvalidImageTypeError, InvalidImageError):
+            raise
+        except Exception as e:
+            logger.exception(f"Error creating tickets batch: {str(e)}")
             raise TicketCreationError()
 
     async def get_tickets_paginated(

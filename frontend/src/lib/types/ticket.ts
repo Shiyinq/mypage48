@@ -65,10 +65,23 @@ export interface AnalysisResult {
 	title: string;
 	date: string;
 	time: string;
-	gate_open: string;
+	gate_open?: string | null;
 	day: string;
 	section: string;
 	number: string;
 	price: number;
 	ticket_id: string;
+	box_2d?: number[] | null;
+}
+
+export interface AnalyzeTicketsResponse {
+	tickets: AnalysisResult[];
+	total_detected: number;
+	truncated: boolean;
+	max_tickets: number;
+}
+
+export interface TicketBatchCreateResponse {
+	tickets: Ticket[];
+	created_count: number;
 }

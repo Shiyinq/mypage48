@@ -10,6 +10,8 @@ from src.dependencies import (
 )
 from src.tickets.schemas import (
     MessageResponse,
+    TicketBatchCreateRequest,
+    TicketBatchCreateResponse,
     TicketCreateRequest,
     TicketPaginationResponse,
     TicketResponse,
@@ -36,6 +38,24 @@ async def create_ticket(
     Create a new ticket.
     """
     return await service.create_ticket(current_user.userId, ticket_data)
+
+
+@router.post(
+    "/tickets/batch",
+    status_code=status.HTTP_201_CREATED,
+    response_model=TicketBatchCreateResponse,
+    response_model_by_alias=True,
+)
+async def create_tickets_batch(
+    batch_data: TicketBatchCreateRequest,
+    current_user: UserCurrent = Depends(get_current_user),
+    service: TicketsService = Depends(get_tickets_service),
+    _=Depends(require_csrf_protection),
+):
+    """
+    Create multiple tickets in a single batch (up to 100 tickets).
+    """
+    return await service.create_tickets_batch(current_user.userId, batch_data)
 
 
 @router.get(

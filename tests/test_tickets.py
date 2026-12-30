@@ -543,3 +543,71 @@ async def test_create_ticket_with_invalid_two_shot_type(
 
     response = await client.post("/api/theater/tickets", json=payload, headers=headers)
     assert response.status_code == 422
+
+
+@pytest.mark.asyncio
+async def test_create_tickets_batch_success(client: AsyncClient, db, create_user):
+    """Test creating multiple tickets in a single batch request."""
+    _, _, headers = await create_user("batch_tickets_user")
+
+    tickets = [
+        {
+            "ticket_id": f"BATCH-{i + 1}",
+            "event": {
+                "title": "Renai Kinshi Jourei",
+                "date": f"2025-04-{i + 1:02d}",
+                "day": "Saturday",
+                "time": "19:00",
+                "gate_open": "18:30",
+            },
+            "seat": {"section": "G", "number": i + 1},
+            "price": 200000,
+        }
+        for i in range(6)
+    ]
+
+    response = await client.post(
+        "/api/theater/tickets/batch", json={"tickets": tickets}, headers=headers
+    )
+    assert response.status_code == 201
+    data = response.json()
+    assert data["created_count"] == 6
+    assert len(data["tickets"]) == 6
+    assert all("_id" in t for t in data["tickets"])
+
+    # Verify all 6 persisted in DB
+    list_res = await client.get("/api/theater/tickets", headers=headers)
+    assert list_res.status_code == 200
+    assert list_res.json()["meta"]["total_data"] == 6
+
+
+@pytest.mark.asyncio
+async def test_create_tickets_batch_validation_limits(
+    client: AsyncClient, db, create_user
+):
+    """Test batch creation rejects empty list and > 100 tickets."""
+    _, _, headers = await create_user("batch_limits_user")
+
+    empty_res = await client.post(
+        "/api/theater/tickets/batch", json={"tickets": []}, headers=headers
+    )
+    assert empty_res.status_code == 422
+
+    too_many = [
+        {
+            "ticket_id": f"OVER-{i}",
+            "event": {
+                "title": "Show",
+                "date": "2025-04-01",
+                "day": "Tuesday",
+                "time": "19:00",
+            },
+            "seat": {"section": "A", "number": 1},
+            "price": 200000,
+        }
+        for i in range(101)
+    ]
+    over_res = await client.post(
+        "/api/theater/tickets/batch", json={"tickets": too_many}, headers=headers
+    )
+    assert over_res.status_code == 422

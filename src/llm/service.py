@@ -1,5 +1,6 @@
-import base64
 import json
+import re
+from typing import Any, List, Optional
 
 from google import genai
 from google.genai import types
@@ -10,7 +11,8 @@ from src.image_validation import ImageValidationError
 from src.image_validation import (
     InvalidImageTypeError as InvalidImageTypeValidationError,
 )
-from src.image_validation import validate_base64_image
+from src.image_validation import sanitize_image_bytes, validate_base64_image_with_mime
+from src.llm.constants import MAX_SCAN_IMAGE_SIZE_BYTES, MAX_TICKETS_PER_SCAN
 from src.llm.exceptions import (
     ImageAnalysisError,
     ImageTooLargeError,
@@ -18,10 +20,94 @@ from src.llm.exceptions import (
     InvalidImageTypeError,
 )
 from src.llm.repository import LLMRepository
-from src.llm.schemas import AnalysisResult, AnalyzeImageRequest
+from src.llm.schemas import AnalysisResult, AnalyzeImageRequest, AnalyzeTicketsResponse
 from src.logging_config import create_logger
 
 logger = create_logger("llm_service", __name__)
+
+
+def _clean_text(value: Any) -> str:
+    if value is None:
+        return ""
+    return " ".join(str(value).split()).strip()
+
+
+def _clean_seat_number(value: Any) -> str:
+    text = _clean_text(value)
+    if not text:
+        return ""
+    # Extract trailing/standalone numeric seat value (e.g. "G-3" -> "3", "03" -> "3")
+    match = re.search(r"(\d+)", text)
+    if match:
+        return str(int(match.group(1)))
+    return text
+
+
+def _clean_price(value: Any) -> float:
+    if value is None or value == "":
+        return 0.0
+    try:
+        parsed = float(value)
+        return parsed if parsed >= 0 else 0.0
+    except (TypeError, ValueError):
+        digits = re.sub(r"[^\d.]", "", str(value))
+        try:
+            parsed = float(digits) if digits else 0.0
+            return parsed if parsed >= 0 else 0.0
+        except ValueError:
+            return 0.0
+
+
+def _sanitize_box_2d(value: Any) -> Optional[List[int]]:
+    if not isinstance(value, list) or len(value) != 4:
+        return None
+    try:
+        coords = [int(round(float(v))) for v in value]
+    except (TypeError, ValueError):
+        return None
+
+    ymin, xmin, ymax, xmax = [max(0, min(1000, c)) for c in coords]
+    # Reject inverted or degenerate tiny boxes
+    if ymax <= ymin or xmax <= xmin:
+        return None
+    if (ymax - ymin) < 15 or (xmax - xmin) < 15:
+        return None
+
+    return [ymin, xmin, ymax, xmax]
+
+
+def _sanitize_ticket(raw: Any) -> Optional[AnalysisResult]:
+    if not isinstance(raw, dict):
+        return None
+
+    title = _clean_text(raw.get("title"))
+    date = _clean_text(raw.get("date"))
+    time_val = _clean_text(raw.get("time"))
+    gate_open_clean = _clean_text(raw.get("gate_open"))
+    gate_open = gate_open_clean or None
+    day = _clean_text(raw.get("day"))
+    section = _clean_text(raw.get("section")).upper()
+    number = _clean_seat_number(raw.get("number"))
+    price = _clean_price(raw.get("price"))
+    ticket_id = _clean_text(raw.get("ticket_id"))
+    box_2d = _sanitize_box_2d(raw.get("box_2d"))
+
+    # Ignore completely empty placeholder items
+    if not any([title, date, time_val, section, number, ticket_id]) and price == 0.0:
+        return None
+
+    return AnalysisResult(
+        title=title,
+        date=date,
+        time=time_val,
+        gate_open=gate_open,
+        day=day,
+        section=section,
+        number=number,
+        price=price,
+        ticket_id=ticket_id,
+        box_2d=box_2d,
+    )
 
 
 class LLMService:
@@ -38,10 +124,16 @@ class LLMService:
 
     async def analyze_ticket_image(
         self, request: AnalyzeImageRequest
-    ) -> AnalysisResult:
-        # Validate image before processing
+    ) -> AnalyzeTicketsResponse:
+        # Strictly validate real image (magic bytes, MIME, Pillow decode, max 20MB)
         try:
-            validate_base64_image(request.image)
+            image_bytes, mime_type = validate_base64_image_with_mime(
+                request.image, max_size_bytes=MAX_SCAN_IMAGE_SIZE_BYTES
+            )
+            # Re-encode through Pillow to strip EXIF/metadata and trailing payloads
+            clean_bytes, clean_mime = sanitize_image_bytes(
+                image_bytes, mime_type, max_dimension=4096, jpeg_quality=92
+            )
         except ImageTooLargeValidationError:
             raise ImageTooLargeError()
         except InvalidImageTypeValidationError:
@@ -50,64 +142,99 @@ class LLMService:
             raise InvalidImageError()
 
         try:
-            # Clean base64 if needed
-            base64_image = request.image
-            if "," in base64_image:
-                base64_image = base64_image.split(",")[1]
-
-            image_bytes = base64.b64decode(base64_image)
-
             # Fetch known show titles for context
             show_titles = await self.repository.get_show_titles()
             show_titles_list = "\n".join(f"- {title}" for title in show_titles)
 
             prompt = f"""
-            Analyze this JKT48 theater ticket image. 
-            Extract the following details:
-            1. Title of the show.
-            2. Date (Convert to YYYY-MM-DD format).
-            3. Time of the show (e.g., 14:00 or 19:00).
-            4. Gate Open Time (usually labeled 'OPEN GATE', e.g., 18:30).
-            5. Day of the week.
-            6. Seat Section/Row (The letter part, e.g., "G").
-            7. Seat Number (The number part, e.g., "3" from "G-3").
-            8. Price (Numeric only).
-            9. Ticket Number (The large ID number).
+            Analyze this image which may contain ONE or MULTIPLE JKT48 theater tickets
+            (for example: 1, 6, 30, or up to {MAX_TICKETS_PER_SCAN} tickets arranged
+            in a grid, table, fan, or screenshot).
+
+            Scan systematically from top-to-bottom and left-to-right.
+            Detect EVERY distinct visible JKT48 theater ticket up to
+            {MAX_TICKETS_PER_SCAN} tickets maximum.
+            Do NOT duplicate the same ticket. If no JKT48 theater ticket is visible
+            in the image, return an empty "tickets" array.
+
+            For EACH detected ticket, extract:
+            1. title: Title of the show.
+            2. date: Date converted to YYYY-MM-DD format.
+            3. time: Time of the show in 24-hour HH:MM format (e.g., 14:00 or 19:00).
+            4. gate_open: Gate Open Time (usually labeled 'OPEN GATE', e.g., 18:30).
+            5. day: Day of the week.
+            6. section: Seat Section/Row (The single letter part, e.g., "G").
+            7. number: Seat Number (The numeric part only, e.g., "3" from "G-3").
+            8. price: Price (Numeric only, e.g., 200000).
+            9. ticket_id: Ticket Number (The large ID number).
+            10. box_2d: Bounding box [ymin, xmin, ymax, xmax] as 4 integers in
+                0-1000 normalized coordinates tightly framing this specific ticket.
 
             IMPORTANT RULES:
-            - NEVER include newlines, line breaks, or extra whitespace in any extracted field.
-            - For the title, you MUST match it to one of the following known show titles:
+            - NEVER include newlines or extra whitespace in any extracted field.
+            - NEVER skip a visible ticket if some fields are occluded or blurry:
+              include it with "" for unreadable text or 0 for unreadable price.
+            - For the title, match one of these known show titles when recognizable:
             {show_titles_list}
 
-            The text on the ticket may be split across multiple lines or contain apostrophes/special characters.
-            Always use the EXACT title from the list above. Do not modify casing, punctuation, or spacing.
+            Ticket text may span multiple lines or contain apostrophes/special chars.
+            Always use the EXACT title from the list above when matched.
             """
 
-            # Prepare content for Gemini
-            image_part = types.Part.from_bytes(data=image_bytes, mime_type="image/jpeg")
+            image_part = types.Part.from_bytes(data=clean_bytes, mime_type=clean_mime)
 
             response = await self.client.aio.models.generate_content(
                 model="gemini-2.5-flash",
                 contents=[image_part, prompt],
                 config=types.GenerateContentConfig(
                     response_mime_type="application/json",
+                    max_output_tokens=65536,
                     response_schema={
                         "type": "OBJECT",
                         "properties": {
-                            "title": {"type": "STRING"},
-                            "date": {"type": "STRING", "description": "YYYY-MM-DD"},
-                            "time": {"type": "STRING"},
-                            "gate_open": {"type": "STRING"},
-                            "day": {"type": "STRING"},
-                            "section": {"type": "STRING", "description": "Row letter"},
-                            "number": {
-                                "type": "STRING",
-                                "description": "Seat number only",
-                            },
-                            "price": {"type": "NUMBER"},
-                            "ticket_id": {"type": "STRING"},
+                            "tickets": {
+                                "type": "ARRAY",
+                                "items": {
+                                    "type": "OBJECT",
+                                    "properties": {
+                                        "title": {"type": "STRING"},
+                                        "date": {
+                                            "type": "STRING",
+                                            "description": "YYYY-MM-DD",
+                                        },
+                                        "time": {"type": "STRING"},
+                                        "gate_open": {"type": "STRING"},
+                                        "day": {"type": "STRING"},
+                                        "section": {
+                                            "type": "STRING",
+                                            "description": "Row letter",
+                                        },
+                                        "number": {
+                                            "type": "STRING",
+                                            "description": "Seat number only",
+                                        },
+                                        "price": {"type": "NUMBER"},
+                                        "ticket_id": {"type": "STRING"},
+                                        "box_2d": {
+                                            "type": "ARRAY",
+                                            "items": {"type": "INTEGER"},
+                                            "description": (
+                                                "[ymin, xmin, ymax, xmax] "
+                                                "normalized 0-1000"
+                                            ),
+                                        },
+                                    },
+                                    "required": [
+                                        "title",
+                                        "date",
+                                        "section",
+                                        "number",
+                                        "price",
+                                    ],
+                                },
+                            }
                         },
-                        "required": ["title", "date", "section", "number", "price"],
+                        "required": ["tickets"],
                     },
                 ),
             )
@@ -117,7 +244,33 @@ class LLMService:
                 raise ImageAnalysisError()
 
             data = json.loads(json_text)
-            return AnalysisResult(**data)
+
+            if isinstance(data, dict) and isinstance(data.get("tickets"), list):
+                raw_items = data["tickets"]
+            elif isinstance(data, list):
+                raw_items = data
+            elif isinstance(data, dict):
+                # Graceful fallback if model ever returns a single flat ticket object
+                raw_items = [data]
+            else:
+                raise ImageAnalysisError()
+
+            sanitized: List[AnalysisResult] = []
+            for item in raw_items:
+                ticket = _sanitize_ticket(item)
+                if ticket is not None:
+                    sanitized.append(ticket)
+
+            total_detected = len(sanitized)
+            truncated = total_detected > MAX_TICKETS_PER_SCAN
+            capped_tickets = sanitized[:MAX_TICKETS_PER_SCAN]
+
+            return AnalyzeTicketsResponse(
+                tickets=capped_tickets,
+                total_detected=total_detected,
+                truncated=truncated,
+                max_tickets=MAX_TICKETS_PER_SCAN,
+            )
 
         except (ImageTooLargeError, InvalidImageTypeError, InvalidImageError):
             raise

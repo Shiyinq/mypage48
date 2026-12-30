@@ -4,6 +4,16 @@ export interface ImageUploadResponse {
 	blurHash?: string;
 }
 
+export interface BatchImageUploadItem {
+	image: string;
+	category: ImageCategory;
+	slug?: string;
+}
+
+export interface BatchImageUploadResponse {
+	results: ImageUploadResponse[];
+}
+
 export interface PresignedUrlResponse {
 	url: string;
 	expires_in: number;

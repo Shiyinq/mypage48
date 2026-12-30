@@ -1,11 +1,18 @@
 import { client } from './client';
-import type { Ticket, TicketPaginationResponse } from '../types';
+import type { Ticket, TicketBatchCreateResponse, TicketPaginationResponse } from '../types';
 
 export const ticketsApi = {
 	createTicket: async (ticket: Partial<Ticket>) => {
 		return await client<Ticket>('/theater/tickets', {
 			method: 'POST',
 			body: ticket
+		});
+	},
+
+	createTicketsBatch: async (tickets: Partial<Ticket>[]) => {
+		return await client<TicketBatchCreateResponse>('/theater/tickets/batch', {
+			method: 'POST',
+			body: { tickets }
 		});
 	},
 

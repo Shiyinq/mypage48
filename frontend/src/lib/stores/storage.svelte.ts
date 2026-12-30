@@ -2,6 +2,8 @@ import { storageApi } from '$lib/apis/storage';
 import type {
 	ImageCategory,
 	ImageUploadResponse,
+	BatchImageUploadItem,
+	BatchImageUploadResponse,
 	PresignedUrlResponse,
 	BatchPresignedUrlResponse
 } from '$lib/types';
@@ -27,6 +29,14 @@ function createStorageStore() {
 			const res = await storageApi.uploadImage(image, category, slug);
 			// Cache the URL immediately
 			cache[res.filename] = res.url;
+			return res;
+		},
+
+		uploadImagesBatch: async (items: BatchImageUploadItem[]): Promise<BatchImageUploadResponse> => {
+			const res = await storageApi.uploadImagesBatch(items);
+			for (const item of res.results) {
+				cache[item.filename] = item.url;
+			}
 			return res;
 		},
 

@@ -3,7 +3,7 @@ from typing import Annotated, List, Optional, Union
 
 from pydantic import BaseModel, BeforeValidator, Field, field_validator
 
-from src.tickets.constants import TwoShotType
+from src.tickets.constants import MAX_BATCH_CREATE_TICKETS, TwoShotType
 from src.utils import cleanse_image_markdown, validate_image_path
 
 PyObjectId = Annotated[str, BeforeValidator(str)]
@@ -117,6 +117,17 @@ class TicketResponse(TicketInDB):
 
     class Config:
         populate_by_name = True
+
+
+class TicketBatchCreateRequest(BaseModel):
+    tickets: List[TicketCreateRequest] = Field(
+        ..., min_length=1, max_length=MAX_BATCH_CREATE_TICKETS
+    )
+
+
+class TicketBatchCreateResponse(BaseModel):
+    tickets: List[TicketResponse]
+    created_count: int
 
 
 class MessageResponse(BaseModel):

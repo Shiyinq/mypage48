@@ -1,10 +1,12 @@
-from typing import Literal, Optional
+from typing import List, Literal, Optional
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 ImageCategory = Literal[
     "ticket", "twoshot", "avatar", "journal", "member", "setlist", "page48", "banner"
 ]
+
+MAX_BATCH_IMAGE_UPLOADS = 20
 
 
 class ImageUploadRequest(BaseModel):
@@ -19,6 +21,16 @@ class ImageUploadResponse(BaseModel):
     url_medium: Optional[str] = None
     url_small: Optional[str] = None
     blurHash: Optional[str] = None
+
+
+class BatchImageUploadRequest(BaseModel):
+    items: List[ImageUploadRequest] = Field(
+        ..., min_length=1, max_length=MAX_BATCH_IMAGE_UPLOADS
+    )
+
+
+class BatchImageUploadResponse(BaseModel):
+    results: List[ImageUploadResponse]
 
 
 class PresignedUrlResponse(BaseModel):
