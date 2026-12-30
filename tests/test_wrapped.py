@@ -494,3 +494,105 @@ async def test_public_profile_style_default_and_update(
         headers=headers,
     )
     assert bad_res.status_code == 422
+
+
+@pytest.mark.asyncio
+async def test_public_profile_top_teams_from_event_detail(
+    client: AsyncClient, db, create_user, create_ticket
+):
+    """Aggregate wrapped.topTeams from events.raw_data.detail.jkt48_member_type."""
+    _, user_id, _ = await create_user("teamwrappeduser", full_name="Team Fan")
+    await db["users"].update_one(
+        {"userId": user_id},
+        {"$set": {"isPublic": True, "publicYear": 2026}},
+    )
+
+    await db["events"].insert_many(
+        [
+            {
+                "id": "te1",
+                "title": "Cara Meminum Ramune",
+                "date": datetime(2026, 2, 1, 14, 0),
+                "memberIds": [],
+                "raw_data": {"detail": {"jkt48_member_type": "PASSION"}},
+            },
+            {
+                "id": "te2",
+                "title": "Cara Meminum Ramune",
+                "date": datetime(2026, 2, 8, 19, 0),
+                "memberIds": [],
+                "raw_data": {"detail": {"jkt48_member_type": "passion"}},
+            },
+            {
+                "id": "te3",
+                "title": "Aturan Anti Cinta",
+                "date": datetime(2026, 3, 2, 19, 0),
+                "memberIds": [],
+                "raw_data": {"detail": {"jkt48_member_type": "LOVE"}},
+            },
+            {
+                "id": "te4",
+                "title": "Pajama Drive",
+                "date": datetime(2026, 4, 3, 19, 0),
+                "memberIds": [],
+                "raw_data": {"detail": {"jkt48_member_type": "TRAINEE"}},
+            },
+            {
+                "id": "te5",
+                "title": "Sambil Menggandeng Erat Tanganku",
+                "date": datetime(2026, 5, 4, 19, 0),
+                "memberIds": [],
+                "raw_data": {"detail": {"jkt48_member_type": "DREAM"}},
+            },
+            {
+                "id": "te6",
+                "title": "Pertaruhan Cinta",
+                "date": datetime(2026, 6, 5, 19, 0),
+                "memberIds": [],
+                "raw_data": {"detail": {"jkt48_member_type": "JKT48"}},
+            },
+            {
+                "id": "te7",
+                "title": "JKT48 SCHOOL",
+                "date": datetime(2026, 7, 6, 19, 0),
+                "memberIds": [],
+                "raw_data": {"detail": {"jkt48_member_type": "ALL"}},
+            },
+        ]
+    )
+
+    for title, date_str in [
+        ("Cara Meminum Ramune", "2026-02-01"),
+        ("Cara Meminum Ramune", "2026-02-08"),
+        ("Aturan Anti Cinta", "2026-03-02"),
+        ("Pajama Drive", "2026-04-03"),
+        ("Sambil Menggandeng Erat Tanganku", "2026-05-04"),
+        ("Pertaruhan Cinta", "2026-06-05"),
+        ("JKT48 SCHOOL", "2026-07-06"),
+    ]:
+        await create_ticket(user_id, {"title": title, "date": date_str})
+
+    res = await client.get("/api/u/teamwrappeduser")
+    assert res.status_code == 200
+    wrapped = res.json()["wrapped"]
+
+    # "ALL" is ignored; 6 of 7 shows have valid team types
+    assert wrapped["totalShows"] == 7
+    assert wrapped["matchedTeamShowsCount"] == 6
+    assert [t["team"] for t in wrapped["topTeams"]] == [
+        "PASSION",
+        "LOVE",
+        "DREAM",
+        "TRAINEE",
+        "JKT48",
+    ]
+    assert wrapped["topTeams"][0] == {
+        "team": "PASSION",
+        "count": 2,
+        "percentageOfShows": 33.3,
+    }
+    assert wrapped["topTeams"][1] == {
+        "team": "LOVE",
+        "count": 1,
+        "percentageOfShows": 16.7,
+    }

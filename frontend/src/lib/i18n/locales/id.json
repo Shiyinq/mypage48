@@ -2554,6 +2554,28 @@
 			"singleMemberNote": "Tambahkan lebih banyak tiket untuk melihat peringkat lengkap Top 5 member.",
 			"noLineupData": "Belum ada data lineup yang cocok dengan tiket pada periode ini."
 		},
+		"topTeams": {
+			"eyebrow": "Tim Paling Sering Ditonton",
+			"teamsUnit": "Tim",
+			"matchedBasis": "Dari {matched}/{total} show dengan data tim",
+			"watchedCount": "{count}x Ditonton",
+			"ofShows": "{pct}% dari show yang kamu tonton",
+			"ofShowsShort": "{pct}% dari show kamu",
+			"singleTeamNote": "Tonton show dari tim lainnya untuk melihat peringkat tim lengkapmu.",
+			"noTeamData": "Belum ada data tim yang cocok dengan tiket pada periode ini.",
+			"names": {
+				"love": "Team Love",
+				"dream": "Team Dream",
+				"passion": "Team Passion",
+				"trainee": "Trainee",
+				"jkt48": "JKT48"
+			},
+			"subtitles": {
+				"team": "Tim JKT48",
+				"trainee": "Generasi Trainee",
+				"regular": "Show Reguler"
+			}
+		},
 		"oshiSpotlight": {
 			"title": "Sorotan Oshi",
 			"theaterMeetings": "{count}x ketemu di theater"

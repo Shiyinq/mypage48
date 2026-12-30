@@ -1493,6 +1493,28 @@
 			"singleMemberNote": "",
 			"noLineupData": ""
 		},
+		"topTeams": {
+			"eyebrow": "",
+			"teamsUnit": "",
+			"matchedBasis": "",
+			"watchedCount": "",
+			"ofShows": "",
+			"ofShowsShort": "",
+			"singleTeamNote": "",
+			"noTeamData": "",
+			"names": {
+				"love": "",
+				"dream": "",
+				"passion": "",
+				"trainee": "",
+				"jkt48": ""
+			},
+			"subtitles": {
+				"team": "",
+				"trainee": "",
+				"regular": ""
+			}
+		},
 		"oshiSpotlight": {
 			"title": "",
 			"theaterMeetings": ""

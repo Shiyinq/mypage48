@@ -2550,6 +2550,28 @@
 			"singleMemberNote": "Add more tickets to unlock your full Top 5 members ranking.",
 			"noLineupData": "No lineup records matched your tickets in this period yet."
 		},
+		"topTeams": {
+			"eyebrow": "Most Watched Teams",
+			"teamsUnit": "Teams",
+			"matchedBasis": "Matched across {matched}/{total} shows with team data",
+			"watchedCount": "Watched {count}x",
+			"ofShows": "{pct}% of your attended shows",
+			"ofShowsShort": "{pct}% of your shows",
+			"singleTeamNote": "Watch shows from other teams to unlock your full team ranking.",
+			"noTeamData": "No team records matched your tickets in this period yet.",
+			"names": {
+				"love": "Team Love",
+				"dream": "Team Dream",
+				"passion": "Team Passion",
+				"trainee": "Trainee",
+				"jkt48": "JKT48"
+			},
+			"subtitles": {
+				"team": "JKT48 Team",
+				"trainee": "Trainee Generation",
+				"regular": "Regular Show"
+			}
+		},
 		"oshiSpotlight": {
 			"title": "Oshi Spotlight",
 			"theaterMeetings": "Met {count}x in theater"

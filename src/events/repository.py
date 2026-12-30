@@ -295,6 +295,7 @@ class EventsRepository:
             "date": 1,
             "memberIds": 1,
             "setlistId": 1,
+            "raw_data.detail.jkt48_member_type": 1,
         }
         cursor = self.collection.find(query, projection)
         return await cursor.to_list(length=None)

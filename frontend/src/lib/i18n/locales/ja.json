@@ -2548,6 +2548,28 @@
 			"singleMemberNote": "チケットをさらに登録するとTop 5ランキングが表示されます。",
 			"noLineupData": "この期間のチケットに一致する出演情報がありません。"
 		},
+		"topTeams": {
+			"eyebrow": "一番観たチーム",
+			"teamsUnit": "チーム",
+			"matchedBasis": "チーム情報一致 {matched}/{total}公演",
+			"watchedCount": "{count}回観覧",
+			"ofShows": "観覧した公演の{pct}%",
+			"ofShowsShort": "観覧公演の{pct}%",
+			"singleTeamNote": "他のチームの公演も観覧するとチームランキングが表示されます。",
+			"noTeamData": "この期間のチケットに一致するチーム情報がありません。",
+			"names": {
+				"love": "Team Love",
+				"dream": "Team Dream",
+				"passion": "Team Passion",
+				"trainee": "Trainee",
+				"jkt48": "JKT48"
+			},
+			"subtitles": {
+				"team": "JKT48 チーム",
+				"trainee": "研究生",
+				"regular": "通常公演"
+			}
+		},
 		"oshiSpotlight": {
 			"title": "推しスポットライト",
 			"theaterMeetings": "劇場で{count}回対面"
