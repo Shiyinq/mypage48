@@ -247,12 +247,11 @@
 					class="flex items-center gap-1 md:gap-2 p-1 bg-zinc-50/50 dark:bg-zinc-900/40 backdrop-blur-sm rounded-full shadow-inner border border-zinc-200/50 dark:border-zinc-800/40 w-fit max-w-full overflow-x-auto scrollbar-hide no-scrollbar"
 				>
 					<button
-						onclick={() => handleSelect(0)}
-						disabled={isAnimating}
-						class="h-10 md:h-11 px-4 md:px-6 bg-white dark:bg-zinc-800 hover:bg-slate-50 dark:hover:bg-zinc-700 text-slate-900 dark:text-white font-black rounded-full transition-all text-xs md:text-sm cursor-pointer whitespace-nowrap flex items-center gap-1.5 shadow-sm border border-zinc-100 dark:border-zinc-700"
+						onclick={restart}
+						class={`h-10 md:h-11 px-4 md:px-6 font-black rounded-full transition-all text-xs md:text-sm cursor-pointer whitespace-nowrap flex items-center gap-1.5 ${isPublic ? 'text-red-600 hover:bg-red-50 dark:hover:bg-red-950/20' : 'text-red-600 hover:bg-red-50 dark:hover:bg-red-950/20'}`}
 					>
-						<Equal size={16} />
-						{t('theater.sorter.tie')}
+						<ArrowLeft size={16} />
+						{t('theater.sorter.exit')}
 					</button>
 					<button
 						onclick={undo}
@@ -263,11 +262,12 @@
 						{t('theater.sorter.undo')}
 					</button>
 					<button
-						onclick={restart}
-						class={`h-10 md:h-11 px-4 md:px-6 font-black rounded-full transition-all text-xs md:text-sm cursor-pointer whitespace-nowrap flex items-center gap-1.5 ${isPublic ? 'text-red-600 hover:bg-red-50 dark:hover:bg-red-950/20' : 'text-red-600 hover:bg-red-50 dark:hover:bg-red-950/20'}`}
+						onclick={() => handleSelect(0)}
+						disabled={isAnimating}
+						class="h-10 md:h-11 px-4 md:px-6 bg-white dark:bg-zinc-800 hover:bg-slate-50 dark:hover:bg-zinc-700 text-slate-900 dark:text-white font-black rounded-full transition-all text-xs md:text-sm cursor-pointer whitespace-nowrap flex items-center gap-1.5 shadow-sm border border-zinc-100 dark:border-zinc-700"
 					>
-						<ArrowLeft size={16} />
-						{t('theater.sorter.exit')}
+						<Equal size={16} />
+						{t('theater.sorter.tie')}
 					</button>
 				</div>
 			</div>
