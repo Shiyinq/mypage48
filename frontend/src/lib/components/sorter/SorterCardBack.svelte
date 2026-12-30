@@ -32,7 +32,8 @@
 			<path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14" />
 		</svg>
 		<span
-			class="text-white/50 text-[clamp(4px,1.5cqw,8px)] font-black tracking-[0.15em] text-center leading-tight select-none"
+			data-screenshot-nowrap="true"
+			class="text-white/50 text-[clamp(4px,1.5cqw,8px)] font-black tracking-[0.15em] text-center leading-tight select-none whitespace-nowrap"
 		>
 			OSHI SORTER
 		</span>
