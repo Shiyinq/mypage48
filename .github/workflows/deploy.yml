@@ -75,6 +75,7 @@ jobs:
             git fetch --all --tags
             git checkout ${{ github.ref_name }}
             docker compose -f docker-compose.prod.yml up -d --build
+            docker exec mypage48-nginx nginx -t && docker exec mypage48-nginx nginx -s reload
             docker image prune -f
 
   deploy-recorder48:
