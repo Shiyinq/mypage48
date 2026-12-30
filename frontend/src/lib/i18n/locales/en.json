@@ -1247,7 +1247,10 @@
 				"heatingUp": "Heating Up",
 				"toughChoices": "Tough Choices!",
 				"finalStretch": "Final Stretch!"
-			}
+			},
+			"completeTitle": "100% Complete!",
+			"revealingResults": "Revealing your ultimate oshi ranking...",
+			"revealAll": "Reveal All"
 		}
 	},
 	"memories": {

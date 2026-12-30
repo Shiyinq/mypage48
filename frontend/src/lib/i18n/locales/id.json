@@ -1403,7 +1403,10 @@
 				"heatingUp": "Makin Seru",
 				"toughChoices": "Makin Sulit!",
 				"finalStretch": "Penentuan Puncak!"
-			}
+			},
+			"completeTitle": "100% Selesai!",
+			"revealingResults": "Menyusun peringkat oshi terbaikmu...",
+			"revealAll": "Buka Semua"
 		}
 	},
 	"top2shot": {

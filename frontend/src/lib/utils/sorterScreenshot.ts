@@ -280,6 +280,23 @@ async function mountResponsiveCloneInIframe(
 			el.remove();
 		}
 
+		// Flatten 3D flip cards in the screenshot clone so SVG foreignObject renders
+		// both revealed and manually closed cards crisply without 3D mirroring artifacts.
+		const hiddenFaces = clone.querySelectorAll<HTMLElement>('[data-card-visible="false"]');
+		for (const el of hiddenFaces) {
+			el.remove();
+		}
+		const flipInners = clone.querySelectorAll<HTMLElement>('.flip-card-inner');
+		for (const el of flipInners) {
+			el.style.transform = 'none';
+			el.style.transformStyle = 'flat';
+		}
+		const visibleFaces = clone.querySelectorAll<HTMLElement>('[data-card-visible="true"]');
+		for (const el of visibleFaces) {
+			el.style.transform = 'none';
+			el.style.backfaceVisibility = 'visible';
+		}
+
 		const footerEl = clone.querySelector<HTMLElement>('[data-screenshot-footer="true"]');
 		if (footerEl) {
 			footerEl.style.marginTop = isCompact ? '20px' : '28px';

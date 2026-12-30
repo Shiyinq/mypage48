@@ -222,7 +222,7 @@
 					</div>
 				</div>
 
-				<SorterRankDisplay results={sorter.results} {layoutMode} {isPublic} />
+				<SorterRankDisplay results={sorter.results} {layoutMode} {isPublic} celebrate={true} />
 
 				<SorterScreenshotFooter />
 			</div>

@@ -409,7 +409,7 @@ export function createSorter(
 		sortList(flag);
 
 		if (finishFlag) {
-			await new Promise((resolve) => setTimeout(resolve, 800));
+			await new Promise((resolve) => setTimeout(resolve, 1350));
 			showResults();
 		}
 

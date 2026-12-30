@@ -1091,7 +1091,10 @@
 				"heatingUp": "盛り上がってきた！",
 				"toughChoices": "究極の選択！",
 				"finalStretch": "クライマックス！"
-			}
+			},
+			"completeTitle": "100% 完了！",
+			"revealingResults": "あなたの推しランキングを発表します...",
+			"revealAll": "すべて開く"
 		}
 	},
 	"top2shot": {

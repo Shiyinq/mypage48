@@ -4,7 +4,7 @@
 	import { useTranslation } from '$lib/i18n/useTranslation';
 	import { getExternalMediaUrl } from '$lib/utils/media';
 	import type { Member } from '$lib/apis/members';
-	import { fade } from 'svelte/transition';
+	import { fade, scale } from 'svelte/transition';
 	import { getMemberFrame } from '$lib/constants';
 	import { getTeamColors, getTeamIcon } from '$lib/constants/teamColors';
 	import { OptimizedImage } from '$lib/components/common';
@@ -46,6 +46,7 @@
 	const LeftTeamIcon = $derived(getTeamIcon(leftMember?.member_type || ''));
 	const RightTeamIcon = $derived(getTeamIcon(rightMember?.member_type || ''));
 	const isFinalStretch = $derived(displayProgress >= 85);
+	const isComplete = $derived(displayProgress >= 100);
 	const deckLayers = $derived(displayProgress < 45 ? 2 : displayProgress < 85 ? 1 : 0);
 
 	const progressStage = $derived.by(() => {
@@ -857,6 +858,61 @@
 			</button>
 		</div>
 	</div>
+
+	<!-- 100% Complete Climax Transition Overlay -->
+	{#if isComplete}
+		<div
+			in:fade={{ duration: 240 }}
+			class="fixed inset-0 z-50 flex flex-col items-center justify-center px-6 bg-white/75 dark:bg-zinc-950/80 backdrop-blur-xl"
+		>
+			<div
+				in:scale={{ start: 0.82, duration: 420 }}
+				class="relative flex flex-col items-center text-center gap-5 max-w-sm"
+			>
+				<!-- Spinning Golden Radial Burst -->
+				<div class="relative flex items-center justify-center w-28 h-28">
+					<div
+						aria-hidden="true"
+						class="finale-rays absolute -inset-8 rounded-full opacity-55 dark:opacity-45 pointer-events-none"
+					></div>
+					<div
+						aria-hidden="true"
+						class="absolute inset-0 rounded-full bg-amber-400/25 animate-ping"
+					></div>
+					<div
+						class="relative w-24 h-24 rounded-full bg-gradient-to-br from-amber-300 via-amber-500 to-red-600 flex items-center justify-center text-white shadow-2xl shadow-amber-500/50 border-4 border-white/80 dark:border-amber-200/40 finale-crown-pop"
+					>
+						<Crown class="w-11 h-11 drop-shadow-md" fill="currentColor" />
+					</div>
+				</div>
+
+				<div class="space-y-1.5">
+					<div
+						class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-red-600 via-amber-500 to-yellow-400 text-white text-[11px] font-black uppercase tracking-[0.2em] shadow-lg shadow-amber-500/30"
+					>
+						<Sparkles class="w-3.5 h-3.5" />
+						{t('theater.sorter.completeTitle') || '100% Selesai!'}
+					</div>
+					<p class="text-base sm:text-lg font-black text-slate-900 dark:text-white tracking-tight">
+						{t('theater.sorter.revealingResults') || 'Menyusun peringkat oshi terbaikmu...'}
+					</p>
+				</div>
+
+				<!-- Mini Shuffling Cards Preview -->
+				<div class="flex items-center justify-center gap-2 pt-1" aria-hidden="true">
+					<span
+						class="finale-card finale-card-1 w-6 h-8 rounded-md bg-gradient-to-br from-amber-600 to-amber-800 border border-amber-300/60 shadow-md"
+					></span>
+					<span
+						class="finale-card finale-card-2 w-7 h-9 rounded-md bg-gradient-to-br from-yellow-400 to-amber-500 border border-yellow-100 shadow-lg shadow-amber-500/40"
+					></span>
+					<span
+						class="finale-card finale-card-3 w-6 h-8 rounded-md bg-gradient-to-br from-slate-300 to-slate-500 border border-white/70 shadow-md"
+					></span>
+				</div>
+			</div>
+		</div>
+	{/if}
 </div>
 
 <style>
@@ -1211,6 +1267,68 @@
 		100% {
 			transform: scale(0.5);
 			opacity: 0;
+		}
+	}
+
+	.finale-rays {
+		background: repeating-conic-gradient(
+			from 0deg,
+			rgba(251, 191, 36, 0.35) 0deg 15deg,
+			transparent 15deg 30deg
+		);
+		mask-image: radial-gradient(circle, black 30%, transparent 72%);
+		-webkit-mask-image: radial-gradient(circle, black 30%, transparent 72%);
+		animation: finale-spin 8s linear infinite;
+	}
+
+	@keyframes finale-spin {
+		from {
+			transform: rotate(0deg);
+		}
+		to {
+			transform: rotate(360deg);
+		}
+	}
+
+	.finale-crown-pop {
+		animation: finale-crown-pop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+	}
+
+	@keyframes finale-crown-pop {
+		0% {
+			transform: scale(0.5) rotate(-14deg);
+		}
+		65% {
+			transform: scale(1.1) rotate(5deg);
+		}
+		100% {
+			transform: scale(1) rotate(0deg);
+		}
+	}
+
+	.finale-card {
+		animation: finale-card-bob 0.8s ease-in-out infinite;
+	}
+
+	.finale-card-1 {
+		animation-delay: 0ms;
+	}
+
+	.finale-card-2 {
+		animation-delay: 140ms;
+	}
+
+	.finale-card-3 {
+		animation-delay: 280ms;
+	}
+
+	@keyframes finale-card-bob {
+		0%,
+		100% {
+			transform: translateY(0) scale(1);
+		}
+		50% {
+			transform: translateY(-6px) scale(1.08);
 		}
 	}
 </style>
