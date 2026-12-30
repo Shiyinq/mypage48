@@ -8,6 +8,8 @@
 	import { sorterApi } from '$lib/apis/sorter';
 	import SorterRankDisplay from '$lib/components/sorter/SorterRankDisplay.svelte';
 	import SorterEditableHeader from '$lib/components/sorter/SorterEditableHeader.svelte';
+	import SorterDownloadButton from '$lib/components/sorter/SorterDownloadButton.svelte';
+	import SorterScreenshotFooter from '$lib/components/sorter/SorterScreenshotFooter.svelte';
 
 	import { Info } from 'lucide-svelte';
 	import type { SorterResponse } from '$lib/apis/sorter';
@@ -69,6 +71,12 @@
 	let tempTitle = $state('');
 	let tempDescription = $state('');
 	let isSaving = $state(false);
+	let captureRef = $state<HTMLDivElement | undefined>();
+
+	function prepareScreenshot() {
+		isEditingTitle = false;
+		isEditingDescription = false;
+	}
 
 	const TITLE_LIMIT = 100;
 	const DESCRIPTION_LIMIT = 500;
@@ -260,10 +268,12 @@
 	{#if historyItem}
 		<div class="w-full flex flex-col items-center">
 			<div
+				bind:this={captureRef}
 				class={`w-full space-y-8 px-4 sm:px-4 mx-auto pb-24 ${layoutMode === 'list' ? 'max-w-3xl' : 'max-w-6xl'}`}
 			>
 				{#if data.isLocal}
 					<div
+						data-screenshot-ignore="true"
 						class="mb-6 p-4 rounded-2xl bg-amber-50 dark:bg-amber-900/10 border border-amber-200 dark:border-amber-900/30 flex gap-3 items-start"
 					>
 						<Info class="w-5 h-5 text-amber-600 dark:text-amber-500 shrink-0 mt-0.5" />
@@ -305,8 +315,17 @@
 				</div>
 
 				<SorterRankDisplay results={resolvedResults} {layoutMode} isPublic={false} />
+
+				<SorterScreenshotFooter />
 			</div>
 		</div>
+
+		<SorterDownloadButton
+			targetEl={captureRef}
+			title={historyItem.title}
+			{layoutMode}
+			onBeforeCapture={prepareScreenshot}
+		/>
 	{/if}
 </div>
 

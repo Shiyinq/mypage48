@@ -111,7 +111,10 @@
 	}
 </script>
 
-<div class="flex flex-col min-h-screen w-full relative bg-red-50/30 dark:bg-zinc-950">
+<div
+	data-sorter-layout="true"
+	class="flex flex-col min-h-screen w-full relative bg-red-50/30 dark:bg-zinc-950"
+>
 	<AppBackground hideDecorationsOnMobile={true} />
 
 	<!-- Main Sorter Navbar -->

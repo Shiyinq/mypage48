@@ -8,6 +8,8 @@
 	import { fade } from 'svelte/transition';
 	import SorterRankDisplay from '$lib/components/sorter/SorterRankDisplay.svelte';
 	import SorterEditableHeader from '$lib/components/sorter/SorterEditableHeader.svelte';
+	import SorterDownloadButton from '$lib/components/sorter/SorterDownloadButton.svelte';
+	import SorterScreenshotFooter from '$lib/components/sorter/SorterScreenshotFooter.svelte';
 	import { sorterApi } from '$lib/apis/sorter';
 	import { sorterNavbarStore } from '$lib/stores/sorterNavbar.svelte';
 
@@ -39,6 +41,12 @@
 	let tempSubtitle = $state('');
 	let isSaving = $state(false);
 	let savedHistoryId = $state<string | null>(null);
+	let captureRef = $state<HTMLDivElement | undefined>();
+
+	function prepareScreenshot() {
+		isEditingTitle = false;
+		isEditingSubtitle = false;
+	}
 
 	const TITLE_LIMIT = 50;
 	const SUBTITLE_LIMIT = 100;
@@ -183,6 +191,7 @@
 	{:else if sorter.currentState === 'results'}
 		<div in:fade={{ duration: 200 }} class="w-full flex flex-col items-center">
 			<div
+				bind:this={captureRef}
 				class={`w-full space-y-8 px-4 sm:px-4 mx-auto pb-24 ${layoutMode === 'list' ? 'max-w-3xl' : 'max-w-6xl'}`}
 			>
 				<div class="flex flex-col md:flex-row md:items-start justify-between gap-4 w-full">
@@ -214,7 +223,16 @@
 				</div>
 
 				<SorterRankDisplay results={sorter.results} {layoutMode} {isPublic} />
+
+				<SorterScreenshotFooter />
 			</div>
 		</div>
+
+		<SorterDownloadButton
+			targetEl={captureRef}
+			title={customTitle}
+			{layoutMode}
+			onBeforeCapture={prepareScreenshot}
+		/>
 	{/if}
 </div>
