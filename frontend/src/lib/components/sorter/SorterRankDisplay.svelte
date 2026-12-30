@@ -307,7 +307,7 @@
 											<span class="hidden sm:inline">{member.name}</span>
 										</h4>
 										<span
-											class="text-[7px] sm:text-[8px] font-black text-white/70 uppercase tracking-widest block -mt-0.5"
+											class="text-[7px] sm:text-[8px] font-black text-white/70 uppercase tracking-widest block -mt-0.5 whitespace-nowrap"
 											>{t('theater.sorter.genLabel', { gen: member.generation || '' }) ||
 												member.generation}</span
 										>
@@ -423,7 +423,7 @@
 												{slot.member.name}
 											</h4>
 											<span
-												class="text-[7px] sm:text-[8px] font-black text-white/70 uppercase tracking-widest block -mt-0.5"
+												class="text-[7px] sm:text-[8px] font-black text-white/70 uppercase tracking-widest block -mt-0.5 whitespace-nowrap"
 												>{t('theater.sorter.genLabel', {
 													gen: slot.member.generation || ''
 												}) || slot.member.generation}</span
@@ -528,7 +528,7 @@
 											{member.name}
 										</h4>
 										<span
-											class={`text-[9px] font-bold uppercase tracking-widest truncate ${
+											class={`text-[9px] font-bold uppercase tracking-widest truncate whitespace-nowrap ${
 												isPublic ? 'text-slate-400' : 'text-themed-secondary'
 											}`}
 											>{t('theater.sorter.genLabel', { gen: member.generation || '' }) ||

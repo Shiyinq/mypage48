@@ -476,15 +476,20 @@ export async function captureSorterScreenshot(
 					el.style.marginRight = 'auto';
 				}
 
-				// Prevent real-mobile foreignObject subpixel font metrics from wrapping footer branding text
-				const nowrapFooterEls = root.querySelectorAll<HTMLElement>('[data-footer-nowrap="true"]');
-				for (const el of nowrapFooterEls) {
+				// Prevent real-mobile foreignObject subpixel font metrics from wrapping single-line
+				// badges, filter pills, dates, card-back titles, and footer branding text
+				const nowrapEls = root.querySelectorAll<HTMLElement>('[data-screenshot-nowrap="true"]');
+				for (const el of nowrapEls) {
 					el.style.whiteSpace = 'nowrap';
 					el.style.flexShrink = '0';
 					el.style.width = 'auto';
+					el.style.height = 'auto';
 					el.style.removeProperty('inline-size');
 					el.style.removeProperty('min-inline-size');
 					el.style.removeProperty('max-inline-size');
+					el.style.removeProperty('block-size');
+					el.style.removeProperty('min-block-size');
+					el.style.removeProperty('max-block-size');
 				}
 
 				const clonedImgs = root.querySelectorAll<HTMLImageElement>('img');

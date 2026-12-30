@@ -64,8 +64,8 @@
 		<div
 			class="flex items-center justify-start gap-1.5 text-[10px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider mb-2"
 		>
-			<Calendar size={12} class="text-red-600" />
-			<span>{date}</span>
+			<Calendar size={12} class="text-red-600 shrink-0" />
+			<span data-screenshot-nowrap="true" class="whitespace-nowrap">{date}</span>
 		</div>
 	{/if}
 
@@ -239,7 +239,8 @@
 		<div class="flex flex-wrap gap-1.5 pt-2">
 			{#each filters as filter}
 				<span
-					class="px-2.5 py-0.5 rounded-full text-[9px] font-black tracking-wider uppercase border transition-all hover:scale-105 select-none bg-red-50/50 dark:bg-red-950/20 border-red-100 dark:border-red-900/30 text-red-600 dark:text-red-400"
+					data-screenshot-nowrap="true"
+					class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[9px] font-black tracking-wider uppercase border transition-all hover:scale-105 select-none whitespace-nowrap shrink-0 bg-red-50/50 dark:bg-red-950/20 border-red-100 dark:border-red-900/30 text-red-600 dark:text-red-400"
 				>
 					{filter.match(/^\d+$/)
 						? t('theater.sorter.genLabel', { gen: filter })
