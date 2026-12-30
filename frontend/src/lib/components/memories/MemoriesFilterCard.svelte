@@ -50,7 +50,7 @@
 </script>
 
 <div
-	class="bg-white dark:bg-zinc-900 rounded-xl shadow-lg border border-gray-100 dark:border-white/10 p-4 w-full md:w-[400px]"
+	class="ios-liquid-popover-mobile md:bg-white md:dark:bg-zinc-900 rounded-[24px] md:rounded-xl md:shadow-lg md:border md:border-gray-100 md:dark:border-white/10 p-4 w-full md:w-[400px]"
 >
 	<!-- Setlist Selection -->
 	<div class="mb-5 w-full">
@@ -74,7 +74,7 @@
 			<select
 				id="memories-setlist-select"
 				bind:value={filters.title}
-				class="w-full pl-10 pr-10 py-2.5 bg-gray-50 dark:bg-zinc-800/50 border border-gray-200 dark:border-zinc-700 rounded-lg text-sm font-medium text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-transparent shadow-sm transition-all appearance-none cursor-pointer"
+				class="w-full pl-10 pr-10 py-2.5 bg-black/[0.04] dark:bg-white/[0.07] md:bg-gray-50 md:dark:bg-zinc-800/50 border border-black/[0.07] dark:border-white/[0.1] md:border-gray-200 md:dark:border-zinc-700 rounded-2xl md:rounded-lg text-sm font-medium text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-transparent transition-all appearance-none cursor-pointer"
 			>
 				<option value={undefined}>{t('common.allSetlists') || 'Semua Setlist'}</option>
 				{#each availableTitles as title}
@@ -94,25 +94,25 @@
 			>{t('memories.photoType') || 'Jenis Foto'}</span
 		>
 		<div
-			class="flex bg-gray-50 dark:bg-zinc-800/50 p-1 rounded-lg border border-gray-100 dark:border-zinc-700"
+			class="flex bg-black/[0.04] dark:bg-white/[0.07] md:bg-gray-50 md:dark:bg-zinc-800/50 p-1 rounded-2xl md:rounded-lg border border-black/[0.06] dark:border-white/[0.08] md:border-gray-100 md:dark:border-zinc-700"
 		>
 			<button
 				onclick={() => setType('ALL')}
-				class={`flex-1 py-2 text-xs font-bold rounded-md flex items-center justify-center gap-1.5 transition-all cursor-pointer ${!filters.type || filters.type === 'ALL' ? 'bg-pink-500 text-white shadow-sm' : 'text-gray-500 hover:bg-gray-200 dark:hover:bg-zinc-700'}`}
+				class={`flex-1 py-2 text-xs font-bold rounded-xl md:rounded-md flex items-center justify-center gap-1.5 transition-all cursor-pointer ${!filters.type || filters.type === 'ALL' ? 'bg-pink-500 text-white shadow-sm' : 'text-gray-600 dark:text-gray-300 hover:bg-black/[0.05] dark:hover:bg-white/[0.08]'}`}
 			>
 				<Grid class="w-3.5 h-3.5" />
 				{t('memories.allPhotos') || 'Semua'}
 			</button>
 			<button
 				onclick={() => setType('TICKET')}
-				class={`flex-1 py-2 text-xs font-bold rounded-md flex items-center justify-center gap-1.5 transition-all cursor-pointer ${filters.type === 'TICKET' ? 'bg-red-500 text-white shadow-sm' : 'text-gray-500 hover:bg-gray-200 dark:hover:bg-zinc-700'}`}
+				class={`flex-1 py-2 text-xs font-bold rounded-xl md:rounded-md flex items-center justify-center gap-1.5 transition-all cursor-pointer ${filters.type === 'TICKET' ? 'bg-red-500 text-white shadow-sm' : 'text-gray-600 dark:text-gray-300 hover:bg-black/[0.05] dark:hover:bg-white/[0.08]'}`}
 			>
 				<TicketIcon class="w-3.5 h-3.5" />
 				{t('memories.tickets') || 'Tiket'}
 			</button>
 			<button
 				onclick={() => setType('2SHOT')}
-				class={`flex-1 py-2 text-xs font-bold rounded-md flex items-center justify-center gap-1.5 transition-all cursor-pointer ${filters.type === '2SHOT' ? 'bg-purple-500 text-white shadow-sm' : 'text-gray-500 hover:bg-gray-200 dark:hover:bg-zinc-700'}`}
+				class={`flex-1 py-2 text-xs font-bold rounded-xl md:rounded-md flex items-center justify-center gap-1.5 transition-all cursor-pointer ${filters.type === '2SHOT' ? 'bg-purple-500 text-white shadow-sm' : 'text-gray-600 dark:text-gray-300 hover:bg-black/[0.05] dark:hover:bg-white/[0.08]'}`}
 			>
 				<Camera class="w-3.5 h-3.5" />
 				{t('memories.twoShots') || '2-Shot'}
@@ -151,7 +151,7 @@
 		<div class="flex flex-col sm:flex-row items-center gap-2">
 			<!-- Start Date -->
 			<div
-				class="flex items-center bg-gray-50 dark:bg-zinc-800/50 border border-gray-200 dark:border-zinc-700 rounded-lg shadow-sm overflow-hidden flex-1 w-full px-3 py-2 gap-2 transition-all focus-within:ring-2 focus-within:ring-pink-500 focus-within:border-transparent"
+				class="flex items-center bg-black/[0.04] dark:bg-white/[0.07] md:bg-gray-50 md:dark:bg-zinc-800/50 border border-black/[0.07] dark:border-white/[0.1] md:border-gray-200 md:dark:border-zinc-700 rounded-2xl md:rounded-lg overflow-hidden flex-1 w-full px-3 py-2 gap-2 transition-all focus-within:ring-2 focus-within:ring-pink-500 focus-within:border-transparent"
 			>
 				<span class="text-[10px] font-bold text-gray-500 uppercase tracking-wider shrink-0"
 					>{t('common.fromShort') || 'Dari'}</span
@@ -168,7 +168,7 @@
 
 			<!-- End Date -->
 			<div
-				class="flex items-center bg-gray-50 dark:bg-zinc-800/50 border border-gray-200 dark:border-zinc-700 rounded-lg shadow-sm overflow-hidden flex-1 w-full px-3 py-2 gap-2 transition-all focus-within:ring-2 focus-within:ring-pink-500 focus-within:border-transparent"
+				class="flex items-center bg-black/[0.04] dark:bg-white/[0.07] md:bg-gray-50 md:dark:bg-zinc-800/50 border border-black/[0.07] dark:border-white/[0.1] md:border-gray-200 md:dark:border-zinc-700 rounded-2xl md:rounded-lg overflow-hidden flex-1 w-full px-3 py-2 gap-2 transition-all focus-within:ring-2 focus-within:ring-pink-500 focus-within:border-transparent"
 			>
 				<span class="text-[10px] font-bold text-gray-500 uppercase tracking-wider shrink-0"
 					>{t('common.toShort') || 'Ke'}</span
@@ -186,10 +186,12 @@
 	</div>
 
 	<!-- Clear Filter Button -->
-	<div class="pt-3 border-t border-gray-100 dark:border-white/5">
+	<div
+		class="pt-3 border-t border-black/[0.06] dark:border-white/[0.08] md:border-gray-100 md:dark:border-white/5"
+	>
 		<button
 			onclick={handleClear}
-			class="flex items-center justify-center gap-2 w-full py-2 px-4 rounded-lg text-sm font-medium text-gray-600 dark:text-gray-400 bg-gray-50 hover:bg-gray-100 dark:bg-zinc-800/50 dark:hover:bg-zinc-800 transition-colors border border-gray-200 dark:border-zinc-700 cursor-pointer"
+			class="flex items-center justify-center gap-2 w-full py-2.5 md:py-2 px-4 rounded-2xl md:rounded-lg text-sm font-semibold text-gray-700 dark:text-gray-200 bg-black/[0.04] hover:bg-black/[0.08] dark:bg-white/[0.07] dark:hover:bg-white/[0.12] md:bg-gray-50 md:hover:bg-gray-100 md:dark:bg-zinc-800/50 md:dark:hover:bg-zinc-800 transition-colors border border-black/[0.06] dark:border-white/[0.08] md:border-gray-200 md:dark:border-zinc-700 cursor-pointer"
 		>
 			<RotateCcw class="w-4 h-4" />
 			{t('common.clearFilters') || 'Hapus Filter'}

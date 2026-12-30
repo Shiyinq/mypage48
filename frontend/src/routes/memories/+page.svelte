@@ -248,7 +248,7 @@
 			<div
 				use:clickOutside
 				transition:slide={{ duration: 200 }}
-				class="fixed md:absolute top-[64px] md:top-full left-0 right-0 md:left-auto md:right-0 mt-2 md:mt-2 px-4 md:px-0 z-[7000]"
+				class="fixed md:absolute top-[72px] md:top-full left-0 right-0 md:left-auto md:right-0 mt-0 md:mt-2 px-3.5 md:px-0 z-[7000]"
 			>
 				<MemoriesFilterCard
 					bind:filters={localFilters}

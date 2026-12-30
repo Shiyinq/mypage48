@@ -43,7 +43,7 @@
 {#if mounted && href && wrappedYear !== null && !dismissed}
 	<div
 		transition:fly={{ y: 20, duration: 300 }}
-		class="fixed z-[40] left-1/2 -translate-x-1/2 bottom-[8.25rem] md:bottom-8 pointer-events-auto"
+		class="fixed z-[40] left-1/2 -translate-x-1/2 bottom-[calc(8.85rem+env(safe-area-inset-bottom))] md:bottom-8 pointer-events-auto"
 	>
 		<div
 			class="group flex items-center rounded-full idol-gradient text-white shadow-lg shadow-red-500/30 border border-white/20 overflow-hidden transition-transform duration-300 hover:scale-[1.03]"

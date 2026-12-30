@@ -105,7 +105,7 @@
 			class="fixed md:absolute top-[72px] md:top-full left-0 right-0 md:left-auto md:right-0 mt-0 md:mt-2 px-4 md:px-0 z-[7000]"
 		>
 			<div
-				class="w-full md:w-64 bg-white dark:bg-zinc-900 rounded-2xl shadow-xl border border-gray-100 dark:border-zinc-800 p-3 sm:p-4"
+				class="ios-liquid-popover-mobile w-full md:w-64 md:bg-white md:dark:bg-zinc-900 rounded-[24px] md:rounded-2xl md:shadow-xl md:border md:border-gray-100 md:dark:border-zinc-800 p-3.5 sm:p-4"
 			>
 				<div class="flex items-center justify-between mb-3">
 					<h3 class="text-sm font-bold text-gray-900 dark:text-white">
@@ -125,7 +125,7 @@
 				>
 					{#each filterOptions as option}
 						<button
-							class="flex items-center justify-between w-full px-3 py-2 text-xs sm:text-sm rounded-xl transition-colors cursor-pointer {selectedLabels.includes(
+							class="flex items-center justify-between w-full px-3 py-2 text-xs sm:text-sm rounded-2xl md:rounded-xl transition-colors cursor-pointer {selectedLabels.includes(
 								option
 							)
 								? 'bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 font-bold'

@@ -83,23 +83,23 @@
 		<button
 			onclick={() => (isFilterOpen = !isFilterOpen)}
 			data-filter-toggle="true"
-			class={`flex items-center justify-center rounded-full font-bold transition-all cursor-pointer border
+			class={`flex items-center justify-center rounded-full font-bold transition-all cursor-pointer md:border
 				${
 					isFilterOpen
-						? 'bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 border-red-100 dark:border-red-800 sm:border-red-200'
-						: 'bg-gray-50 dark:bg-zinc-800 text-gray-500 dark:text-gray-400 border-gray-100 dark:border-zinc-700 sm:bg-white sm:dark:bg-zinc-900 sm:text-gray-600 sm:dark:text-gray-300 sm:border-gray-200 hover:border-red-200 dark:hover:border-red-500/50 hover:text-red-600 dark:hover:text-red-400'
+						? 'bg-red-500/15 dark:bg-red-500/25 text-red-600 dark:text-red-400 md:bg-red-50 md:dark:bg-red-900/20 md:border-red-200 md:dark:border-red-800'
+						: 'text-gray-600 dark:text-gray-300 hover:bg-black/[0.06] dark:hover:bg-white/[0.1] md:bg-white md:dark:bg-zinc-900 md:text-gray-600 md:dark:text-gray-300 md:border-gray-200 md:dark:border-zinc-700 hover:border-red-200 dark:hover:border-red-500/50 hover:text-red-600 dark:hover:text-red-400'
 				}
-				w-8 h-8 shadow-none sm:w-auto sm:h-9 sm:px-4 sm:py-2 sm:gap-2 sm:text-xs sm:shadow-sm`}
+				w-9 h-9 shadow-none md:w-auto md:h-9 md:px-4 md:py-2 md:gap-2 md:text-xs md:shadow-sm`}
 		>
 			<Filter class="w-4 h-4 shrink-0" />
-			<span class="hidden sm:inline">{t('common.filters')}</span>
+			<span class="hidden md:inline">{t('common.filters')}</span>
 		</button>
 
 		{#if isFilterOpen}
 			<div
 				use:clickOutside
 				transition:slide={{ duration: 200 }}
-				class="absolute top-full left-auto right-0 mt-2 z-[7000] min-w-[260px]"
+				class="fixed md:absolute top-[72px] left-3.5 right-3.5 md:top-full md:left-auto md:right-0 mt-0 md:mt-2 z-[7000] md:min-w-[260px]"
 			>
 				<HistoryDateFilter />
 			</div>

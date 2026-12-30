@@ -24,6 +24,17 @@
 	--color-border-light: #f3f4f6;
 	--color-scrollbar: rgba(227, 0, 15, 0.3);
 	--color-scrollbar-hover: rgba(227, 0, 15, 0.6);
+	--ios-glass-bg: linear-gradient(
+		180deg,
+		rgba(255, 255, 255, 0.78) 0%,
+		rgba(255, 255, 255, 0.56) 52%,
+		rgba(255, 255, 255, 0.68) 100%
+	);
+	--ios-glass-blur: blur(28px) saturate(210%) brightness(1.04);
+	--ios-glass-border: rgba(255, 255, 255, 0.82);
+	--ios-glass-shadow:
+		inset 0 1px 1px rgba(255, 255, 255, 0.95), inset 0 -1px 1px rgba(15, 23, 42, 0.05),
+		0 10px 30px -8px rgba(15, 23, 42, 0.14), 0 2px 8px -2px rgba(15, 23, 42, 0.06);
 }
 
 .dark {
@@ -71,6 +82,17 @@
 	/* Scrollbar */
 	--color-scrollbar: rgba(227, 0, 15, 0.4);
 	--color-scrollbar-hover: rgba(227, 0, 15, 0.7);
+	--ios-glass-bg: linear-gradient(
+		180deg,
+		rgba(46, 46, 52, 0.72) 0%,
+		rgba(24, 24, 28, 0.58) 52%,
+		rgba(32, 32, 38, 0.66) 100%
+	);
+	--ios-glass-blur: blur(28px) saturate(190%) brightness(1.08);
+	--ios-glass-border: rgba(255, 255, 255, 0.16);
+	--ios-glass-shadow:
+		inset 0 1px 0.5px rgba(255, 255, 255, 0.24), inset 0 -1px 1px rgba(0, 0, 0, 0.42),
+		0 14px 34px -8px rgba(0, 0, 0, 0.62), 0 2px 10px -2px rgba(0, 0, 0, 0.4);
 }
 
 @layer base {
@@ -141,6 +163,160 @@
 		-webkit-backdrop-filter: blur(12px);
 		border: 1px solid var(--color-card-border);
 		box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+	}
+
+	/* ========================================== */
+	/* iOS 26/27 Liquid Glass Navigation Material */
+	/* ========================================== */
+	.ios-liquid-glass {
+		background: var(--ios-glass-bg);
+		backdrop-filter: var(--ios-glass-blur);
+		-webkit-backdrop-filter: var(--ios-glass-blur);
+		border: 1px solid var(--ios-glass-border);
+		box-shadow: var(--ios-glass-shadow);
+	}
+
+	@media (max-width: 639px) {
+		.ios-liquid-glass-mobile-sm {
+			background: var(--ios-glass-bg);
+			backdrop-filter: var(--ios-glass-blur);
+			-webkit-backdrop-filter: var(--ios-glass-blur);
+			border: 1px solid var(--ios-glass-border);
+			box-shadow: var(--ios-glass-shadow);
+		}
+	}
+
+	@media (max-width: 767px) {
+		.ios-liquid-glass-mobile-md {
+			background: var(--ios-glass-bg);
+			backdrop-filter: var(--ios-glass-blur);
+			-webkit-backdrop-filter: var(--ios-glass-blur);
+			border: 1px solid var(--ios-glass-border);
+			box-shadow: var(--ios-glass-shadow);
+		}
+	}
+
+	@media (max-width: 1279px) {
+		.ios-liquid-glass-mobile-xl {
+			background: var(--ios-glass-bg);
+			backdrop-filter: var(--ios-glass-blur);
+			-webkit-backdrop-filter: var(--ios-glass-blur);
+			border: 1px solid var(--ios-glass-border);
+			box-shadow: var(--ios-glass-shadow);
+		}
+	}
+
+	.ios-liquid-glass-pill-active {
+		background: linear-gradient(180deg, rgba(15, 23, 42, 0.085) 0%, rgba(15, 23, 42, 0.055) 100%);
+		border: 1px solid rgba(255, 255, 255, 0.65);
+		box-shadow:
+			inset 0 1px 0.5px rgba(255, 255, 255, 0.8),
+			0 1px 3px rgba(15, 23, 42, 0.06);
+	}
+
+	.dark .ios-liquid-glass-pill-active {
+		background: linear-gradient(
+			180deg,
+			rgba(255, 255, 255, 0.18) 0%,
+			rgba(255, 255, 255, 0.11) 100%
+		);
+		border: 1px solid rgba(255, 255, 255, 0.14);
+		box-shadow:
+			inset 0 1px 0.5px rgba(255, 255, 255, 0.22),
+			0 2px 6px rgba(0, 0, 0, 0.28);
+	}
+
+	.ios-liquid-sheet {
+		background: linear-gradient(
+			180deg,
+			rgba(255, 255, 255, 0.88) 0%,
+			rgba(255, 255, 255, 0.76) 100%
+		);
+		backdrop-filter: blur(36px) saturate(210%);
+		-webkit-backdrop-filter: blur(36px) saturate(210%);
+		border: 1px solid rgba(255, 255, 255, 0.85);
+		box-shadow:
+			inset 0 1px 1px rgba(255, 255, 255, 0.95),
+			0 20px 50px -12px rgba(15, 23, 42, 0.22),
+			0 4px 16px -4px rgba(15, 23, 42, 0.1);
+	}
+
+	.dark .ios-liquid-sheet {
+		background: linear-gradient(180deg, rgba(38, 38, 44, 0.86) 0%, rgba(20, 20, 24, 0.82) 100%);
+		backdrop-filter: blur(36px) saturate(190%);
+		-webkit-backdrop-filter: blur(36px) saturate(190%);
+		border: 1px solid rgba(255, 255, 255, 0.15);
+		box-shadow:
+			inset 0 1px 0.5px rgba(255, 255, 255, 0.2),
+			0 24px 56px -12px rgba(0, 0, 0, 0.72),
+			0 4px 16px -4px rgba(0, 0, 0, 0.45);
+	}
+
+	@media (max-width: 767px) {
+		.ios-liquid-popover-mobile {
+			background: linear-gradient(
+				180deg,
+				rgba(255, 255, 255, 0.84) 0%,
+				rgba(255, 255, 255, 0.7) 100%
+			);
+			backdrop-filter: blur(34px) saturate(210%) brightness(1.03);
+			-webkit-backdrop-filter: blur(34px) saturate(210%) brightness(1.03);
+			border: 1px solid rgba(255, 255, 255, 0.86);
+			box-shadow:
+				inset 0 1px 1px rgba(255, 255, 255, 0.96),
+				0 18px 42px -10px rgba(15, 23, 42, 0.2),
+				0 4px 14px -4px rgba(15, 23, 42, 0.08);
+		}
+
+		.dark .ios-liquid-popover-mobile {
+			background: linear-gradient(180deg, rgba(40, 40, 46, 0.84) 0%, rgba(22, 22, 26, 0.78) 100%);
+			backdrop-filter: blur(34px) saturate(190%) brightness(1.06);
+			-webkit-backdrop-filter: blur(34px) saturate(190%) brightness(1.06);
+			border: 1px solid rgba(255, 255, 255, 0.16);
+			box-shadow:
+				inset 0 1px 0.5px rgba(255, 255, 255, 0.22),
+				0 22px 50px -10px rgba(0, 0, 0, 0.72),
+				0 4px 16px -4px rgba(0, 0, 0, 0.45);
+		}
+	}
+
+	.ios-liquid-btn-accent {
+		background: linear-gradient(145deg, rgba(255, 69, 80, 0.94) 0%, rgba(227, 0, 15, 0.92) 100%);
+		backdrop-filter: blur(20px) saturate(180%);
+		-webkit-backdrop-filter: blur(20px) saturate(180%);
+		border: 1px solid rgba(255, 255, 255, 0.45);
+		box-shadow:
+			inset 0 1px 1px rgba(255, 255, 255, 0.6),
+			inset 0 -1px 2px rgba(153, 0, 10, 0.35),
+			0 10px 24px -4px rgba(227, 0, 15, 0.42),
+			0 2px 6px rgba(227, 0, 15, 0.22);
+	}
+
+	.dark .ios-liquid-btn-accent {
+		border: 1px solid rgba(255, 255, 255, 0.28);
+		box-shadow:
+			inset 0 1px 1px rgba(255, 255, 255, 0.4),
+			inset 0 -1px 2px rgba(120, 0, 8, 0.5),
+			0 12px 28px -4px rgba(227, 0, 15, 0.5),
+			0 2px 8px rgba(0, 0, 0, 0.45);
+	}
+
+	.ios-edge-fade-top {
+		background: linear-gradient(
+			to bottom,
+			color-mix(in srgb, var(--color-bg-primary) 80%, transparent) 0%,
+			color-mix(in srgb, var(--color-bg-primary) 35%, transparent) 60%,
+			transparent 100%
+		);
+	}
+
+	.ios-edge-fade-bottom {
+		background: linear-gradient(
+			to top,
+			color-mix(in srgb, var(--color-bg-primary) 84%, transparent) 0%,
+			color-mix(in srgb, var(--color-bg-primary) 38%, transparent) 55%,
+			transparent 100%
+		);
 	}
 
 	.idol-gradient {
@@ -253,6 +429,10 @@
 }
 
 @layer utilities {
+	.pt-safe {
+		padding-top: env(safe-area-inset-top);
+	}
+
 	.pb-safe {
 		padding-bottom: env(safe-area-inset-bottom);
 	}

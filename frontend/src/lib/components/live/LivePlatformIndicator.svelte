@@ -24,7 +24,7 @@
 {#snippet rightActions()}
 	<div
 		in:fade={{ duration: 200 }}
-		class="flex items-center gap-2 sm:gap-3 bg-white/50 dark:bg-zinc-900/50 px-2 sm:px-3 py-1.5 rounded-full border border-black/5 dark:border-white/5 shadow-sm min-h-[32px] min-w-[64px] justify-center"
+		class="flex items-center gap-2 sm:gap-3 px-2 sm:px-3 py-1.5 rounded-full md:bg-white/50 md:dark:bg-zinc-900/50 md:border md:border-black/5 md:dark:border-white/5 md:shadow-sm min-h-[32px] min-w-[64px] justify-center"
 	>
 		{#if isLoading}
 			<div class="flex items-center gap-1.5 px-1">

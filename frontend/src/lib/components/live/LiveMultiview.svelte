@@ -586,13 +586,13 @@
 </script>
 
 {#snippet rightActions()}
-	<div class="flex items-center gap-0 md:gap-2 shrink-0 ml-2 md:ml-0">
+	<div class="flex items-center gap-0.5 md:gap-2 shrink-0 ml-0">
 		<button
 			onclick={clearAll}
-			class="p-1.5 md:p-2 shrink-0 rounded-lg text-slate-500 hover:bg-red-50 hover:text-red-600 transition-all cursor-pointer"
+			class="p-1.5 md:p-2 shrink-0 rounded-full md:rounded-lg text-slate-600 dark:text-zinc-300 md:text-slate-500 hover:bg-red-500/15 hover:text-red-600 transition-all cursor-pointer"
 			title={t('theater.live.multiview.clear_all')}
 		>
-			<Trash2 size={20} />
+			<Trash2 size={19} />
 		</button>
 		{#if isMobile}
 			<div class="relative inline-block text-left" bind:this={layoutDropdownRef}>
@@ -601,23 +601,23 @@
 						e.stopPropagation();
 						showLayoutDropdown = !showLayoutDropdown;
 					}}
-					class="p-1.5 shrink-0 rounded-lg {showLayoutDropdown
-						? 'bg-red-50 text-red-600'
-						: 'text-slate-500 hover:bg-gray-100 dark:hover:bg-zinc-800'} transition-all cursor-pointer"
+					class="p-1.5 shrink-0 rounded-full {showLayoutDropdown
+						? 'bg-red-500/15 dark:bg-red-500/25 text-red-600 dark:text-red-400'
+						: 'text-slate-600 dark:text-zinc-300 hover:bg-black/[0.06] dark:hover:bg-white/[0.1]'} transition-all cursor-pointer"
 					title="Layout Settings"
 				>
-					<LayoutGrid size={20} />
+					<LayoutGrid size={19} />
 				</button>
 
 				{#if showLayoutDropdown}
 					<div
 						in:fly={{ y: -10, duration: 200 }}
 						out:fade={{ duration: 150 }}
-						class="absolute right-auto left-1/2 -translate-x-1/2 mt-3 bg-white dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700/50 z-50 w-52 rounded-xl overflow-hidden"
+						class="ios-liquid-popover-mobile fixed top-[72px] right-3.5 z-50 w-56 rounded-[24px] overflow-hidden"
 					>
-						<div class="py-1 flex flex-col">
+						<div class="p-1.5 flex flex-col">
 							<div
-								class="px-4 py-2 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400 border-b border-slate-100 dark:border-zinc-700/50"
+								class="px-3.5 py-2 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400 border-b border-black/[0.06] dark:border-white/[0.08] mb-1"
 							>
 								{t('theater.live.multiview.layout') || 'Layout'}
 							</div>
@@ -628,7 +628,7 @@
 									isPortrait = !isPortrait;
 									showLayoutDropdown = false;
 								}}
-								class="w-full cursor-pointer text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors text-slate-700 hover:bg-slate-50 dark:text-zinc-300 dark:hover:bg-zinc-700/50 dark:hover:text-white"
+								class="w-full cursor-pointer text-left px-3.5 py-2.5 text-sm font-medium rounded-2xl flex items-center gap-3 transition-colors text-slate-800 hover:bg-black/[0.04] dark:text-zinc-200 dark:hover:bg-white/[0.06]"
 							>
 								{#if isPortrait}
 									<Monitor size={16} />
@@ -646,9 +646,9 @@
 										toggleGlobalFillMode();
 										showLayoutDropdown = false;
 									}}
-									class="w-full cursor-pointer text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors {isAnyGlobalFillMode
-										? 'text-red-600 bg-red-50 dark:bg-red-500/10 dark:text-red-500 font-bold'
-										: 'text-slate-700 hover:bg-slate-50 dark:text-zinc-300 dark:hover:bg-zinc-700/50 dark:hover:text-white'}"
+									class="w-full cursor-pointer text-left px-3.5 py-2.5 text-sm rounded-2xl flex items-center gap-3 transition-colors {isAnyGlobalFillMode
+										? 'text-red-600 bg-red-500/15 dark:bg-red-500/20 dark:text-red-400 font-bold'
+										: 'text-slate-800 hover:bg-black/[0.04] dark:text-zinc-200 dark:hover:bg-white/[0.06] font-medium'}"
 								>
 									{#if isEffectiveLandscape}
 										<Columns3 size={16} />
@@ -697,24 +697,26 @@
 		{/if}
 		<button
 			onclick={togglePicker}
-			class="p-1.5 md:p-2 shrink-0 rounded-lg {showPicker
-				? 'bg-red-50 text-red-600'
-				: 'text-slate-500 hover:bg-gray-100 dark:hover:bg-zinc-800'} transition-all cursor-pointer"
+			class="p-1.5 md:p-2 shrink-0 rounded-full md:rounded-lg {showPicker
+				? 'bg-red-500/15 dark:bg-red-500/25 text-red-600 dark:text-red-400 md:bg-red-50'
+				: 'text-slate-600 dark:text-zinc-300 hover:bg-black/[0.06] dark:hover:bg-white/[0.1] md:text-slate-500 md:hover:bg-gray-100 md:dark:hover:bg-zinc-800'} transition-all cursor-pointer"
 			title={t('theater.live.multiview.toggle_picker')}
 		>
-			<UserPlus size={20} />
+			<UserPlus size={19} />
 		</button>
 		<button
 			onclick={toggleChat}
-			class="p-1.5 md:p-2 shrink-0 rounded-lg {showChat
-				? 'bg-red-50 text-red-600'
-				: 'text-slate-500 hover:bg-gray-100 dark:hover:bg-zinc-800'} transition-all cursor-pointer"
+			class="p-1.5 md:p-2 shrink-0 rounded-full md:rounded-lg {showChat
+				? 'bg-red-500/15 dark:bg-red-500/25 text-red-600 dark:text-red-400 md:bg-red-50'
+				: 'text-slate-600 dark:text-zinc-300 hover:bg-black/[0.06] dark:hover:bg-white/[0.1] md:text-slate-500 md:hover:bg-gray-100 md:dark:hover:bg-zinc-800'} transition-all cursor-pointer"
 			title={t('theater.live.multiview.toggle_chat')}
 		>
-			<MessageCircle size={20} />
+			<MessageCircle size={19} />
 		</button>
-		<div class="w-px h-5 bg-slate-200 dark:bg-zinc-800 mx-1 shrink-0"></div>
-		<div class="flex items-center justify-center shrink-0 -ml-1">
+		<div
+			class="w-px h-5 bg-black/10 dark:bg-white/10 md:bg-slate-200 md:dark:bg-zinc-800 mx-0.5 md:mx-1 shrink-0"
+		></div>
+		<div class="flex items-center justify-center shrink-0 md:-ml-1">
 			<HlsSettingsDropdown variant="multiview" />
 		</div>
 	</div>

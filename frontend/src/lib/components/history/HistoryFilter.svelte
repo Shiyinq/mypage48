@@ -224,7 +224,7 @@
 			use:clickOutside
 			data-filter-card="true"
 			transition:fly={{ y: -10, duration: 200 }}
-			class={`fixed md:absolute top-[72px] md:top-full left-4 right-4 md:left-auto md:right-0 mt-0 md:mt-2 p-4 bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-700 rounded-2xl md:rounded-xl shadow-lg flex flex-col gap-5 z-[7000] 
+			class={`ios-liquid-popover-mobile fixed md:absolute top-[72px] md:top-full left-3.5 right-3.5 md:left-auto md:right-0 mt-0 md:mt-2 p-4 md:bg-white md:dark:bg-zinc-900 md:border md:border-gray-200 md:dark:border-zinc-700 rounded-[24px] md:rounded-xl md:shadow-lg flex flex-col gap-4 md:gap-5 z-[7000] 
                 ${isSidebar ? 'md:left-0 md:right-0 w-auto' : 'md:w-auto md:min-w-[400px]'} 
                 ${!isSidebar && dropdownPlacement === 'right' ? 'md:right-0' : 'md:left-0'}`}
 		>
@@ -249,7 +249,7 @@
 							name="setlist"
 							bind:value={title}
 							onchange={updateFilters}
-							class="w-full pl-10 pr-10 py-2.5 bg-gray-50 dark:bg-zinc-800/50 border border-gray-200 dark:border-zinc-700 rounded-xl text-sm font-bold text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent shadow-sm transition-all appearance-none cursor-pointer"
+							class="w-full pl-10 pr-10 py-2.5 bg-black/[0.04] dark:bg-white/[0.07] md:bg-gray-50 md:dark:bg-zinc-800/50 border border-black/[0.07] dark:border-white/[0.1] md:border-gray-200 md:dark:border-zinc-700 rounded-2xl md:rounded-xl text-sm font-bold text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all appearance-none cursor-pointer"
 							aria-label={t('common.allSetlists') || 'All Setlists'}
 						>
 							<option value="">{t('common.allSetlists') || 'All Setlists'}</option>
@@ -331,7 +331,7 @@
 					>
 						<!-- Start Date -->
 						<div
-							class={`flex items-center bg-gray-50 dark:bg-zinc-800/50 border border-gray-200 dark:border-zinc-700 rounded-lg shadow-sm overflow-hidden flex-1 min-w-0 px-2 py-1.5 sm:px-3 sm:py-2 gap-1.5 sm:gap-2 transition-all focus-within:ring-2 focus-within:border-transparent ${isSidebar ? 'focus-within:ring-red-500' : 'focus-within:ring-red-500'}`}
+							class={`flex items-center bg-black/[0.04] dark:bg-white/[0.07] md:bg-gray-50 md:dark:bg-zinc-800/50 border border-black/[0.07] dark:border-white/[0.1] md:border-gray-200 md:dark:border-zinc-700 rounded-2xl md:rounded-lg overflow-hidden flex-1 min-w-0 px-2.5 py-2 sm:px-3 sm:py-2 gap-1.5 sm:gap-2 transition-all focus-within:ring-2 focus-within:border-transparent ${isSidebar ? 'focus-within:ring-red-500' : 'focus-within:ring-red-500'}`}
 						>
 							<label
 								for="filter-start-date"
@@ -356,7 +356,7 @@
 
 						<!-- End Date -->
 						<div
-							class={`flex items-center bg-gray-50 dark:bg-zinc-800/50 border border-gray-200 dark:border-zinc-700 rounded-lg shadow-sm overflow-hidden flex-1 min-w-0 px-2 py-1.5 sm:px-3 sm:py-2 gap-1.5 sm:gap-2 transition-all focus-within:ring-2 focus-within:border-transparent ${isSidebar ? 'focus-within:ring-red-500' : 'focus-within:ring-red-500'}`}
+							class={`flex items-center bg-black/[0.04] dark:bg-white/[0.07] md:bg-gray-50 md:dark:bg-zinc-800/50 border border-black/[0.07] dark:border-white/[0.1] md:border-gray-200 md:dark:border-zinc-700 rounded-2xl md:rounded-lg overflow-hidden flex-1 min-w-0 px-2.5 py-2 sm:px-3 sm:py-2 gap-1.5 sm:gap-2 transition-all focus-within:ring-2 focus-within:border-transparent ${isSidebar ? 'focus-within:ring-red-500' : 'focus-within:ring-red-500'}`}
 						>
 							<label
 								for="filter-end-date"
@@ -398,9 +398,9 @@
 							} ${
 								selectedDays.includes(day)
 									? isSidebar
-										? 'bg-red-50 dark:bg-red-500/10 border-red-200 dark:border-red-800 text-red-600 dark:text-red-400'
-										: 'bg-red-50 dark:bg-red-900/20 border-red-200 dark:border-red-800 text-red-600 dark:text-red-400'
-									: 'bg-transparent border-gray-100 dark:border-zinc-800 text-gray-500 dark:text-gray-400 hover:border-gray-200 hover:text-gray-700 dark:hover:text-gray-200'
+										? 'bg-red-500/15 dark:bg-red-500/20 border-red-500/30 text-red-600 dark:text-red-400'
+										: 'bg-red-500/15 dark:bg-red-500/20 border-red-500/30 text-red-600 dark:text-red-400'
+									: 'bg-black/[0.03] dark:bg-white/[0.05] md:bg-transparent border-black/[0.07] dark:border-white/[0.08] md:border-gray-100 md:dark:border-zinc-800 text-gray-600 dark:text-gray-300 hover:border-gray-200 hover:text-gray-800 dark:hover:text-gray-100'
 							}`}
 						>
 							{isSidebar
@@ -413,7 +413,7 @@
 
 			<!-- Clear Filters -->
 			<div
-				class={`flex justify-end pt-1 border-t border-gray-50 dark:border-white/5 ${isSidebar ? '' : 'mt-2'}`}
+				class={`flex justify-end pt-2.5 border-t border-black/[0.06] dark:border-white/[0.08] md:border-gray-50 md:dark:border-white/5 ${isSidebar ? '' : 'mt-1'}`}
 			>
 				<button
 					onclick={clearFilters}

@@ -99,7 +99,7 @@
 				<p class="text-xs mt-1 text-gray-400">{t('journal.noRecordsDesc')}</p>
 			</div>
 		{:else}
-			<div class="space-y-1 flex flex-col pb-10">
+			<div class="space-y-1 flex flex-col pb-24 md:pb-10">
 				{#each tickets as ticket}
 					{@const isSelected = selectedId === ticket._id}
 					<button

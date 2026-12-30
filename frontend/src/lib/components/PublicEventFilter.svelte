@@ -67,7 +67,7 @@
 			class="absolute top-full left-0 md:left-auto md:right-0 mt-2 z-[7000]"
 		>
 			<div
-				class="w-56 bg-white dark:bg-zinc-900 rounded-2xl shadow-xl border border-gray-100 dark:border-zinc-800 p-3"
+				class="ios-liquid-popover-mobile w-56 md:bg-white md:dark:bg-zinc-900 rounded-[24px] md:rounded-2xl md:shadow-xl md:border md:border-gray-100 md:dark:border-zinc-800 p-3"
 			>
 				<div class="flex items-center justify-between mb-2 px-1">
 					<h3 class="text-xs font-bold text-gray-900 dark:text-white uppercase tracking-wider">
@@ -85,11 +85,11 @@
 				<div class="flex flex-col gap-1 max-h-72 overflow-y-auto custom-scrollbar pr-1">
 					{#each options as option}
 						<button
-							class="flex items-center justify-between w-full px-3 py-2 text-[11px] rounded-xl transition-colors cursor-pointer {selectedLabels.includes(
+							class="flex items-center justify-between w-full px-3 py-2 text-[11px] rounded-2xl md:rounded-xl transition-colors cursor-pointer {selectedLabels.includes(
 								option
 							)
-								? 'bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 font-black'
-								: 'text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-zinc-800 font-bold'}"
+								? 'bg-red-500/15 dark:bg-red-500/20 text-red-600 dark:text-red-400 font-black'
+								: 'text-gray-700 dark:text-gray-200 hover:bg-black/[0.04] dark:hover:bg-white/[0.06] md:hover:bg-gray-50 md:dark:hover:bg-zinc-800 font-bold'}"
 							onclick={() => toggleLabel(option)}
 						>
 							<span>{t(`theater.events.labels.${option.toLowerCase()}`) || option}</span>

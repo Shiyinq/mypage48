@@ -296,7 +296,7 @@
 
 <!-- Sticky Bottom Action Bar (offset above MobileNav on <md screens) -->
 <div
-	class="fixed bottom-[calc(4rem+env(safe-area-inset-bottom))] md:bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-xl border-t border-gray-200 dark:border-zinc-800 px-4 py-2.5 sm:py-3 shadow-[0_-6px_24px_rgba(0,0,0,0.08)] dark:shadow-2xl"
+	class="fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] left-3 right-3 rounded-2xl md:left-0 md:right-0 md:bottom-0 md:rounded-none z-40 ios-liquid-glass-mobile-md md:bg-white/95 md:dark:bg-zinc-900/95 md:backdrop-blur-xl md:border-t md:border-gray-200 md:dark:border-zinc-800 px-4 py-2.5 sm:py-3 md:shadow-[0_-6px_24px_rgba(0,0,0,0.08)] md:dark:shadow-2xl"
 >
 	<div
 		class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-3"

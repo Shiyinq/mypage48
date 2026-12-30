@@ -40,7 +40,9 @@
 <AppBackground hideDecorationsOnMobile={true} />
 <LivePlatformIndicator />
 
-<div class="h-full w-full overflow-y-auto py-8 px-4 sm:px-6 lg:px-8 pb-28">
+<div
+	class="h-full w-full overflow-y-auto pt-[calc(5rem+env(safe-area-inset-top))] md:pt-8 px-4 sm:px-6 lg:px-8 pb-28"
+>
 	<div class="max-w-7xl mx-auto w-full">
 		<LiveGrid
 			liveList={liveList.value}

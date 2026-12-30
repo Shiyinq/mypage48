@@ -817,27 +817,33 @@
 		</div>
 	</div>
 
-	<!-- Bottom Action Dock (Thumb-Zone on Mobile, Centered Pill on Desktop) -->
-	<div class="w-full max-w-md md:max-w-3xl flex flex-col items-center gap-2 z-10 shrink-0 pb-safe">
+	<!-- Bottom Action Dock (iOS Liquid Glass Nav Capsule on Mobile, Centered Pill on Desktop) -->
+	<div
+		class="w-full max-w-[340px] md:max-w-3xl flex flex-col items-center gap-2 z-10 shrink-0 pb-[max(0.25rem,env(safe-area-inset-bottom))] md:pb-safe"
+	>
 		<div
-			class="w-full md:w-fit grid grid-cols-3 md:flex items-center gap-1.5 md:gap-2 p-1.5 bg-white/80 dark:bg-zinc-900/75 backdrop-blur-xl rounded-full shadow-lg border border-black/5 dark:border-white/10"
+			class="ios-liquid-glass w-full md:w-fit h-[58px] md:h-auto grid grid-cols-3 md:flex items-center gap-0.5 md:gap-2 p-1 md:p-1.5 rounded-full"
 		>
 			<button
 				type="button"
 				onclick={restart}
-				class="h-11 px-4 md:px-6 font-black rounded-full transition-all text-xs md:text-sm cursor-pointer whitespace-nowrap flex items-center justify-center gap-1.5 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30 active:scale-95"
+				class="h-full md:h-11 px-2 md:px-6 font-bold md:font-black rounded-full transition-all duration-200 cursor-pointer whitespace-nowrap flex flex-col md:flex-row items-center justify-center gap-[3px] md:gap-1.5 text-red-600 dark:text-red-400 hover:bg-black/[0.04] dark:hover:bg-white/[0.06] md:hover:bg-red-50 md:dark:hover:bg-red-950/30 active:scale-90 md:active:scale-95"
 			>
-				<ArrowLeft size={16} />
-				{t('theater.sorter.exit')}
+				<ArrowLeft class="w-[19px] h-[19px] md:w-4 md:h-4" strokeWidth={2.2} />
+				<span class="text-[9.5px] leading-none tracking-tight md:text-sm md:leading-normal">
+					{t('theater.sorter.exit')}
+				</span>
 			</button>
 			<button
 				type="button"
 				onclick={undo}
 				disabled={!hasHistory || isAnimating}
-				class="h-11 px-4 md:px-6 bg-amber-50 dark:bg-amber-950/30 hover:bg-amber-100/80 dark:hover:bg-amber-950/50 text-amber-600 dark:text-amber-400 font-black rounded-full transition-all text-xs md:text-sm cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed whitespace-nowrap flex items-center justify-center gap-1.5 shadow-sm border border-amber-200/60 dark:border-amber-900/30 active:scale-95"
+				class="h-full md:h-11 px-2 md:px-6 md:bg-amber-50 md:dark:bg-amber-950/30 hover:bg-black/[0.04] dark:hover:bg-white/[0.06] md:hover:bg-amber-100/80 md:dark:hover:bg-amber-950/50 text-amber-600 dark:text-amber-400 font-bold md:font-black rounded-full transition-all duration-200 cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed whitespace-nowrap flex flex-col md:flex-row items-center justify-center gap-[3px] md:gap-1.5 md:shadow-sm md:border md:border-amber-200/60 md:dark:border-amber-900/30 active:scale-90 md:active:scale-95"
 			>
-				<RotateCcw size={16} />
-				{t('theater.sorter.undo')}
+				<RotateCcw class="w-[19px] h-[19px] md:w-4 md:h-4" strokeWidth={2.2} />
+				<span class="text-[9.5px] leading-none tracking-tight md:text-sm md:leading-normal">
+					{t('theater.sorter.undo')}
+				</span>
 				<kbd
 					class="hidden md:inline-flex items-center px-1.5 py-0.5 text-[10px] font-bold rounded bg-amber-500/10 text-amber-700 dark:text-amber-300"
 					>Z</kbd
@@ -847,10 +853,12 @@
 				type="button"
 				onclick={() => handleSelect(0)}
 				disabled={isAnimating}
-				class="h-11 px-4 md:px-6 bg-slate-900 dark:bg-white hover:bg-slate-800 dark:hover:bg-zinc-100 text-white dark:text-slate-900 font-black rounded-full transition-all text-xs md:text-sm cursor-pointer whitespace-nowrap flex items-center justify-center gap-1.5 shadow-md active:scale-95"
+				class="ios-liquid-glass-pill-active md:bg-none h-full md:h-11 px-2 md:px-6 md:bg-slate-900 md:dark:bg-white md:hover:bg-slate-800 md:dark:hover:bg-zinc-100 text-zinc-900 dark:text-white md:text-white md:dark:text-slate-900 font-bold md:font-black rounded-full transition-all duration-200 cursor-pointer whitespace-nowrap flex flex-col md:flex-row items-center justify-center gap-[3px] md:gap-1.5 md:shadow-md md:border-transparent active:scale-90 md:active:scale-95"
 			>
-				<Equal size={16} />
-				{t('theater.sorter.tie')}
+				<Equal class="w-[19px] h-[19px] md:w-4 md:h-4" strokeWidth={2.3} />
+				<span class="text-[9.5px] leading-none tracking-tight md:text-sm md:leading-normal">
+					{t('theater.sorter.tie')}
+				</span>
 				<kbd
 					class="hidden md:inline-flex items-center px-1.5 py-0.5 text-[10px] font-bold rounded bg-white/15 dark:bg-black/10 text-white/80 dark:text-slate-700"
 					>Space</kbd

@@ -20,8 +20,15 @@
 	import NavPills from '$lib/components/navigation/NavPills.svelte';
 	import AppBackground from '$lib/components/common/AppBackground.svelte';
 	import { fade, fly } from 'svelte/transition';
+	import { safeCrossfade } from '$lib/utils/transitions';
+	import { cubicOut } from 'svelte/easing';
 	import type { UserWithProfileStats } from '$lib/types';
 	import type { ComponentType } from 'svelte';
+
+	const [send, receive] = safeCrossfade({
+		duration: 280,
+		easing: cubicOut
+	});
 	interface Props {
 		children?: import('svelte').Snippet;
 	}
@@ -196,27 +203,32 @@
 {#if authState === 'authorized'}
 	<div class="flex flex-col min-h-screen w-full relative bg-slate-50 dark:bg-zinc-950">
 		<AppBackground hideDecorationsOnMobile={true} />
+		<!-- Soft mobile top edge fade -->
+		<div
+			class="md:hidden fixed top-0 left-0 right-0 h-20 ios-edge-fade-top pointer-events-none z-[99]"
+		></div>
+
 		<!-- Main Admin Navbar -->
 		<div
-			class="fixed top-0 left-0 right-0 w-full z-[100] border-b border-black/5 dark:border-white/5 bg-white/85 dark:bg-zinc-950/60 backdrop-blur-xl transition-all duration-300 ease-in-out"
+			class="fixed top-0 left-0 right-0 w-full z-[100] pointer-events-none md:pointer-events-auto md:border-b md:border-black/5 md:dark:border-white/5 md:bg-white/85 md:dark:bg-zinc-950/60 md:backdrop-blur-xl transition-all duration-300 ease-in-out"
 		>
 			<div
-				class="max-w-7xl mx-auto w-full h-16 flex items-center justify-between px-4 sm:px-6 lg:px-8"
+				class="max-w-7xl mx-auto w-full pt-[max(0.625rem,env(safe-area-inset-top))] pb-1.5 px-3.5 md:py-0 md:h-16 flex items-center justify-between gap-2 sm:px-6 lg:px-8"
 			>
 				<div class="flex-1 min-w-0">
 					<a
 						href="/"
-						class="flex items-center gap-2 sm:gap-3 text-slate-900 dark:text-white hover:text-red-600 transition-colors cursor-pointer inline-flex group"
+						class="ios-liquid-glass-mobile-md pointer-events-auto h-11 pl-1.5 pr-3.5 rounded-full md:h-auto md:p-0 md:rounded-none flex items-center gap-2 sm:gap-3 text-slate-900 dark:text-white hover:text-red-600 transition-all active:scale-[0.97] md:active:scale-100 cursor-pointer inline-flex group"
 					>
 						<div
-							class="w-8 h-8 flex items-center justify-center rounded-full bg-white dark:bg-zinc-800 shadow-sm border border-gray-200 dark:border-zinc-700 group-hover:border-red-200 dark:group-hover:border-red-900 group-hover:shadow-md transition-all"
+							class="w-8 h-8 flex items-center justify-center rounded-full bg-black/[0.05] dark:bg-white/[0.08] md:bg-white md:dark:bg-zinc-800 md:shadow-sm md:border md:border-gray-200 md:dark:border-zinc-700 group-hover:border-red-200 dark:group-hover:border-red-900 group-hover:shadow-md transition-all"
 						>
 							<X
 								size={16}
-								class="shrink-0 text-slate-500 dark:text-slate-400 group-hover:text-red-600 dark:group-hover:text-red-500"
+								class="shrink-0 text-slate-700 dark:text-slate-200 md:text-slate-500 md:dark:text-slate-400 group-hover:text-red-600 dark:group-hover:text-red-500"
 							/>
 						</div>
-						<span class="font-extrabold tracking-tight text-lg whitespace-nowrap"
+						<span class="font-extrabold tracking-tight text-base md:text-lg whitespace-nowrap"
 							>Dashboard <span class="text-red-600 italic">Admin</span></span
 						>
 					</a>
@@ -246,7 +258,7 @@
 		</div>
 
 		<!-- Content Area -->
-		<div class="flex-1 relative pt-16 pb-20 md:pb-8">
+		<div class="flex-1 relative pt-[4.25rem] md:pt-16 pb-24 md:pb-8">
 			<div class="max-w-7xl mx-auto">
 				<div class="mt-4 sm:mt-8 px-4">
 					{@render children?.()}
@@ -254,14 +266,15 @@
 			</div>
 		</div>
 
-		<!-- Mobile Specific Admin Navbar (Bottom) -->
+		<!-- Mobile Specific Admin Navbar (Bottom) - iOS 26/27 Liquid Glass -->
+		<div
+			class="md:hidden fixed bottom-0 left-0 right-0 h-24 ios-edge-fade-bottom pointer-events-none z-[101]"
+		></div>
 		<nav
-			class="md:hidden fixed bottom-0 left-0 right-0 z-[102] pb-safe shadow-[0_-4px_20px_rgba(0,0,0,0.03)] dark:shadow-none transition-all duration-300 ease-in-out {isMoreDrawerOpen
-				? 'bg-white dark:bg-zinc-950 border-t border-black/5 dark:border-white/5'
-				: 'bg-white/85 dark:bg-zinc-950/60 backdrop-blur-xl border-t border-black/5 dark:border-white/5'}"
+			class="md:hidden fixed bottom-0 left-0 right-0 z-[102] px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pointer-events-none"
 		>
 			<div
-				class="flex h-16 items-center justify-around w-full overflow-x-auto no-scrollbar px-2 max-w-[420px] mx-auto"
+				class="ios-liquid-glass pointer-events-auto flex h-[58px] items-center justify-between w-full max-w-[420px] mx-auto rounded-full p-1"
 			>
 				{#each mobileNavItems as item}
 					{#if item.isDrawer}
@@ -272,34 +285,54 @@
 							)}
 						<button
 							onclick={toggleMoreDrawer}
-							class="flex flex-col items-center justify-center gap-0.5 text-gray-400 hover:text-red-600 dark:hover:text-red-400 active:scale-90 active:opacity-70 transition-all duration-200 group min-w-[60px] shrink-0"
+							class="relative flex-1 min-w-0 h-full rounded-full flex flex-col items-center justify-center gap-[3px] px-0.5 active:scale-90 transition-all duration-200 cursor-pointer {isMoreActive
+								? 'text-red-600 dark:text-red-400'
+								: 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'}"
 						>
+							{#if isMoreActive}
+								<span
+									class="absolute inset-0 rounded-full ios-liquid-glass-pill-active z-0"
+									in:receive={{ key: 'admin-mobile-tab-pill' }}
+									out:send={{ key: 'admin-mobile-tab-pill' }}
+								></span>
+							{/if}
 							<item.icon
-								class="w-6 h-6 transition-all {isMoreActive
-									? 'text-red-600 dark:text-red-400 scale-110'
+								class="relative z-10 w-[20px] h-[20px] transition-transform duration-200 {isMoreActive
+									? 'scale-105'
 									: ''}"
+								strokeWidth={isMoreActive ? 2.3 : 1.9}
 							/>
 							<span
-								class="text-[10px] sm:text-[11px] transition-all truncate w-full text-center font-medium {isMoreActive
-									? 'text-red-600 dark:text-red-400 font-bold'
-									: ''}"
+								class="relative z-10 text-[9.5px] leading-none tracking-tight truncate max-w-full px-0.5 {isMoreActive
+									? 'font-bold'
+									: 'font-medium'}"
 							>
 								{item.mobileLabel}
 							</span>
 						</button>
 					{:else}
-						{@const isActive = item.exact
-							? currentPath === item.href
-							: currentPath.startsWith(item.href)}
+						{@const isActive =
+							!isMoreDrawerOpen &&
+							(item.exact ? currentPath === item.href : currentPath.startsWith(item.href))}
 						<a
 							href={item.href}
-							class="flex flex-col items-center justify-center gap-0.5 text-gray-400 hover:text-red-600 dark:hover:text-red-400 active:scale-90 active:opacity-70 transition-all duration-200 group min-w-[60px] shrink-0"
+							class="relative flex-1 min-w-0 h-full rounded-full flex flex-col items-center justify-center gap-[3px] px-0.5 active:scale-90 transition-all duration-200 cursor-pointer {isActive
+								? 'text-red-600 dark:text-red-400'
+								: 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'}"
 						>
+							{#if isActive}
+								<span
+									class="absolute inset-0 rounded-full ios-liquid-glass-pill-active z-0"
+									in:receive={{ key: 'admin-mobile-tab-pill' }}
+									out:send={{ key: 'admin-mobile-tab-pill' }}
+								></span>
+							{/if}
 							<item.icon
-								class={`w-6 h-6 transition-all ${isActive ? 'text-red-600 dark:text-red-400 scale-110' : ''}`}
+								class={`relative z-10 w-[20px] h-[20px] transition-transform duration-200 ${isActive ? 'scale-105' : ''}`}
+								strokeWidth={isActive ? 2.3 : 1.9}
 							/>
 							<span
-								class={`text-[10px] sm:text-[11px] transition-all truncate w-full text-center ${isActive ? 'text-red-600 dark:text-red-400 font-bold' : 'font-medium'}`}
+								class={`relative z-10 text-[9.5px] leading-none tracking-tight truncate max-w-full px-0.5 ${isActive ? 'font-bold' : 'font-medium'}`}
 							>
 								{item.label}
 							</span>
@@ -312,29 +345,30 @@
 		{#if isMoreDrawerOpen}
 			<div
 				role="presentation"
-				class="md:hidden fixed inset-0 bg-black/40 backdrop-blur-sm z-[100]"
+				class="md:hidden fixed inset-0 bg-black/30 backdrop-blur-xs z-[100]"
 				onclick={closeMoreDrawer}
 				onkeydown={() => {}}
 				transition:fade={{ duration: 200 }}
 			></div>
 			<div
-				class="md:hidden fixed bottom-16 left-0 right-0 bg-white dark:bg-zinc-900 rounded-t-3xl z-[101] shadow-2xl border-t border-gray-100 dark:border-white/5 overflow-hidden"
-				transition:fly={{ y: 200, duration: 250, opacity: 0 }}
+				class="md:hidden fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] left-3 right-3 max-w-[420px] mx-auto ios-liquid-sheet rounded-[28px] z-[101] overflow-hidden"
+				transition:fly={{ y: 24, duration: 240, easing: cubicOut }}
 			>
+				<div class="w-9 h-1 rounded-full bg-black/15 dark:bg-white/20 mx-auto mt-2.5"></div>
 				<div
-					class="px-6 py-5 flex items-center justify-between border-b border-gray-100 dark:border-zinc-800"
+					class="px-5 pt-2.5 pb-3.5 flex items-center justify-between border-b border-black/[0.06] dark:border-white/[0.08]"
 				>
-					<h3 class="text-lg font-bold text-gray-900 dark:text-white">
+					<h3 class="text-base font-bold tracking-tight text-gray-900 dark:text-white">
 						{t('admin.dashboard.tabs.more') || 'Lainnya'}
 					</h3>
 					<button
 						onclick={closeMoreDrawer}
-						class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-gray-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+						class="w-8 h-8 rounded-full bg-black/[0.05] dark:bg-white/[0.08] flex items-center justify-center hover:bg-black/10 dark:hover:bg-white/15 transition-colors cursor-pointer"
 					>
-						<X size={18} class="text-gray-500 dark:text-gray-400" />
+						<X size={16} class="text-gray-500 dark:text-zinc-300" />
 					</button>
 				</div>
-				<div class="p-3 max-h-[calc(100dvh-12rem)] overflow-y-auto">
+				<div class="p-2.5 max-h-[calc(100dvh-14rem)] overflow-y-auto space-y-1">
 					{#each moreDrawerLinks as link}
 						{@const isActive = link.exact
 							? currentPath === link.href
@@ -342,19 +376,19 @@
 						<a
 							href={link.href}
 							onclick={closeMoreDrawer}
-							class="flex items-center gap-4 px-4 py-3.5 rounded-2xl transition-all {isActive
-								? 'bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400'
-								: 'text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-zinc-800'}"
+							class="flex items-center gap-3.5 px-3 py-2.5 rounded-2xl transition-all active:scale-[0.98] {isActive
+								? 'bg-red-500/10 dark:bg-red-500/15 text-red-600 dark:text-red-400 border border-red-500/15'
+								: 'text-gray-800 dark:text-gray-100 hover:bg-black/[0.04] dark:hover:bg-white/[0.06]'}"
 						>
 							<div
-								class="w-10 h-10 rounded-xl flex items-center justify-center {isActive
-									? 'bg-red-100 dark:bg-red-900/30'
-									: 'bg-gray-100 dark:bg-zinc-800'} shrink-0"
+								class="w-10 h-10 rounded-2xl flex items-center justify-center {isActive
+									? 'bg-white dark:bg-zinc-800 shadow-xs'
+									: 'bg-black/[0.04] dark:bg-white/[0.07]'} shrink-0"
 							>
-								<link.icon size={20} />
+								<link.icon size={19} />
 							</div>
 							<span class="font-bold text-sm flex-1">{link.label}</span>
-							<ChevronRight size={18} class="text-gray-400 shrink-0" />
+							<ChevronRight size={16} class="text-gray-400/70 shrink-0" />
 						</a>
 					{/each}
 				</div>
