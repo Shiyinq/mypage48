@@ -1397,7 +1397,16 @@
 			"detail": "Detail",
 			"loginNow": "Daftar",
 			"historyFeatures": "Fitur Riwayat Sorter",
-			"landingPromo": "Ingin menyimpan dan melihat riwayat lengkap urutan oshi-mu? Yuk buat akun sekarang."
+			"landingPromo": "Ingin menyimpan dan melihat riwayat lengkap urutan oshi-mu? Yuk buat akun sekarang.",
+			"stages": {
+				"warmup": "Pemanasan",
+				"heatingUp": "Makin Seru",
+				"toughChoices": "Makin Sulit!",
+				"finalStretch": "Penentuan Puncak!"
+			},
+			"completeTitle": "100% Selesai!",
+			"revealingResults": "Menyusun peringkat oshi terbaikmu...",
+			"revealAll": "Buka Semua"
 		}
 	},
 	"top2shot": {

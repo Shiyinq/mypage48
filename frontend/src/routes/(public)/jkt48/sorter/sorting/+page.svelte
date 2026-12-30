@@ -8,6 +8,8 @@
 	import { fade } from 'svelte/transition';
 	import SorterRankDisplay from '$lib/components/sorter/SorterRankDisplay.svelte';
 	import SorterEditableHeader from '$lib/components/sorter/SorterEditableHeader.svelte';
+	import SorterDownloadButton from '$lib/components/sorter/SorterDownloadButton.svelte';
+	import SorterScreenshotFooter from '$lib/components/sorter/SorterScreenshotFooter.svelte';
 	import { sorterNavbarStore } from '$lib/stores/sorterNavbar.svelte';
 
 	const { t } = useTranslation();
@@ -33,6 +35,12 @@
 	let isEditingSubtitle = $state(false);
 	let tempTitle = $state('');
 	let tempSubtitle = $state('');
+	let captureRef = $state<HTMLDivElement | undefined>();
+
+	function prepareScreenshot() {
+		isEditingTitle = false;
+		isEditingSubtitle = false;
+	}
 
 	const TITLE_LIMIT = 50;
 	const SUBTITLE_LIMIT = 100;
@@ -107,7 +115,7 @@
 <SEO title={t('theater.sorter.title')} path="/jkt48/sorter/sorting" description={t('seo.sorter')} />
 
 <div
-	class={`w-full flex flex-col items-center justify-start min-h-[calc(100svh-64px)] ${sorter.currentState === 'results' ? 'pt-4 md:pt-6 pb-12' : 'pt-4 md:pt-8 pb-12'}`}
+	class={`w-full flex flex-col items-center justify-start min-h-[calc(100svh-64px)] ${sorter.currentState === 'results' ? 'pt-4 md:pt-6 pb-12' : ''}`}
 >
 	{#if sorter.currentState === 'sorting'}
 		<SorterProcess
@@ -126,6 +134,7 @@
 	{:else if sorter.currentState === 'results'}
 		<div in:fade={{ duration: 200 }} class="w-full flex flex-col items-center">
 			<div
+				bind:this={captureRef}
 				class={`w-full space-y-8 px-4 sm:px-4 mx-auto pb-24 ${layoutMode === 'list' ? 'max-w-3xl' : 'max-w-6xl'}`}
 			>
 				<div class="flex flex-col md:flex-row md:items-start justify-between gap-4 w-full">
@@ -155,8 +164,17 @@
 					</div>
 				</div>
 
-				<SorterRankDisplay results={sorter.results} {layoutMode} {isPublic} />
+				<SorterRankDisplay results={sorter.results} {layoutMode} {isPublic} celebrate={true} />
+
+				<SorterScreenshotFooter />
 			</div>
 		</div>
+
+		<SorterDownloadButton
+			targetEl={captureRef}
+			title={sorter.resultsTitle}
+			{layoutMode}
+			onBeforeCapture={prepareScreenshot}
+		/>
 	{/if}
 </div>

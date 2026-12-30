@@ -137,6 +137,7 @@
 				{#if !hideEdit}
 					<button
 						onclick={onstartEditTitle}
+						data-screenshot-ignore="true"
 						class="p-1.5 rounded-full text-zinc-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-600/10 transition-all cursor-pointer shrink-0"
 						title={t('common.edit') || 'Edit'}
 					>
@@ -207,7 +208,10 @@
 				</div>
 			</div>
 		{:else}
-			<div class="flex items-start gap-1.5 max-w-2xl min-w-0">
+			<div
+				data-screenshot-ignore={!description && !placeholderDescription ? 'true' : undefined}
+				class="flex items-start gap-1.5 max-w-2xl min-w-0"
+			>
 				<p
 					class="text-xs sm:text-sm font-semibold text-themed-secondary break-words min-w-0 leading-relaxed max-w-[90%]"
 				>
@@ -219,6 +223,7 @@
 				{#if !hideEdit}
 					<button
 						onclick={onstartEditDescription}
+						data-screenshot-ignore="true"
 						class="p-1 rounded-full text-zinc-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-600/10 transition-all cursor-pointer shrink-0 mt-0.5"
 						title={t('common.edit') || 'Edit'}
 					>
