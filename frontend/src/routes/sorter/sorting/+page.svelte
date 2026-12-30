@@ -172,7 +172,7 @@
 </svelte:head>
 
 <div
-	class={`w-full flex flex-col items-center justify-start min-h-[calc(100svh-64px)] ${sorter.currentState === 'results' ? 'pt-4 md:pt-6 pb-12' : 'pt-4 md:pt-8 pb-12'}`}
+	class={`w-full flex flex-col items-center justify-start min-h-[calc(100svh-64px)] ${sorter.currentState === 'results' ? 'pt-4 md:pt-6 pb-12' : ''}`}
 >
 	{#if sorter.currentState === 'sorting'}
 		<SorterProcess
