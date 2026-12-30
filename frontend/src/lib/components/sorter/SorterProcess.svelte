@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount, onDestroy } from 'svelte';
-	import { Equal, RotateCcw, ArrowLeft, Heart, Flame, Sparkles } from 'lucide-svelte';
+	import { Equal, RotateCcw, ArrowLeft, Heart, Flame, Sparkles, Zap, Crown } from 'lucide-svelte';
 	import { useTranslation } from '$lib/i18n/useTranslation';
 	import { getExternalMediaUrl } from '$lib/utils/media';
 	import type { Member } from '$lib/apis/members';
@@ -47,6 +47,57 @@
 	const RightTeamIcon = $derived(getTeamIcon(rightMember?.member_type || ''));
 	const isFinalStretch = $derived(displayProgress >= 85);
 	const deckLayers = $derived(displayProgress < 45 ? 2 : displayProgress < 85 ? 1 : 0);
+
+	const progressStage = $derived.by(() => {
+		if (displayProgress >= 85) {
+			return {
+				tier: 4,
+				label: t('theater.sorter.stages.finalStretch') || 'Final Stretch!',
+				icon: Crown,
+				fillIcon: true,
+				iconAnim: 'animate-bounce-subtle',
+				showSheen: true,
+				badgeClass:
+					'bg-gradient-to-r from-red-600 via-amber-500 to-yellow-400 text-white border-amber-200/60 shadow-lg shadow-amber-500/40'
+			};
+		}
+		if (displayProgress >= 55) {
+			return {
+				tier: 3,
+				label: t('theater.sorter.stages.toughChoices') || 'Tough Choices!',
+				icon: Flame,
+				fillIcon: true,
+				iconAnim: 'stage-flame',
+				showSheen: true,
+				badgeClass:
+					'bg-gradient-to-r from-rose-600 via-red-500 to-orange-500 text-white border-white/25 shadow-md shadow-rose-500/35'
+			};
+		}
+		if (displayProgress >= 25) {
+			return {
+				tier: 2,
+				label: t('theater.sorter.stages.heatingUp') || 'Heating Up',
+				icon: Zap,
+				fillIcon: true,
+				iconAnim: '',
+				showSheen: false,
+				badgeClass:
+					'bg-gradient-to-r from-red-600 to-rose-500 text-white border-white/20 shadow-md shadow-red-500/25'
+			};
+		}
+		return {
+			tier: 1,
+			label: t('theater.sorter.stages.warmup') || 'Warm Up',
+			icon: Sparkles,
+			fillIcon: false,
+			iconAnim: '',
+			showSheen: false,
+			badgeClass:
+				'bg-white/90 dark:bg-zinc-900/90 text-slate-700 dark:text-zinc-200 border-black/10 dark:border-white/10 shadow-sm'
+		};
+	});
+
+	const MILESTONES = [25, 50, 75];
 
 	function getAmbientGlowColor(memberType?: string, fallback?: string): string {
 		// TRAINEE's muted rose (#c08081) blends into light pink backgrounds at low opacity;
@@ -198,45 +249,114 @@
 		></div>
 	</div>
 
-	<!-- Top Progress Bar -->
-	<div class="w-full max-w-md md:max-w-3xl z-10 shrink-0 space-y-1.5">
-		<div class="flex items-center justify-between px-1">
-			<div class="flex items-center gap-2">
-				<span
-					class="text-[11px] font-black uppercase tracking-widest text-slate-500 dark:text-zinc-400"
-				>
-					{t('theater.sorter.sorting')}
-				</span>
-				{#if isFinalStretch}
+	<!-- Top Stage Progress Gauge -->
+	<div class="w-full max-w-md md:max-w-3xl z-10 shrink-0 space-y-2">
+		<div class="flex items-center justify-between gap-2 px-0.5">
+			<div class="flex items-center gap-2 min-w-0">
+				{#key progressStage.tier}
 					<span
-						in:fade={{ duration: 200 }}
-						class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 text-[9px] font-black uppercase tracking-wider border border-amber-500/25"
+						class={`stage-badge stage-pop relative overflow-hidden inline-flex items-center gap-1.5 pl-2 pr-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border backdrop-blur-md transition-all duration-300 ${progressStage.badgeClass}`}
 					>
-						<Sparkles class="w-2.5 h-2.5" />
-						Final
+						{#if progressStage.showSheen}
+							<span aria-hidden="true" class="stage-sheen absolute inset-0 pointer-events-none"
+							></span>
+						{/if}
+						<span
+							class={`relative z-10 inline-flex items-center justify-center w-4 h-4 rounded-full ${
+								progressStage.tier === 1
+									? 'bg-red-500/10 text-red-600 dark:text-red-400'
+									: 'bg-white/20 text-white'
+							}`}
+						>
+							<progressStage.icon
+								class={`w-2.5 h-2.5 shrink-0 ${progressStage.iconAnim}`}
+								fill={progressStage.fillIcon ? 'currentColor' : 'none'}
+							/>
+						</span>
+						<span class="relative z-10 truncate drop-shadow-sm">{progressStage.label}</span>
 					</span>
-				{/if}
+				{/key}
 			</div>
-			<span
-				class={`text-xs font-black tabular-nums tracking-wider ${
-					isFinalStretch ? 'text-amber-600 dark:text-amber-400' : 'text-red-600 dark:text-red-400'
-				}`}
-			>
-				{displayProgress}%
-			</span>
+
+			<div class="flex items-center gap-1.5 shrink-0">
+				<span
+					class={`px-2 py-0.5 rounded-full text-xs font-black tabular-nums tracking-wider transition-all duration-300 ${
+						isFinalStretch
+							? 'bg-amber-500/15 text-amber-600 dark:text-amber-400 ring-1 ring-amber-500/30'
+							: 'bg-white/80 dark:bg-zinc-900/80 text-red-600 dark:text-red-400 ring-1 ring-black/5 dark:ring-white/10'
+					} ${isAnimating ? 'scale-110' : 'scale-100'}`}
+				>
+					{displayProgress}%
+				</span>
+			</div>
 		</div>
-		<div
-			class="h-2.5 w-full bg-white/80 dark:bg-zinc-900/80 rounded-full overflow-hidden p-0.5 shadow-inner ring-1 ring-black/5 dark:ring-white/10 backdrop-blur-sm"
-		>
+
+		<div class="flex items-center gap-2">
 			<div
-				class={`h-full rounded-full transition-all duration-500 ease-out relative overflow-hidden ${
-					isFinalStretch
-						? 'bg-gradient-to-r from-red-600 via-amber-500 to-yellow-400 shadow-[0_0_12px_rgba(245,158,11,0.6)]'
-						: 'bg-gradient-to-r from-red-600 to-rose-500 shadow-[0_0_10px_rgba(220,38,38,0.45)]'
-				}`}
-				style="width: {Math.max(displayProgress, 3)}%"
+				class="relative flex-1 h-3.5 bg-white/85 dark:bg-zinc-900/90 rounded-full p-[3px] shadow-inner ring-1 ring-black/10 dark:ring-white/10 backdrop-blur-md"
 			>
-				<div class="progress-shimmer absolute inset-0"></div>
+				<!-- Milestone Nodes (25%, 50%, 75%) -->
+				{#each MILESTONES as mark}
+					{@const reached = displayProgress >= mark}
+					<div
+						aria-hidden="true"
+						class={`absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full z-20 transition-all duration-300 pointer-events-none ${
+							reached
+								? 'bg-white shadow-[0_0_6px_rgba(255,255,255,0.95)] scale-110'
+								: 'bg-slate-300/80 dark:bg-zinc-700'
+						}`}
+						style="left: {mark}%;"
+					></div>
+				{/each}
+
+				<!-- Team-Fusion Gradient Fill with Moving Energy Stripes -->
+				<div class="relative w-full h-full rounded-full overflow-hidden">
+					<div
+						class="h-full rounded-full transition-all duration-500 ease-out relative overflow-hidden"
+						style={isFinalStretch
+							? `width: ${Math.max(displayProgress, 4)}%; background: linear-gradient(90deg, #dc2626 0%, #f59e0b 55%, #fde047 100%); box-shadow: 0 0 14px rgba(245, 158, 11, 0.7);`
+							: `width: ${Math.max(displayProgress, 4)}%; background: linear-gradient(90deg, ${leftGlowColor} 0%, ${rightGlowColor} 100%); box-shadow: 0 0 12px color-mix(in srgb, ${rightGlowColor} 55%, transparent);`}
+					>
+						<div class="progress-stripes absolute inset-0 opacity-30"></div>
+						<div class="progress-shimmer absolute inset-0"></div>
+					</div>
+				</div>
+
+				<!-- Traveling Radiant Orb at Progress Tip -->
+				<div
+					aria-hidden="true"
+					class={`absolute top-1/2 -translate-y-1/2 -translate-x-1/2 z-30 pointer-events-none transition-all duration-500 ease-out flex items-center justify-center ${
+						isAnimating ? 'scale-125' : 'scale-100'
+					}`}
+					style="left: clamp(8px, {displayProgress}%, calc(100% - 6px));"
+				>
+					<span
+						class="absolute w-5 h-5 rounded-full animate-ping opacity-40"
+						style="background-color: {isFinalStretch ? '#f59e0b' : rightGlowColor};"
+					></span>
+					<span
+						class="relative w-3.5 h-3.5 rounded-full bg-white border-2 shadow-md"
+						style="border-color: {isFinalStretch
+							? '#f59e0b'
+							: rightGlowColor}; box-shadow: 0 0 10px {isFinalStretch
+							? 'rgba(245, 158, 11, 0.8)'
+							: rightGlowColor};"
+					></span>
+				</div>
+			</div>
+
+			<!-- Finish-Line Crown Trophy -->
+			<div
+				aria-hidden="true"
+				class={`w-7 h-7 rounded-full shrink-0 flex items-center justify-center border transition-all duration-500 ${
+					isFinalStretch
+						? 'bg-gradient-to-br from-amber-400 to-yellow-500 text-amber-950 border-amber-200 shadow-lg shadow-amber-500/40 scale-110'
+						: displayProgress >= 55
+							? 'bg-rose-50 dark:bg-rose-950/40 text-rose-500 dark:text-rose-400 border-rose-200 dark:border-rose-900/50'
+							: 'bg-white/80 dark:bg-zinc-900/80 text-slate-300 dark:text-zinc-600 border-black/10 dark:border-white/10'
+				}`}
+			>
+				<Crown class="w-3.5 h-3.5" fill={isFinalStretch ? 'currentColor' : 'none'} />
 			</div>
 		</div>
 	</div>
@@ -817,6 +937,94 @@
 		}
 		50% {
 			transform: scale(1.06);
+		}
+	}
+
+	.stage-pop {
+		animation: stage-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+	}
+
+	@keyframes stage-pop {
+		0% {
+			transform: scale(0.86);
+			opacity: 0.5;
+		}
+		60% {
+			transform: scale(1.06);
+			opacity: 1;
+		}
+		100% {
+			transform: scale(1);
+			opacity: 1;
+		}
+	}
+
+	.stage-sheen {
+		background: linear-gradient(
+			110deg,
+			transparent 25%,
+			rgba(255, 255, 255, 0.4) 50%,
+			transparent 75%
+		);
+		animation: stage-sheen 2.6s ease-in-out infinite;
+	}
+
+	@keyframes stage-sheen {
+		0% {
+			transform: translateX(-140%);
+		}
+		45%,
+		100% {
+			transform: translateX(140%);
+		}
+	}
+
+	.stage-flame {
+		animation: stage-flame 1.2s ease-in-out infinite;
+	}
+
+	@keyframes stage-flame {
+		0%,
+		100% {
+			transform: scale(1) rotate(-4deg);
+		}
+		50% {
+			transform: scale(1.18) rotate(5deg);
+		}
+	}
+
+	.animate-bounce-subtle {
+		animation: bounce-subtle 1.4s ease-in-out infinite;
+	}
+
+	@keyframes bounce-subtle {
+		0%,
+		100% {
+			transform: translateY(0);
+		}
+		50% {
+			transform: translateY(-1.5px);
+		}
+	}
+
+	.progress-stripes {
+		background-image: repeating-linear-gradient(
+			-55deg,
+			rgba(255, 255, 255, 0.5) 0px,
+			rgba(255, 255, 255, 0.5) 6px,
+			transparent 6px,
+			transparent 14px
+		);
+		background-size: 28px 28px;
+		animation: progress-stripes 1.1s linear infinite;
+	}
+
+	@keyframes progress-stripes {
+		0% {
+			background-position: 0 0;
+		}
+		100% {
+			background-position: 28px 0;
 		}
 	}
 
