@@ -15,6 +15,10 @@ class TicketsRepository:
     async def create_ticket(self, ticket: TicketInDB):
         return await self.collection.insert_one(ticket.model_dump(exclude_none=True))
 
+    async def create_tickets_batch(self, tickets: List[TicketInDB]):
+        docs = [ticket.model_dump(exclude_none=True) for ticket in tickets]
+        return await self.collection.insert_many(docs)
+
     async def get_ticket(self, ticket_id: str, user_id: str) -> Optional[dict]:
         try:
             oid = ObjectId(ticket_id)

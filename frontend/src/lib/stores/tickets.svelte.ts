@@ -166,6 +166,30 @@ function createTicketsStore() {
 			}
 		},
 
+		createBatch: async (payloads: Partial<Ticket>[]) => {
+			state.isLoading = true;
+			try {
+				const res = await ticketsApi.createTicketsBatch(payloads);
+				const nowVal = Date.now();
+				state.list = [...res.tickets, ...state.list];
+				state.lastUpdated = nowVal;
+				if (state.defaultCache) {
+					state.defaultCache = {
+						...state.defaultCache,
+						list: [...res.tickets, ...state.defaultCache.list],
+						lastUpdated: nowVal
+					};
+				}
+				state.pagination.total_data += res.created_count;
+				return res;
+			} catch (e) {
+				state.error = 'Failed to create tickets';
+				throw e;
+			} finally {
+				state.isLoading = false;
+			}
+		},
+
 		updateTicket: async (ticketId: string, payload: Partial<Ticket>) => {
 			const updated = await ticketsApi.updateTicket(ticketId, payload);
 			const nowVal = Date.now();

@@ -9,6 +9,8 @@ from src.dependencies import (
 )
 from src.logging_config import create_logger
 from src.storage.schemas import (
+    BatchImageUploadRequest,
+    BatchImageUploadResponse,
     BatchPresignedUrlRequest,
     BatchPresignedUrlResponse,
     ImageUploadRequest,
@@ -109,6 +111,28 @@ async def upload_image(
         slug=request.slug,
     )
     logger.info(f"Image uploaded: {result.filename}")
+    return result
+
+
+@router.post(
+    "/storage/upload/batch",
+    status_code=201,
+    response_model=BatchImageUploadResponse,
+)
+async def upload_images_batch(
+    request: BatchImageUploadRequest,
+    current_user: UserCurrent = Depends(get_current_user),
+    storage_service: StorageService = Depends(get_storage_service),
+    _=Depends(require_csrf_protection),
+):
+    """
+    Upload multiple base64 encoded images in a single batch (up to 20 per request).
+    """
+    result = await storage_service.upload_images_batch(
+        user_id=current_user.userId,
+        items=request.items,
+    )
+    logger.info(f"Batch uploaded {len(result.results)} images")
     return result
 
 

@@ -2,6 +2,8 @@ import { client } from './client';
 import type {
 	ImageCategory,
 	ImageUploadResponse,
+	BatchImageUploadItem,
+	BatchImageUploadResponse,
 	PresignedUrlResponse,
 	BatchPresignedUrlResponse
 } from '$lib/types';
@@ -19,6 +21,16 @@ export const storageApi = {
 		return await client<ImageUploadResponse>('/storage/upload', {
 			method: 'POST',
 			body: { image, category, slug }
+		});
+	},
+
+	/**
+	 * Upload multiple base64 encoded images in a single batch (up to 20 per request).
+	 */
+	uploadImagesBatch: async (items: BatchImageUploadItem[]): Promise<BatchImageUploadResponse> => {
+		return await client<BatchImageUploadResponse>('/storage/upload/batch', {
+			method: 'POST',
+			body: { items }
 		});
 	},
 

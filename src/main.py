@@ -70,6 +70,9 @@ app.add_middleware(SlowAPIMiddleware)
 # Endpoints allowed to receive bodies larger than the global guard, mapped to
 # their size limit and the error raised when that limit is exceeded.
 UPLOAD_SIZE_OVERRIDES: list[tuple[str, int, type[DetailedHTTPException]]] = [
+    ("/llm/analyze-ticket", config.max_llm_scan_upload_size_bytes, EntityTooLarge),
+    ("/storage/upload/batch", config.max_storage_upload_size_bytes, EntityTooLarge),
+    ("/storage/upload", config.max_storage_upload_size_bytes, EntityTooLarge),
     ("/admin/replay/upload", config.max_replay_upload_size_bytes, EntityTooLarge),
     ("/page48/videos", config.max_page48_video_upload_size_bytes, VideoTooLarge),
 ]

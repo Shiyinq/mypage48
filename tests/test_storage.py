@@ -346,3 +346,72 @@ async def test_api_proxy_internal_media(client, storage_service):
 
     finally:
         app.dependency_overrides.pop(get_storage_service, None)
+
+
+@pytest.mark.asyncio
+async def test_api_upload_images_batch_success(client, storage_service):
+    app.dependency_overrides[get_storage_service] = lambda: storage_service
+    from src.dependencies import get_current_user
+    from src.auth.schemas import UserCurrent
+
+    app.dependency_overrides[get_current_user] = lambda: UserCurrent(
+        userId="user123",
+        username="test",
+        name="Test User",
+        email="test@test.com",
+        role="user",
+    )
+
+    valid_png = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+    try:
+        payload = {
+            "items": [
+                {"image": valid_png, "category": "ticket"},
+                {"image": valid_png, "category": "ticket"},
+                {"image": valid_png, "category": "twoshot"},
+            ]
+        }
+        response = await client.post("/api/storage/upload/batch", json=payload)
+        assert response.status_code == 201
+        data = response.json()
+        assert len(data["results"]) == 3
+        assert data["results"][0]["filename"].startswith("ticket/user123/")
+        assert data["results"][2]["filename"].startswith("twoshot/user123/")
+
+        # Over 20 items should be rejected
+        too_many = {"items": [{"image": valid_png, "category": "ticket"} for _ in range(21)]}
+        over_res = await client.post("/api/storage/upload/batch", json=too_many)
+        assert over_res.status_code == 422
+    finally:
+        app.dependency_overrides.pop(get_storage_service, None)
+        app.dependency_overrides.pop(get_current_user, None)
+
+
+@pytest.mark.asyncio
+async def test_upload_image_rejects_spoofed_content(storage_service):
+    from src.storage.exceptions import ImageUploadError
+
+    fake_b64 = base64.b64encode(b"\x89PNG\r\n\x1a\nCORRUPT_PAYLOAD").decode("ascii")
+    with pytest.raises(ImageUploadError):
+        await storage_service.upload_image(
+            "user123", f"data:image/png;base64,{fake_b64}", "ticket"
+        )
+
+
+@pytest.mark.asyncio
+async def test_upload_image_accepts_large_photo_over_3mb_up_to_20mb(storage_service):
+    import os
+    from PIL import Image
+
+    img = Image.frombytes("RGB", (1150, 1150), os.urandom(1150 * 1150 * 3))
+    buf = io.BytesIO()
+    img.save(buf, format="PNG", compress_level=0)
+    raw_bytes = buf.getvalue()
+    assert len(raw_bytes) > 3 * 1024 * 1024
+
+    b64 = base64.b64encode(raw_bytes).decode("ascii")
+    response = await storage_service.upload_image(
+        "user123", f"data:image/png;base64,{b64}", "twoshot"
+    )
+    assert response.filename.startswith("twoshot/user123/")
+    assert response.filename.endswith(".webp")

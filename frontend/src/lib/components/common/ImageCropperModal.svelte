@@ -479,8 +479,17 @@
 			const cropWidthOrig = cbW * scaleOrig;
 			const cropHeightOrig = cbH * scaleOrig;
 
-			canvas.width = cropWidthOrig;
-			canvas.height = cropHeightOrig;
+			// Cap canvas output to 3840px (4K) so high-MP smartphone photos never exceed
+			// mobile browser canvas memory limits (e.g. iOS Safari 16.7MP cap) while staying crisp.
+			const MAX_OUTPUT_DIMENSION = 3840;
+			const maxCropSide = Math.max(cropWidthOrig, cropHeightOrig);
+			const outputScale =
+				maxCropSide > MAX_OUTPUT_DIMENSION ? MAX_OUTPUT_DIMENSION / maxCropSide : 1;
+			const outWidth = Math.max(1, Math.round(cropWidthOrig * outputScale));
+			const outHeight = Math.max(1, Math.round(cropHeightOrig * outputScale));
+
+			canvas.width = outWidth;
+			canvas.height = outHeight;
 
 			// Draw image onto canvas
 			ctx.drawImage(
@@ -491,8 +500,8 @@
 				cropHeightOrig,
 				0,
 				0,
-				cropWidthOrig,
-				cropHeightOrig
+				outWidth,
+				outHeight
 			);
 
 			// Draw the drawing layer if there are paths
@@ -505,12 +514,12 @@
 					cropHeightOrig,
 					0,
 					0,
-					cropWidthOrig,
-					cropHeightOrig
+					outWidth,
+					outHeight
 				);
 			}
 
-			const base64 = canvas.toDataURL('image/jpeg', 0.95);
+			const base64 = canvas.toDataURL('image/jpeg', 0.92);
 			onSave(base64);
 		} catch (error) {
 			console.error('Crop failed', error);

@@ -4,7 +4,8 @@
 	import { invalidateDashboard } from '$lib/stores/dashboard.svelte';
 	import { invalidateTheater } from '$lib/stores/theater.svelte';
 	import { invalidateMemories } from '$lib/stores/memories.svelte';
-	import { validateImageFile, getValidationErrorI18nKey } from '$lib/utils/fileValidation';
+	import { validateTicketPhotoFile, getValidationErrorI18nKey } from '$lib/utils/fileValidation';
+	import { optimizeUploadPhoto } from '$lib/utils/ticketImage';
 	import { calculateDayFromDate, calculateGateOpenTime } from '$lib/utils/ticketUtils';
 	import ValidationAlertModal from '$lib/components/ValidationAlertModal.svelte';
 	import type { Ticket } from '$lib/types';
@@ -145,8 +146,8 @@
 
 	// Handlers
 	const processFile = (file: File) => {
-		// Validate file before processing
-		const validation = validateImageFile(file);
+		// Validate file before processing (supports up to 20 MB smartphone photos)
+		const validation = validateTicketPhotoFile(file);
 		if (!validation.valid) {
 			validationAlertMessage = t(getValidationErrorI18nKey(validation.error));
 			showValidationAlert = true;
@@ -207,8 +208,8 @@
 	};
 
 	const processTwoShotFile = (file: File) => {
-		// Validate file before processing
-		const validation = validateImageFile(file);
+		// Validate file before processing (supports up to 20 MB smartphone photos)
+		const validation = validateTicketPhotoFile(file);
 		if (!validation.valid) {
 			validationAlertMessage = t(getValidationErrorI18nKey(validation.error));
 			showValidationAlert = true;
@@ -245,8 +246,9 @@
 
 			if (image) {
 				if (isBase64Image(image)) {
-					// New image - upload to storage
-					const uploadResult = await storageStore.uploadImage(image, 'ticket');
+					// New image - optimize high-MP photo and upload to storage
+					const preparedImage = await optimizeUploadPhoto(image);
+					const uploadResult = await storageStore.uploadImage(preparedImage, 'ticket');
 					ticketImageUrl = uploadResult.filename;
 					ticketBlurHash = uploadResult.blurHash;
 				} else {
@@ -258,8 +260,9 @@
 
 			if (showTwoShot && twoShotImage) {
 				if (isBase64Image(twoShotImage)) {
-					// New image - upload to storage
-					const uploadResult = await storageStore.uploadImage(twoShotImage, 'twoshot');
+					// New image - optimize high-MP photo and upload to storage
+					const preparedTwoShot = await optimizeUploadPhoto(twoShotImage);
+					const uploadResult = await storageStore.uploadImage(preparedTwoShot, 'twoshot');
 					twoShotImageUrl = uploadResult.filename;
 					twoShotBlurHash = uploadResult.blurHash;
 				} else {
@@ -364,6 +367,7 @@
 					onDelete={() => {
 						image = null;
 					}}
+					ondrop={processFile}
 				/>
 
 				<!-- Right: Form -->
@@ -454,14 +458,14 @@
 	type="file"
 	bind:this={fileInputRef}
 	class="hidden"
-	accept="image/*"
+	accept="image/jpeg,image/png,image/webp"
 	onchange={handleFileChange}
 />
 <input
 	type="file"
 	bind:this={twoShotInputRef}
 	class="hidden"
-	accept="image/*"
+	accept="image/jpeg,image/png,image/webp"
 	onchange={handleTwoShotFileChange}
 />
 

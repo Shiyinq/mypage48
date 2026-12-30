@@ -53,6 +53,7 @@ class Settings(BaseSettings):
     ACCOUNT_LOCKOUT_MINUTES: int = 15
     AUTH_REQUESTS_PER_MINUTE: int = 60
     DEFAULT_REQUESTS_PER_MINUTE: int = 120
+    LLM_ANALYZE_REQUESTS_PER_MINUTE: int = 10
     LIVE_PROXY_REQUESTS_PER_MINUTE: int = 1500
 
     LOG_LEVEL: str = "INFO"
@@ -63,6 +64,8 @@ class Settings(BaseSettings):
     DB_MAX_POOL_SIZE: int = 50
     RECORDER_HEARTBEAT_TIMEOUT_SECONDS: int = 180
     MAX_UPLOAD_SIZE_BYTES: int = 10_485_760  # 10 MB
+    MAX_LLM_SCAN_UPLOAD_SIZE_BYTES: int = 31_457_280  # 30 MB (20 MB image + base64)
+    MAX_STORAGE_UPLOAD_SIZE_BYTES: int = 31_457_280  # 30 MB (20 MB image + base64)
     MAX_REPLAY_UPLOAD_SIZE_BYTES: int = 52_428_800  # 50 MB
     MAX_PAGE48_VIDEO_UPLOAD_SIZE_BYTES: int = 52_428_800  # 50 MB
 
@@ -295,6 +298,10 @@ class Settings(BaseSettings):
         return self.DEFAULT_REQUESTS_PER_MINUTE
 
     @property
+    def llm_analyze_requests_per_minute(self) -> int:
+        return self.LLM_ANALYZE_REQUESTS_PER_MINUTE
+
+    @property
     def live_proxy_requests_per_minute(self) -> int:
         return self.LIVE_PROXY_REQUESTS_PER_MINUTE
 
@@ -325,6 +332,14 @@ class Settings(BaseSettings):
     @property
     def max_upload_size_bytes(self) -> int:
         return self.MAX_UPLOAD_SIZE_BYTES
+
+    @property
+    def max_llm_scan_upload_size_bytes(self) -> int:
+        return self.MAX_LLM_SCAN_UPLOAD_SIZE_BYTES
+
+    @property
+    def max_storage_upload_size_bytes(self) -> int:
+        return self.MAX_STORAGE_UPLOAD_SIZE_BYTES
 
     @property
     def max_replay_upload_size_bytes(self) -> int:

@@ -1,5 +1,4 @@
 import asyncio
-import base64
 import hashlib
 import hmac
 import os
@@ -22,6 +21,7 @@ from minio.error import S3Error
 from PIL import Image
 
 from src.config import Settings
+from src.image_validation import ImageValidationError, validate_base64_image_with_mime
 from src.logging_config import create_logger
 from src.storage.constants import VALID_CATEGORIES
 from src.storage.exceptions import (
@@ -33,15 +33,15 @@ from src.storage.exceptions import (
 )
 from src.storage.repository import StorageRepository
 from src.storage.schemas import (
+    BatchImageUploadResponse,
     BatchPresignedUrlResponse,
     ImageCategory,
+    ImageUploadRequest,
     ImageUploadResponse,
     PresignedUrlResponse,
 )
 
 logger = create_logger("storage_service", __name__)
-
-BASE64_PATTERN = re.compile(r"^data:image/(\w+);base64,(.+)$", re.DOTALL)
 
 MARKDOWN_IMAGE_PATTERN = re.compile(
     r"!\[(.*?)\]\(((journal|ticket|twoshot|avatar|member|setlist)\/[^)]+)\)"
@@ -54,6 +54,7 @@ class StorageService:
     MAX_IMAGE_DIMENSION = 2000
     MEDIUM_IMAGE_DIMENSION = 1000
     SMALL_IMAGE_DIMENSION = 500
+    MAX_UPLOAD_IMAGE_BYTES = 20 * 1024 * 1024  # 20 MB decoded image
     WEBP_QUALITY = 75
     _external_cache_verified = set()
 
@@ -62,30 +63,13 @@ class StorageService:
         self.config = config
 
     def _parse_base64_image(self, base64_string: str) -> tuple[bytes, str]:
-        """Parse base64 image string and return bytes and content type."""
-        match = BASE64_PATTERN.match(base64_string)
-        if not match:
-            raise ImageUploadError()
-
-        image_format = match.group(1).lower()
-        base64_data = match.group(2)
-
-        content_type_map = {
-            "jpeg": "image/jpeg",
-            "jpg": "image/jpeg",
-            "png": "image/png",
-            "webp": "image/webp",
-            "gif": "image/gif",
-        }
-
-        content_type = content_type_map.get(image_format, "image/jpeg")
-
+        """Validate and parse base64 image string into bytes and content type."""
         try:
-            image_bytes = base64.b64decode(base64_data)
-        except Exception:
+            return validate_base64_image_with_mime(
+                base64_string, max_size_bytes=self.MAX_UPLOAD_IMAGE_BYTES
+            )
+        except ImageValidationError:
             raise ImageUploadError()
-
-        return image_bytes, content_type
 
     def _generate_filename(
         self, user_id: str, category: str, content_type: str, slug: Optional[str] = None
@@ -202,6 +186,27 @@ class StorageService:
         except Exception as e:
             logger.exception(f"Unexpected error during upload: {e}")
             raise ImageUploadError()
+
+    async def upload_images_batch(
+        self,
+        user_id: str,
+        items: list[ImageUploadRequest],
+    ) -> BatchImageUploadResponse:
+        """Upload multiple base64 images with bounded concurrency in order."""
+        # Limit concurrent Pillow decodes to prevent RAM spikes on large photos
+        semaphore = asyncio.Semaphore(2)
+
+        async def _upload_one(item: ImageUploadRequest) -> ImageUploadResponse:
+            async with semaphore:
+                return await self.upload_image(
+                    user_id=user_id,
+                    base64_image=item.image,
+                    category=item.category,
+                    slug=item.slug,
+                )
+
+        results = await asyncio.gather(*(_upload_one(item) for item in items))
+        return BatchImageUploadResponse(results=list(results))
 
     async def get_presigned_url(
         self,
