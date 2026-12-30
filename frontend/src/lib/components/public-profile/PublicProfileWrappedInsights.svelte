@@ -376,9 +376,9 @@
 			</h3>
 
 			<!-- Compact Highlights Row -->
-			<div class="grid grid-cols-3 gap-2.5 mb-4">
+			<div class="grid grid-cols-3 gap-1.5 sm:gap-2.5 mb-4">
 				<div
-					class="p-3 {isDiary
+					class="px-2 py-2.5 sm:p-3 min-w-0 {isDiary
 						? 'diary-note-inset'
 						: isMagazine
 							? 'mag-cell'
@@ -389,7 +389,7 @@
 									: 'rounded-2xl bg-red-50/50 dark:bg-red-950/15 border border-red-100/70 dark:border-red-900/25'}"
 				>
 					<div
-						class="text-[9px] font-black uppercase tracking-wider {isDiary
+						class="flex items-center gap-1 min-w-0 text-[8px] sm:text-[9px] font-black uppercase tracking-tight sm:tracking-wider {isDiary
 							? 'text-[var(--diary-accent)]'
 							: isMagazine
 								? 'text-[var(--mag-accent)]'
@@ -399,16 +399,16 @@
 										? 'text-[var(--idol-accent)]'
 										: 'text-red-500'}"
 					>
-						<Clock class="w-3 h-3 inline mr-0.5" />
-						{t('wrapped.kpi.theaterTime')}
+						<Clock class="w-2.5 h-2.5 sm:w-3 sm:h-3 flex-shrink-0" />
+						<span class="truncate">{t('wrapped.kpi.theaterTime')}</span>
 					</div>
 					<div
-						class="text-base sm:text-lg mt-1 {isDiary
+						class="text-sm sm:text-lg mt-1 truncate {isDiary
 							? 'diary-serif font-bold text-[var(--diary-ink)]'
 							: isMagazine
 								? 'mag-display font-extrabold text-[var(--mag-ink)]'
 								: isReceipt
-									? 'text-sm sm:text-base font-extrabold text-[var(--rcpt-ink)]'
+									? 'text-xs sm:text-base font-extrabold text-[var(--rcpt-ink)]'
 									: isIdol
 										? 'idol-display font-extrabold text-[var(--idol-ink)]'
 										: 'font-black text-gray-900 dark:text-white'}"
@@ -418,7 +418,7 @@
 				</div>
 
 				<div
-					class="p-3 {isDiary
+					class="px-2 py-2.5 sm:p-3 min-w-0 {isDiary
 						? 'diary-note-inset'
 						: isMagazine
 							? 'mag-cell'
@@ -429,7 +429,7 @@
 									: 'rounded-2xl bg-amber-50/50 dark:bg-amber-950/15 border border-amber-100/70 dark:border-amber-900/25'}"
 				>
 					<div
-						class="text-[9px] font-black uppercase tracking-wider {isDiary
+						class="flex items-center gap-1 min-w-0 text-[8px] sm:text-[9px] font-black uppercase tracking-tight sm:tracking-wider {isDiary
 							? 'text-[var(--diary-amber)]'
 							: isMagazine
 								? 'text-[var(--mag-ink-muted)]'
@@ -439,16 +439,18 @@
 										? 'text-[var(--idol-gold)]'
 										: 'text-amber-600'}"
 					>
-						<Armchair class="w-3 h-3 inline mr-0.5" />
-						{wrapped.topSeat ? t('wrapped.kpi.topSeat') : t('wrapped.kpi.topRow')}
+						<Armchair class="w-2.5 h-2.5 sm:w-3 sm:h-3 flex-shrink-0" />
+						<span class="truncate">
+							{wrapped.topSeat ? t('wrapped.kpi.topSeat') : t('wrapped.kpi.topRow')}
+						</span>
 					</div>
 					<div
-						class="text-base sm:text-lg mt-1 truncate {isDiary
+						class="text-sm sm:text-lg mt-1 truncate {isDiary
 							? 'diary-serif font-bold text-[var(--diary-ink)]'
 							: isMagazine
 								? 'mag-display font-extrabold text-[var(--mag-ink)]'
 								: isReceipt
-									? 'text-sm sm:text-base font-extrabold text-[var(--rcpt-accent)]'
+									? 'text-xs sm:text-base font-extrabold text-[var(--rcpt-accent)]'
 									: isIdol
 										? 'idol-display font-extrabold text-[var(--idol-ink)]'
 										: 'font-black text-gray-900 dark:text-white'}"
@@ -458,7 +460,7 @@
 				</div>
 
 				<div
-					class="p-3 {isDiary
+					class="px-2 py-2.5 sm:p-3 min-w-0 {isDiary
 						? 'diary-note-inset'
 						: isMagazine
 							? 'mag-cell'
@@ -469,7 +471,7 @@
 									: 'rounded-2xl bg-purple-50/50 dark:bg-purple-950/15 border border-purple-100/70 dark:border-purple-900/25'}"
 				>
 					<div
-						class="text-[9px] font-black uppercase tracking-wider {isDiary
+						class="flex items-center gap-1 min-w-0 text-[8px] sm:text-[9px] font-black uppercase tracking-tight sm:tracking-wider {isDiary
 							? 'text-[var(--diary-plum)]'
 							: isMagazine
 								? 'text-[var(--mag-ink-muted)]'
@@ -479,16 +481,16 @@
 										? 'text-[var(--idol-navy)]'
 										: 'text-purple-600'}"
 					>
-						<Trophy class="w-3 h-3 inline mr-0.5" />
-						{t('wrapped.achievements')}
+						<Trophy class="w-2.5 h-2.5 sm:w-3 sm:h-3 flex-shrink-0" />
+						<span class="truncate">{t('wrapped.achievements')}</span>
 					</div>
 					<div
-						class="text-base sm:text-lg mt-1 {isDiary
+						class="text-sm sm:text-lg mt-1 truncate {isDiary
 							? 'diary-serif font-bold text-[var(--diary-ink)]'
 							: isMagazine
 								? 'mag-display font-extrabold text-[var(--mag-ink)]'
 								: isReceipt
-									? 'text-sm sm:text-base font-extrabold text-[var(--rcpt-ink)]'
+									? 'text-xs sm:text-base font-extrabold text-[var(--rcpt-ink)]'
 									: isIdol
 										? 'idol-display font-extrabold text-[var(--idol-ink)]'
 										: 'font-black text-gray-900 dark:text-white'}"
