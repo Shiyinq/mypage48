@@ -119,11 +119,11 @@
 
 	const BURST_PARTICLES = [
 		{ x: -64, y: -52, rot: -28, delay: 0, size: 16 },
-		{ x: 66, y: -48, rot: 26, delay: 30, size: 15 },
-		{ x: -74, y: 12, rot: -18, delay: 50, size: 14 },
-		{ x: 74, y: 14, rot: 22, delay: 20, size: 16 },
-		{ x: -46, y: 62, rot: -35, delay: 40, size: 13 },
-		{ x: 50, y: 58, rot: 32, delay: 60, size: 14 }
+		{ x: 66, y: -48, rot: 26, delay: 10, size: 15 },
+		{ x: -74, y: 12, rot: -18, delay: 20, size: 14 },
+		{ x: 74, y: 14, rot: 22, delay: 5, size: 16 },
+		{ x: -46, y: 62, rot: -35, delay: 15, size: 13 },
+		{ x: 50, y: 58, rot: 32, delay: 25, size: 14 }
 	];
 
 	const leftStreak = $derived(
@@ -232,18 +232,18 @@
 	<!-- Dynamic Split Ambient Glows (Top/Bottom on Mobile, Left/Right on Desktop) -->
 	<div
 		aria-hidden="true"
-		class="pointer-events-none fixed inset-0 overflow-hidden z-0 transition-opacity duration-500"
+		class="pointer-events-none fixed inset-0 overflow-hidden z-0 transition-opacity duration-300"
 	>
 		<div
-			class="absolute top-[18%] left-1/2 -translate-x-1/2 md:top-1/2 md:-translate-y-1/2 md:left-[-6rem] md:translate-x-0 w-80 h-64 md:w-[460px] md:h-[460px] rounded-full blur-[80px] md:blur-[115px] transition-all duration-500"
-			style="background-color: {leftGlowColor}; opacity: {getAmbientGlowOpacity(
+			class="absolute top-[6%] left-1/2 -translate-x-1/2 md:top-1/2 md:-translate-y-1/2 md:left-[-12rem] md:translate-x-0 w-[30rem] h-[24rem] md:w-[44rem] md:h-[44rem] rounded-full transition-opacity duration-300"
+			style="background: radial-gradient(circle, {leftGlowColor} 0%, transparent 68%); opacity: {getAmbientGlowOpacity(
 				leftMember?.member_type,
 				'left'
 			)};"
 		></div>
 		<div
-			class="absolute bottom-[14%] left-1/2 -translate-x-1/2 md:bottom-auto md:top-1/2 md:-translate-y-1/2 md:left-auto md:right-[-6rem] md:translate-x-0 w-80 h-64 md:w-[460px] md:h-[460px] rounded-full blur-[80px] md:blur-[115px] transition-all duration-500"
-			style="background-color: {rightGlowColor}; opacity: {getAmbientGlowOpacity(
+			class="absolute bottom-[4%] left-1/2 -translate-x-1/2 md:bottom-auto md:top-1/2 md:-translate-y-1/2 md:left-auto md:right-[-12rem] md:translate-x-0 w-[30rem] h-[24rem] md:w-[44rem] md:h-[44rem] rounded-full transition-opacity duration-300"
+			style="background: radial-gradient(circle, {rightGlowColor} 0%, transparent 68%); opacity: {getAmbientGlowOpacity(
 				rightMember?.member_type,
 				'right'
 			)};"
@@ -369,7 +369,7 @@
 		<!-- TOP (Mobile) / LEFT (Desktop) PHOTOCARD DECK -->
 		<div
 			style="--team-accent: {leftColors.badgeBg};"
-			class={`group/deck relative w-full flex-1 md:flex-none min-h-0 max-h-[240px] md:max-h-none md:aspect-[3/4] transition-opacity duration-300 ${
+			class={`group/deck relative z-10 w-full flex-1 md:flex-none min-h-0 max-h-[240px] md:max-h-none md:aspect-[3/4] transition-opacity duration-200 ${
 				hoveredSide === 'right' && !isAnimating ? 'md:opacity-70' : ''
 			}`}
 		>
@@ -377,15 +377,15 @@
 			{#if deckLayers >= 2}
 				<div
 					aria-hidden="true"
-					out:fade={{ duration: 250 }}
-					class="deck-card-back-2 absolute inset-0 rounded-2xl md:rounded-3xl pointer-events-none transition-transform duration-300 -translate-y-5 scale-x-[0.88] rotate-[1deg] md:translate-y-3 md:-translate-x-3 md:scale-x-100 md:-rotate-3 md:group-hover/deck:-rotate-4 md:group-hover/deck:-translate-x-4 bg-slate-50/95 dark:bg-zinc-900/85 shadow-md"
+					out:fade={{ duration: 200 }}
+					class="deck-card-back-2 absolute inset-0 rounded-2xl md:rounded-3xl pointer-events-none transition-transform duration-200 -translate-y-5 scale-x-[0.88] rotate-[1deg] md:translate-y-3 md:-translate-x-3 md:scale-x-100 md:-rotate-3 md:group-hover/deck:-rotate-4 md:group-hover/deck:-translate-x-4 bg-slate-50/95 dark:bg-zinc-900/85 shadow-md"
 				></div>
 			{/if}
 			{#if deckLayers >= 1}
 				<div
 					aria-hidden="true"
-					out:fade={{ duration: 250 }}
-					class={`deck-card-back-1 absolute inset-0 rounded-2xl md:rounded-3xl pointer-events-none transition-all duration-300 bg-white dark:bg-zinc-800 shadow-lg ${
+					out:fade={{ duration: 200 }}
+					class={`deck-card-back-1 absolute inset-0 rounded-2xl md:rounded-3xl pointer-events-none transition-transform duration-200 bg-white dark:bg-zinc-800 shadow-lg ${
 						lastSelectedSide === 'right'
 							? 'translate-y-0 translate-x-0 scale-x-100 rotate-0 opacity-100'
 							: '-translate-y-2.5 scale-x-[0.94] -rotate-[1deg] md:translate-y-1.5 md:-translate-x-1.5 md:scale-x-100 md:-rotate-[1.5deg] md:group-hover/deck:-rotate-2 md:group-hover/deck:-translate-x-2'
@@ -400,7 +400,7 @@
 				onmouseleave={() => (hoveredSide = null)}
 				disabled={isAnimating}
 				style="--team-accent: {leftColors.badgeBg}; --team-glow: {leftGlowColor};"
-				class={`duel-card duel-card-top group relative z-10 w-full h-full rounded-2xl md:rounded-3xl overflow-hidden border-0 transition-all duration-300 cursor-pointer active:scale-[0.98] bg-white/90 dark:bg-zinc-900/90 md:bg-zinc-900 backdrop-blur-md text-left ${
+				class={`duel-card duel-card-top group relative z-10 w-full h-full rounded-2xl md:rounded-3xl overflow-hidden border-0 transition-shadow duration-200 cursor-pointer touch-manipulation bg-white dark:bg-zinc-900 md:bg-zinc-900 text-left ${
 					lastSelectedSide === 'left' || lastSelectedSide === 'tie'
 						? 'win-animation duel-card-active'
 						: lastSelectedSide === 'right'
@@ -410,8 +410,8 @@
 			>
 				{#key leftMember?.id}
 					<div
-						in:fade={{ duration: 160 }}
-						out:fade={{ duration: 120 }}
+						in:fade={{ duration: 110 }}
+						out:fade={{ duration: 80 }}
 						class="card-draw-left absolute inset-0 w-full h-full flex flex-row md:block"
 					>
 						<!-- Mobile Team Gradient Wash -->
@@ -430,7 +430,7 @@
 								blurHash={leftMember?.blurHash || ''}
 								alt={leftMember?.name || ''}
 								loading="eager"
-								class="w-full h-full object-cover object-top transition-transform duration-700 md:group-hover:scale-105"
+								class="w-full h-full object-cover object-top md:transition-transform md:duration-500 md:group-hover:scale-105"
 								sizes="(max-width: 768px) 45vw, 40vw"
 							/>
 							<img
@@ -584,17 +584,17 @@
 
 		<!-- CENTER VS DIVIDER (Horizontal overlap on mobile, Floating emblem on desktop) -->
 		<div
-			class="relative z-30 flex items-center justify-center w-full md:w-auto -my-3 md:my-0 pointer-events-none shrink-0"
+			class="relative z-40 flex items-center justify-center w-full md:w-auto -my-3 md:my-0 pointer-events-none shrink-0"
 		>
 			<div
 				class="md:hidden absolute inset-x-6 h-px bg-gradient-to-r from-transparent via-red-500/35 to-transparent"
 			></div>
 			<div
-				class={`relative w-11 h-11 md:w-14 md:h-14 rounded-full flex items-center justify-center font-black italic text-xs md:text-base tracking-tighter shadow-2xl border-[3px] md:border-4 transition-all duration-300 ${
+				class={`relative w-11 h-11 md:w-14 md:h-14 rounded-full flex items-center justify-center font-black italic text-xs md:text-base tracking-tighter shadow-xl border-[3px] md:border-4 transition-colors duration-300 ${
 					isFinalStretch
 						? 'bg-gradient-to-br from-amber-500 to-red-600 text-white border-amber-200 dark:border-amber-400/80 shadow-amber-500/40'
 						: 'bg-white dark:bg-zinc-900 text-red-600 dark:text-red-500 border-red-600 shadow-red-600/25'
-				} ${isAnimating ? 'vs-pulse' : 'animate-vs-idle'}`}
+				}`}
 			>
 				VS
 			</div>
@@ -603,7 +603,7 @@
 		<!-- BOTTOM (Mobile) / RIGHT (Desktop) PHOTOCARD DECK -->
 		<div
 			style="--team-accent: {rightColors.badgeBg};"
-			class={`group/deck relative w-full flex-1 md:flex-none min-h-0 max-h-[240px] md:max-h-none md:aspect-[3/4] transition-opacity duration-300 ${
+			class={`group/deck relative z-10 w-full flex-1 md:flex-none min-h-0 max-h-[240px] md:max-h-none md:aspect-[3/4] transition-opacity duration-200 ${
 				hoveredSide === 'left' && !isAnimating ? 'md:opacity-70' : ''
 			}`}
 		>
@@ -611,15 +611,15 @@
 			{#if deckLayers >= 2}
 				<div
 					aria-hidden="true"
-					out:fade={{ duration: 250 }}
-					class="deck-card-back-2 absolute inset-0 rounded-2xl md:rounded-3xl pointer-events-none transition-transform duration-300 translate-y-5 scale-x-[0.88] -rotate-[1deg] md:translate-y-3 md:translate-x-3 md:scale-x-100 md:rotate-3 md:group-hover/deck:rotate-4 md:group-hover/deck:translate-x-4 bg-slate-50/95 dark:bg-zinc-900/85 shadow-md"
+					out:fade={{ duration: 200 }}
+					class="deck-card-back-2 absolute inset-0 rounded-2xl md:rounded-3xl pointer-events-none transition-transform duration-200 translate-y-5 scale-x-[0.88] -rotate-[1deg] md:translate-y-3 md:translate-x-3 md:scale-x-100 md:rotate-3 md:group-hover/deck:rotate-4 md:group-hover/deck:translate-x-4 bg-slate-50/95 dark:bg-zinc-900/85 shadow-md"
 				></div>
 			{/if}
 			{#if deckLayers >= 1}
 				<div
 					aria-hidden="true"
-					out:fade={{ duration: 250 }}
-					class={`deck-card-back-1 absolute inset-0 rounded-2xl md:rounded-3xl pointer-events-none transition-all duration-300 bg-white dark:bg-zinc-800 shadow-lg ${
+					out:fade={{ duration: 200 }}
+					class={`deck-card-back-1 absolute inset-0 rounded-2xl md:rounded-3xl pointer-events-none transition-transform duration-200 bg-white dark:bg-zinc-800 shadow-lg ${
 						lastSelectedSide === 'left'
 							? 'translate-y-0 translate-x-0 scale-x-100 rotate-0 opacity-100'
 							: 'translate-y-2.5 scale-x-[0.94] rotate-[1deg] md:translate-y-1.5 md:translate-x-1.5 md:scale-x-100 md:rotate-[1.5deg] md:group-hover/deck:rotate-2 md:group-hover/deck:translate-x-2'
@@ -634,7 +634,7 @@
 				onmouseleave={() => (hoveredSide = null)}
 				disabled={isAnimating}
 				style="--team-accent: {rightColors.badgeBg}; --team-glow: {rightGlowColor};"
-				class={`duel-card duel-card-bottom group relative z-10 w-full h-full rounded-2xl md:rounded-3xl overflow-hidden border-0 transition-all duration-300 cursor-pointer active:scale-[0.98] bg-white/90 dark:bg-zinc-900/90 md:bg-zinc-900 backdrop-blur-md text-right md:text-left ${
+				class={`duel-card duel-card-bottom group relative z-10 w-full h-full rounded-2xl md:rounded-3xl overflow-hidden border-0 transition-shadow duration-200 cursor-pointer touch-manipulation bg-white dark:bg-zinc-900 md:bg-zinc-900 text-right md:text-left ${
 					lastSelectedSide === 'right' || lastSelectedSide === 'tie'
 						? 'win-animation duel-card-active'
 						: lastSelectedSide === 'left'
@@ -644,8 +644,8 @@
 			>
 				{#key rightMember?.id}
 					<div
-						in:fade={{ duration: 160 }}
-						out:fade={{ duration: 120 }}
+						in:fade={{ duration: 110 }}
+						out:fade={{ duration: 80 }}
 						class="card-draw-right absolute inset-0 w-full h-full flex flex-row-reverse md:block"
 					>
 						<!-- Mobile Team Gradient Wash (Mirrored) -->
@@ -664,7 +664,7 @@
 								blurHash={rightMember?.blurHash || ''}
 								alt={rightMember?.name || ''}
 								loading="eager"
-								class="w-full h-full object-cover object-top transition-transform duration-700 md:group-hover:scale-105"
+								class="w-full h-full object-cover object-top md:transition-transform md:duration-500 md:group-hover:scale-105"
 								sizes="(max-width: 768px) 45vw, 40vw"
 							/>
 							<img
@@ -940,18 +940,30 @@
 	}
 
 	/* Mobile: Top card glows UPWARD, Bottom card glows DOWNWARD */
-	.duel-card-top.duel-card-idle:hover,
 	.duel-card-top.duel-card-idle:active,
 	.duel-card-top.duel-card-idle:focus-visible,
 	.duel-card-top.duel-card-active {
 		box-shadow: 0 -14px 36px -6px color-mix(in srgb, var(--team-glow) 55%, transparent);
 	}
 
-	.duel-card-bottom.duel-card-idle:hover,
 	.duel-card-bottom.duel-card-idle:active,
 	.duel-card-bottom.duel-card-idle:focus-visible,
 	.duel-card-bottom.duel-card-active {
 		box-shadow: 0 14px 36px -6px color-mix(in srgb, var(--team-glow) 55%, transparent);
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.duel-card-top.duel-card-idle:hover {
+			box-shadow: 0 -14px 36px -6px color-mix(in srgb, var(--team-glow) 55%, transparent);
+		}
+
+		.duel-card-bottom.duel-card-idle:hover {
+			box-shadow: 0 14px 36px -6px color-mix(in srgb, var(--team-glow) 55%, transparent);
+		}
+
+		.duel-card-idle:hover::after {
+			box-shadow: inset 0 0 0 4px var(--team-accent);
+		}
 	}
 
 	/* Desktop: Left card glows LEFT, Right card glows RIGHT */
@@ -971,7 +983,6 @@
 		}
 	}
 
-	.duel-card-idle:hover::after,
 	.duel-card-idle:active::after,
 	.duel-card-idle:focus-visible::after,
 	.duel-card-active::after {
@@ -980,20 +991,6 @@
 
 	.lose-animation::after {
 		box-shadow: inset 0 0 0 0 transparent;
-	}
-
-	.animate-vs-idle {
-		animation: vs-idle 2.8s ease-in-out infinite;
-	}
-
-	@keyframes vs-idle {
-		0%,
-		100% {
-			transform: scale(1);
-		}
-		50% {
-			transform: scale(1.06);
-		}
 	}
 
 	.stage-pop {
@@ -1103,31 +1100,29 @@
 		}
 	}
 
-	/* Selection Animations */
+	/* Selection Animations (GPU-composited transform & opacity only for crisp mobile feel) */
 	.win-animation {
-		animation: win 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-		z-index: 40;
-		box-shadow: 0 0 36px color-mix(in srgb, var(--team-accent) 50%, transparent);
-	}
-
-	.lose-animation {
-		filter: grayscale(0.85);
+		animation: win 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+		will-change: transform;
+		box-shadow: 0 0 28px color-mix(in srgb, var(--team-accent) 45%, transparent);
 	}
 
 	.lose-left {
-		animation: lose-left 0.45s cubic-bezier(0.32, 0, 0.67, 0) forwards;
+		animation: lose-left 0.24s cubic-bezier(0.4, 0, 1, 1) forwards;
+		will-change: transform, opacity;
 	}
 
 	.lose-right {
-		animation: lose-right 0.45s cubic-bezier(0.32, 0, 0.67, 0) forwards;
+		animation: lose-right 0.24s cubic-bezier(0.4, 0, 1, 1) forwards;
+		will-change: transform, opacity;
 	}
 
 	@keyframes win {
 		0% {
 			transform: scale(1);
 		}
-		42% {
-			transform: scale(1.045);
+		45% {
+			transform: scale(1.018);
 		}
 		100% {
 			transform: scale(1);
@@ -1137,48 +1132,48 @@
 	@keyframes lose-left {
 		0% {
 			opacity: 1;
-			transform: translateX(0) rotate(0deg);
+			transform: translate3d(0, 0, 0) rotate(0deg);
 		}
 		100% {
-			opacity: 0.08;
-			transform: translateX(-44px) rotate(-6deg);
+			opacity: 0.16;
+			transform: translate3d(-28px, 0, 0) rotate(-3deg);
 		}
 	}
 
 	@keyframes lose-right {
 		0% {
 			opacity: 1;
-			transform: translateX(0) rotate(0deg);
+			transform: translate3d(0, 0, 0) rotate(0deg);
 		}
 		100% {
-			opacity: 0.08;
-			transform: translateX(44px) rotate(6deg);
+			opacity: 0.16;
+			transform: translate3d(28px, 0, 0) rotate(3deg);
 		}
 	}
 
 	.card-draw-left {
-		animation: card-draw-left 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+		animation: card-draw-left 0.16s cubic-bezier(0.22, 1, 0.36, 1);
 	}
 
 	.card-draw-right {
-		animation: card-draw-right 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+		animation: card-draw-right 0.16s cubic-bezier(0.22, 1, 0.36, 1);
 	}
 
 	@keyframes card-draw-left {
 		0% {
-			transform: scale(0.95) rotate(-1.5deg);
+			transform: scale(0.975);
 		}
 		100% {
-			transform: scale(1) rotate(0deg);
+			transform: scale(1);
 		}
 	}
 
 	@keyframes card-draw-right {
 		0% {
-			transform: scale(0.95) rotate(1.5deg);
+			transform: scale(0.975);
 		}
 		100% {
-			transform: scale(1) rotate(0deg);
+			transform: scale(1);
 		}
 	}
 
@@ -1189,74 +1184,58 @@
 			rgba(255, 255, 255, 0.45) 50%,
 			transparent 80%
 		);
-		animation: win-sheen 0.42s ease-out forwards;
+		animation: win-sheen 0.24s ease-out forwards;
 	}
 
 	@keyframes win-sheen {
 		0% {
-			transform: translateX(-120%);
+			transform: translate3d(-120%, 0, 0);
 		}
 		100% {
-			transform: translateX(120%);
+			transform: translate3d(120%, 0, 0);
 		}
 	}
 
 	.particle-burst {
 		opacity: 0;
-		animation: particle-burst 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+		animation: particle-burst 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 	}
 
 	@keyframes particle-burst {
 		0% {
-			transform: translate(0, 0) scale(0.2) rotate(0deg);
+			transform: translate3d(0, 0, 0) scale(0.2) rotate(0deg);
 			opacity: 0;
 		}
 		25% {
 			opacity: 1;
 		}
 		100% {
-			transform: translate(var(--tx), var(--ty)) scale(1.1) rotate(var(--rot));
+			transform: translate3d(var(--tx), var(--ty), 0) scale(1.05) rotate(var(--rot));
 			opacity: 0;
-		}
-	}
-
-	.vs-pulse {
-		animation: vs-pulse 0.45s ease-in-out;
-	}
-
-	@keyframes vs-pulse {
-		0% {
-			transform: scale(1);
-		}
-		50% {
-			transform: scale(1.45) rotate(10deg);
-		}
-		100% {
-			transform: scale(1);
 		}
 	}
 
 	.heart-float {
-		animation: heart-float 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+		animation: heart-float 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 	}
 
 	@keyframes heart-float {
 		0% {
-			transform: scale(0) translateY(16px);
+			transform: scale(0.4) translate3d(0, 12px, 0);
 			opacity: 0;
 		}
 		40% {
-			transform: scale(1.2) translateY(-16px);
+			transform: scale(1.12) translate3d(0, -10px, 0);
 			opacity: 1;
 		}
 		100% {
-			transform: scale(1) translateY(-48px);
+			transform: scale(0.95) translate3d(0, -32px, 0);
 			opacity: 0;
 		}
 	}
 
 	.heart-break {
-		animation: heart-break 0.45s ease-in forwards;
+		animation: heart-break 0.24s ease-in forwards;
 	}
 
 	@keyframes heart-break {

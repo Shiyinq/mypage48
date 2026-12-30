@@ -114,7 +114,9 @@ async function mountResponsiveCloneInIframe(
 		}
 
 		iframeDoc.open();
-		iframeDoc.write('<!DOCTYPE html><html><head></head><body></body></html>');
+		iframeDoc.write(
+			'<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width, initial-scale=1"></head><body></body></html>'
+		);
 		iframeDoc.close();
 
 		iframeDoc.documentElement.className = document.documentElement.className;
@@ -193,6 +195,10 @@ async function mountResponsiveCloneInIframe(
 		// Freeze animations/transitions and hide moving card sheen overlay so it doesn't freeze over faces
 		const freezeStyle = iframeDoc.createElement('style');
 		freezeStyle.textContent = `
+			html, body {
+				-webkit-text-size-adjust: 100% !important;
+				text-size-adjust: 100% !important;
+			}
 			*, *::before, *::after {
 				animation: none !important;
 				transition: none !important;
@@ -468,6 +474,17 @@ export async function captureSorterScreenshot(
 					el.style.removeProperty('margin-inline-end');
 					el.style.marginLeft = 'auto';
 					el.style.marginRight = 'auto';
+				}
+
+				// Prevent real-mobile foreignObject subpixel font metrics from wrapping footer branding text
+				const nowrapFooterEls = root.querySelectorAll<HTMLElement>('[data-footer-nowrap="true"]');
+				for (const el of nowrapFooterEls) {
+					el.style.whiteSpace = 'nowrap';
+					el.style.flexShrink = '0';
+					el.style.width = 'auto';
+					el.style.removeProperty('inline-size');
+					el.style.removeProperty('min-inline-size');
+					el.style.removeProperty('max-inline-size');
 				}
 
 				const clonedImgs = root.querySelectorAll<HTMLImageElement>('img');
