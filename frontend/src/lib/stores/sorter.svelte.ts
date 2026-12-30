@@ -404,7 +404,7 @@ export function createSorter(
 		lastSelectedSide = flag === 1 ? 'left' : flag === -1 ? 'right' : 'tie';
 		isAnimating = true;
 
-		await new Promise((resolve) => setTimeout(resolve, 450));
+		await new Promise((resolve) => setTimeout(resolve, 240));
 
 		sortList(flag);
 
