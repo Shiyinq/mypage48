@@ -1,5 +1,5 @@
-const MAX_CARD_CAPTURE_WIDTH = 1200;
-const MAX_LIST_CAPTURE_WIDTH = 840;
+const MAX_CARD_CAPTURE_WIDTH = 1208; // 1152px (max-w-6xl) + 28px * 2 padding
+const MAX_LIST_CAPTURE_WIDTH = 824; // 768px (max-w-3xl) + 28px * 2 padding
 const MIN_CAPTURE_WIDTH = 320;
 
 const externalStylesheetCache = new Map<string, Promise<string | null>>();
@@ -254,6 +254,7 @@ async function mountResponsiveCloneInIframe(
 		}
 
 		const clone = iframeDoc.importNode(sourceEl, true) as HTMLElement;
+		clone.setAttribute('data-screenshot-content', 'true');
 		clone.style.position = 'relative';
 		clone.style.zIndex = '10';
 		clone.style.width = '100%';
@@ -265,6 +266,13 @@ async function mountResponsiveCloneInIframe(
 		clone.style.paddingLeft = isCompact ? '16px' : '28px';
 		clone.style.boxSizing = 'border-box';
 		clone.style.opacity = '1';
+
+		// Ensure Tailwind v4 mx-auto (margin-inline: auto) centers reliably in iframe + foreignObject
+		const centeredEls = clone.querySelectorAll<HTMLElement>('.mx-auto');
+		for (const el of centeredEls) {
+			el.style.marginLeft = 'auto';
+			el.style.marginRight = 'auto';
+		}
 
 		// Remove ignored blocks (edit pencils, warning banners, empty placeholder descriptions, etc.)
 		const ignored = clone.querySelectorAll('[data-screenshot-ignore="true"]');
@@ -431,6 +439,19 @@ export async function captureSorterScreenshot(
 			onCloneNode: (cloned) => {
 				if (cloned.nodeType !== 1) return;
 				const root = cloned as HTMLElement;
+
+				// Restore horizontal centering on mx-auto containers (modern-screenshot's logical
+				// margin-inline-* copy can overwrite computed margin-left/right in Chrome)
+				const centeredEls = root.querySelectorAll<HTMLElement>(
+					'.mx-auto:not([data-screenshot-content="true"])'
+				);
+				for (const el of centeredEls) {
+					el.style.removeProperty('margin-inline');
+					el.style.removeProperty('margin-inline-start');
+					el.style.removeProperty('margin-inline-end');
+					el.style.marginLeft = 'auto';
+					el.style.marginRight = 'auto';
+				}
 
 				const clonedImgs = root.querySelectorAll<HTMLImageElement>('img');
 				for (const img of clonedImgs) {
