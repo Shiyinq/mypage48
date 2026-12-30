@@ -236,7 +236,7 @@
 			},
 			"ai": {
 				"title": "AI & Third Party Processing",
-				"content": "Our ticket scanning feature involves processing data via Google Gemini. Please be aware that data submitted for this specific feature may be used by Google to train and improve their AI models."
+				"content": "Our ticket scanning feature involves processing ticket images via third-party AI providers, including Google Gemini or OpenAI-compatible services (such as DeepSeek or OpenAI). Please be aware that data submitted for this specific feature may be processed by the active provider and may be used to train and improve their AI models in accordance with their respective policies."
 			}
 		}
 	},

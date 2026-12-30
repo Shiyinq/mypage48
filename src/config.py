@@ -24,7 +24,11 @@ class Settings(BaseSettings):
     GITHUB_CLIENT_SECRET: SecretStr
     GITHUB_REDIRECT_URI: str
 
-    GEMINI_API_KEY: SecretStr
+    GEMINI_API_KEY: Optional[SecretStr] = None
+    GEMINI_MODEL: str = "gemini-2.5-flash"
+    OPENAI_API_KEY: Optional[SecretStr] = None
+    OPENAI_MODEL: str = "deepseek-flash"
+    OPENAI_BASE_URL: str = "https://api.deepseek.com"
 
     # IDN API Key for premium (IDN Live+) streams
     IDN_LIVE_PLUS_API_KEY: Optional[SecretStr] = None
@@ -224,8 +228,33 @@ class Settings(BaseSettings):
         return self.GITHUB_REDIRECT_URI
 
     @property
-    def gemini_api_key(self) -> str:
-        return self.GEMINI_API_KEY.get_secret_value()
+    def gemini_api_key(self) -> Optional[str]:
+        if not self.GEMINI_API_KEY:
+            return None
+        val = self.GEMINI_API_KEY.get_secret_value().strip()
+        return val or None
+
+    @property
+    def gemini_model(self) -> str:
+        val = (self.GEMINI_MODEL or "").strip()
+        return val or "gemini-2.5-flash"
+
+    @property
+    def openai_api_key(self) -> Optional[str]:
+        if not self.OPENAI_API_KEY:
+            return None
+        val = self.OPENAI_API_KEY.get_secret_value().strip()
+        return val or None
+
+    @property
+    def openai_model(self) -> str:
+        val = (self.OPENAI_MODEL or "").strip()
+        return val or "deepseek-flash"
+
+    @property
+    def openai_base_url(self) -> str:
+        val = (self.OPENAI_BASE_URL or "").strip().rstrip("/")
+        return val or "https://api.deepseek.com"
 
     @property
     def idn_live_plus_api_key(self) -> Optional[str]:

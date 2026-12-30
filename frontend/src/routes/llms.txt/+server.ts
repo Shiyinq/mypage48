@@ -12,7 +12,7 @@ export const GET: RequestHandler = async () => {
 ### 1. Theater & Event Tracking
 *   **Theater Log**: Add and manage theater ticket history, including show dates, setlists, and specific seat assignments.
 *   **Interactive Seat Map**: Visualize your attendance history across the theater layout. Identify your "lucky seats" and seating patterns (Rows A-P, Columns 1-24).
-*   **AI Ticket Scanner**: Automatically extract event details, setlists, and seat information from theater ticket screenshots using integrated AI (Google Gemini).
+*   **AI Ticket Scanner**: Automatically extract event details, setlists, and seat information from single or multiple theater ticket photos using integrated AI (Google Gemini or OpenAI-compatible providers such as DeepSeek).
 *   **Event Stats**: Automatically calculate visit frequency and most-watched setlists.
 *   **Show History**: Deep-dive into past theater shows, including member lineups and special events.
 

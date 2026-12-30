@@ -37,7 +37,7 @@
 			<p
 				class="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-[0.2em]"
 			>
-				{t('privacy.lastUpdated', { date: '19/01/2026' })}
+				{t('privacy.lastUpdated', { date: '31/12/2026' })}
 			</p>
 		</div>
 

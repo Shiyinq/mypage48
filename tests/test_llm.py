@@ -5,8 +5,18 @@ from io import BytesIO
 import pytest
 from httpx import AsyncClient
 from PIL import Image
+from pydantic import SecretStr
 
+from src.config import config
 from src.llm.constants import MAX_TICKETS_PER_SCAN
+
+
+@pytest.fixture(autouse=True)
+def isolate_llm_config(monkeypatch):
+    """Ensure LLM unit tests never depend on local .env keys or make real API calls."""
+    monkeypatch.setattr(config, "GEMINI_API_KEY", SecretStr("test-gemini-key"))
+    monkeypatch.setattr(config, "GEMINI_MODEL", "gemini-2.5-flash")
+    monkeypatch.setattr(config, "OPENAI_API_KEY", None)
 
 VALID_1X1_PNG = (
     "data:image/png;base64,"
@@ -302,3 +312,101 @@ async def test_analyze_ticket_accepts_image_over_3mb_up_to_20mb(
     )
     assert response.status_code == 200
     assert response.json()["tickets"][0]["ticket_id"] == "BIG-001"
+
+
+@pytest.mark.asyncio
+async def test_analyze_ticket_uses_openai_compatible_when_gemini_unset(
+    client: AsyncClient, db, create_user, monkeypatch
+):
+    from pydantic import SecretStr
+
+    from src.config import config
+
+    monkeypatch.setattr(config, "GEMINI_API_KEY", None)
+    monkeypatch.setattr(config, "OPENAI_API_KEY", SecretStr("openai-test-key"))
+    monkeypatch.setattr(config, "OPENAI_MODEL", "")
+    monkeypatch.setattr(config, "OPENAI_BASE_URL", "")
+
+    captured = {}
+
+    class MockHTTPResponse:
+        status_code = 200
+        text = ""
+
+        def json(self):
+            return {
+                "choices": [
+                    {
+                        "message": {
+                            "content": (
+                                "```json\n"
+                                + json.dumps(
+                                    {
+                                        "tickets": [
+                                            {
+                                                "title": "Pajama Drive",
+                                                "date": "2025-06-28",
+                                                "time": "19:00",
+                                                "day": "Saturday",
+                                                "section": "A",
+                                                "number": "1",
+                                                "price": 200000,
+                                                "ticket_id": "OAI-001",
+                                                "box_2d": [50, 50, 900, 900],
+                                            }
+                                        ]
+                                    }
+                                )
+                                + "\n```"
+                            )
+                        }
+                    }
+                ]
+            }
+
+    class MockAsyncClient:
+        def __init__(self, timeout=None):
+            pass
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, exc_type, exc, tb):
+            return False
+
+        async def post(self, url, headers=None, json=None):
+            captured["url"] = url
+            captured["headers"] = headers
+            captured["json"] = json
+            return MockHTTPResponse()
+
+    monkeypatch.setattr("src.llm.service.httpx.AsyncClient", MockAsyncClient)
+    _, _, headers = await create_user("llm_openai")
+
+    response = await client.post(
+        "/api/llm/analyze-ticket", json={"image": VALID_1X1_PNG}, headers=headers
+    )
+    assert response.status_code == 200
+    data = response.json()
+    assert data["total_detected"] == 1
+    assert data["tickets"][0]["ticket_id"] == "OAI-001"
+    # Verify default base URL and default model fallback work even when empty
+    assert captured["url"] == "https://api.deepseek.com/chat/completions"
+    assert captured["headers"]["Authorization"] == "Bearer openai-test-key"
+    assert captured["json"]["model"] == "deepseek-flash"
+
+
+@pytest.mark.asyncio
+async def test_analyze_ticket_fails_cleanly_when_no_llm_key(
+    client: AsyncClient, db, create_user, monkeypatch
+):
+    from src.config import config
+
+    monkeypatch.setattr(config, "GEMINI_API_KEY", None)
+    monkeypatch.setattr(config, "OPENAI_API_KEY", None)
+    _, _, headers = await create_user("llm_nokey")
+
+    response = await client.post(
+        "/api/llm/analyze-ticket", json={"image": VALID_1X1_PNG}, headers=headers
+    )
+    assert response.status_code == 500
