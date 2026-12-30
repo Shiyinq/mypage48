@@ -237,7 +237,7 @@
 			},
 			"ai": {
 				"title": "AI & Pemrosesan Pihak Ketiga",
-				"content": "Fitur pemindaian tiket kami melibatkan pemrosesan data melalui Google Gemini. Harap dicatat bahwa data yang dikirimkan untuk fitur khusus ini mungkin digunakan oleh Google untuk melatih dan meningkatkan model AI mereka."
+				"content": "Fitur pemindaian tiket kami melibatkan pemrosesan gambar tiket melalui penyedia AI pihak ketiga, termasuk Google Gemini atau layanan yang kompatibel dengan OpenAI (seperti DeepSeek atau OpenAI). Harap dicatat bahwa data yang dikirimkan untuk fitur khusus ini dapat diproses oleh penyedia AI yang aktif dan mungkin digunakan untuk melatih serta meningkatkan model AI mereka sesuai kebijakan masing-masing penyedia."
 			}
 		}
 	},
