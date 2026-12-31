@@ -270,7 +270,7 @@
 
 						<!-- Action rail: overlaid on the video (mobile) -->
 						<div
-							class="sm:hidden absolute right-2 bottom-24 flex flex-col items-center gap-6 z-[2]"
+							class="sm:hidden absolute right-2 bottom-[calc(7.5rem+env(safe-area-inset-bottom))] flex flex-col items-center gap-5 z-[2]"
 						>
 							{@render rail(post, true)}
 						</div>
@@ -284,7 +284,7 @@
 
 						<!-- Caption / author (bottom-anchored so it grows upward when expanded) -->
 						<div
-							class="absolute left-3 right-16 sm:right-3 bottom-16 sm:bottom-12 z-[2] text-white pointer-events-none"
+							class="absolute left-3 right-16 sm:right-3 bottom-[calc(7rem+env(safe-area-inset-bottom))] sm:bottom-12 z-[2] text-white pointer-events-none"
 						>
 							<div class="flex items-center gap-1.5">
 								<a

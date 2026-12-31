@@ -64,9 +64,19 @@
 								{/if}
 							</button>
 						{:else}
-							<!-- Icon + Title Pill -->
+							<!-- Icon / Avatar + Title Pill -->
 							<div class="flex items-center gap-2 pl-2 pr-3.5 h-full min-w-0">
-								{#if headerInfo.icon}
+								{#if headerInfo.avatar}
+									<div
+										class="w-7 h-7 rounded-full overflow-hidden ring-1 ring-black/10 dark:ring-white/15 flex-shrink-0 bg-black/[0.04] dark:bg-white/[0.08]"
+									>
+										<img
+											src={headerInfo.avatar}
+											alt={headerInfo.title}
+											class="w-full h-full object-cover"
+										/>
+									</div>
+								{:else if headerInfo.icon}
 									<div
 										class="w-7 h-7 rounded-full {activeTheme} flex items-center justify-center flex-shrink-0"
 									>

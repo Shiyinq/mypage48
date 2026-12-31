@@ -212,7 +212,9 @@
 
 	{#if controls}
 		<div
-			class="absolute bottom-0 left-0 right-0 p-3 flex items-center gap-3 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover/vid:opacity-100 focus-within:opacity-100 transition-opacity"
+			class={`absolute left-0 right-0 p-3 flex items-center gap-3 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover/vid:opacity-100 focus-within:opacity-100 transition-opacity ${
+				immersive ? 'bottom-[calc(4.75rem+env(safe-area-inset-bottom))]' : 'bottom-0'
+			}`}
 		>
 			<button
 				class="text-white cursor-pointer shrink-0"

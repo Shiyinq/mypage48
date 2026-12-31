@@ -232,6 +232,7 @@
 			title={t('profile.title')}
 			subtitle={t('profile.subtitle')}
 			icon={UserIcon}
+			avatar={userProfile.data?.profilePicture_small || userProfile.data?.profilePicture}
 			actionItems={[
 				{
 					icon: Settings,

@@ -11,6 +11,7 @@ export interface PageHeaderState {
 	badge?: string;
 	loading?: boolean;
 	icon?: ComponentType;
+	avatar?: string | null;
 	theme?:
 		| 'red'
 		| 'blue'

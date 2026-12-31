@@ -10,6 +10,7 @@
 	 */
 	interface Props {
 		icon?: ComponentType;
+		avatar?: string | null;
 		title: string;
 		subtitle?: string;
 		badge?: string;
@@ -46,6 +47,7 @@
 
 	let {
 		icon,
+		avatar = null,
 		title,
 		subtitle = '',
 		badge,
@@ -142,6 +144,7 @@
 				badge,
 				loading,
 				icon,
+				avatar,
 				theme,
 				showBackButton,
 				handleBack,
@@ -169,7 +172,14 @@
 				</button>
 			{/if}
 
-			{#if icon}
+			{#if avatar}
+				<div
+					class="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl overflow-hidden shadow-lg {colors.shadow} border-2 border-white dark:border-gray-800 flex-shrink-0"
+					style="transform: rotate({rotation}deg)"
+				>
+					<img src={avatar} alt={title} class="w-full h-full object-cover" />
+				</div>
+			{:else if icon}
 				{@const IconComponent = icon}
 				<div
 					class="p-1.5 rounded-lg sm:p-3 sm:rounded-2xl {colors.bg} {colors.text} shadow-lg {colors.shadow} border-2 border-white dark:border-gray-800 flex-shrink-0"
