@@ -31,39 +31,23 @@
 				{#if headerInfo}
 					{@const activeTheme =
 						themeClasses[(headerInfo.theme as keyof typeof themeClasses) || 'red']}
-					<div
-						class="ios-liquid-glass pointer-events-auto rounded-full h-11 flex items-center min-w-0 max-w-full transition-all duration-300"
-					>
-						{#if headerInfo.showBackButton}
-							<!-- Unified Back Button & Title Pill -->
-							<button
-								onclick={headerInfo.handleBack}
-								class="flex items-center gap-1.5 pl-2.5 pr-3.5 h-full min-w-0 active:scale-[0.97] transition-transform group cursor-pointer"
-								title={headerInfo.title}
-							>
-								<ChevronLeft
-									class="w-5 h-5 flex-shrink-0 text-zinc-900 dark:text-white group-hover:-translate-x-0.5 transition-transform"
-									strokeWidth={2.4}
-								/>
-								<h1
-									class="font-bold text-[15px] tracking-tight text-zinc-950 dark:text-white truncate leading-none"
-								>
-									{headerInfo.title}
-								</h1>
-								{#if headerInfo.badge}
-									<span
-										class="ml-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-black/[0.06] dark:bg-white/[0.12] text-zinc-600 dark:text-zinc-300 leading-none whitespace-nowrap shrink-0 flex items-center gap-1"
-									>
-										{#if headerInfo.loading}
-											<span
-												class="w-2 h-2 border-2 border-red-500/30 border-t-red-500 rounded-full animate-spin"
-											></span>
-										{/if}
-										{headerInfo.badge}
-									</span>
-								{/if}
-							</button>
-						{:else}
+					{#if headerInfo.showBackButton}
+						<!-- Floating Circular Back Button -->
+						<button
+							onclick={headerInfo.handleBack}
+							class="ios-liquid-glass pointer-events-auto rounded-full w-11 h-11 flex items-center justify-center active:scale-[0.97] transition-transform group cursor-pointer"
+							title={headerInfo.title}
+							aria-label={headerInfo.title || 'Back'}
+						>
+							<ChevronLeft
+								class="w-5 h-5 flex-shrink-0 text-zinc-900 dark:text-white group-hover:-translate-x-0.5 transition-transform"
+								strokeWidth={2.4}
+							/>
+						</button>
+					{:else}
+						<div
+							class="ios-liquid-glass pointer-events-auto rounded-full h-11 flex items-center min-w-0 max-w-full transition-all duration-300"
+						>
 							<!-- Icon / Avatar + Title Pill -->
 							<div class="flex items-center gap-2 pl-2 pr-3.5 h-full min-w-0">
 								{#if headerInfo.avatar}
@@ -101,8 +85,8 @@
 									</span>
 								{/if}
 							</div>
-						{/if}
-					</div>
+						</div>
+					{/if}
 				{:else}
 					<a
 						href="/"

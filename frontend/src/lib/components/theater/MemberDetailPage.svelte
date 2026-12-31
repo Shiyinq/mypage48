@@ -256,7 +256,7 @@
 />
 
 <div
-	class="-mt-[calc(4.25rem+env(safe-area-inset-top))] pt-[calc(4.25rem+env(safe-area-inset-top))] md:mt-0 md:pt-0 h-[100dvh] md:h-[calc(100dvh-4.5rem)] flex flex-col bg-white dark:bg-zinc-950 md:border-t md:border-black/[0.05] md:dark:border-white/[0.06] overflow-hidden relative"
+	class="-mt-[calc(4.25rem+env(safe-area-inset-top))] md:mt-0 md:pt-0 h-[100dvh] md:h-[calc(100dvh-4.5rem)] flex flex-col bg-white dark:bg-zinc-950 md:border-t md:border-black/[0.05] md:dark:border-white/[0.06] overflow-hidden relative"
 >
 	<div class="flex-1 flex flex-col md:flex-row overflow-hidden relative">
 		<!-- Mobile Sidebar Backdrop -->
@@ -354,7 +354,10 @@
 		<div class="flex-1 flex flex-col relative overflow-hidden">
 			<!-- Floating Toggle Button -->
 			{#if !isSidebarVisible}
-				<div class="absolute top-3 left-0 z-[20]" transition:fade={{ duration: 200 }}>
+				<div
+					class="absolute top-[calc(4.25rem+env(safe-area-inset-top)+0.75rem)] md:top-3 left-0 z-[20]"
+					transition:fade={{ duration: 200 }}
+				>
 					<button
 						onclick={toggleSidebar}
 						class="flex items-center justify-center w-8 h-10 bg-white dark:bg-zinc-900 border-y border-r border-gray-200 dark:border-white/10 rounded-r-xl shadow-lg text-gray-400 hover:text-red-500 transition-all hover:w-10 active:scale-95 cursor-pointer"
@@ -380,7 +383,9 @@
 						/>
 					</div>
 				{:else}
-					<div class="w-full max-w-6xl mx-auto p-4 md:p-8 space-y-10">
+					<div
+						class="w-full max-w-6xl mx-auto px-4 pb-4 pt-[calc(4.25rem+env(safe-area-inset-top))] md:p-8 space-y-10"
+					>
 						<!-- Bio Card Section -->
 						<div
 							class="flex flex-col md:flex-row gap-6 md:gap-8 bg-gray-50/30 dark:bg-zinc-800/20 rounded-3xl p-4 md:p-6 border border-gray-100 dark:border-zinc-800/50"
