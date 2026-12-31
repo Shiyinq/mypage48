@@ -189,7 +189,7 @@
 		<div
 			class="{mobileActions
 				? 'flex w-full sm:mt-0'
-				: 'hidden sm:flex'} items-center gap-1.5 sm:gap-3 justify-end ml-auto sm:ml-0 py-0 sm:py-2 overflow-visible sm:max-w-full sm:w-auto"
+				: 'hidden sm:flex'} items-center gap-1.5 sm:gap-3 justify-end ml-auto sm:ml-0 overflow-visible sm:max-w-full sm:w-auto"
 		>
 			{#if actions}
 				{@render actions()}
