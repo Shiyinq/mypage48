@@ -41,10 +41,18 @@
 	let wrapperEl: HTMLDivElement | undefined = $state();
 	let videoEl: HTMLVideoElement | undefined = $state();
 	let playing = $state(false);
+	/** True only when the user explicitly paused playback (not scroll/autoplay pauses). */
+	let userPaused = $state(false);
+	/** True when the browser blocked autoplay with NotAllowedError so the user can tap to play. */
+	let autoplayBlocked = $state(false);
 	/** True while the browser is fetching/decoding enough data to keep playing. */
 	let buffering = $state(false);
 	let progress = $state(0);
 	let duration = $state(0);
+
+	// Avoid flashing the play icon during autoplay scroll transitions; show it only when
+	// autoplay is off, the user explicitly paused, or browser policy blocked autoplay.
+	let showPlayIcon = $derived(!playing && (!autoplay || userPaused || autoplayBlocked));
 
 	// Sound preference is global: unmuting one video unmutes the rest too.
 	let muted = $derived(!page48SoundStore.enabled);
@@ -66,8 +74,18 @@
 	function togglePlay() {
 		const v = videoEl;
 		if (!v) return;
-		if (v.paused) void v.play().catch(() => {});
-		else v.pause();
+		if (v.paused) {
+			userPaused = false;
+			autoplayBlocked = false;
+			void v.play().catch((err) => {
+				if (err instanceof DOMException && err.name === 'NotAllowedError') {
+					autoplayBlocked = true;
+				}
+			});
+		} else {
+			userPaused = true;
+			v.pause();
+		}
 	}
 
 	function toggleMute() {
@@ -112,8 +130,14 @@
 				(entries) => {
 					for (const entry of entries) {
 						if (entry.isIntersecting) {
+							userPaused = false;
+							autoplayBlocked = false;
 							v.muted = muted;
-							void v.play().catch(() => {});
+							void v.play().catch((err) => {
+								if (err instanceof DOMException && err.name === 'NotAllowedError') {
+									autoplayBlocked = true;
+								}
+							});
 						} else {
 							v.pause();
 						}
@@ -153,7 +177,10 @@
 		playsinline
 		preload="metadata"
 		class={`${immersive ? 'relative' : ''} w-full h-full object-contain`}
-		onplay={() => (playing = true)}
+		onplay={() => {
+			playing = true;
+			autoplayBlocked = false;
+		}}
 		onplaying={() => {
 			playing = true;
 			buffering = false;
@@ -178,7 +205,7 @@
 		onclick={togglePlay}
 		aria-label={playing ? t('page48.video.pause') : t('page48.video.play')}
 	>
-		{#if !playing}
+		{#if showPlayIcon}
 			<span class="absolute inset-0 flex items-center justify-center">
 				<span
 					class="w-14 h-14 rounded-full bg-black/50 backdrop-blur flex items-center justify-center"
