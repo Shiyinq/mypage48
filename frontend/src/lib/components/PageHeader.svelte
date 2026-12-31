@@ -24,7 +24,6 @@
 			badge?: number | string;
 			filterToggle?: boolean;
 		}>;
-		rotation?: number;
 		theme?:
 			| 'red'
 			| 'blue'
@@ -52,7 +51,6 @@
 		subtitle = '',
 		badge,
 		actionItems,
-		rotation = -6,
 		theme = 'red',
 		showBackButton = false,
 		backUrl,
@@ -65,64 +63,44 @@
 
 	const themeClasses = {
 		red: {
-			bg: 'bg-red-50 dark:bg-red-500/20',
-			text: 'text-red-600 dark:text-red-400',
-			shadow: 'shadow-red-100 dark:shadow-red-900/30',
-			underline: 'bg-red-200/60 dark:bg-red-500/30'
+			tint: 'bg-gradient-to-br from-red-500/20 via-red-500/5 to-transparent dark:from-red-500/30 dark:via-red-500/10',
+			text: 'text-red-600 dark:text-red-400'
 		},
 		blue: {
-			bg: 'bg-blue-50 dark:bg-blue-500/20',
-			text: 'text-blue-600 dark:text-blue-400',
-			shadow: 'shadow-blue-100 dark:shadow-blue-900/30',
-			underline: 'bg-blue-200/60 dark:bg-blue-500/30'
+			tint: 'bg-gradient-to-br from-blue-500/20 via-blue-500/5 to-transparent dark:from-blue-500/30 dark:via-blue-500/10',
+			text: 'text-blue-600 dark:text-blue-400'
 		},
 		green: {
-			bg: 'bg-emerald-50 dark:bg-emerald-500/20',
-			text: 'text-emerald-600 dark:text-emerald-400',
-			shadow: 'shadow-emerald-100 dark:shadow-emerald-900/30',
-			underline: 'bg-emerald-200/60 dark:bg-emerald-500/30'
+			tint: 'bg-gradient-to-br from-emerald-500/20 via-emerald-500/5 to-transparent dark:from-emerald-500/30 dark:via-emerald-500/10',
+			text: 'text-emerald-600 dark:text-emerald-400'
 		},
 		purple: {
-			bg: 'bg-purple-50 dark:bg-purple-500/20',
-			text: 'text-purple-600 dark:text-purple-400',
-			shadow: 'shadow-purple-100 dark:shadow-purple-900/30',
-			underline: 'bg-purple-200/60 dark:bg-purple-500/30'
+			tint: 'bg-gradient-to-br from-purple-500/20 via-purple-500/5 to-transparent dark:from-purple-500/30 dark:via-purple-500/10',
+			text: 'text-purple-600 dark:text-purple-400'
 		},
 		pink: {
-			bg: 'bg-pink-50 dark:bg-pink-500/20',
-			text: 'text-pink-600 dark:text-pink-400',
-			shadow: 'shadow-pink-100 dark:shadow-pink-900/30',
-			underline: 'bg-pink-200/60 dark:bg-pink-500/30'
+			tint: 'bg-gradient-to-br from-pink-500/20 via-pink-500/5 to-transparent dark:from-pink-500/30 dark:via-pink-500/10',
+			text: 'text-pink-600 dark:text-pink-400'
 		},
 		amber: {
-			bg: 'bg-amber-50 dark:bg-amber-500/20',
-			text: 'text-amber-600 dark:text-amber-400',
-			shadow: 'shadow-amber-100 dark:shadow-amber-900/30',
-			underline: 'bg-amber-200/60 dark:bg-amber-500/30'
+			tint: 'bg-gradient-to-br from-amber-500/20 via-amber-500/5 to-transparent dark:from-amber-500/30 dark:via-amber-500/10',
+			text: 'text-amber-600 dark:text-amber-400'
 		},
 		yellow: {
-			bg: 'bg-yellow-50 dark:bg-yellow-500/20',
-			text: 'text-yellow-600 dark:text-yellow-400',
-			shadow: 'shadow-yellow-100 dark:shadow-yellow-900/30',
-			underline: 'bg-yellow-200/60 dark:bg-yellow-500/30'
+			tint: 'bg-gradient-to-br from-yellow-500/20 via-yellow-500/5 to-transparent dark:from-yellow-500/30 dark:via-yellow-500/10',
+			text: 'text-yellow-600 dark:text-yellow-400'
 		},
 		orange: {
-			bg: 'bg-orange-50 dark:bg-orange-500/20',
-			text: 'text-orange-600 dark:text-orange-400',
-			shadow: 'shadow-orange-100 dark:shadow-orange-900/30',
-			underline: 'bg-orange-200/60 dark:bg-orange-500/30'
+			tint: 'bg-gradient-to-br from-orange-500/20 via-orange-500/5 to-transparent dark:from-orange-500/30 dark:via-orange-500/10',
+			text: 'text-orange-600 dark:text-orange-400'
 		},
 		rose: {
-			bg: 'bg-rose-50 dark:bg-rose-500/20',
-			text: 'text-rose-600 dark:text-rose-400',
-			shadow: 'shadow-rose-100 dark:shadow-rose-900/30',
-			underline: 'bg-rose-200/60 dark:bg-rose-500/30'
+			tint: 'bg-gradient-to-br from-rose-500/20 via-rose-500/5 to-transparent dark:from-rose-500/30 dark:via-rose-500/10',
+			text: 'text-rose-600 dark:text-rose-400'
 		},
 		indigo: {
-			bg: 'bg-indigo-50 dark:bg-indigo-500/20',
-			text: 'text-indigo-600 dark:text-indigo-400',
-			shadow: 'shadow-indigo-100 dark:shadow-indigo-900/30',
-			underline: 'bg-indigo-200/60 dark:bg-indigo-500/30'
+			tint: 'bg-gradient-to-br from-indigo-500/20 via-indigo-500/5 to-transparent dark:from-indigo-500/30 dark:via-indigo-500/10',
+			text: 'text-indigo-600 dark:text-indigo-400'
 		}
 	};
 
@@ -162,49 +140,49 @@
 	<div
 		class="flex flex-row flex-wrap items-center justify-between w-full gap-y-3 gap-x-2 sm:gap-x-4 md:gap-x-6 px-0"
 	>
-		<div class="hidden sm:flex items-center gap-2 sm:gap-4 min-w-0">
+		<div class="hidden sm:flex items-center gap-2 min-w-0 max-w-full">
 			{#if showBackButton}
 				<button
 					onclick={handleBack}
-					class="p-2 sm:p-2.5 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700 hover:text-gray-700 dark:hover:text-gray-200 transition-colors cursor-pointer flex-shrink-0"
+					class="ios-liquid-glass w-10 h-10 rounded-full flex items-center justify-center text-gray-700 dark:text-gray-200 hover:text-red-600 dark:hover:text-red-400 hover:brightness-105 active:scale-95 transition-all cursor-pointer flex-shrink-0"
 				>
-					<ArrowLeft class="w-4 h-4 sm:w-5 sm:h-5" />
+					<ArrowLeft class="w-4 h-4" />
 				</button>
 			{/if}
 
-			{#if avatar}
-				<div
-					class="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl overflow-hidden shadow-lg {colors.shadow} border-2 border-white dark:border-gray-800 flex-shrink-0"
-					style="transform: rotate({rotation}deg)"
-				>
-					<img src={avatar} alt={title} class="w-full h-full object-cover" />
-				</div>
-			{:else if icon}
-				{@const IconComponent = icon}
-				<div
-					class="p-1.5 rounded-lg sm:p-3 sm:rounded-2xl {colors.bg} {colors.text} shadow-lg {colors.shadow} border-2 border-white dark:border-gray-800 flex-shrink-0"
-					style="transform: rotate({rotation}deg)"
-				>
-					<IconComponent class="w-4 h-4 sm:w-6 sm:h-6" />
-				</div>
-			{/if}
-
-			<div class="min-w-0">
-				<h2
-					class="text-xl sm:text-2xl lg:text-3xl font-black text-themed tracking-tighter sm:tracking-tight leading-none relative w-fit truncate max-w-full"
-				>
-					{title}
-					<span
-						class={`absolute -bottom-1 left-0 w-full h-1.5 sm:h-2.5 ${colors.underline} -z-10 transform -skew-x-12 rounded-sm`}
-					></span>
-				</h2>
-				{#if subtitle}
-					<p
-						class="text-[11px] sm:text-xs md:text-sm text-gray-500 dark:text-gray-400 mt-1 sm:mt-1.5 font-medium line-clamp-1"
+			<div
+				class="ios-liquid-glass rounded-full h-10 pl-1.5 pr-4 flex items-center gap-2.5 min-w-0 max-w-full"
+			>
+				{#if avatar}
+					<div
+						class="w-7 h-7 rounded-full overflow-hidden ring-1 ring-black/10 dark:ring-white/20 shadow-sm flex-shrink-0"
 					>
-						{subtitle}
-					</p>
+						<img src={avatar} alt={title} class="w-full h-full object-cover" />
+					</div>
+				{:else if icon}
+					{@const IconComponent = icon}
+					<div
+						class="relative w-7 h-7 rounded-full overflow-hidden flex items-center justify-center flex-shrink-0 ring-1 ring-black/[0.04] dark:ring-white/[0.08]"
+					>
+						<div class="absolute inset-0 pointer-events-none {colors.tint}"></div>
+						<IconComponent class="relative z-10 w-3.5 h-3.5 {colors.text}" strokeWidth={2.3} />
+					</div>
 				{/if}
+
+				<div class="min-w-0 {avatar || icon ? '' : 'pl-2'}">
+					<h2
+						class="text-[13px] sm:text-sm font-extrabold text-slate-900 dark:text-white tracking-tight leading-none truncate max-w-full"
+					>
+						{title}
+					</h2>
+					{#if subtitle}
+						<p
+							class="text-[10px] sm:text-[10.5px] text-slate-500 dark:text-zinc-400 font-medium line-clamp-1 leading-none mt-1"
+						>
+							{subtitle}
+						</p>
+					{/if}
+				</div>
 			</div>
 		</div>
 
@@ -216,13 +194,13 @@
 			{#if actions}
 				{@render actions()}
 			{:else if actionItems && actionItems.length > 0}
-				<div class="ios-liquid-glass flex items-center gap-0.5 p-1 rounded-full h-10 sm:h-11">
+				<div class="ios-liquid-glass flex items-center gap-0.5 p-1 rounded-full h-10">
 					{#each actionItems as action}
 						<button
 							onclick={action.onClick}
 							disabled={action.loading}
 							data-filter-toggle={action.filterToggle ? 'true' : undefined}
-							class={`relative flex items-center gap-2 px-3 sm:px-3.5 rounded-full font-bold text-[10px] sm:text-xs transition-all cursor-pointer h-8 sm:h-9 ${
+							class={`relative flex items-center gap-1.5 px-3 rounded-full font-bold text-[10px] sm:text-xs transition-all cursor-pointer h-8 ${
 								action.theme === 'rose'
 									? 'bg-rose-500 text-white shadow-sm shadow-rose-500/25 hover:bg-rose-600'
 									: action.theme === 'red'

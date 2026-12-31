@@ -87,12 +87,12 @@
 	]}
 >
 	{#snippet actions()}
-		<div class="ios-liquid-glass flex items-center gap-0.5 p-1 rounded-full h-10 sm:h-11">
+		<div class="ios-liquid-glass flex items-center gap-0.5 p-1 rounded-full h-10">
 			<button
 				type="button"
 				onclick={onOpenFilter}
 				data-filter-toggle="true"
-				class={`text-[10px] sm:text-xs font-black px-3 rounded-full whitespace-nowrap flex items-center justify-center h-8 sm:h-9 transition-all cursor-pointer ${
+				class={`text-[11px] font-black px-3 rounded-full whitespace-nowrap flex items-center justify-center h-8 transition-all cursor-pointer ${
 					isOpen
 						? 'bg-red-500/15 dark:bg-red-500/25 text-red-600 dark:text-red-400'
 						: 'text-gray-700 dark:text-gray-200 hover:bg-black/[0.05] dark:hover:bg-white/[0.08]'
@@ -100,16 +100,17 @@
 			>
 				{displayLabel}
 			</button>
+			<div class="w-px h-4 bg-black/10 dark:bg-white/10 shrink-0"></div>
 			<button
 				onclick={onOpenFilter}
 				data-filter-toggle="true"
-				class={`flex items-center gap-2 px-3.5 rounded-full font-bold text-xs transition-all cursor-pointer h-8 sm:h-9 ${
+				class={`flex items-center gap-1.5 px-3 rounded-full font-bold text-[11px] transition-all cursor-pointer h-8 ${
 					isOpen
 						? 'bg-red-500/15 dark:bg-red-500/25 text-red-600 dark:text-red-400'
 						: 'text-gray-700 dark:text-gray-200 hover:bg-black/[0.05] dark:hover:bg-white/[0.08] hover:text-red-600 dark:hover:text-red-400'
 				}`}
 			>
-				<Filter class="w-4 h-4" />
+				<Filter class="w-3.5 h-3.5" />
 				<span class="hidden sm:inline">{t('common.filters')}</span>
 			</button>
 		</div>

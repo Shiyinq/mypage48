@@ -184,7 +184,7 @@
 			<div class="flex flex-col md:flex-row gap-3 items-start md:items-center w-full md:w-auto">
 				<!-- Dropdown Filters Pill -->
 				<div
-					class="ios-liquid-glass flex items-center rounded-full w-full md:w-auto h-10 sm:h-11 px-2 shrink-0 transition-all focus-within:ring-2 focus-within:ring-pink-500/25"
+					class="ios-liquid-glass flex items-center rounded-full w-full md:w-auto h-10 px-2 shrink-0 transition-all focus-within:ring-2 focus-within:ring-pink-500/25"
 				>
 					<div class="flex items-center px-1.5 text-gray-500 dark:text-zinc-400">
 						{#if selectedGeneration || selectedType}

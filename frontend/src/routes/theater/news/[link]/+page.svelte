@@ -127,7 +127,7 @@
 <svelte:window bind:innerWidth />
 
 <div
-	class="-mt-[calc(4.25rem+env(safe-area-inset-top))] pt-[calc(4.25rem+env(safe-area-inset-top))] md:mt-0 md:pt-0 h-[100dvh] md:h-[calc(100dvh-7.25rem)] flex flex-col bg-white dark:bg-zinc-950 md:border-t md:border-black/[0.05] md:dark:border-white/[0.06] overflow-hidden relative"
+	class="-mt-[calc(4.25rem+env(safe-area-inset-top))] pt-[calc(4.25rem+env(safe-area-inset-top))] md:mt-0 md:pt-0 h-[100dvh] md:h-[calc(100dvh-4.5rem)] flex flex-col bg-white dark:bg-zinc-950 md:border-t md:border-black/[0.05] md:dark:border-white/[0.06] overflow-hidden relative"
 >
 	<div class="flex-1 flex flex-col md:flex-row overflow-hidden relative">
 		<!-- Mobile Sidebar Backdrop -->

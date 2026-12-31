@@ -9,23 +9,7 @@
 	import NavPills from '$lib/components/navigation/NavPills.svelte';
 	import { theaterNavItems } from '$lib/constants/theaterNav';
 	import { journeyNavItems } from '$lib/constants/journeyNav';
-	import { getThemeStyles } from '$lib/constants/theaterTheme';
-	import { safeCrossfade } from '$lib/utils/transitions';
-	import { cubicInOut } from 'svelte/easing';
-	import { slide, type SlideParams } from 'svelte/transition';
 	import { OptimizedImage } from '$lib/components/common';
-
-	const [send, receive] = safeCrossfade({
-		duration: 300,
-		easing: cubicInOut
-	});
-
-	function safeSlide(node: HTMLElement, params: SlideParams) {
-		if (typeof window !== 'undefined' && window.getComputedStyle(node).display === 'none') {
-			return { duration: 0 };
-		}
-		return slide(node, params);
-	}
 
 	const { t } = useTranslation();
 
@@ -38,38 +22,7 @@
 
 	let isLoading = $derived(!mounted || (isAuthenticated.value && !isInitialDataLoaded.value));
 
-	let navItems = $derived([
-		{ label: t('nav.dashboard'), href: '/' },
-		{
-			label: t('nav.theater'),
-			href: '/theater/events',
-			match: (path: string) =>
-				path.startsWith('/theater') && !path.startsWith('/live') && !path.startsWith('/sorter')
-		},
-		{
-			label: t('nav.journey') || 'Perjalanan',
-			href: '/memories',
-			match: (path: string) =>
-				['/memories', '/top-2shot', '/journal', '/achievements', '/history'].some((p) =>
-					path.startsWith(p)
-				)
-		},
-		{ label: t('nav.page48'), href: '/page48' },
-		{ label: t('nav.sorter') || 'Sorter', href: '/sorter' },
-		{ label: t('nav.live') || 'Live', href: '/live' }
-	]);
-
 	let currentPath = $derived($page.url.pathname);
-	let isTheater = $derived(
-		currentPath.startsWith('/theater') &&
-			!currentPath.startsWith('/live') &&
-			!currentPath.startsWith('/sorter')
-	);
-	let isJourney = $derived(
-		['/memories', '/top-2shot', '/journal', '/achievements', '/history'].some((path) =>
-			currentPath.startsWith(path)
-		)
-	);
 	let isPublicProfileRoute = $derived(currentPath.startsWith('/u/'));
 
 	let theaterIsActive = $derived((href: string, exact: boolean = false) => {
@@ -95,6 +48,41 @@
 		return currentPath.startsWith(href);
 	});
 
+	let navItems = $derived([
+		{ label: t('nav.dashboard'), href: '/' },
+		{
+			label: t('nav.theater'),
+			href: '/theater/events',
+			match: (path: string) =>
+				path.startsWith('/theater') && !path.startsWith('/live') && !path.startsWith('/sorter'),
+			children: theaterNavItems.map((item) => ({
+				label: t(item.labelKey) || item.labelDefault || '',
+				href: item.href,
+				icon: item.icon,
+				theme: item.theme,
+				isActive: theaterIsActive(item.href, item.exact)
+			}))
+		},
+		{
+			label: t('nav.journey') || 'Perjalanan',
+			href: '/memories',
+			match: (path: string) =>
+				['/memories', '/top-2shot', '/journal', '/achievements', '/history'].some((p) =>
+					path.startsWith(p)
+				),
+			children: journeyNavItems.map((item) => ({
+				label: t(item.labelKey),
+				href: item.href,
+				icon: item.icon,
+				theme: item.theme,
+				isActive: currentPath.startsWith(item.href)
+			}))
+		},
+		{ label: t('nav.page48'), href: '/page48' },
+		{ label: t('nav.sorter') || 'Sorter', href: '/sorter' },
+		{ label: t('nav.live') || 'Live', href: '/live' }
+	]);
+
 	/* Profile Dropdown State */
 	let isProfileDropdownOpen = $state(false);
 	let profileDropdownRef: HTMLDivElement | undefined = $state();
@@ -114,11 +102,7 @@
 
 {#if !isImmersive.value}
 	{#if !isPublicProfileRoute}
-		<div
-			class="hidden md:block transition-all duration-300 {isTheater || isJourney
-				? 'h-[7.25rem]'
-				: 'h-[4.5rem]'}"
-		></div>
+		<div class="hidden md:block h-[4.5rem]"></div>
 	{/if}
 
 	<header class="fixed top-0 left-0 right-0 z-[50] pt-3 pointer-events-none">
@@ -241,63 +225,5 @@
 				</div>
 			</div>
 		</div>
-
-		<!-- Floating Liquid Glass Sub Navigation -->
-		{#if isTheater || isJourney}
-			<div
-				class="max-w-7xl mx-auto mt-2 hidden md:flex justify-center"
-				transition:safeSlide={{ duration: 300, axis: 'y' }}
-			>
-				<div
-					class="ios-liquid-glass pointer-events-auto h-10 flex items-center gap-1 p-1 rounded-full"
-				>
-					{#if isTheater}
-						{#each theaterNavItems as item (item.href)}
-							{@const active = theaterIsActive(item.href, item.exact)}
-							{@const itemTheme = getThemeStyles(item.theme || 'purple')}
-							<a
-								href={item.href}
-								class="relative px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest transition-all duration-200 flex items-center justify-center whitespace-nowrap active:scale-95 {active
-									? 'text-white'
-									: 'text-gray-600 dark:text-zinc-300 hover:text-gray-950 dark:hover:text-white hover:bg-black/[0.05] dark:hover:bg-white/[0.1]'}"
-							>
-								{#if active}
-									<div
-										class="absolute inset-0 rounded-full shadow-lg ring-1 ring-white/25 z-0 {itemTheme.navActive}"
-										in:receive={{ key: 'theater-nav-active' }}
-										out:send={{ key: 'theater-nav-active' }}
-									></div>
-								{/if}
-								<span class="relative z-10 flex items-center justify-center">
-									<span>{t(item.labelKey) || item.labelDefault}</span>
-								</span>
-							</a>
-						{/each}
-					{:else if isJourney}
-						{#each journeyNavItems as item (item.href)}
-							{@const active = currentPath.startsWith(item.href)}
-							{@const itemTheme = getThemeStyles(item.theme || 'purple')}
-							<a
-								href={item.href}
-								class="relative px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest transition-all duration-200 flex items-center justify-center whitespace-nowrap active:scale-95 {active
-									? 'text-white'
-									: 'text-gray-600 dark:text-zinc-300 hover:text-gray-950 dark:hover:text-white hover:bg-black/[0.05] dark:hover:bg-white/[0.1]'}"
-							>
-								{#if active}
-									<div
-										class="absolute inset-0 rounded-full shadow-lg ring-1 ring-white/25 z-0 {itemTheme.navActive}"
-										in:receive={{ key: 'journey-nav-active' }}
-										out:send={{ key: 'journey-nav-active' }}
-									></div>
-								{/if}
-								<span class="relative z-10 flex items-center justify-center">
-									<span>{t(item.labelKey)}</span>
-								</span>
-							</a>
-						{/each}
-					{/if}
-				</div>
-			</div>
-		{/if}
 	</header>
 {/if}

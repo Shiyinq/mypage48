@@ -217,7 +217,7 @@
 />
 
 <div
-	class="-mt-[calc(4.25rem+env(safe-area-inset-top))] pt-[calc(4.25rem+env(safe-area-inset-top))] md:mt-0 md:pt-0 h-[100dvh] md:h-[calc(100dvh-7.25rem)] flex flex-col bg-white dark:bg-zinc-950 md:border-t md:border-black/[0.05] md:dark:border-white/[0.06] overflow-hidden relative"
+	class="-mt-[calc(4.25rem+env(safe-area-inset-top))] pt-[calc(4.25rem+env(safe-area-inset-top))] md:mt-0 md:pt-0 h-[100dvh] md:h-[calc(100dvh-4.5rem)] flex flex-col bg-white dark:bg-zinc-950 md:border-t md:border-black/[0.05] md:dark:border-white/[0.06] overflow-hidden relative"
 >
 	<div class="flex-1 flex flex-col md:flex-row overflow-hidden relative">
 		<!-- Mobile Sidebar Backdrop -->
@@ -265,23 +265,23 @@
 				</div>
 
 				<div class="relative w-full">
-					<div class="relative flex items-center h-11 p-1 w-full">
+					<div class="relative flex items-center h-10 p-1 w-full">
 						<div class="absolute inset-0 ios-liquid-glass rounded-full pointer-events-none"></div>
 						<div class="relative z-10 flex items-center gap-1 w-full">
 							<button
 								type="button"
 								onclick={() => (isFilterOpen = !isFilterOpen)}
 								data-filter-toggle="true"
-								class="flex-1 h-9 px-3 rounded-full text-xs font-black text-gray-800 dark:text-gray-100 hover:bg-black/[0.05] dark:hover:bg-white/[0.08] whitespace-nowrap truncate text-center transition-colors cursor-pointer"
+								class="flex-1 h-8 px-3 rounded-full text-[11px] font-black text-gray-800 dark:text-gray-100 hover:bg-black/[0.05] dark:hover:bg-white/[0.08] whitespace-nowrap truncate text-center transition-colors cursor-pointer"
 							>
 								{displayLabel}
 							</button>
-							<div class="w-px h-5 bg-black/10 dark:bg-white/10 shrink-0"></div>
+							<div class="w-px h-4 bg-black/10 dark:bg-white/10 shrink-0"></div>
 							<button
 								type="button"
 								onclick={() => (isFilterOpen = !isFilterOpen)}
 								data-filter-toggle="true"
-								class={`flex-1 flex items-center justify-center gap-1.5 h-9 px-3 rounded-full font-bold text-xs transition-all cursor-pointer ${
+								class={`flex-1 flex items-center justify-center gap-1.5 h-8 px-3 rounded-full font-bold text-[11px] transition-all cursor-pointer ${
 									isFilterOpen
 										? 'bg-purple-500/15 dark:bg-purple-500/25 text-purple-600 dark:text-purple-400'
 										: 'text-gray-700 dark:text-gray-200 hover:bg-black/[0.05] dark:hover:bg-white/[0.08] hover:text-purple-600 dark:hover:text-purple-400'

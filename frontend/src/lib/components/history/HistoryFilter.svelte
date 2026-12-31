@@ -161,8 +161,8 @@
 	{#if !cardOnly}
 		<div
 			class={isSidebar
-				? 'relative flex items-center h-11 p-1 w-full'
-				: 'relative inline-flex items-center h-11 p-1 w-full sm:w-auto'}
+				? 'relative flex items-center h-10 p-1 w-full'
+				: 'relative inline-flex items-center h-10 p-1 w-full sm:w-auto'}
 		>
 			<div class="absolute inset-0 ios-liquid-glass rounded-full pointer-events-none"></div>
 
@@ -183,7 +183,7 @@
 							showSetlistMenu = !showSetlistMenu;
 							if (showSetlistMenu) showFilters = false;
 						}}
-						class={`w-full ${isSidebar ? '' : 'sm:w-auto'} h-9 px-3.5 rounded-full text-xs sm:text-sm font-semibold flex items-center justify-between ${isSidebar ? '' : 'sm:justify-start'} gap-2 transition-all cursor-pointer ${
+						class={`w-full ${isSidebar ? '' : 'sm:w-auto'} h-8 px-3 rounded-full text-xs font-semibold flex items-center justify-between ${isSidebar ? '' : 'sm:justify-start'} gap-1.5 transition-all cursor-pointer ${
 							title || showSetlistMenu
 								? 'bg-red-500/15 dark:bg-red-500/25 text-red-600 dark:text-red-400'
 								: 'text-gray-800 dark:text-gray-100 hover:bg-black/[0.05] dark:hover:bg-white/[0.08]'
@@ -249,7 +249,7 @@
 					{/if}
 				</div>
 
-				<div class="w-px h-5 bg-black/10 dark:bg-white/10 shrink-0"></div>
+				<div class="w-px h-4 bg-black/10 dark:bg-white/10 shrink-0"></div>
 
 				<!-- Filter Toggle Button -->
 				<button
@@ -259,14 +259,14 @@
 						if (showFilters) showSetlistMenu = false;
 					}}
 					data-filter-toggle="true"
-					class={`flex items-center gap-2 px-3.5 h-9 rounded-full transition-all cursor-pointer relative font-bold text-xs shrink-0 ${
+					class={`flex items-center gap-1.5 px-3 h-8 rounded-full transition-all cursor-pointer relative font-bold text-xs shrink-0 ${
 						showFilters || activeFilterCount > 0
 							? 'bg-red-500/15 dark:bg-red-500/25 text-red-600 dark:text-red-400'
 							: 'text-gray-700 dark:text-gray-200 hover:bg-black/[0.05] dark:hover:bg-white/[0.08] hover:text-red-600 dark:hover:text-red-400'
 					}`}
 					title="Advanced Filters"
 				>
-					<Filter class="w-4 h-4" />
+					<Filter class="w-3.5 h-3.5" />
 					<span>{t('common.filters') || 'Filters'}</span>
 					{#if activeFilterCount > 0}
 						<span
@@ -283,7 +283,7 @@
 				<!-- View Toggle -->
 				{#if showViewToggle}
 					<div
-						class="w-px h-5 bg-black/10 dark:bg-white/10 shrink-0 {hideViewToggleOnMobile
+						class="w-px h-4 bg-black/10 dark:bg-white/10 shrink-0 {hideViewToggleOnMobile
 							? 'hidden md:block'
 							: ''}"
 					></div>
@@ -292,17 +292,17 @@
 					>
 						<button
 							onclick={() => (viewMode = 'GRID')}
-							class={`w-9 h-9 flex items-center justify-center rounded-full transition-all cursor-pointer ${viewMode === 'GRID' ? 'bg-red-500/15 dark:bg-red-500/25 text-red-600 dark:text-red-400' : 'text-gray-500 dark:text-zinc-400 hover:bg-black/[0.05] dark:hover:bg-white/[0.08] hover:text-gray-800 dark:hover:text-gray-200'}`}
+							class={`w-8 h-8 flex items-center justify-center rounded-full transition-all cursor-pointer ${viewMode === 'GRID' ? 'bg-red-500/15 dark:bg-red-500/25 text-red-600 dark:text-red-400' : 'text-gray-500 dark:text-zinc-400 hover:bg-black/[0.05] dark:hover:bg-white/[0.08] hover:text-gray-800 dark:hover:text-gray-200'}`}
 							title="Grid View"
 						>
-							<LayoutGrid class="w-4 h-4" />
+							<LayoutGrid class="w-3.5 h-3.5" />
 						</button>
 						<button
 							onclick={() => (viewMode = 'TABLE')}
-							class={`w-9 h-9 flex items-center justify-center rounded-full transition-all cursor-pointer ${viewMode === 'TABLE' ? 'bg-red-500/15 dark:bg-red-500/25 text-red-600 dark:text-red-400' : 'text-gray-500 dark:text-zinc-400 hover:bg-black/[0.05] dark:hover:bg-white/[0.08] hover:text-gray-800 dark:hover:text-gray-200'}`}
+							class={`w-8 h-8 flex items-center justify-center rounded-full transition-all cursor-pointer ${viewMode === 'TABLE' ? 'bg-red-500/15 dark:bg-red-500/25 text-red-600 dark:text-red-400' : 'text-gray-500 dark:text-zinc-400 hover:bg-black/[0.05] dark:hover:bg-white/[0.08] hover:text-gray-800 dark:hover:text-gray-200'}`}
 							title="Table View"
 						>
-							<List class="w-4 h-4" />
+							<List class="w-3.5 h-3.5" />
 						</button>
 					</div>
 				{/if}
