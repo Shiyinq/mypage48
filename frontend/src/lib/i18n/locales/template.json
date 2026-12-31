@@ -1123,6 +1123,8 @@
 			"exit": "",
 			"restart": "",
 			"resultsSubtitle": "",
+			"titlePlaceholder": "",
+			"descriptionPlaceholder": "",
 			"genLabel": "",
 			"minSelection": "",
 			"shareTitle": "",

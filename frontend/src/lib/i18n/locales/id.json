@@ -1427,6 +1427,8 @@
 			"exit": "Keluar",
 			"restart": "Ulangi Sorter",
 			"resultsSubtitle": "Ini adalah peringkat terbaikmu!",
+			"titlePlaceholder": "Judul",
+			"descriptionPlaceholder": "Deskripsi (opsional)",
 			"genLabel": "Gen {gen}",
 			"minSelection": "Pilih minimal 2 member",
 			"shareTitle": "JKT48 Oshi Sorter",

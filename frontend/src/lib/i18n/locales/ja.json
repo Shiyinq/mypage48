@@ -1053,6 +1053,8 @@
 			"exit": "終了",
 			"restart": "ソーターを再開",
 			"resultsSubtitle": "あなたの最終ランキングです！",
+			"titlePlaceholder": "タイトル",
+			"descriptionPlaceholder": "説明（任意）",
 			"genLabel": "Gen {gen}",
 			"minSelection": "少なくとも2人のメンバーを選択してください",
 			"shareTitle": "JKT48 推しソーター",

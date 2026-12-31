@@ -1271,6 +1271,8 @@
 			"exit": "Exit",
 			"restart": "Restart Sorter",
 			"resultsSubtitle": "Here is your ultimate ranking!",
+			"titlePlaceholder": "Title",
+			"descriptionPlaceholder": "Description (optional)",
 			"genLabel": "Gen {gen}",
 			"minSelection": "Select at least 2 members",
 			"shareTitle": "JKT48 Oshi Sorter",

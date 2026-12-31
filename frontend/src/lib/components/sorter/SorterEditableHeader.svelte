@@ -58,11 +58,11 @@
 	}
 </script>
 
-<div class="space-y-4">
+<div class="space-y-3">
 	<!-- Date if available -->
 	{#if date}
 		<div
-			class="flex items-center justify-start gap-1.5 text-[10px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider mb-2"
+			class="inline-flex w-fit items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 dark:bg-zinc-900/80 border border-zinc-200/70 dark:border-zinc-800 shadow-sm text-[10px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider"
 		>
 			<Calendar size={12} class="text-red-600 shrink-0" />
 			<span data-screenshot-nowrap="true" class="whitespace-nowrap">{date}</span>
@@ -70,10 +70,12 @@
 	{/if}
 
 	<!-- TITLE -->
-	<div class="flex items-center gap-2">
+	<div
+		class="flex items-center gap-2 w-fit max-w-full rounded-2xl bg-white/80 dark:bg-zinc-900/80 border border-zinc-200/70 dark:border-zinc-800 shadow-sm px-4 py-2 sm:px-5 sm:py-2.5"
+	>
 		{#if isEditingTitle}
 			<div
-				class="flex-1 max-w-2xl bg-zinc-50 dark:bg-zinc-800/50 rounded-xl sm:rounded-2xl p-2 sm:p-3 border border-zinc-200 dark:border-zinc-700/50 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-3 transition-colors"
+				class="w-[min(88vw,42rem)] max-w-full bg-zinc-50 dark:bg-zinc-800/50 rounded-xl sm:rounded-2xl p-2 sm:p-3 border border-zinc-200 dark:border-zinc-700/50 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-3 transition-colors"
 			>
 				<div
 					class="flex-1 relative flex items-center bg-white dark:bg-zinc-900 rounded-lg sm:rounded-xl border border-zinc-200 dark:border-zinc-700 focus-within:border-red-600 dark:focus-within:border-red-600 focus-within:ring-2 focus-within:ring-red-600/20 transition-all overflow-hidden group"
@@ -83,7 +85,7 @@
 						value={tempTitle}
 						oninput={(e) => onTitleChange?.(e.currentTarget.value)}
 						use:autofocus
-						placeholder="Judul"
+						placeholder={t('theater.sorter.titlePlaceholder') || 'Judul'}
 						maxlength={titleLimit}
 						class="w-full bg-transparent px-3 sm:px-4 py-2 sm:py-2.5 text-sm sm:text-base font-black text-themed outline-none placeholder:text-zinc-400 dark:placeholder:text-zinc-600"
 						onkeydown={(e) => {
@@ -128,7 +130,7 @@
 				</div>
 			</div>
 		{:else}
-			<div class="flex items-center gap-2 w-full min-w-0">
+			<div class="flex items-center gap-2 min-w-0">
 				<h1
 					class="text-2xl sm:text-4xl md:text-5xl font-black tracking-tighter uppercase leading-tight break-words min-w-0 text-themed"
 				>
@@ -149,10 +151,12 @@
 	</div>
 
 	<!-- DESCRIPTION -->
-	<div class="flex items-start gap-2">
+	<div
+		class="flex items-start gap-2 w-fit max-w-full rounded-2xl bg-white/80 dark:bg-zinc-900/80 border border-zinc-200/70 dark:border-zinc-800 shadow-sm px-4 py-2 sm:px-5 sm:py-2.5"
+	>
 		{#if isEditingDescription}
 			<div
-				class="w-full max-w-2xl bg-zinc-50 dark:bg-zinc-800/50 rounded-xl p-2 sm:p-3 border border-zinc-200 dark:border-zinc-700/50 flex flex-col sm:flex-row items-end sm:items-start gap-2 sm:gap-3 transition-colors"
+				class="w-[min(88vw,42rem)] max-w-full bg-zinc-50 dark:bg-zinc-800/50 rounded-xl p-2 sm:p-3 border border-zinc-200 dark:border-zinc-700/50 flex flex-col sm:flex-row items-end sm:items-start gap-2 sm:gap-3 transition-colors"
 			>
 				<div
 					class="flex-1 w-full relative flex items-start bg-white dark:bg-zinc-900 rounded-lg sm:rounded-xl border border-zinc-200 dark:border-zinc-700 focus-within:border-red-600 dark:focus-within:border-red-600 focus-within:ring-2 focus-within:ring-red-600/20 transition-all overflow-hidden group"
@@ -213,7 +217,7 @@
 				class="flex items-start gap-1.5 max-w-2xl min-w-0"
 			>
 				<p
-					class="text-xs sm:text-sm font-semibold text-themed-secondary break-words min-w-0 leading-relaxed max-w-[90%]"
+					class="text-xs sm:text-sm font-semibold text-themed-secondary break-words min-w-0 leading-relaxed max-w-full"
 				>
 					{description ||
 						placeholderDescription ||
@@ -236,11 +240,11 @@
 
 	<!-- FILTERS (Generations) -->
 	{#if filters && filters.length > 0}
-		<div class="flex flex-wrap gap-1.5 pt-2">
+		<div class="flex flex-wrap gap-1.5 pt-1">
 			{#each filters as filter}
 				<span
 					data-screenshot-nowrap="true"
-					class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[9px] font-black tracking-wider uppercase border transition-all hover:scale-105 select-none whitespace-nowrap shrink-0 bg-red-50/50 dark:bg-red-950/20 border-red-100 dark:border-red-900/30 text-red-600 dark:text-red-400"
+					class="inline-flex items-center px-2.5 py-1 rounded-full text-[9px] font-black tracking-wider uppercase border transition-all hover:scale-105 select-none whitespace-nowrap shrink-0 bg-white/80 dark:bg-zinc-900/80 border-zinc-200/70 dark:border-zinc-800 shadow-sm text-red-600 dark:text-red-400"
 				>
 					{filter.match(/^\d+$/)
 						? t('theater.sorter.genLabel', { gen: filter })

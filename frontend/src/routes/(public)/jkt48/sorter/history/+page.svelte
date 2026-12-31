@@ -5,7 +5,7 @@
 	import { publicSorter } from '$lib/stores/sorter.svelte';
 	import { sorterNavbarStore } from '$lib/stores/sorterNavbar.svelte';
 
-	import { Calendar, Trash2, Eye, History, Info } from 'lucide-svelte';
+	import { Calendar, Trash2, ChevronRight, History, Info } from 'lucide-svelte';
 	import { fade, fly } from 'svelte/transition';
 
 	const { t, locale } = useTranslation();
@@ -116,12 +116,12 @@
 					<div
 						in:fly={{ y: 20, delay: i * 50, duration: 400 }}
 						onclick={() => sorter.viewHistoryDetail(item)}
-						class="group relative bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-5 hover:border-red-400 dark:hover:border-red-600/50 transition-all hover:scale-[1.01] hover:shadow-xl hover:shadow-red-600/[0.02] flex flex-col justify-between min-h-[190px] cursor-pointer"
+						class="group relative bg-white/80 dark:bg-zinc-900/80 border border-zinc-200/70 dark:border-zinc-800 shadow-sm rounded-3xl p-5 hover:border-red-400 dark:hover:border-red-600/50 transition-all hover:scale-[1.01] hover:shadow-xl hover:shadow-red-600/[0.02] flex flex-col justify-between min-h-[190px] cursor-pointer"
 					>
 						<div class="space-y-3">
 							<!-- Top: Date and delete icon -->
 							<div
-								class="flex items-center justify-between text-[10px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider"
+								class="flex items-center justify-between text-[10px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider"
 							>
 								<div class="flex items-center gap-1.5">
 									<Calendar size={12} class="text-red-600" />
@@ -188,7 +188,7 @@
 							<div class="flex flex-wrap gap-1 max-w-[70%]">
 								{#each item.filters as gen}
 									<span
-										class="px-2 py-0.5 rounded-full text-[9px] font-black tracking-wider uppercase bg-red-50/80 dark:bg-red-600/10 border border-red-100/50 dark:border-red-900/30 text-red-600 dark:text-red-400 select-none"
+										class="px-2 py-1 rounded-full text-[9px] font-black tracking-wider uppercase bg-white dark:bg-zinc-900 border border-zinc-200/70 dark:border-zinc-800 shadow-sm text-red-600 dark:text-red-400 select-none"
 									>
 										{gen.match(/^\d+$/)
 											? t('theater.sorter.genLabel', { gen })
@@ -203,10 +203,11 @@
 									e.stopPropagation();
 									sorter.viewHistoryDetail(item);
 								}}
-								class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-50 dark:bg-zinc-800 hover:bg-red-600 hover:text-white border border-zinc-200 dark:border-zinc-700 hover:border-red-600 transition-all font-black text-xs cursor-pointer group-hover:shadow-md group-hover:shadow-red-600/10"
+								class="flex items-center justify-center w-8 h-8 rounded-full bg-white dark:bg-zinc-900 border border-zinc-200/70 dark:border-zinc-800 shadow-sm text-slate-700 dark:text-zinc-200 hover:bg-red-600 hover:text-white hover:border-red-600 transition-all cursor-pointer group-hover:shadow-md group-hover:shadow-red-600/10"
+								title={t('theater.sorter.detail')}
+								aria-label={t('theater.sorter.detail')}
 							>
-								<Eye size={12} />
-								<span>{t('theater.sorter.detail').toUpperCase()}</span>
+								<ChevronRight size={16} strokeWidth={2.5} />
 							</button>
 						</div>
 					</div>
