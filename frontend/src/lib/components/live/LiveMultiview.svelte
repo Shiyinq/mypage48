@@ -3,7 +3,6 @@
 	import { page } from '$app/stores';
 	import SEO from '$lib/components/SEO.svelte';
 	import { fly, fade } from 'svelte/transition';
-	import { spring } from 'svelte/motion';
 	import { liveStore, liveList, liveLoading } from '$lib/stores/live.svelte';
 	import type { LiveStatus, LiveStreamingResponse } from '$lib/types';
 	import type { ReplayVideo } from '$lib/types/replay';
@@ -45,7 +44,6 @@
 	import { liveHistoryStore } from '$lib/stores/liveHistory.svelte';
 	import PlatformLogo from '$lib/components/live/PlatformLogo.svelte';
 	import LiveStats from '$lib/components/live/LiveStats.svelte';
-	import AppBackground from '$lib/components/common/AppBackground.svelte';
 
 	const { t } = useTranslation();
 
@@ -74,8 +72,6 @@
 	let layoutDropdownRef: HTMLDivElement | undefined = $state();
 
 	// Background Decoration State
-	let scrollY = $state(0);
-	let mouse = $state(spring({ x: 0, y: 0 }, { stiffness: 0.1, damping: 0.25 }));
 
 	// Update isMobile on mount and resize
 
@@ -666,56 +662,54 @@
 		{:else}
 			<button
 				onclick={() => (isPortrait = !isPortrait)}
-				class="p-2 shrink-0 rounded-lg text-slate-500 hover:bg-gray-100 dark:hover:bg-zinc-800 transition-all cursor-pointer"
+				class="p-2 shrink-0 rounded-full text-slate-600 dark:text-zinc-300 hover:bg-black/[0.06] dark:hover:bg-white/[0.1] transition-all cursor-pointer"
 				title={isPortrait
 					? t('theater.live.multiview.switch_to_landscape')
 					: t('theater.live.multiview.switch_to_portrait')}
 			>
 				{#if isPortrait}
-					<Monitor size={20} />
+					<Monitor size={19} />
 				{:else}
-					<Smartphone size={20} />
+					<Smartphone size={19} />
 				{/if}
 			</button>
 			{#if shouldShowGlobalFillToggle}
 				<button
 					onclick={toggleGlobalFillMode}
-					class="p-2 shrink-0 rounded-lg {isAnyGlobalFillMode
-						? 'bg-red-50 text-red-600'
-						: 'text-slate-500 hover:bg-gray-100 dark:hover:bg-zinc-800'} transition-all cursor-pointer"
+					class="p-2 shrink-0 rounded-full {isAnyGlobalFillMode
+						? 'bg-red-500/15 dark:bg-red-500/25 text-red-600 dark:text-red-400'
+						: 'text-slate-600 dark:text-zinc-300 hover:bg-black/[0.06] dark:hover:bg-white/[0.1]'} transition-all cursor-pointer"
 					title={isEffectiveLandscape
 						? 'Toggle Triple Screen for IDN Streams'
 						: 'Toggle Fill Mode for IDN Streams'}
 				>
 					{#if isEffectiveLandscape}
-						<Columns3 size={20} />
+						<Columns3 size={19} />
 					{:else}
-						<Ratio size={20} />
+						<Ratio size={19} />
 					{/if}
 				</button>
 			{/if}
 		{/if}
 		<button
 			onclick={togglePicker}
-			class="p-1.5 md:p-2 shrink-0 rounded-full md:rounded-lg {showPicker
-				? 'bg-red-500/15 dark:bg-red-500/25 text-red-600 dark:text-red-400 md:bg-red-50'
-				: 'text-slate-600 dark:text-zinc-300 hover:bg-black/[0.06] dark:hover:bg-white/[0.1] md:text-slate-500 md:hover:bg-gray-100 md:dark:hover:bg-zinc-800'} transition-all cursor-pointer"
+			class="p-1.5 md:p-2 shrink-0 rounded-full {showPicker
+				? 'bg-red-500/15 dark:bg-red-500/25 text-red-600 dark:text-red-400'
+				: 'text-slate-600 dark:text-zinc-300 hover:bg-black/[0.06] dark:hover:bg-white/[0.1]'} transition-all cursor-pointer"
 			title={t('theater.live.multiview.toggle_picker')}
 		>
 			<UserPlus size={19} />
 		</button>
 		<button
 			onclick={toggleChat}
-			class="p-1.5 md:p-2 shrink-0 rounded-full md:rounded-lg {showChat
-				? 'bg-red-500/15 dark:bg-red-500/25 text-red-600 dark:text-red-400 md:bg-red-50'
-				: 'text-slate-600 dark:text-zinc-300 hover:bg-black/[0.06] dark:hover:bg-white/[0.1] md:text-slate-500 md:hover:bg-gray-100 md:dark:hover:bg-zinc-800'} transition-all cursor-pointer"
+			class="p-1.5 md:p-2 shrink-0 rounded-full {showChat
+				? 'bg-red-500/15 dark:bg-red-500/25 text-red-600 dark:text-red-400'
+				: 'text-slate-600 dark:text-zinc-300 hover:bg-black/[0.06] dark:hover:bg-white/[0.1]'} transition-all cursor-pointer"
 			title={t('theater.live.multiview.toggle_chat')}
 		>
 			<MessageCircle size={19} />
 		</button>
-		<div
-			class="w-px h-5 bg-black/10 dark:bg-white/10 md:bg-slate-200 md:dark:bg-zinc-800 mx-0.5 md:mx-1 shrink-0"
-		></div>
+		<div class="w-px h-5 bg-black/10 dark:bg-white/10 mx-0.5 md:mx-1 shrink-0"></div>
 		<div class="flex items-center justify-center shrink-0 md:-ml-1">
 			<HlsSettingsDropdown variant="multiview" />
 		</div>
@@ -741,22 +735,15 @@
 
 <div
 	role="presentation"
-	class="fixed inset-0 bg-gradient-to-b from-pink-50/50 via-white to-white dark:from-zinc-950 dark:via-zinc-950 dark:to-zinc-900 flex flex-col overflow-hidden z-[9999]"
-	onmousemove={(e) => {
-		const { clientX, clientY } = e;
-		const { innerWidth, innerHeight } = window;
-		const x = clientX / innerWidth - 0.5;
-		const y = clientY / innerHeight - 0.5;
-		mouse.set({ x, y });
-	}}
+	class="fixed inset-0 bg-white dark:bg-zinc-950 flex flex-col overflow-hidden z-[9999]"
 >
-	<!-- Background Decor (Stars, Dots, Glows) -->
-	<AppBackground hideDecorationsOnMobile={true} interactive={true} bind:mouse bind:scrollY />
-	<div class="flex-1 flex overflow-hidden pt-16">
+	<div
+		class="flex-1 flex overflow-hidden pt-[4.5rem] border-t border-black/[0.05] dark:border-white/[0.06]"
+	>
 		<!-- Member Picker Sidebar -->
 		{#if showPicker}
 			<div
-				class="fixed md:relative top-14 md:top-0 left-0 w-full md:w-72 h-[calc(100dvh-56px)] md:h-auto border-r border-gray-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 flex flex-col z-[5000]"
+				class="fixed md:relative top-[4.5rem] md:top-0 left-0 w-full md:w-72 h-[calc(100dvh-4.5rem)] md:h-auto border-r border-gray-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 flex flex-col z-[5000]"
 				transition:fly={{ x: isMobile ? -500 : -288, duration: 300 }}
 			>
 				<div class="flex items-center gap-4 px-4 pt-4">

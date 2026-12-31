@@ -74,22 +74,22 @@
 </script>
 
 {#snippet rightActions()}
-	<div class="flex items-center gap-2 relative">
+	<div class="flex items-center gap-1.5 relative">
 		<span
-			class="hidden md:flex text-[10px] sm:text-xs font-black text-gray-700 dark:text-gray-200 bg-white dark:bg-zinc-800 px-3 py-1.5 rounded-full border border-gray-100 dark:border-white/5 shadow-sm whitespace-nowrap items-center justify-center h-8 sm:h-9"
+			class="hidden md:flex text-xs font-bold text-gray-700 dark:text-gray-200 px-3 py-1.5 rounded-full whitespace-nowrap items-center justify-center h-9"
 		>
 			{displayLabel}
 		</span>
 		<button
 			onclick={() => (isFilterOpen = !isFilterOpen)}
 			data-filter-toggle="true"
-			class={`flex items-center justify-center rounded-full font-bold transition-all cursor-pointer md:border
+			class={`flex items-center justify-center rounded-full font-bold transition-all cursor-pointer
 				${
 					isFilterOpen
-						? 'bg-red-500/15 dark:bg-red-500/25 text-red-600 dark:text-red-400 md:bg-red-50 md:dark:bg-red-900/20 md:border-red-200 md:dark:border-red-800'
-						: 'text-gray-600 dark:text-gray-300 hover:bg-black/[0.06] dark:hover:bg-white/[0.1] md:bg-white md:dark:bg-zinc-900 md:text-gray-600 md:dark:text-gray-300 md:border-gray-200 md:dark:border-zinc-700 hover:border-red-200 dark:hover:border-red-500/50 hover:text-red-600 dark:hover:text-red-400'
+						? 'bg-red-500/15 dark:bg-red-500/25 text-red-600 dark:text-red-400'
+						: 'text-gray-600 dark:text-gray-300 hover:bg-black/[0.06] dark:hover:bg-white/[0.1] hover:text-red-600 dark:hover:text-red-400'
 				}
-				w-9 h-9 shadow-none md:w-auto md:h-9 md:px-4 md:py-2 md:gap-2 md:text-xs md:shadow-sm`}
+				w-9 h-9 md:w-auto md:px-3.5 md:gap-2 md:text-xs`}
 		>
 			<Filter class="w-4 h-4 shrink-0" />
 			<span class="hidden md:inline">{t('common.filters')}</span>
@@ -99,7 +99,7 @@
 			<div
 				use:clickOutside
 				transition:slide={{ duration: 200 }}
-				class="fixed md:absolute top-[72px] left-3.5 right-3.5 md:top-full md:left-auto md:right-0 mt-0 md:mt-2 z-[7000] md:min-w-[260px]"
+				class="fixed md:absolute top-[72px] left-3.5 right-3.5 md:top-full md:left-auto md:right-0 mt-0 md:mt-3.5 z-[7000] md:min-w-[260px]"
 			>
 				<HistoryDateFilter />
 			</div>

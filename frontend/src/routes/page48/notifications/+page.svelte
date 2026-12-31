@@ -158,7 +158,7 @@
 />
 
 <div
-	class="max-w-[620px] mx-auto w-full min-h-screen bg-white/70 dark:bg-zinc-950/70 backdrop-blur-3xl sm:border-x border-gray-200/60 dark:border-white/10 pb-24 shadow-sm shadow-black/5 dark:shadow-none transition-all"
+	class="max-w-[620px] mx-auto w-full min-h-screen pt-[4.25rem] xl:pt-[4.5rem] bg-white/70 dark:bg-zinc-950/70 backdrop-blur-3xl sm:border-x border-gray-200/60 dark:border-white/10 pb-24 shadow-sm shadow-black/5 dark:shadow-none transition-all"
 >
 	{#if !tabParam}
 		<!-- Overview: one row per tab, with its count and a preview -->

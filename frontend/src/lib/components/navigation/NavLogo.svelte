@@ -8,11 +8,11 @@
 	let { mouse = { x: 0, y: 0 }, tagline = '' }: Props = $props();
 </script>
 
-<div class="flex items-center gap-3 group">
+<div class="flex items-center gap-2.5 group">
 	<div
-		class="w-10 h-10 rounded-full idol-gradient flex items-center justify-center text-white shadow-xl shadow-red-500/20 ring-4 ring-white dark:ring-zinc-800 transition-transform group-hover:scale-105 duration-300"
+		class="w-9 h-9 rounded-full idol-gradient flex items-center justify-center text-white shadow-md shadow-red-500/25 ring-1 ring-white/40 dark:ring-white/20 transition-transform group-hover:scale-105 duration-300 shrink-0"
 	>
-		<Ticket class="w-5 h-5 transition-transform group-hover:rotate-12" />
+		<Ticket class="w-[18px] h-[18px] transition-transform group-hover:rotate-12" />
 	</div>
 	<div class="flex flex-col relative">
 		<div

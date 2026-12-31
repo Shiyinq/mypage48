@@ -56,19 +56,26 @@
 	]}
 >
 	{#snippet actions()}
-		<div class="flex items-center gap-2">
-			<span
-				class="text-[10px] sm:text-xs font-black text-gray-700 dark:text-gray-200 bg-white dark:bg-zinc-800 px-3 py-1.5 rounded-full border border-gray-100 dark:border-white/5 shadow-sm whitespace-nowrap flex items-center justify-center h-8 sm:h-9"
+		<div class="ios-liquid-glass flex items-center gap-0.5 p-1 rounded-full h-10 sm:h-11">
+			<button
+				type="button"
+				onclick={onOpenFilter}
+				data-filter-toggle="true"
+				class={`text-[10px] sm:text-xs font-black px-3 rounded-full whitespace-nowrap flex items-center justify-center h-8 sm:h-9 transition-all cursor-pointer ${
+					isOpen
+						? 'bg-red-500/15 dark:bg-red-500/25 text-red-600 dark:text-red-400'
+						: 'text-gray-700 dark:text-gray-200 hover:bg-black/[0.05] dark:hover:bg-white/[0.08]'
+				}`}
 			>
 				{displayLabel}
-			</span>
+			</button>
 			<button
 				onclick={onOpenFilter}
 				data-filter-toggle="true"
-				class={`flex items-center gap-2 px-4 py-1.5 sm:py-2 rounded-full font-bold text-xs shadow-sm border transition-all cursor-pointer h-8 sm:h-9 ${
+				class={`flex items-center gap-2 px-3.5 rounded-full font-bold text-xs transition-all cursor-pointer h-8 sm:h-9 ${
 					isOpen
-						? 'bg-red-50 dark:bg-red-900/20 border-red-200 dark:border-red-800 text-red-600 dark:text-red-400'
-						: 'bg-white dark:bg-zinc-900 text-gray-600 dark:text-gray-300 border-gray-200 dark:border-zinc-700 hover:border-red-200 dark:hover:border-red-500/50 hover:text-red-600 dark:hover:text-red-400'
+						? 'bg-red-500/15 dark:bg-red-500/25 text-red-600 dark:text-red-400'
+						: 'text-gray-700 dark:text-gray-200 hover:bg-black/[0.05] dark:hover:bg-white/[0.08] hover:text-red-600 dark:hover:text-red-400'
 				}`}
 			>
 				<Filter class="w-4 h-4" />

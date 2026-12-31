@@ -21,9 +21,7 @@
 	}
 </script>
 
-<div
-	class="ios-liquid-popover-mobile md:bg-white md:dark:bg-zinc-900 rounded-[24px] md:rounded-xl md:shadow-lg md:border md:border-gray-100 md:dark:border-white/10 p-4"
->
+<div class="ios-liquid-popover rounded-[24px] p-4">
 	<div class="md:hidden flex items-center gap-2 mb-3.5">
 		<h3 class="font-bold text-sm text-gray-900 dark:text-white">
 			{t('common.filter') || 'Filter'}

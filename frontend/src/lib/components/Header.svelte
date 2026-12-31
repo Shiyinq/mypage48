@@ -70,6 +70,7 @@
 			currentPath.startsWith(path)
 		)
 	);
+	let isPublicProfileRoute = $derived(currentPath.startsWith('/u/'));
 
 	let theaterIsActive = $derived((href: string, exact: boolean = false) => {
 		if (href === '/theater/events') {
@@ -112,132 +113,143 @@
 <svelte:window onclick={handleOutsideClick} />
 
 {#if !isImmersive.value}
-	<div
-		class="hidden md:block transition-all duration-300 {isTheater || isJourney
-			? 'h-[104px]'
-			: 'h-16'}"
-	></div>
-	<header
-		class="bg-white/95 dark:bg-zinc-950/95 backdrop-blur-xl border-b border-gray-200 dark:border-zinc-800 fixed top-0 left-0 right-0 z-[50] transition-all duration-300"
-	>
-		<div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
-			<!-- Left: Logo -->
-			<a href="/" class="flex items-center gap-3 cursor-pointer">
-				<NavLogo tagline={t('header.tagline')} />
-			</a>
+	{#if !isPublicProfileRoute}
+		<div
+			class="hidden md:block transition-all duration-300 {isTheater || isJourney
+				? 'h-[7.25rem]'
+				: 'h-[4.5rem]'}"
+		></div>
+	{/if}
 
-			<!-- Center: Desktop Navigation -->
+	<header class="fixed top-0 left-0 right-0 z-[50] pt-3 pointer-events-none">
+		<div class="max-w-7xl mx-auto px-4 flex items-center justify-between gap-3">
+			<!-- Left Floating Glass Island: Logo -->
+			<div class="xl:flex-1 flex items-center justify-start min-w-0">
+				<a
+					href="/"
+					class="ios-liquid-glass pointer-events-auto h-12 pl-1.5 pr-4 rounded-full flex items-center gap-2.5 cursor-pointer transition-transform duration-200 active:scale-[0.98]"
+				>
+					<NavLogo tagline={t('header.tagline')} />
+				</a>
+			</div>
+
+			<!-- Center Floating Glass Island: Desktop Navigation -->
 			<NavPills
 				items={navItems}
 				currentPath={$page.url.pathname}
-				className="hidden md:flex max-w-2xl"
+				className="hidden md:flex max-w-2xl pointer-events-auto h-12 items-center shrink-0"
 			/>
 
-			<!-- Right: Actions & Profile -->
-			<div class="flex items-center gap-3">
-				<!-- Desktop New Ticket Button -->
-				<div class="hidden md:block">
-					<a
-						href="/upload"
-						class="idol-gradient text-white px-6 py-2 rounded-full font-black text-[11px] uppercase tracking-widest shadow-xl shadow-red-500/20 hover:shadow-red-500/40 hover:-translate-y-0.5 transition-all flex items-center gap-2 group"
-					>
-						<Plus class="w-3.5 h-3.5 group-hover:rotate-90 transition-transform" />
-						{t('nav.newTicket')}
-					</a>
-				</div>
-
-				<!-- Profile Icon Button & Dropdown -->
-				<div class="relative" bind:this={profileDropdownRef}>
-					{#snippet profileContent()}
-						{#if isLoading}
-							<div class="w-full h-full bg-gray-200 dark:bg-zinc-700 animate-pulse"></div>
-						{:else if userProfile.data?.profilePicture}
-							<OptimizedImage
-								src={userProfile.data?.profilePicture}
-								srcMedium={userProfile.data?.profilePicture_medium}
-								srcSmall={userProfile.data?.profilePicture_small}
-								blurHash={userProfile.data?.blurHash}
-								alt="Profile"
-								class="w-full h-full object-cover"
-								sizes="40px"
-							/>
-						{:else}
-							<div
-								class="w-full h-full bg-gray-100 dark:bg-zinc-800 flex items-center justify-center"
-							>
-								<User class="w-5 h-5 text-gray-400 dark:text-gray-500" />
-							</div>
-						{/if}
-						<div
-							class={`absolute inset-0 bg-red-500/20 transition-opacity ${$page.url.pathname === '/profile' ? 'opacity-0' : 'opacity-0 group-hover:opacity-100'}`}
-						></div>
-					{/snippet}
-
-					{#if userProfile.data?.isAdmin}
-						<button
-							onclick={() => (isProfileDropdownOpen = !isProfileDropdownOpen)}
-							class={`w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 relative overflow-hidden group cursor-pointer
-								${
-									$page.url.pathname === '/profile' || isProfileDropdownOpen
-										? 'ring-2 ring-red-600 shadow-lg scale-105'
-										: 'ring-1 ring-gray-200 dark:ring-gray-700 hover:ring-red-400'
-								}`}
-						>
-							{@render profileContent()}
-						</button>
-					{:else}
-						<a
-							href="/profile"
-							class={`w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 relative overflow-hidden group cursor-pointer
-								${
-									$page.url.pathname === '/profile'
-										? 'ring-2 ring-red-600 shadow-lg scale-105'
-										: 'ring-1 ring-gray-200 dark:ring-gray-700 hover:ring-red-400'
-								}`}
-						>
-							{@render profileContent()}
-						</a>
-					{/if}
-
-					<!-- Dropdown Menu -->
-					{#if isProfileDropdownOpen}
-						<div
-							class="absolute right-0 mt-2 w-48 bg-white dark:bg-zinc-900 rounded-xl shadow-[0_8px_30px_rgb(0,0,0,0.12)] dark:shadow-[0_8px_30px_rgb(0,0,0,0.3)] border border-gray-100 dark:border-zinc-800 py-2 z-50"
-						>
+			<!-- Right Floating Glass Island: Actions & Profile (sibling backdrop to avoid nested blur clipping) -->
+			<div class="xl:flex-1 flex items-center justify-end min-w-0">
+				<div class="relative pointer-events-auto h-12 p-1 flex items-center">
+					<div class="absolute inset-0 ios-liquid-glass rounded-full pointer-events-none"></div>
+					<div class="relative z-10 flex items-center gap-2">
+						<!-- Desktop New Ticket Button -->
+						<div class="hidden md:block">
 							<a
-								href="/profile"
-								class="flex items-center gap-3 px-4 py-3 text-[10px] font-black uppercase tracking-widest text-gray-500 dark:text-zinc-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-zinc-800/50 transition-colors rounded-t-xl"
-								onclick={() => (isProfileDropdownOpen = false)}
+								href="/upload"
+								class="ios-liquid-btn-accent text-white h-10 px-5 rounded-full font-black text-[11px] uppercase tracking-widest hover:brightness-105 active:scale-95 transition-all flex items-center gap-2 group"
 							>
-								<User class="w-3.5 h-3.5" strokeWidth={2.5} />
-								<span>{t('nav.profile') || 'Profile'}</span>
+								<Plus class="w-3.5 h-3.5 group-hover:rotate-90 transition-transform" />
+								{t('nav.newTicket')}
 							</a>
+						</div>
+
+						<!-- Profile Icon Button & Dropdown -->
+						<div class="relative" bind:this={profileDropdownRef}>
+							{#snippet profileContent()}
+								{#if isLoading}
+									<div class="w-full h-full bg-gray-200 dark:bg-zinc-700 animate-pulse"></div>
+								{:else if userProfile.data?.profilePicture}
+									<OptimizedImage
+										src={userProfile.data?.profilePicture}
+										srcMedium={userProfile.data?.profilePicture_medium}
+										srcSmall={userProfile.data?.profilePicture_small}
+										blurHash={userProfile.data?.blurHash}
+										alt="Profile"
+										class="w-full h-full object-cover"
+										sizes="40px"
+									/>
+								{:else}
+									<div
+										class="w-full h-full bg-black/[0.04] dark:bg-white/[0.08] flex items-center justify-center"
+									>
+										<User class="w-5 h-5 text-gray-500 dark:text-gray-300" />
+									</div>
+								{/if}
+								<div
+									class={`absolute inset-0 bg-red-500/20 transition-opacity ${$page.url.pathname === '/profile' ? 'opacity-0' : 'opacity-0 group-hover:opacity-100'}`}
+								></div>
+							{/snippet}
 
 							{#if userProfile.data?.isAdmin}
-								<div class="h-px bg-gray-100 dark:bg-zinc-800/80 my-1"></div>
-								<a
-									href="/admin"
-									class="flex items-center gap-3 px-4 py-3 text-[10px] font-black uppercase tracking-widest text-gray-500 dark:text-zinc-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-zinc-800/50 transition-colors rounded-b-xl"
-									onclick={() => (isProfileDropdownOpen = false)}
+								<button
+									onclick={() => (isProfileDropdownOpen = !isProfileDropdownOpen)}
+									class={`w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 relative overflow-hidden group cursor-pointer
+									${
+										$page.url.pathname === '/profile' || isProfileDropdownOpen
+											? 'ring-2 ring-red-600 shadow-lg scale-105'
+											: 'ring-1 ring-black/10 dark:ring-white/15 hover:ring-red-400'
+									}`}
 								>
-									<LayoutDashboard class="w-3.5 h-3.5" strokeWidth={2.5} />
-									<span>{t('nav.admin') || 'Admin Dashboard'}</span>
+									{@render profileContent()}
+								</button>
+							{:else}
+								<a
+									href="/profile"
+									class={`w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 relative overflow-hidden group cursor-pointer
+									${
+										$page.url.pathname === '/profile'
+											? 'ring-2 ring-red-600 shadow-lg scale-105'
+											: 'ring-1 ring-black/10 dark:ring-white/15 hover:ring-red-400'
+									}`}
+								>
+									{@render profileContent()}
 								</a>
 							{/if}
+
+							<!-- Liquid Glass Dropdown Menu -->
+							{#if isProfileDropdownOpen}
+								<div
+									class="ios-liquid-popover absolute right-0 mt-3 w-52 rounded-[22px] p-1.5 z-50 overflow-hidden"
+								>
+									<a
+										href="/profile"
+										class="flex items-center gap-3 px-3.5 py-2.5 text-[11px] font-black uppercase tracking-widest text-gray-700 dark:text-zinc-200 hover:text-gray-950 dark:hover:text-white hover:bg-black/[0.05] dark:hover:bg-white/[0.08] transition-colors rounded-2xl"
+										onclick={() => (isProfileDropdownOpen = false)}
+									>
+										<User class="w-3.5 h-3.5" strokeWidth={2.5} />
+										<span>{t('nav.profile') || 'Profile'}</span>
+									</a>
+
+									{#if userProfile.data?.isAdmin}
+										<div class="h-px bg-black/[0.06] dark:bg-white/[0.08] my-1 mx-2"></div>
+										<a
+											href="/admin"
+											class="flex items-center gap-3 px-3.5 py-2.5 text-[11px] font-black uppercase tracking-widest text-gray-700 dark:text-zinc-200 hover:text-gray-950 dark:hover:text-white hover:bg-black/[0.05] dark:hover:bg-white/[0.08] transition-colors rounded-2xl"
+											onclick={() => (isProfileDropdownOpen = false)}
+										>
+											<LayoutDashboard class="w-3.5 h-3.5" strokeWidth={2.5} />
+											<span>{t('nav.admin') || 'Admin Dashboard'}</span>
+										</a>
+									{/if}
+								</div>
+							{/if}
 						</div>
-					{/if}
+					</div>
 				</div>
 			</div>
 		</div>
 
-		<!-- Sub Navigation -->
+		<!-- Floating Liquid Glass Sub Navigation -->
 		{#if isTheater || isJourney}
 			<div
-				class="max-w-7xl mx-auto px-4 pb-2 hidden md:block"
+				class="max-w-7xl mx-auto mt-2 hidden md:flex justify-center"
 				transition:safeSlide={{ duration: 300, axis: 'y' }}
 			>
 				<div
-					class="flex items-center gap-1 bg-gray-50/50 dark:bg-zinc-900/30 backdrop-blur-md border border-gray-100 dark:border-zinc-800/50 p-1 rounded-full shadow-sm w-fit mx-auto"
+					class="ios-liquid-glass pointer-events-auto h-10 flex items-center gap-1 p-1 rounded-full"
 				>
 					{#if isTheater}
 						{#each theaterNavItems as item (item.href)}
@@ -245,13 +257,13 @@
 							{@const itemTheme = getThemeStyles(item.theme || 'purple')}
 							<a
 								href={item.href}
-								class="relative px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest transition-all duration-200 flex items-center justify-center whitespace-nowrap {active
+								class="relative px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest transition-all duration-200 flex items-center justify-center whitespace-nowrap active:scale-95 {active
 									? 'text-white'
-									: 'text-gray-500 dark:text-zinc-400 hover:text-gray-900 dark:hover:text-white hover:bg-white/80 dark:hover:bg-zinc-800'}"
+									: 'text-gray-600 dark:text-zinc-300 hover:text-gray-950 dark:hover:text-white hover:bg-black/[0.05] dark:hover:bg-white/[0.1]'}"
 							>
 								{#if active}
 									<div
-										class="absolute inset-0 rounded-full shadow-lg z-0 {itemTheme.navActive}"
+										class="absolute inset-0 rounded-full shadow-lg ring-1 ring-white/25 z-0 {itemTheme.navActive}"
 										in:receive={{ key: 'theater-nav-active' }}
 										out:send={{ key: 'theater-nav-active' }}
 									></div>
@@ -267,13 +279,13 @@
 							{@const itemTheme = getThemeStyles(item.theme || 'purple')}
 							<a
 								href={item.href}
-								class="relative px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest transition-all duration-200 flex items-center justify-center whitespace-nowrap {active
+								class="relative px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest transition-all duration-200 flex items-center justify-center whitespace-nowrap active:scale-95 {active
 									? 'text-white'
-									: 'text-gray-500 dark:text-zinc-400 hover:text-gray-900 dark:hover:text-white hover:bg-white/80 dark:hover:bg-zinc-800'}"
+									: 'text-gray-600 dark:text-zinc-300 hover:text-gray-950 dark:hover:text-white hover:bg-black/[0.05] dark:hover:bg-white/[0.1]'}"
 							>
 								{#if active}
 									<div
-										class="absolute inset-0 rounded-full shadow-lg z-0 {itemTheme.navActive}"
+										class="absolute inset-0 rounded-full shadow-lg ring-1 ring-white/25 z-0 {itemTheme.navActive}"
 										in:receive={{ key: 'journey-nav-active' }}
 										out:send={{ key: 'journey-nav-active' }}
 									></div>

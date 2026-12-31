@@ -214,9 +214,7 @@
 	}
 </script>
 
-<div
-	class="relative h-[calc(100dvh-4rem)] w-full bg-white/70 dark:bg-zinc-950/70 backdrop-blur-3xl"
->
+<div class="relative h-[100dvh] w-full bg-white dark:bg-zinc-950">
 	<div
 		bind:this={scroller}
 		onscroll={handleScroll}
@@ -251,14 +249,14 @@
 						? Math.min(Math.max(video.width / video.height, 0.5625), 1.91)
 						: 16 / 9}
 				<section
-					class="relative h-full snap-start flex items-center justify-center"
+					class="relative h-full snap-start flex items-center justify-center sm:pt-4 sm:pb-20 xl:pt-[4.5rem] xl:pb-4"
 					style:scroll-snap-stop="always"
 				>
 					<div
 						class={`relative w-full mx-auto ${isMobile ? 'h-full' : ''}`}
 						style={isMobile
 							? ''
-							: `max-width: min(calc(100% - 9rem), calc((100dvh - 4rem) * ${ratio})); aspect-ratio: ${ratio}`}
+							: `max-width: min(calc(100% - 9rem), calc((100dvh - 6rem) * ${ratio})); aspect-ratio: ${ratio}`}
 					>
 						<VideoPlayer
 							src={video.url ?? ''}

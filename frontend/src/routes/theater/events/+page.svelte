@@ -104,9 +104,7 @@
 			transition:slide={{ duration: 200 }}
 			class="fixed md:absolute top-[72px] md:top-full left-0 right-0 md:left-auto md:right-0 mt-0 md:mt-2 px-4 md:px-0 z-[7000]"
 		>
-			<div
-				class="ios-liquid-popover-mobile w-full md:w-64 md:bg-white md:dark:bg-zinc-900 rounded-[24px] md:rounded-2xl md:shadow-xl md:border md:border-gray-100 md:dark:border-zinc-800 p-3.5 sm:p-4"
-			>
+			<div class="ios-liquid-popover w-full md:w-64 rounded-[24px] p-3.5 sm:p-4">
 				<div class="flex items-center justify-between mb-3">
 					<h3 class="text-sm font-bold text-gray-900 dark:text-white">
 						{t('theater.events.filterBy') || 'Filter By'}

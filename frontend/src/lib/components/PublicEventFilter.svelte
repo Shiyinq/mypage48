@@ -66,9 +66,7 @@
 			transition:slide={{ duration: 200 }}
 			class="absolute top-full left-0 md:left-auto md:right-0 mt-2 z-[7000]"
 		>
-			<div
-				class="ios-liquid-popover-mobile w-56 md:bg-white md:dark:bg-zinc-900 rounded-[24px] md:rounded-2xl md:shadow-xl md:border md:border-gray-100 md:dark:border-zinc-800 p-3"
-			>
+			<div class="ios-liquid-popover w-56 rounded-[24px] p-3">
 				<div class="flex items-center justify-between mb-2 px-1">
 					<h3 class="text-xs font-bold text-gray-900 dark:text-white uppercase tracking-wider">
 						{t('theater.events.filterBy') || 'Filter By'}

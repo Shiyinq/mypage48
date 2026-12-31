@@ -217,7 +217,7 @@
 />
 
 <div
-	class="-mt-[calc(4.25rem+env(safe-area-inset-top))] pt-[calc(4.25rem+env(safe-area-inset-top))] h-[100dvh] md:mt-0 md:pt-0 md:h-[calc(100dvh-64px)] flex flex-col bg-slate-50 dark:bg-zinc-950 md:bg-slate-50/50 md:dark:bg-zinc-900/40 overflow-hidden relative"
+	class="-mt-[calc(4.25rem+env(safe-area-inset-top))] pt-[calc(4.25rem+env(safe-area-inset-top))] md:mt-0 md:pt-0 h-[100dvh] md:h-[calc(100dvh-7.25rem)] flex flex-col bg-white dark:bg-zinc-950 md:border-t md:border-black/[0.05] md:dark:border-white/[0.06] overflow-hidden relative"
 >
 	<div class="flex-1 flex flex-col md:flex-row overflow-hidden relative">
 		<!-- Mobile Sidebar Backdrop -->

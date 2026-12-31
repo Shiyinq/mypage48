@@ -139,10 +139,16 @@
 
 <div class="flex flex-col gap-4 w-full relative">
 	{#if !cardOnly}
-		<div class="flex items-center gap-3 w-full">
+		<div
+			class={isSidebar
+				? 'flex items-center gap-2 w-full'
+				: 'ios-liquid-glass flex items-center gap-1 p-1 h-11 rounded-full w-full'}
+		>
 			<!-- Title Dropdown -->
-			<div class="relative flex-1 group">
-				<div class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none">
+			<div class="relative flex-1 min-w-0 group">
+				<div
+					class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 dark:text-zinc-400 pointer-events-none"
+				>
 					{#if isLoadingTitles}
 						<div
 							class="w-4 h-4 border-2 border-gray-300 border-t-red-500 rounded-full animate-spin"
@@ -157,7 +163,9 @@
 					name="setlist"
 					bind:value={title}
 					onchange={updateFilters}
-					class="w-full pl-10 pr-10 py-2 bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-700 rounded-full text-sm font-medium text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent shadow-sm transition-all appearance-none cursor-pointer"
+					class={isSidebar
+						? 'w-full pl-9 pr-8 py-2 bg-black/[0.04] dark:bg-white/[0.07] border border-black/[0.07] dark:border-white/[0.1] rounded-full text-sm font-medium text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all appearance-none cursor-pointer'
+						: 'w-full h-9 pl-9 pr-9 bg-transparent hover:bg-black/[0.04] dark:hover:bg-white/[0.07] rounded-full text-sm font-semibold text-gray-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-red-500/40 transition-all appearance-none cursor-pointer'}
 					aria-label={t('common.allSetlists') || 'All Setlists'}
 				>
 					<option value="">{t('common.allSetlists') || 'All Setlists'}</option>
@@ -171,20 +179,31 @@
 				/>
 			</div>
 
+			{#if !isSidebar}
+				<div class="w-px h-5 bg-black/10 dark:bg-white/10 shrink-0"></div>
+			{/if}
+
 			<!-- Filter Toggle Button -->
-			<!-- Filter Toggle Button (Hidden on Mobile) -->
 			<button
 				bind:this={filterButton}
 				onclick={() => (showFilters = !showFilters)}
 				data-filter-toggle="true"
-				class={`flex items-center gap-2 px-4 py-2 h-9 rounded-full transition-all border shadow-sm cursor-pointer relative font-bold text-xs ${showFilters || activeFilterCount > 0 ? 'bg-red-50 border-red-200 text-red-600' : 'bg-white dark:bg-zinc-900 border-gray-200 dark:border-zinc-700 text-gray-500 hover:text-gray-700'}`}
+				class={`flex items-center gap-2 px-3.5 h-9 rounded-full transition-all cursor-pointer relative font-bold text-xs shrink-0 ${
+					isSidebar
+						? showFilters || activeFilterCount > 0
+							? 'bg-red-500/15 dark:bg-red-500/25 border border-red-500/25 text-red-600 dark:text-red-400'
+							: 'bg-black/[0.04] dark:bg-white/[0.07] border border-black/[0.07] dark:border-white/[0.1] text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white'
+						: showFilters || activeFilterCount > 0
+							? 'bg-red-500/15 dark:bg-red-500/25 text-red-600 dark:text-red-400'
+							: 'text-gray-700 dark:text-gray-200 hover:bg-black/[0.05] dark:hover:bg-white/[0.08] hover:text-red-600 dark:hover:text-red-400'
+				}`}
 				title="Advanced Filters"
 			>
 				<Filter class="w-4 h-4" />
 				<span>{t('common.filters') || 'Filters'}</span>
 				{#if activeFilterCount > 0}
 					<span
-						class="absolute -top-1 -right-1 flex h-3 w-3 items-center justify-center rounded-full bg-red-500"
+						class="absolute -top-0.5 -right-0.5 flex h-2.5 w-2.5 items-center justify-center rounded-full bg-red-500"
 					>
 						<span
 							class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"
@@ -196,19 +215,30 @@
 
 			<!-- View Toggle -->
 			{#if showViewToggle}
+				{#if !isSidebar}
+					<div
+						class="w-px h-5 bg-black/10 dark:bg-white/10 shrink-0 {hideViewToggleOnMobile
+							? 'hidden md:block'
+							: ''}"
+					></div>
+				{/if}
 				<div
-					class={`flex bg-white dark:bg-zinc-900 p-1 rounded-full border border-gray-200 dark:border-zinc-700 shadow-sm shrink-0 ${hideViewToggleOnMobile ? 'hidden md:flex' : ''}`}
+					class={`flex items-center gap-0.5 shrink-0 ${
+						isSidebar
+							? 'bg-black/[0.04] dark:bg-white/[0.07] p-0.5 rounded-full border border-black/[0.07] dark:border-white/[0.1]'
+							: ''
+					} ${hideViewToggleOnMobile ? 'hidden md:flex' : ''}`}
 				>
 					<button
 						onclick={() => (viewMode = 'GRID')}
-						class={`p-2 rounded-full transition-all cursor-pointer ${viewMode === 'GRID' ? 'bg-red-50 dark:bg-red-500/20 text-red-600 shadow-sm' : 'text-gray-400 hover:text-gray-600 dark:hover:text-gray-300'}`}
+						class={`w-9 h-9 flex items-center justify-center rounded-full transition-all cursor-pointer ${viewMode === 'GRID' ? 'bg-red-500/15 dark:bg-red-500/25 text-red-600 dark:text-red-400' : 'text-gray-500 dark:text-zinc-400 hover:bg-black/[0.05] dark:hover:bg-white/[0.08] hover:text-gray-800 dark:hover:text-gray-200'}`}
 						title="Grid View"
 					>
 						<LayoutGrid class="w-4 h-4" />
 					</button>
 					<button
 						onclick={() => (viewMode = 'TABLE')}
-						class={`p-2 rounded-full transition-all cursor-pointer ${viewMode === 'TABLE' ? 'bg-red-50 dark:bg-red-500/20 text-red-600 shadow-sm' : 'text-gray-400 hover:text-gray-600 dark:hover:text-gray-300'}`}
+						class={`w-9 h-9 flex items-center justify-center rounded-full transition-all cursor-pointer ${viewMode === 'TABLE' ? 'bg-red-500/15 dark:bg-red-500/25 text-red-600 dark:text-red-400' : 'text-gray-500 dark:text-zinc-400 hover:bg-black/[0.05] dark:hover:bg-white/[0.08] hover:text-gray-800 dark:hover:text-gray-200'}`}
 						title="Table View"
 					>
 						<List class="w-4 h-4" />
@@ -224,7 +254,7 @@
 			use:clickOutside
 			data-filter-card="true"
 			transition:fly={{ y: -10, duration: 200 }}
-			class={`ios-liquid-popover-mobile fixed md:absolute top-[72px] md:top-full left-3.5 right-3.5 md:left-auto md:right-0 mt-0 md:mt-2 p-4 md:bg-white md:dark:bg-zinc-900 md:border md:border-gray-200 md:dark:border-zinc-700 rounded-[24px] md:rounded-xl md:shadow-lg flex flex-col gap-4 md:gap-5 z-[7000] 
+			class={`ios-liquid-popover fixed md:absolute top-[72px] md:top-full left-3.5 right-3.5 md:left-auto md:right-0 mt-0 md:mt-2.5 p-4 rounded-[24px] flex flex-col gap-4 md:gap-5 z-[7000] 
                 ${isSidebar ? 'md:left-0 md:right-0 w-auto' : 'md:w-auto md:min-w-[400px]'} 
                 ${!isSidebar && dropdownPlacement === 'right' ? 'md:right-0' : 'md:left-0'}`}
 		>

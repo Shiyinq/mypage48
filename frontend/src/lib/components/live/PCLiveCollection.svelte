@@ -103,7 +103,7 @@
 	<!-- Main Content -->
 	<div class="flex-1 overflow-y-auto" onscroll={(e) => (scrollY = e.currentTarget.scrollTop)}>
 		<div
-			class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-[calc(5rem+env(safe-area-inset-top))] md:pt-8 pb-28 relative z-10"
+			class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-[calc(5.25rem+env(safe-area-inset-top))] pb-28 relative z-10"
 		>
 			{#if isPublic}
 				<div class="mb-6 sm:mb-8 flex justify-center">

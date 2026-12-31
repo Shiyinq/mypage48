@@ -222,9 +222,9 @@
 </script>
 
 {#snippet rightActions()}
-	<div class="flex items-center gap-1 md:gap-2">
+	<div class="flex items-center gap-1">
 		<span
-			class="text-xs text-slate-600 dark:text-slate-300 md:text-slate-500 md:dark:text-slate-400 font-semibold md:font-medium whitespace-nowrap tabular-nums pl-1.5 md:pl-0"
+			class="text-xs text-slate-600 dark:text-slate-300 font-semibold whitespace-nowrap tabular-nums pl-2 pr-0.5"
 		>
 			{startIndex}-{endIndex}/{totalCount}
 		</span>
@@ -232,9 +232,9 @@
 			<button
 				data-replay-search="true"
 				onclick={() => (isSearchOpen = !isSearchOpen)}
-				class="flex items-center justify-center rounded-full transition-all cursor-pointer h-8 sm:h-9 w-8 sm:w-9 md:border md:shadow-sm {isSearchOpen
-					? 'bg-red-500/15 dark:bg-red-500/25 text-red-600 dark:text-red-400 md:bg-red-50 md:dark:bg-red-900/20 md:border-red-100 md:dark:border-red-800'
-					: 'text-slate-700 dark:text-slate-200 hover:bg-black/[0.06] dark:hover:bg-white/[0.1] md:bg-white md:dark:bg-zinc-800 md:text-slate-700 md:dark:text-slate-300 md:border-slate-200 md:dark:border-zinc-700 md:hover:border-red-200 md:dark:hover:border-red-500/50 md:hover:text-red-600 md:dark:hover:text-red-400'}"
+				class="flex items-center justify-center rounded-full transition-all cursor-pointer h-9 w-9 {isSearchOpen
+					? 'bg-red-500/15 dark:bg-red-500/25 text-red-600 dark:text-red-400'
+					: 'text-slate-700 dark:text-slate-200 hover:bg-black/[0.06] dark:hover:bg-white/[0.1] hover:text-red-600 dark:hover:text-red-400'}"
 			>
 				<Search size={15} />
 			</button>
@@ -246,7 +246,7 @@
 						exclude: '[data-replay-search]'
 					}}
 					transition:slide={{ duration: 150 }}
-					class="ios-liquid-popover-mobile fixed md:absolute top-[72px] left-3.5 right-3.5 md:top-full md:left-auto md:right-0 mt-0 md:mt-2 z-[7000] md:w-64 md:bg-white md:dark:bg-zinc-900 rounded-[24px] md:rounded-2xl md:border md:border-slate-200 md:dark:border-zinc-700 md:shadow-xl overflow-hidden p-3"
+					class="ios-liquid-popover fixed md:absolute top-[72px] left-3.5 right-3.5 md:top-full md:left-auto md:right-0 mt-0 md:mt-3.5 z-[7000] md:w-64 rounded-[24px] overflow-hidden p-3"
 				>
 					<div class="relative flex items-center w-full">
 						<input
@@ -254,7 +254,7 @@
 							type="text"
 							placeholder={t('replay.list.searchPlaceholder')}
 							bind:value={search}
-							class="w-full pl-3.5 pr-8 py-2.5 md:py-2 bg-black/[0.04] dark:bg-white/[0.07] md:bg-slate-50 md:dark:bg-zinc-800 border border-black/[0.07] dark:border-white/[0.1] md:border-slate-200 md:dark:border-zinc-700 rounded-2xl md:rounded-xl text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-zinc-500 outline-none focus:border-red-500/50 focus:ring-2 focus:ring-red-500/10 transition-all"
+							class="w-full pl-3.5 pr-8 py-2.5 bg-black/[0.04] dark:bg-white/[0.07] border border-black/[0.07] dark:border-white/[0.1] rounded-2xl text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-zinc-500 outline-none focus:border-red-500/50 focus:ring-2 focus:ring-red-500/10 transition-all"
 						/>
 						<div class="absolute right-2.5 flex items-center justify-center">
 							{#if replayStore.loading || search !== debouncedSearch}
@@ -281,9 +281,9 @@
 			<button
 				data-replay-filter="true"
 				onclick={() => (isFilterOpen = !isFilterOpen)}
-				class="flex items-center justify-center rounded-full transition-all cursor-pointer h-8 sm:h-9 w-8 sm:w-9 md:border md:shadow-sm {isFilterOpen
-					? 'bg-red-500/15 dark:bg-red-500/25 text-red-600 dark:text-red-400 md:bg-red-50 md:dark:bg-red-900/20 md:border-red-100 md:dark:border-red-800'
-					: 'text-slate-700 dark:text-slate-200 hover:bg-black/[0.06] dark:hover:bg-white/[0.1] md:bg-white md:dark:bg-zinc-800 md:text-slate-700 md:dark:text-slate-300 md:border-slate-200 md:dark:border-zinc-700 md:hover:border-red-200 md:dark:hover:border-red-500/50 md:hover:text-red-600 md:dark:hover:text-red-400'}"
+				class="flex items-center justify-center rounded-full transition-all cursor-pointer h-9 w-9 {isFilterOpen
+					? 'bg-red-500/15 dark:bg-red-500/25 text-red-600 dark:text-red-400'
+					: 'text-slate-700 dark:text-slate-200 hover:bg-black/[0.06] dark:hover:bg-white/[0.1] hover:text-red-600 dark:hover:text-red-400'}"
 			>
 				{#if selectedOption.icon}
 					<span
@@ -302,14 +302,14 @@
 						exclude: '[data-replay-filter]'
 					}}
 					transition:slide={{ duration: 150 }}
-					class="ios-liquid-popover-mobile absolute top-full right-0 mt-3.5 md:mt-2 z-[7000] min-w-[190px] md:min-w-[180px] md:bg-white md:dark:bg-zinc-900 rounded-[24px] md:rounded-2xl md:border md:border-slate-200 md:dark:border-zinc-700 md:shadow-xl overflow-hidden p-1.5 md:p-0"
+					class="ios-liquid-popover absolute top-full right-0 mt-3.5 z-[7000] min-w-[190px] rounded-[24px] overflow-hidden p-1.5"
 				>
 					{#each platformOptions as opt}
 						<button
-							class="w-full flex items-center gap-3 px-3.5 py-2.5 md:px-4 text-sm font-bold rounded-2xl md:rounded-none transition-colors text-left cursor-pointer {platformFilter ===
+							class="w-full flex items-center gap-3 px-3.5 py-2.5 text-sm font-bold rounded-2xl transition-colors text-left cursor-pointer {platformFilter ===
 							opt.value
-								? 'bg-red-500/15 dark:bg-red-500/20 text-red-600 dark:text-red-400 md:bg-red-50 md:dark:bg-red-900/20'
-								: 'text-slate-800 dark:text-slate-200 hover:bg-black/[0.04] dark:hover:bg-white/[0.06] md:text-slate-700 md:dark:text-slate-300 md:hover:bg-slate-50 md:dark:hover:bg-zinc-800'}"
+								? 'bg-red-500/15 dark:bg-red-500/20 text-red-600 dark:text-red-400'
+								: 'text-slate-800 dark:text-slate-200 hover:bg-black/[0.04] dark:hover:bg-white/[0.06]'}"
 							onclick={() => setPlatform(opt.value)}
 						>
 							{#if opt.icon}
@@ -327,7 +327,7 @@
 
 <div
 	bind:this={containerRef}
-	class="h-full w-full overflow-y-auto pt-[calc(4.75rem+env(safe-area-inset-top))] md:pt-4 px-4 sm:px-6 lg:px-8 pb-28"
+	class="h-full w-full overflow-y-auto pt-[calc(5rem+env(safe-area-inset-top))] px-4 sm:px-6 lg:px-8 pb-28"
 >
 	<div class="max-w-7xl mx-auto w-full">
 		<div class="flex flex-col gap-2">

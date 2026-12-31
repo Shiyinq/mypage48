@@ -14,7 +14,7 @@
 	import { startCircularViewTransition } from '$lib/utils/view-transition';
 
 	import { client } from '$lib/apis/client';
-	import { userProfile, showToast } from '$lib/stores';
+	import { isAuthenticated, userProfile, showToast } from '$lib/stores';
 	import { logger } from '$lib/utils/logger';
 	import {
 		validateImageFile,
@@ -263,9 +263,9 @@
 	{:else}
 		<div
 			data-screenshot-content="true"
-			class="relative max-w-6xl mx-auto p-4 md:p-8 pb-24 z-10 animate-fade-in {isReceipt
-				? 'space-y-9'
-				: 'space-y-8'}"
+			class="relative max-w-6xl mx-auto px-4 pt-4 pb-24 md:px-8 md:pb-8 z-10 animate-fade-in {isAuthenticated.value
+				? 'md:pt-[6.5rem]'
+				: 'md:pt-8'} {isReceipt ? 'space-y-9' : 'space-y-8'}"
 		>
 			{#if notFound || !profile}
 				<div

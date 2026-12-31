@@ -94,7 +94,7 @@
 <SEO title={t('nav.journal')} description={t('seo.journal')} />
 
 <div
-	class="-mt-[calc(4.25rem+env(safe-area-inset-top))] pt-[calc(4.25rem+env(safe-area-inset-top))] h-[100dvh] md:mt-0 md:pt-0 md:h-[calc(100vh-64px)] flex flex-col bg-white dark:bg-zinc-950 md:bg-slate-50/50 md:dark:bg-zinc-900/40 overflow-hidden relative overscroll-none"
+	class="-mt-[calc(4.25rem+env(safe-area-inset-top))] pt-[calc(4.25rem+env(safe-area-inset-top))] md:mt-0 md:pt-0 h-[100dvh] md:h-[calc(100dvh-7.25rem)] flex flex-col bg-white dark:bg-zinc-950 md:border-t md:border-black/[0.05] md:dark:border-white/[0.06] overflow-hidden relative overscroll-none"
 >
 	{#if loading && tickets.length === 0}
 		<JournalDetailSkeleton />

@@ -170,6 +170,29 @@
 		$page.url.pathname.startsWith('/live') || $page.url.pathname.startsWith('/jkt48/live')
 	);
 	let isPlaygroundRoute = $derived($page.url.pathname.startsWith('/playground'));
+	let isPublicProfileRoute = $derived($page.url.pathname.startsWith('/u/'));
+	let isCleanWorkspaceRoute = $derived.by(() => {
+		const path = $page.url.pathname;
+		if (path.startsWith('/playground') || path === '/journal' || path.startsWith('/journal/')) {
+			return true;
+		}
+		const parts = path.split('/').filter(Boolean);
+		if (parts[0] !== 'theater') return false;
+		if (parts.length === 2 && !['members', 'news', 'events', 'live', 'sorter'].includes(parts[1])) {
+			return true;
+		}
+		if (parts.length === 3 && (parts[1] === 'members' || parts[1] === 'news')) {
+			return true;
+		}
+		if (
+			parts.length === 3 &&
+			parts[1] === 'events' &&
+			!['calendar', 'history'].includes(parts[2])
+		) {
+			return true;
+		}
+		return false;
+	});
 	// Reset state when user logs out
 	$effect(() => {
 		if (!isAuthenticated.value) {
@@ -234,9 +257,9 @@
 	<div
 		class="min-h-screen flex flex-col relative overflow-x-hidden {isAuthenticated.value
 			? 'selection:bg-red-500/20'
-			: ''}"
+			: ''} {isCleanWorkspaceRoute ? 'bg-white dark:bg-zinc-950' : ''}"
 	>
-		{#if isAuthenticated.value && !isFullScreenRoute && !isImmersive.value}
+		{#if isAuthenticated.value && !isFullScreenRoute && !isImmersive.value && !isCleanWorkspaceRoute && !isPublicProfileRoute}
 			<AppBackground hideDecorationsOnMobile={true} />
 		{/if}
 		{#if toast.current}

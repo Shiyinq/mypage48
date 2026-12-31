@@ -22,9 +22,7 @@
 	}: Props = $props();
 </script>
 
-<div
-	class="ios-liquid-popover-mobile p-4 md:bg-white md:dark:bg-zinc-900 md:border md:border-gray-200 md:dark:border-zinc-700 rounded-[24px] md:rounded-xl md:shadow-lg flex flex-col gap-3.5 md:gap-4"
->
+<div class="ios-liquid-popover p-4 rounded-[24px] flex flex-col gap-3.5 md:gap-4">
 	<!-- All Data Toggle -->
 	<label
 		class="flex items-center justify-between sm:justify-start gap-3 cursor-pointer select-none"

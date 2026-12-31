@@ -25,9 +25,7 @@
 	});
 </script>
 
-<div
-	class="ios-liquid-popover-mobile p-4 md:bg-white md:dark:bg-zinc-900 md:border md:border-gray-200 md:dark:border-zinc-700 rounded-[24px] md:rounded-xl md:shadow-lg flex flex-col gap-4 w-full md:w-[360px]"
->
+<div class="ios-liquid-popover p-4 rounded-[24px] flex flex-col gap-4 w-full md:w-[360px]">
 	<!-- Filter Selection -->
 	<div class="flex flex-col gap-2">
 		<label

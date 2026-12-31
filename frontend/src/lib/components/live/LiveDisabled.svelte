@@ -31,28 +31,23 @@
 </script>
 
 <div class="flex flex-col h-[100dvh] w-full relative overflow-hidden bg-slate-50 dark:bg-zinc-950">
-	<!-- Soft mobile top edge fade -->
+	<!-- Header (Floating Liquid Glass Capsule) -->
 	<div
-		class="md:hidden fixed top-0 left-0 right-0 h-20 ios-edge-fade-top pointer-events-none z-[9999]"
-	></div>
-
-	<!-- Header -->
-	<div
-		class="fixed top-0 left-0 right-0 w-full z-[10000] pointer-events-none md:pointer-events-auto md:border-b md:border-black/5 md:dark:border-white/5 md:bg-white/85 md:dark:bg-zinc-950/60 md:backdrop-blur-xl transition-all duration-300 ease-in-out"
+		class="fixed top-0 left-0 right-0 w-full z-[10000] pointer-events-none transition-all duration-300 ease-in-out"
 	>
 		<div
-			class="max-w-7xl mx-auto w-full pt-[max(0.625rem,env(safe-area-inset-top))] pb-1.5 px-3.5 md:py-0 md:h-16 flex items-center justify-between gap-2 sm:px-6 lg:px-8"
+			class="max-w-7xl mx-auto w-full pt-[max(0.625rem,env(safe-area-inset-top))] md:pt-3 pb-1.5 px-3.5 sm:px-6 lg:px-8 flex items-center justify-between gap-2"
 		>
 			<a
 				href={backPath}
-				class="ios-liquid-glass-mobile-md pointer-events-auto h-11 pl-1.5 pr-3.5 rounded-full md:h-auto md:p-0 md:rounded-none flex items-center gap-2 sm:gap-3 text-slate-900 dark:text-white hover:text-red-600 transition-all active:scale-[0.97] md:active:scale-100 cursor-pointer inline-flex group"
+				class="ios-liquid-glass pointer-events-auto h-11 md:h-12 pl-1.5 pr-4 rounded-full flex items-center gap-2 sm:gap-2.5 text-slate-900 dark:text-white hover:text-red-600 transition-all active:scale-[0.97] cursor-pointer inline-flex group"
 			>
 				<div
-					class="w-8 h-8 flex items-center justify-center rounded-full bg-black/[0.05] dark:bg-white/[0.08] md:bg-white md:dark:bg-zinc-800 md:shadow-sm md:border md:border-gray-200 md:dark:border-zinc-700 group-hover:border-red-200 dark:group-hover:border-red-900 group-hover:shadow-md transition-all"
+					class="w-8 h-8 flex items-center justify-center rounded-full bg-black/[0.05] dark:bg-white/[0.08] group-hover:bg-red-500/15 transition-all"
 				>
 					<ArrowLeft
 						size={16}
-						class="shrink-0 text-slate-700 dark:text-slate-200 md:text-slate-500 md:dark:text-slate-400 group-hover:text-red-600 dark:group-hover:text-red-500"
+						class="shrink-0 text-slate-700 dark:text-slate-200 group-hover:text-red-600 dark:group-hover:text-red-400"
 					/>
 				</div>
 				<span class="font-extrabold tracking-tight text-base md:text-lg whitespace-nowrap"

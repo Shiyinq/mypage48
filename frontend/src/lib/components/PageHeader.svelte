@@ -206,49 +206,55 @@
 			{#if actions}
 				{@render actions()}
 			{:else if actionItems && actionItems.length > 0}
-				{#each actionItems as action}
-					<button
-						onclick={action.onClick}
-						disabled={action.loading}
-						data-filter-toggle={action.filterToggle ? 'true' : undefined}
-						class={`flex items-center gap-2 px-3 py-1.5 sm:py-2 rounded-full font-bold text-[10px] sm:text-xs shadow-sm border transition-all cursor-pointer h-8 sm:h-9 ${
-							action.theme === 'rose'
-								? 'bg-rose-500 text-white border-transparent shadow-md shadow-rose-500/20 hover:bg-rose-600'
-								: action.theme === 'red'
-									? 'bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 border-red-200 dark:border-red-800'
-									: action.theme === 'blue'
-										? 'bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 border-blue-200 dark:border-blue-800'
-										: 'bg-white dark:bg-zinc-900 text-gray-600 dark:text-gray-300 border-gray-200 dark:border-zinc-700 hover:border-red-200 dark:hover:border-red-500/50 hover:text-red-600 dark:hover:text-red-400'
-						}`}
-					>
-						{#if action.icon}
-							{@const ActionIcon = action.icon}
-							<ActionIcon class="w-4 h-4" />
-						{/if}
-						{#if action.label}
-							<span class="hidden md:inline">{action.label}</span>
-							{#if action.showLabel !== false}
-								<span class="md:hidden">{action.label}</span>
-							{/if}
-						{/if}
-						{#if action.badge}
-							<span
-								class="ml-1 px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-500 font-black text-[9px] dark:bg-zinc-800 dark:text-zinc-400"
-							>
-								{action.badge}
-							</span>
-						{/if}
-					</button>
-					{#if action.loading}
-						<div
-							class="absolute inset-0 bg-white/50 dark:bg-zinc-900/50 flex items-center justify-center rounded-full"
+				<div class="ios-liquid-glass flex items-center gap-0.5 p-1 rounded-full h-10 sm:h-11">
+					{#each actionItems as action}
+						<button
+							onclick={action.onClick}
+							disabled={action.loading}
+							data-filter-toggle={action.filterToggle ? 'true' : undefined}
+							class={`relative flex items-center gap-2 px-3 sm:px-3.5 rounded-full font-bold text-[10px] sm:text-xs transition-all cursor-pointer h-8 sm:h-9 ${
+								action.theme === 'rose'
+									? 'bg-rose-500 text-white shadow-sm shadow-rose-500/25 hover:bg-rose-600'
+									: action.theme === 'red'
+										? 'bg-red-500/15 dark:bg-red-500/25 text-red-600 dark:text-red-400'
+										: action.theme === 'pink'
+											? 'bg-pink-500/15 dark:bg-pink-500/25 text-pink-600 dark:text-pink-400'
+											: action.theme === 'purple'
+												? 'bg-purple-500/15 dark:bg-purple-500/25 text-purple-600 dark:text-purple-400'
+												: action.theme === 'blue'
+													? 'bg-blue-500/15 dark:bg-blue-500/25 text-blue-600 dark:text-blue-400'
+													: 'text-gray-700 dark:text-gray-200 hover:bg-black/[0.05] dark:hover:bg-white/[0.08] hover:text-red-600 dark:hover:text-red-400'
+							}`}
 						>
-							<div
-								class="w-4 h-4 border-2 border-red-500/30 border-t-red-500 rounded-full animate-spin"
-							></div>
-						</div>
-					{/if}
-				{/each}
+							{#if action.icon}
+								{@const ActionIcon = action.icon}
+								<ActionIcon class="w-4 h-4" />
+							{/if}
+							{#if action.label}
+								<span class="hidden md:inline">{action.label}</span>
+								{#if action.showLabel !== false}
+									<span class="md:hidden">{action.label}</span>
+								{/if}
+							{/if}
+							{#if action.badge}
+								<span
+									class="ml-0.5 px-1.5 py-0.5 rounded-full bg-black/[0.06] text-slate-600 font-black text-[9px] dark:bg-white/[0.12] dark:text-zinc-300"
+								>
+									{action.badge}
+								</span>
+							{/if}
+							{#if action.loading}
+								<div
+									class="absolute inset-0 bg-white/50 dark:bg-zinc-900/50 flex items-center justify-center rounded-full"
+								>
+									<div
+										class="w-4 h-4 border-2 border-red-500/30 border-t-red-500 rounded-full animate-spin"
+									></div>
+								</div>
+							{/if}
+						</button>
+					{/each}
+				</div>
 			{/if}
 		</div>
 	</div>

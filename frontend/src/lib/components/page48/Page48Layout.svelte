@@ -151,6 +151,7 @@
 
 	// Immersive video mode: hide the top navbar on mobile so the clip fills the screen.
 	let isVideoMode = $derived($page.url.pathname.startsWith('/page48/videos'));
+	let isPhotoMode = $derived($page.url.pathname.startsWith('/page48/photos'));
 
 	function handleBackClick(e: MouseEvent) {
 		if (isBackIcon) {
@@ -185,44 +186,41 @@
 <svelte:window onfocus={refreshUnread} />
 
 <div
-	class="flex flex-col min-h-screen w-full relative bg-white sm:bg-[#f0f2f5] dark:bg-zinc-950 transition-colors"
+	class="flex flex-col min-h-screen w-full relative {isVideoMode
+		? 'bg-white dark:bg-zinc-950'
+		: 'bg-white dark:bg-zinc-950 sm:bg-transparent sm:dark:bg-transparent'} transition-colors"
 >
-	<div class="hidden sm:block">
-		<AppBackground hideDecorationsOnMobile={true} />
-	</div>
-
-	<!-- Soft mobile/tablet top edge fade -->
 	{#if !isVideoMode}
-		<div
-			class="xl:hidden fixed top-0 left-0 right-0 h-20 bg-gradient-to-b from-white/85 via-white/35 to-transparent dark:from-zinc-950/85 dark:via-zinc-950/35 sm:from-[#f0f2f5]/85 sm:via-[#f0f2f5]/35 sm:dark:from-zinc-950/85 sm:dark:via-zinc-950/35 pointer-events-none z-[49]"
-		></div>
+		<div class="hidden sm:block">
+			<AppBackground hideDecorationsOnMobile={true} />
+		</div>
 	{/if}
 
-	<!-- Main Page48 Navbar (hidden on mobile in immersive video mode) -->
+	<!-- Main Page48 Navbar (Floating Liquid Glass Islands; hidden on mobile in immersive video mode) -->
 	<div
-		class={`fixed top-0 left-0 right-0 w-full z-[50] pointer-events-none xl:pointer-events-auto xl:border-b xl:border-black/5 xl:dark:border-white/5 xl:bg-white/85 xl:dark:bg-zinc-950/60 xl:backdrop-blur-xl ${isVideoMode ? 'hidden xl:block' : ''}`}
+		class={`fixed top-0 left-0 right-0 w-full z-[50] pointer-events-none ${isVideoMode ? 'hidden xl:block' : ''}`}
 	>
 		<div
-			class="max-w-7xl mx-auto w-full pt-[max(0.625rem,env(safe-area-inset-top))] pb-1.5 px-3.5 xl:py-0 xl:h-16 flex items-center justify-between gap-2 sm:px-6 lg:px-8"
+			class="max-w-7xl mx-auto w-full pt-[max(0.625rem,env(safe-area-inset-top))] xl:pt-3 pb-1.5 px-3.5 sm:px-6 lg:px-8 flex items-center justify-between gap-2"
 		>
 			<div class="flex-1 min-w-0">
 				<a
 					href="/"
 					onclick={handleBackClick}
-					class="ios-liquid-glass-mobile-xl pointer-events-auto h-11 pl-1.5 pr-3.5 rounded-full xl:h-auto xl:p-0 xl:rounded-none flex items-center gap-2 sm:gap-3 text-slate-900 dark:text-white hover:text-red-600 transition-all active:scale-[0.97] xl:active:scale-100 cursor-pointer inline-flex group"
+					class="ios-liquid-glass pointer-events-auto h-11 xl:h-12 pl-1.5 pr-4 rounded-full flex items-center gap-2 sm:gap-2.5 text-slate-900 dark:text-white hover:text-red-600 transition-all active:scale-[0.97] cursor-pointer inline-flex group"
 				>
 					<div
-						class="w-8 h-8 flex items-center justify-center rounded-full bg-black/[0.05] dark:bg-white/[0.08] xl:bg-white xl:dark:bg-zinc-900 xl:shadow-sm xl:border xl:border-gray-200 xl:dark:border-zinc-800 group-hover:border-red-200 dark:group-hover:border-red-900/50 group-hover:shadow-md transition-all"
+						class="w-8 h-8 flex items-center justify-center rounded-full bg-black/[0.05] dark:bg-white/[0.08] group-hover:bg-red-500/15 transition-all"
 					>
 						{#if isBackIcon}
 							<ArrowLeft
 								size={16}
-								class="shrink-0 text-slate-700 dark:text-slate-200 xl:text-slate-500 xl:dark:text-slate-400 group-hover:text-red-600 dark:group-hover:text-red-600"
+								class="shrink-0 text-slate-700 dark:text-slate-200 group-hover:text-red-600 dark:group-hover:text-red-400"
 							/>
 						{:else}
 							<X
 								size={16}
-								class="shrink-0 text-slate-700 dark:text-slate-200 xl:text-slate-500 xl:dark:text-slate-400 group-hover:text-red-600 dark:group-hover:text-red-600"
+								class="shrink-0 text-slate-700 dark:text-slate-200 group-hover:text-red-600 dark:group-hover:text-red-400"
 							/>
 						{/if}
 					</div>
@@ -238,13 +236,13 @@
 					items={desktopNavItems}
 					currentPath={$page.url.pathname}
 					onNavigate={guardFeedNav}
-					className="bg-white/50 dark:bg-zinc-900/50 border-gray-200 dark:border-zinc-800 shadow-sm shrink-0"
+					className="pointer-events-auto h-12 items-center shrink-0"
 				/>
 			</div>
 
 			<div class="flex-1 flex justify-end items-center">
 				<div
-					class="ios-liquid-glass-mobile-xl pointer-events-auto h-11 p-1 rounded-full xl:h-auto xl:p-0 xl:rounded-none flex items-center gap-1.5 xl:gap-2"
+					class="ios-liquid-glass pointer-events-auto h-11 xl:h-12 p-1 rounded-full flex items-center gap-1.5"
 				>
 					{#if isAuthenticated.value && !isBanned}
 						<!-- New post -->
@@ -252,7 +250,7 @@
 							onclick={() => (composerOpen = true)}
 							aria-label={t('page48.composer.submit')}
 							title={t('page48.composer.newPost')}
-							class="h-9 px-3.5 rounded-full flex items-center gap-1.5 bg-red-600 hover:bg-red-700 text-white text-[12px] xl:text-[13px] font-bold shadow-sm transition-all active:scale-95 shrink-0 cursor-pointer"
+							class="ios-liquid-btn-accent h-9 xl:h-10 px-3.5 xl:px-4 rounded-full flex items-center gap-1.5 text-white text-[12px] xl:text-[13px] font-bold hover:brightness-105 transition-all active:scale-95 shrink-0 cursor-pointer"
 						>
 							<Plus size={16} />
 							{t('page48.composer.submit')}
@@ -264,7 +262,7 @@
 							href={`${basePath}/notifications`}
 							aria-label={t('page48.notifications.title')}
 							title={t('page48.notifications.title')}
-							class="relative w-9 h-9 rounded-full flex items-center justify-center text-zinc-700 dark:text-zinc-200 xl:text-zinc-600 xl:dark:text-zinc-400 hover:bg-black/[0.06] dark:hover:bg-white/[0.1] xl:hover:bg-zinc-100 xl:dark:hover:bg-zinc-800 transition-colors shrink-0"
+							class="relative w-9 h-9 xl:w-10 xl:h-10 rounded-full flex items-center justify-center text-zinc-700 dark:text-zinc-200 hover:bg-black/[0.06] dark:hover:bg-white/[0.1] transition-colors shrink-0"
 						>
 							<Bell size={18} />
 							{#if page48UnreadStore.total > 0}
@@ -281,7 +279,7 @@
 					<a
 						href={profileHref}
 						aria-label={t('page48.aria.profile')}
-						class="w-9 h-9 rounded-full overflow-hidden bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors shrink-0 ring-2 ring-white/80 dark:ring-zinc-900/80 shadow-sm"
+						class="w-9 h-9 xl:w-10 xl:h-10 rounded-full overflow-hidden bg-black/[0.04] dark:bg-white/[0.08] flex items-center justify-center hover:opacity-90 transition-opacity shrink-0 ring-1 ring-black/10 dark:ring-white/15 shadow-sm"
 					>
 						{#if isAuthenticated.value && profileAvatar}
 							<img
@@ -294,7 +292,7 @@
 								}}
 							/>
 						{:else}
-							<User size={18} class="text-zinc-600 dark:text-zinc-400" />
+							<User size={18} class="text-zinc-600 dark:text-zinc-300" />
 						{/if}
 					</a>
 				</div>
@@ -304,10 +302,12 @@
 
 	<!-- Content Area -->
 	<div
-		class={`flex-1 relative w-full ${isVideoMode ? 'pt-0 xl:pt-16 pb-0' : 'pt-[4.25rem] xl:pt-16 pb-24 xl:pb-0'}`}
+		class={`flex-1 relative w-full ${isVideoMode ? 'pt-0 pb-0' : isPhotoMode ? 'pt-[4.25rem] xl:pt-[4.5rem] pb-24 xl:pb-0' : 'pt-0 pb-24 xl:pb-0'}`}
 	>
 		{#if isBanned}
-			<div class="relative z-[45] mx-auto my-4 w-full max-w-[652px] px-4">
+			<div
+				class={`relative z-[45] mx-auto w-full max-w-[652px] px-4 ${!isVideoMode && !isPhotoMode ? 'pt-[4.75rem] xl:pt-[5rem] pb-4' : 'my-4'}`}
+			>
 				<div
 					class="flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-amber-800 dark:border-amber-900/40 dark:bg-amber-900/20 dark:text-amber-300"
 				>

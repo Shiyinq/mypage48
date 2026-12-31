@@ -65,7 +65,7 @@
 		<div
 			use:clickOutside
 			transition:slide={{ duration: 200 }}
-			class="ios-liquid-popover-mobile absolute right-0 top-full mt-2 w-56 sm:w-64 md:bg-white md:dark:bg-zinc-900 rounded-[24px] md:rounded-2xl md:shadow-xl md:border md:border-gray-100 md:dark:border-zinc-800 p-3 sm:p-4 z-50"
+			class="ios-liquid-popover absolute right-0 top-full mt-2.5 w-56 sm:w-64 rounded-[24px] p-3 sm:p-4 z-50"
 		>
 			<div class="flex items-center justify-between mb-3">
 				<h3 class="text-sm font-bold text-gray-900 dark:text-white">

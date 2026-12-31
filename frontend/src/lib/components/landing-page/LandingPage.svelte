@@ -146,7 +146,7 @@
 		>
 			<a
 				href="/register"
-				class="group relative inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl bg-red-600 text-white font-bold text-base shadow-xl shadow-red-500/30 hover:shadow-red-500/50 hover:-translate-y-1 transition-all duration-300"
+				class="group relative inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full ios-liquid-btn-accent text-white font-bold text-base hover:brightness-105 hover:-translate-y-0.5 active:scale-95 transition-all duration-300"
 			>
 				{t('landing.hero.getStarted')}
 				<Rocket size={20} class="group-hover:rotate-12 transition-transform" />

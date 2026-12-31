@@ -78,10 +78,10 @@
 		bind:this={buttonRef}
 		onclick={toggle}
 		class={variant === 'multiview'
-			? `p-2 rounded-full md:rounded-lg transition-all cursor-pointer flex items-center gap-2 ${
+			? `p-2 rounded-full transition-all cursor-pointer flex items-center gap-2 ${
 					isOpen
 						? 'bg-red-500/15 dark:bg-red-500/25 text-red-600 dark:text-red-400'
-						: 'text-slate-600 dark:text-zinc-300 hover:bg-black/[0.06] dark:hover:bg-white/[0.1] md:text-slate-500 md:hover:bg-gray-100 md:dark:text-zinc-400 md:dark:hover:text-white md:dark:hover:bg-zinc-800'
+						: 'text-slate-600 dark:text-zinc-300 hover:bg-black/[0.06] dark:hover:bg-white/[0.1]'
 				}`
 			: 'relative w-10 h-10 flex items-center justify-center hover:bg-white/10 text-white rounded-full transition-all flex-shrink-0 cursor-pointer'}
 		title={t('theater.live.video_stability.title')}
@@ -96,13 +96,13 @@
 			out:fade={{ duration: 150 }}
 			style={variant === 'liveroom' ? fixedStyle : ''}
 			class="{variant === 'multiview'
-				? 'ios-liquid-popover-mobile absolute right-0 mt-3.5 md:mt-2 md:bg-white md:dark:bg-zinc-800 md:border md:border-slate-200 md:dark:border-zinc-700/50 rounded-[24px] md:rounded-xl md:shadow-lg z-50'
-				: 'bg-zinc-900 border border-white/10 shadow-2xl rounded-xl'} w-52 md:w-48 overflow-hidden"
+				? 'ios-liquid-popover absolute right-0 mt-3.5 rounded-[24px] z-50'
+				: 'bg-zinc-900 border border-white/10 shadow-2xl rounded-xl'} w-52 overflow-hidden"
 		>
-			<div class={variant === 'multiview' ? 'p-1.5 md:py-1 md:px-0' : 'py-1'}>
+			<div class={variant === 'multiview' ? 'p-1.5' : 'py-1'}>
 				<div
 					class="px-3.5 py-2 text-[11px] font-bold uppercase tracking-wider {variant === 'multiview'
-						? 'text-slate-500 dark:text-zinc-400 border-b border-black/[0.06] dark:border-white/[0.08] md:border-slate-100 md:dark:border-zinc-700/50 mb-1 md:mb-0'
+						? 'text-slate-500 dark:text-zinc-400 border-b border-black/[0.06] dark:border-white/[0.08] mb-1'
 						: 'text-zinc-400 border-b border-white/10'}"
 				>
 					{t('theater.live.video_stability.title')}
@@ -113,15 +113,15 @@
 							e.stopPropagation();
 							setMode(key);
 						}}
-						class="w-full cursor-pointer text-left px-3.5 py-2.5 md:px-4 md:py-3 text-sm flex items-center gap-2.5 transition-colors {variant ===
+						class="w-full cursor-pointer text-left px-3.5 py-2.5 text-sm flex items-center gap-2.5 transition-colors {variant ===
 						'multiview'
-							? 'rounded-2xl md:rounded-none'
+							? 'rounded-2xl'
 							: ''} {hlsSettings.mode === key
 							? variant === 'multiview'
-								? 'bg-red-500/15 text-red-600 dark:bg-red-500/20 dark:text-red-400 md:bg-red-50 md:dark:bg-red-500/10 md:dark:text-red-500 font-bold'
+								? 'bg-red-500/15 text-red-600 dark:bg-red-500/20 dark:text-red-400 font-bold'
 								: 'bg-red-500/10 text-red-500 font-bold'
 							: variant === 'multiview'
-								? 'text-slate-800 dark:text-zinc-200 hover:bg-black/[0.04] dark:hover:bg-white/[0.06] md:text-slate-700 md:hover:bg-slate-50 md:dark:text-zinc-300 md:dark:hover:bg-zinc-700/50 md:dark:hover:text-white font-medium'
+								? 'text-slate-800 dark:text-zinc-200 hover:bg-black/[0.04] dark:hover:bg-white/[0.06] font-medium'
 								: 'text-zinc-300 hover:bg-white/5 hover:text-white'}"
 					>
 						<div

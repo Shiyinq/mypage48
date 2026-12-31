@@ -49,9 +49,7 @@
 	}
 </script>
 
-<div
-	class="ios-liquid-popover-mobile md:bg-white md:dark:bg-zinc-900 rounded-[24px] md:rounded-xl md:shadow-lg md:border md:border-gray-100 md:dark:border-white/10 p-4 w-full md:w-[400px]"
->
+<div class="ios-liquid-popover rounded-[24px] p-4 w-full md:w-[400px]">
 	<!-- Setlist Selection -->
 	<div class="mb-5 w-full">
 		<label

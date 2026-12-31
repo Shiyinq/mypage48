@@ -77,22 +77,26 @@
 <svelte:window onscroll={handleScroll} />
 
 <nav
-	class="sticky top-0 z-[100] flex justify-between items-center px-6 py-3 max-w-7xl mx-auto pointer-events-none transition-transform duration-300 ease-in-out {isHidden
+	class="sticky top-0 z-[100] flex justify-between items-center gap-3 px-4 sm:px-6 py-3 max-w-7xl mx-auto pointer-events-none transition-transform duration-300 ease-in-out {isHidden
 		? '-translate-y-full'
 		: 'translate-y-0'}"
 >
-	<!-- Left: Logo -->
+	<!-- Left Floating Glass Island: Logo -->
 	<div class="flex-1 flex items-center justify-start">
-		<a href="/" class="flex items-center gap-3 group pointer-events-auto" onclick={closeMenu}>
+		<a
+			href="/"
+			class="ios-liquid-glass h-12 pl-1.5 pr-4 rounded-full flex items-center gap-2.5 group pointer-events-auto transition-transform active:scale-[0.98]"
+			onclick={closeMenu}
+		>
 			<NavLogo tagline={t('landing.nav.subtitle')} {mouse} />
 		</a>
 	</div>
 
-	<!-- Center: Public Navigation (Desktop) -->
+	<!-- Center Floating Glass Island: Public Navigation (Desktop) -->
 	<NavPills
 		items={navItems}
 		currentPath={$page.url.pathname}
-		className="hidden lg:flex pointer-events-auto"
+		className="hidden lg:flex pointer-events-auto h-12 items-center"
 	>
 		{#snippet item({ item, isActive })}
 			{item.label}
@@ -111,44 +115,49 @@
 		{/snippet}
 	</NavPills>
 
-	<!-- Right: Actions -->
-	<div class="flex-1 flex items-center justify-end gap-2 sm:gap-3 pointer-events-auto">
-		<!-- <RadioWidget /> -->
-		<div class="hidden sm:flex items-center gap-2 sm:gap-3">
-			<LanguageToggle />
-			<LandingPageThemeToggle />
+	<!-- Right Floating Glass Island: Actions -->
+	<div class="flex-1 flex items-center justify-end">
+		<div class="relative pointer-events-auto h-12 p-1 flex items-center">
+			<div class="absolute inset-0 ios-liquid-glass rounded-full pointer-events-none"></div>
+			<div class="relative z-10 flex items-center gap-1.5 sm:gap-2">
+				<!-- <RadioWidget /> -->
+				<div class="hidden sm:flex items-center gap-1.5 sm:gap-2 pl-1">
+					<LanguageToggle />
+					<LandingPageThemeToggle />
+				</div>
+
+				{#if isAuthenticated.value}
+					<a
+						href="/"
+						class="hidden lg:flex h-10 px-5 rounded-full bg-black/[0.06] dark:bg-white/[0.12] text-slate-900 dark:text-white font-bold text-xs sm:text-sm hover:bg-black/[0.1] dark:hover:bg-white/[0.18] transition-all items-center gap-2 group"
+					>
+						{t('nav.dashboard')}
+						<ArrowRight size={14} class="group-hover:translate-x-1 transition-transform" />
+					</a>
+				{:else if showLogin}
+					<a
+						href="/login"
+						class="hidden lg:flex h-10 px-5 rounded-full ios-liquid-btn-accent text-white font-bold text-xs sm:text-sm hover:brightness-105 active:scale-95 transition-all items-center gap-2 group"
+					>
+						{t('auth.login.signIn')}
+						<ArrowRight size={14} class="group-hover:translate-x-1 transition-transform" />
+					</a>
+				{/if}
+
+				<!-- Mobile Menu Toggle -->
+				<button
+					class="lg:hidden w-10 h-10 rounded-full flex items-center justify-center text-slate-900 dark:text-white hover:bg-black/[0.06] dark:hover:bg-white/[0.1] transition-all active:scale-90 cursor-pointer"
+					onclick={toggleMenu}
+					aria-label="Toggle Menu"
+				>
+					{#if isMenuOpen}
+						<X size={20} />
+					{:else}
+						<Menu size={20} />
+					{/if}
+				</button>
+			</div>
 		</div>
-
-		{#if isAuthenticated.value}
-			<a
-				href="/"
-				class="hidden lg:flex px-4 sm:px-6 py-2 rounded-full bg-slate-100 dark:bg-zinc-800 text-slate-900 dark:text-white font-bold text-xs sm:text-sm hover:bg-slate-200 dark:hover:bg-zinc-700 transition-all items-center gap-2 group"
-			>
-				{t('nav.dashboard')}
-				<ArrowRight size={14} class="group-hover:translate-x-1 transition-transform" />
-			</a>
-		{:else if showLogin}
-			<a
-				href="/login"
-				class="hidden lg:flex px-4 sm:px-6 py-2 rounded-full bg-red-600 text-white font-bold text-xs sm:text-sm shadow-xl shadow-red-500/30 hover:shadow-red-500/50 hover:-translate-y-0.5 transition-all items-center gap-2 group"
-			>
-				{t('auth.login.signIn')}
-				<ArrowRight size={14} class="group-hover:translate-x-1 transition-transform" />
-			</a>
-		{/if}
-
-		<!-- Mobile Menu Toggle -->
-		<button
-			class="lg:hidden p-2.5 rounded-full bg-white dark:bg-zinc-900 border border-gray-100 dark:border-zinc-800 text-slate-900 dark:text-white shadow-sm transition-all active:scale-95 cursor-pointer"
-			onclick={toggleMenu}
-			aria-label="Toggle Menu"
-		>
-			{#if isMenuOpen}
-				<X size={20} />
-			{:else}
-				<Menu size={20} />
-			{/if}
-		</button>
 	</div>
 </nav>
 
@@ -157,15 +166,15 @@
 	<div class="fixed inset-0 z-[90] lg:hidden" transition:fade={{ duration: 200 }}>
 		<!-- Backdrop -->
 		<button
-			class="absolute inset-0 bg-white/80 dark:bg-zinc-950/80 backdrop-blur-xl cursor-default w-full h-full border-none p-0"
+			class="absolute inset-0 bg-black/30 backdrop-blur-xs cursor-default w-full h-full border-none p-0"
 			onclick={closeMenu}
 			aria-label="Close Menu"
 		></button>
 
 		<!-- Menu Content -->
 		<div
-			class="absolute inset-x-0 top-0 pt-24 pb-12 px-6 bg-white dark:bg-zinc-950 border-b border-gray-100 dark:border-zinc-900 shadow-2xl"
-			transition:fly={{ y: -20, duration: 300 }}
+			class="ios-liquid-sheet absolute inset-x-3 top-[4.75rem] p-4 rounded-[28px]"
+			transition:fly={{ y: -20, duration: 260 }}
 		>
 			<div class="flex flex-col gap-2">
 				{#each navItems as item, i}
@@ -216,7 +225,7 @@
 						<a
 							href="/login"
 							onclick={closeMenu}
-							class="px-6 py-2.5 rounded-full bg-red-600 text-white font-black text-xs uppercase tracking-widest shadow-xl shadow-red-500/20"
+							class="px-6 py-2.5 rounded-full ios-liquid-btn-accent text-white font-black text-xs uppercase tracking-widest hover:brightness-105 active:scale-95 transition-all"
 						>
 							{t('auth.login.signIn')}
 						</a>

@@ -124,36 +124,29 @@
 >
 	<AppBackground hideDecorationsOnMobile={true} />
 
-	<!-- Soft mobile top edge fade -->
-	<div
-		class="sm:hidden fixed top-0 left-0 right-0 h-20 ios-edge-fade-top pointer-events-none z-[49]"
-	></div>
-
-	<!-- Main Sorter Navbar -->
-	<div
-		class="fixed top-0 left-0 right-0 w-full z-[50] pointer-events-none sm:pointer-events-auto sm:border-b sm:border-black/5 sm:dark:border-white/5 sm:bg-white/85 sm:dark:bg-zinc-950/60 sm:backdrop-blur-xl"
-	>
+	<!-- Main Sorter Navbar (Floating Liquid Glass Islands) -->
+	<div class="fixed top-0 left-0 right-0 w-full z-[50] pointer-events-none">
 		<div
-			class="max-w-7xl mx-auto w-full pt-[max(0.625rem,env(safe-area-inset-top))] pb-1.5 px-3.5 sm:py-0 sm:h-16 flex items-center justify-between gap-2 sm:px-6 lg:px-8"
+			class="max-w-7xl mx-auto w-full pt-[max(0.625rem,env(safe-area-inset-top))] sm:pt-3 pb-1.5 px-3.5 sm:px-6 lg:px-8 flex items-center justify-between gap-2"
 		>
 			<div class="sm:flex-1 min-w-0">
 				<a
 					href={backPath}
 					onclick={handleBackClick}
-					class="ios-liquid-glass-mobile-sm pointer-events-auto h-11 pl-1.5 pr-3.5 rounded-full sm:h-auto sm:p-0 sm:rounded-none flex items-center gap-2 sm:gap-3 text-slate-900 dark:text-white hover:text-red-600 transition-all active:scale-[0.97] sm:active:scale-100 cursor-pointer inline-flex group"
+					class="ios-liquid-glass pointer-events-auto h-11 sm:h-12 pl-1.5 pr-4 rounded-full flex items-center gap-2 sm:gap-2.5 text-slate-900 dark:text-white hover:text-red-600 transition-all active:scale-[0.97] cursor-pointer inline-flex group"
 				>
 					<div
-						class="w-8 h-8 flex items-center justify-center rounded-full bg-black/[0.05] dark:bg-white/[0.08] sm:bg-white sm:dark:bg-zinc-900 sm:shadow-sm sm:border sm:border-gray-200 sm:dark:border-zinc-800 group-hover:border-red-200 dark:group-hover:border-red-900/50 group-hover:shadow-md transition-all"
+						class="w-8 h-8 flex items-center justify-center rounded-full bg-black/[0.05] dark:bg-white/[0.08] group-hover:bg-red-500/15 transition-all"
 					>
 						{#if isBackIcon}
 							<ArrowLeft
 								size={16}
-								class="shrink-0 text-slate-700 dark:text-slate-200 sm:text-slate-500 sm:dark:text-slate-400 group-hover:text-red-600 dark:group-hover:text-red-600"
+								class="shrink-0 text-slate-700 dark:text-slate-200 group-hover:text-red-600 dark:group-hover:text-red-400"
 							/>
 						{:else}
 							<X
 								size={16}
-								class="shrink-0 text-slate-700 dark:text-slate-200 sm:text-slate-500 sm:dark:text-slate-400 group-hover:text-red-600 dark:group-hover:text-red-600"
+								class="shrink-0 text-slate-700 dark:text-slate-200 group-hover:text-red-600 dark:group-hover:text-red-400"
 							/>
 						{/if}
 					</div>
@@ -167,7 +160,7 @@
 				<NavPills
 					items={navItems}
 					currentPath={$page.url.pathname}
-					className="bg-white/50 dark:bg-zinc-900/50 border-gray-200 dark:border-zinc-800 shadow-sm shrink-0"
+					className="pointer-events-auto h-12 items-center shrink-0"
 				/>
 			</div>
 
@@ -175,7 +168,7 @@
 			<div class="sm:flex-1 flex justify-end items-center shrink-0">
 				{#if (sorterNavbarStore.pageType === 'sorter' && sorterNavbarStore.sorterState === 'results') || sorterNavbarStore.pageType === 'history-detail'}
 					<div
-						class="ios-liquid-glass-mobile-sm pointer-events-auto rounded-full p-1 sm:p-0 sm:rounded-none flex items-center gap-1.5 sm:gap-3"
+						class="ios-liquid-glass pointer-events-auto h-11 sm:h-12 rounded-full p-1 flex items-center gap-1.5 sm:gap-2"
 					>
 						{#if sorterNavbarStore.pageType === 'sorter' || (sorterNavbarStore.pageType === 'history-detail' && sorterNavbarStore.isLocalHistory)}
 							{#if !isPublic}
@@ -183,7 +176,7 @@
 									<button
 										onclick={() => sorterNavbarStore.onSave?.()}
 										disabled={sorterNavbarStore.isSaving}
-										class="w-8 h-8 bg-green-600 hover:bg-green-700 text-white font-black rounded-full transition-all shadow-lg flex items-center justify-center cursor-pointer disabled:opacity-50"
+										class="w-9 h-9 bg-green-600 hover:bg-green-700 text-white font-black rounded-full transition-all shadow-md flex items-center justify-center cursor-pointer disabled:opacity-50"
 										title={t('theater.sorter.save') || 'Save Results'}
 									>
 										{#if sorterNavbarStore.isSaving}
@@ -196,7 +189,7 @@
 									</button>
 								{:else}
 									<div
-										class="w-8 h-8 bg-green-500/20 text-green-600 dark:text-green-400 font-black rounded-full flex items-center justify-center cursor-default"
+										class="w-9 h-9 bg-green-500/20 text-green-600 dark:text-green-400 font-black rounded-full flex items-center justify-center cursor-default"
 										title={t('theater.sorter.saveSuccess') || 'Tersimpan'}
 									>
 										<Check size={14} />
@@ -207,7 +200,7 @@
 							{#if sorterNavbarStore.pageType === 'sorter'}
 								<button
 									onclick={() => sorterNavbarStore.onRestart?.()}
-									class="w-8 h-8 bg-white dark:bg-zinc-800 font-black rounded-full transition-all shadow-md border flex items-center justify-center cursor-pointer text-themed border-zinc-200 dark:border-zinc-700 hover:bg-zinc-50 dark:hover:bg-zinc-700"
+									class="w-9 h-9 bg-black/[0.04] dark:bg-white/[0.08] font-black rounded-full transition-all flex items-center justify-center cursor-pointer text-themed hover:bg-black/[0.08] dark:hover:bg-white/[0.14]"
 									title={t('theater.sorter.restart')}
 								>
 									<RotateCcw size={14} />
@@ -215,19 +208,17 @@
 							{/if}
 						{/if}
 
-						<div
-							class="flex bg-gray-50/50 dark:bg-zinc-800/30 backdrop-blur-md rounded-full p-1 border shadow-inner border-zinc-200 dark:border-zinc-800"
-						>
+						<div class="flex bg-black/[0.04] dark:bg-white/[0.07] rounded-full p-0.5">
 							<button
 								onclick={() => sorterNavbarStore.onSetLayout?.('card')}
-								class={`p-1.5 rounded-full transition-all cursor-pointer ${sorterNavbarStore.layoutMode === 'card' ? 'bg-red-600 text-white shadow-lg shadow-red-600/20' : 'text-slate-400 hover:text-slate-900 dark:hover:text-white'}`}
+								class={`p-1.5 rounded-full transition-all cursor-pointer ${sorterNavbarStore.layoutMode === 'card' ? 'bg-red-600 text-white shadow-md shadow-red-600/20' : 'text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white'}`}
 								title={t('theater.sorter.gridView')}
 							>
 								<LayoutGrid size={16} />
 							</button>
 							<button
 								onclick={() => sorterNavbarStore.onSetLayout?.('list')}
-								class={`p-1.5 rounded-full transition-all cursor-pointer ${sorterNavbarStore.layoutMode === 'list' ? 'bg-red-600 text-white shadow-lg shadow-red-600/20' : 'text-slate-400 hover:text-slate-900 dark:hover:text-white'}`}
+								class={`p-1.5 rounded-full transition-all cursor-pointer ${sorterNavbarStore.layoutMode === 'list' ? 'bg-red-600 text-white shadow-md shadow-red-600/20' : 'text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white'}`}
 								title={t('theater.sorter.listView')}
 							>
 								<List size={16} />
@@ -236,10 +227,10 @@
 					</div>
 				{:else if sorterNavbarStore.pageType === 'sorter' && sorterNavbarStore.sorterState === 'sorting'}
 					<div
-						class="ios-liquid-glass-mobile-sm pointer-events-auto h-11 px-3 sm:px-0 rounded-full sm:h-auto sm:p-0 sm:rounded-none flex items-center gap-2 shrink-0"
+						class="ios-liquid-glass pointer-events-auto h-11 sm:h-12 px-3 sm:px-4 rounded-full flex items-center gap-2 shrink-0"
 					>
 						<div
-							class="hidden xs:flex items-center gap-2 px-3 py-1 rounded-full bg-red-50 dark:bg-red-600/10"
+							class="hidden xs:flex items-center gap-2 px-2.5 py-1 rounded-full bg-red-500/15 dark:bg-red-500/20"
 						>
 							<span
 								class="text-[10px] font-black uppercase tracking-widest text-red-600 dark:text-red-400 whitespace-nowrap"
@@ -248,7 +239,7 @@
 							</span>
 						</div>
 						<span
-							class="text-[11px] sm:text-xs font-black text-slate-600 dark:text-slate-300 uppercase tracking-wider sm:tracking-widest whitespace-nowrap"
+							class="text-[11px] sm:text-xs font-black text-slate-700 dark:text-slate-200 uppercase tracking-wider sm:tracking-widest whitespace-nowrap"
 						>
 							{t('theater.sorter.questionLabel', { num: sorterNavbarStore.numQuestion })}
 						</span>
@@ -260,7 +251,7 @@
 
 	<!-- Content Area -->
 	<div
-		class="flex-1 relative w-full pt-16 {showBottomNav
+		class="flex-1 relative w-full pt-[4.5rem] {showBottomNav
 			? 'pb-[calc(4.75rem+env(safe-area-inset-bottom))] sm:pb-0'
 			: ''}"
 	>

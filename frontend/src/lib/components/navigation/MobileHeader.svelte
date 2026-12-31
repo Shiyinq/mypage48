@@ -4,8 +4,6 @@
 	import { pageHeaderStore, isImmersive } from '$lib/stores';
 
 	let headerInfo = $derived(pageHeaderStore.value);
-	let scrollY = $state(0);
-	let isScrolled = $derived(scrollY > 12);
 
 	const themeClasses = {
 		red: 'bg-red-500/15 dark:bg-red-500/25 text-red-600 dark:text-red-400',
@@ -21,17 +19,8 @@
 	};
 </script>
 
-<svelte:window bind:scrollY />
-
 {#if !isImmersive.value}
 	<div class="h-[4.25rem] pt-safe md:hidden"></div>
-
-	<!-- Soft iOS top edge fade so scrolling content dissolves gently behind floating glass pills -->
-	<div
-		class="md:hidden fixed top-0 left-0 right-0 h-20 ios-edge-fade-top pointer-events-none z-[49] transition-opacity duration-300 {isScrolled
-			? 'opacity-100'
-			: 'opacity-60'}"
-	></div>
 
 	<header
 		class="md:hidden fixed top-0 left-0 right-0 z-[50] pt-[max(0.625rem,env(safe-area-inset-top))] px-3.5 pb-1.5 pointer-events-none"
