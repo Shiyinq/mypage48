@@ -122,7 +122,7 @@
 				</div>
 			{:else if status === 'COMPLETED' && !isExpired}
 				<button
-					class="py-3.5 px-6 rounded-xl bg-red-600 text-white font-black uppercase text-xs tracking-widest hover:bg-red-700 transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-red-500/30 hover:shadow-red-500/50 whitespace-nowrap disabled:opacity-70 disabled:cursor-not-allowed w-full sm:w-auto"
+					class="py-3.5 px-6 rounded-full ios-liquid-btn-accent text-white font-black uppercase text-xs tracking-widest hover:brightness-105 active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap disabled:opacity-70 disabled:cursor-not-allowed w-full sm:w-auto"
 					onclick={handleDownload}
 					disabled={isExportDownloading.value}
 				>

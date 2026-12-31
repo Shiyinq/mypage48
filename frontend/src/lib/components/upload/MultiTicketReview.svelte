@@ -332,7 +332,7 @@
 			type="button"
 			onclick={onSubmitAll}
 			disabled={isSubmitting || !allValid}
-			class="w-full sm:w-auto idol-gradient text-white px-6 sm:px-8 py-3 rounded-2xl font-bold text-sm sm:text-base shadow-lg shadow-red-200 dark:shadow-none hover:shadow-xl hover:scale-[1.01] transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer disabled:shadow-none disabled:transform-none"
+			class="w-full sm:w-auto ios-liquid-btn-accent text-white px-6 sm:px-8 py-3 rounded-full font-bold text-sm sm:text-base hover:brightness-105 hover:-translate-y-0.5 active:scale-95 transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer disabled:shadow-none disabled:transform-none"
 		>
 			{#if isSubmitting}
 				<LoaderCircle class="w-5 h-5 animate-spin" />

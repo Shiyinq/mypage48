@@ -105,7 +105,7 @@
 				<p class="text-sm text-gray-500 dark:text-gray-400 mb-6">{playgroundStore.error}</p>
 				<button
 					onclick={() => window.location.reload()}
-					class="px-6 py-3 bg-red-600 text-white rounded-xl font-bold hover:bg-red-700 transition-colors shadow-lg shadow-red-500/20"
+					class="px-6 py-3 ios-liquid-btn-accent text-white rounded-full font-bold hover:brightness-105 active:scale-95 transition-all"
 				>
 					{t('errors.tryAgain')}
 				</button>

@@ -244,7 +244,7 @@
 				<!-- Settings Button -->
 				<button
 					onclick={() => goto('/settings')}
-					class="p-2 rounded-full bg-gray-100 dark:bg-zinc-800 text-gray-500 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-zinc-700 hover:text-gray-700 dark:hover:text-gray-300 transition-colors border border-transparent hover:border-gray-200 dark:hover:border-zinc-600 cursor-pointer"
+					class="ios-liquid-glass w-11 h-11 rounded-full flex items-center justify-center text-gray-700 dark:text-gray-200 hover:text-red-600 dark:hover:text-red-400 hover:brightness-105 active:scale-95 transition-all cursor-pointer"
 					title="Settings"
 				>
 					<Settings class="w-5 h-5" />
@@ -359,7 +359,7 @@
 				<button
 					onclick={handleRemoveOshi}
 					disabled={savingOshi}
-					class="px-4 py-2 rounded-xl bg-red-500 hover:bg-red-600 text-white font-bold text-sm transition-colors cursor-pointer disabled:opacity-50"
+					class="px-5 py-2 rounded-full ios-liquid-btn-accent text-white font-bold text-sm hover:brightness-105 active:scale-95 transition-all cursor-pointer disabled:opacity-50"
 				>
 					{#if savingOshi}
 						<LoaderCircle class="w-4 h-4 animate-spin" />

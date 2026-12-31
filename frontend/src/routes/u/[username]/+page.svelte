@@ -284,7 +284,7 @@
 					</p>
 					<a
 						href="/"
-						class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full idol-gradient text-sm font-bold text-white shadow-lg shadow-red-500/25 hover:brightness-110 transition-all"
+						class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full ios-liquid-btn-accent text-sm font-bold text-white hover:brightness-105 active:scale-95 transition-all"
 					>
 						<ArrowLeft class="w-4 h-4" />
 						{t('wrapped.backHome')}

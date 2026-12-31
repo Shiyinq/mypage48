@@ -97,10 +97,10 @@
 				{#each sorter.generations as gen}
 					<button
 						onclick={() => sorter.toggleGeneration(gen)}
-						class={`px-4 py-3 rounded-2xl text-sm font-black transition-all border-2 cursor-pointer ${
+						class={`px-4 py-3 rounded-2xl text-sm font-black transition-all cursor-pointer ${
 							sorter.selectedGenerations.has(gen)
-								? 'bg-red-600 border-red-600 text-white shadow-md shadow-red-600/20 ring-4 ring-red-600/10'
-								: 'bg-white dark:bg-zinc-800 border-gray-50 dark:border-zinc-700 text-slate-500 hover:border-red-600/30 shadow-sm'
+								? 'ios-liquid-btn-accent text-white'
+								: 'bg-white dark:bg-zinc-800 border-2 border-gray-50 dark:border-zinc-700 text-slate-500 hover:border-red-600/30 shadow-sm'
 						}`}
 					>
 						{t('theater.sorter.genLabel', { gen })}
@@ -148,7 +148,7 @@
 		<button
 			onclick={start}
 			disabled={sorter.loadingGenerations || selectedMembersCount < 2}
-			class="w-full h-16 rounded-full font-black text-xl shadow-md hover:-translate-y-1 transition-all duration-300 flex items-center justify-center gap-3 group disabled:opacity-50 disabled:grayscale cursor-pointer bg-red-600 hover:bg-red-700 text-white shadow-red-600/20"
+			class="w-full h-16 rounded-full font-black text-xl hover:brightness-105 hover:-translate-y-0.5 active:scale-95 transition-all duration-300 flex items-center justify-center gap-3 group disabled:opacity-50 disabled:grayscale cursor-pointer ios-liquid-btn-accent text-white"
 		>
 			<Play class="w-6 h-6 fill-current group-hover:translate-x-1 transition-transform" />
 			{t('theater.sorter.start')}
@@ -157,7 +157,7 @@
 		{#if sorter.hasSavedProgress}
 			<button
 				onclick={sorter.resumeSort}
-				class="w-full h-12 rounded-full font-bold text-sm bg-white dark:bg-zinc-800 border-2 border-red-600 text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-all duration-300 flex items-center justify-center cursor-pointer shadow-md"
+				class="w-full h-12 rounded-full font-bold text-sm ios-liquid-glass text-red-600 dark:text-red-400 hover:brightness-105 active:scale-95 transition-all duration-300 flex items-center justify-center cursor-pointer"
 			>
 				{t('theater.sorter.resume') || 'Lanjutkan Sorter Sebelumnya'}
 			</button>

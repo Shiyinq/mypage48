@@ -277,7 +277,7 @@
 			type="submit"
 			onclick={() => onclick?.()}
 			disabled={isSubmitting || !isFormValid}
-			class="w-full idol-gradient text-white py-4 rounded-2xl font-bold text-lg shadow-lg shadow-red-200 hover:shadow-xl hover:scale-[1.01] transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer disabled:shadow-none disabled:transform-none"
+			class="w-full ios-liquid-btn-accent text-white py-4 rounded-full font-bold text-lg hover:brightness-105 hover:-translate-y-0.5 active:scale-95 transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer disabled:shadow-none disabled:transform-none"
 		>
 			{#if isSubmitting}
 				<LoaderCircle class="w-6 h-6 animate-spin" />

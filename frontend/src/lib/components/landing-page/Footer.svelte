@@ -29,7 +29,7 @@
 			<a
 				href="https://www.youtube.com/@MyPage48"
 				target="_blank"
-				class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-red-50 dark:bg-red-950/30 text-red-600 dark:text-red-400 text-xs font-bold hover:bg-red-100 dark:hover:bg-red-900/40 transition-colors"
+				class="ios-liquid-glass inline-flex items-center gap-2 px-4 py-2 rounded-full text-red-600 dark:text-red-400 text-xs font-bold hover:brightness-105 hover:-translate-y-0.5 active:scale-95 transition-all"
 			>
 				<Youtube size={14} />
 				YouTube
@@ -37,7 +37,7 @@
 			<a
 				href="https://t.me/MyPage48"
 				target="_blank"
-				class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-50 dark:bg-blue-950/30 text-blue-500 dark:text-blue-400 text-xs font-bold hover:bg-blue-100 dark:hover:bg-blue-900/40 transition-colors"
+				class="ios-liquid-glass inline-flex items-center gap-2 px-4 py-2 rounded-full text-blue-600 dark:text-blue-400 text-xs font-bold hover:brightness-105 hover:-translate-y-0.5 active:scale-95 transition-all"
 			>
 				<Send size={14} />
 				Telegram

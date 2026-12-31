@@ -433,7 +433,7 @@
 						{replayStore.error}
 					</p>
 					<button
-						class="mt-6 px-6 py-3 bg-red-600 text-white rounded-xl text-xs font-black uppercase tracking-widest hover:bg-red-500 transition-all"
+						class="mt-6 px-6 py-3 ios-liquid-btn-accent text-white rounded-full text-xs font-black uppercase tracking-widest hover:brightness-105 active:scale-95 transition-all cursor-pointer"
 						onclick={() => replayStore.loadVideos()}
 					>
 						{t('replay.list.retry')}

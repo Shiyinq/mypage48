@@ -35,7 +35,7 @@
 			return 'bg-[#1f1f23] dark:bg-[#2a2a30] shadow-lg shadow-black/25';
 		if (wrappedStyle === 'idol')
 			return 'bg-gradient-to-r from-[#b8152f] to-[#d41c38] shadow-lg shadow-[#b8152f]/30';
-		return 'idol-gradient shadow-lg shadow-red-500/30';
+		return 'ios-liquid-btn-accent';
 	});
 
 	const { t } = useTranslation();

@@ -26,7 +26,9 @@
 
 <button
 	{type}
-	class="btn btn-{variant} btn-{size} {full ? 'w-full' : ''} {loading ? 'loading' : ''} {className}"
+	class="btn btn-{variant} btn-{size} {variant === 'primary' ? 'ios-liquid-btn-accent' : ''} {full
+		? 'w-full'
+		: ''} {loading ? 'loading' : ''} {className}"
 	{disabled}
 	{onclick}
 >
@@ -41,7 +43,7 @@
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		border-radius: var(--radius-md, 0.75rem);
+		border-radius: 9999px;
 		font-weight: 600;
 		transition: all var(--transition-fast, 0.2s);
 		gap: 0.5rem;
@@ -81,20 +83,14 @@
 
 	/* Variants */
 	.btn-primary {
-		background: linear-gradient(
-			135deg,
-			var(--color-primary, #ef4444),
-			var(--color-primary-hover, #dc2626)
-		);
 		color: white;
-		box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
 	}
 	.btn-primary:hover {
+		filter: brightness(1.05);
 		transform: translateY(-1px);
-		box-shadow: 0 6px 16px rgba(239, 68, 68, 0.4);
 	}
 	.btn-primary:active {
-		transform: scale(0.98);
+		transform: scale(0.97);
 	}
 
 	.btn-secondary {

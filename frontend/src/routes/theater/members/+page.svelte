@@ -184,9 +184,9 @@
 			<div class="flex flex-col md:flex-row gap-3 items-start md:items-center w-full md:w-auto">
 				<!-- Dropdown Filters Pill -->
 				<div
-					class="flex items-center bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-700 rounded-full shadow-sm w-full md:w-auto h-8 sm:h-9 px-1.5 shrink-0 transition-all hover:border-pink-300 dark:hover:border-zinc-500 focus-within:ring-2 focus-within:ring-pink-500/20 focus-within:border-pink-500"
+					class="ios-liquid-glass flex items-center rounded-full w-full md:w-auto h-10 sm:h-11 px-2 shrink-0 transition-all focus-within:ring-2 focus-within:ring-pink-500/25"
 				>
-					<div class="flex items-center px-1 text-gray-400">
+					<div class="flex items-center px-1.5 text-gray-500 dark:text-zinc-400">
 						{#if selectedGeneration || selectedType}
 							<button
 								class="text-pink-500 hover:text-pink-700 hover:bg-pink-500/10 p-1 -m-1 rounded-full cursor-pointer transition-all"
@@ -204,7 +204,7 @@
 						{/if}
 					</div>
 
-					<div class="h-4 w-px bg-gray-200 dark:bg-zinc-800 mx-1"></div>
+					<div class="h-5 w-px bg-black/10 dark:bg-white/10 mx-1"></div>
 
 					<!-- Generation Select -->
 					<div class="relative flex-1 md:flex-none">
@@ -213,7 +213,7 @@
 							name="generation"
 							value={selectedGeneration === null ? '' : String(selectedGeneration)}
 							onchange={(e) => setGeneration((e.target as HTMLSelectElement).value || null)}
-							class="w-full appearance-none bg-transparent pl-2 pr-6 py-1 text-xs font-bold text-gray-600 dark:text-gray-300 focus:outline-none cursor-pointer hover:text-pink-600 dark:hover:text-pink-400 transition-colors"
+							class="w-full appearance-none bg-transparent pl-2.5 pr-7 py-1 text-xs font-bold text-gray-700 dark:text-gray-200 focus:outline-none cursor-pointer hover:text-pink-600 dark:hover:text-pink-400 transition-colors"
 							aria-label="Generation"
 						>
 							<option value="" class="dark:bg-zinc-800">{t('common.all')} Gen</option>
@@ -222,11 +222,11 @@
 							{/each}
 						</select>
 						<ChevronDown
-							class="absolute right-1 top-1/2 transform -translate-y-1/2 w-3.5 h-3.5 text-gray-400 pointer-events-none"
+							class="absolute right-1.5 top-1/2 transform -translate-y-1/2 w-3.5 h-3.5 text-gray-400 pointer-events-none"
 						/>
 					</div>
 
-					<div class="h-4 w-px bg-gray-200 dark:bg-zinc-800 mx-1"></div>
+					<div class="h-5 w-px bg-black/10 dark:bg-white/10 mx-1"></div>
 
 					<!-- Team Select -->
 					<div class="relative flex-1 md:flex-none">
@@ -235,7 +235,7 @@
 							name="team"
 							value={selectedType === null ? '' : selectedType}
 							onchange={(e) => setType((e.target as HTMLSelectElement).value || null)}
-							class="w-full appearance-none bg-transparent pl-2 pr-6 py-1 text-xs font-bold text-gray-600 dark:text-gray-300 focus:outline-none cursor-pointer hover:text-pink-600 dark:hover:text-pink-400 transition-colors"
+							class="w-full appearance-none bg-transparent pl-2.5 pr-7 py-1 text-xs font-bold text-gray-700 dark:text-gray-200 focus:outline-none cursor-pointer hover:text-pink-600 dark:hover:text-pink-400 transition-colors"
 							aria-label="Team"
 						>
 							<option value="" class="dark:bg-zinc-800">{t('theater.members.allTeams')}</option>
@@ -244,7 +244,7 @@
 							{/each}
 						</select>
 						<ChevronDown
-							class="absolute right-1 top-1/2 transform -translate-y-1/2 w-3.5 h-3.5 text-gray-400 pointer-events-none"
+							class="absolute right-1.5 top-1/2 transform -translate-y-1/2 w-3.5 h-3.5 text-gray-400 pointer-events-none"
 						/>
 					</div>
 				</div>

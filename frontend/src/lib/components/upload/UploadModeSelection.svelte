@@ -97,7 +97,7 @@
 		<button
 			type="button"
 			onclick={() => openExample('multi')}
-			class="inline-flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-semibold text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/20 rounded-full border border-red-200 dark:border-red-900/40 hover:bg-red-100 dark:hover:bg-red-900/40 transition-all duration-300 cursor-pointer shadow-sm hover:shadow active:scale-95"
+			class="ios-liquid-glass inline-flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-semibold text-red-600 dark:text-red-400 rounded-full hover:brightness-105 hover:-translate-y-0.5 transition-all duration-300 cursor-pointer active:scale-95"
 		>
 			<Layers class="w-4 h-4" />
 			{t('upload.viewMultiExample')}
@@ -105,7 +105,7 @@
 		<button
 			type="button"
 			onclick={() => openExample('single')}
-			class="inline-flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-semibold text-gray-600 dark:text-gray-300 bg-white dark:bg-zinc-800 rounded-full border border-gray-200 dark:border-zinc-700 hover:border-red-200 dark:hover:border-red-900/40 hover:text-red-600 dark:hover:text-red-400 transition-all duration-300 cursor-pointer shadow-sm hover:shadow active:scale-95"
+			class="ios-liquid-glass inline-flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-semibold text-gray-700 dark:text-gray-200 hover:text-red-600 dark:hover:text-red-400 rounded-full hover:brightness-105 hover:-translate-y-0.5 transition-all duration-300 cursor-pointer active:scale-95"
 		>
 			<Image class="w-4 h-4" />
 			{t('upload.viewSingleExample')}

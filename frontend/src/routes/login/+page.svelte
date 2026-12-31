@@ -214,7 +214,7 @@
 		<button
 			type="submit"
 			disabled={isLoading || !isValid}
-			class="w-full idol-gradient text-white py-4 rounded-2xl font-bold text-lg shadow-sm hover:shadow-md hover:scale-[1.01] transition-all active:scale-95 flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer border border-white/20"
+			class="w-full ios-liquid-btn-accent text-white py-4 rounded-full font-bold text-lg hover:brightness-105 hover:-translate-y-0.5 transition-all active:scale-95 flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
 		>
 			{#if isLoading}
 				<span class="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"

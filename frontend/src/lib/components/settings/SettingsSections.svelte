@@ -179,7 +179,7 @@
 			<button
 				onclick={logout}
 				disabled={isLoggingOut}
-				class="w-full sm:w-auto px-4 py-2.5 sm:py-2 rounded-xl bg-red-500 hover:bg-red-600 text-white font-bold text-sm transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+				class="w-full sm:w-auto px-5 py-2.5 sm:py-2 rounded-full ios-liquid-btn-accent text-white font-bold text-sm hover:brightness-105 active:scale-95 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
 			>
 				{#if isLoggingOut}
 					<LoaderCircle class="w-4 h-4 animate-spin" />

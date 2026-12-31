@@ -186,7 +186,7 @@
 	>
 		<!-- Filter Pill -->
 		<div
-			class="flex items-center bg-white/50 dark:bg-zinc-900/50 backdrop-blur-md rounded-full px-2 py-1 shadow-sm border border-gray-100 dark:border-zinc-800 shrink-0 w-full md:w-auto h-[46px] sm:h-[50px]"
+			class="ios-liquid-glass flex items-center rounded-full px-2 py-1 shrink-0 w-full md:w-auto h-[46px] sm:h-[50px]"
 		>
 			<div class="flex items-center px-2 sm:px-4 text-gray-400">
 				{#if selectedGeneration || selectedType}

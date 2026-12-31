@@ -50,7 +50,7 @@
 					{t('common.cancel')}
 				</button>
 				<button
-					class="flex-1 py-3 bg-red-600 text-white rounded-xl font-bold hover:bg-red-700 transition-colors cursor-pointer"
+					class="flex-1 py-3 ios-liquid-btn-accent text-white rounded-full font-bold hover:brightness-105 active:scale-95 transition-all cursor-pointer"
 					onclick={handleConfirm}
 				>
 					{t('common.confirm')}

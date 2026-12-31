@@ -77,7 +77,7 @@
 			</div>
 
 			<div class="actions">
-				<button class="btn btn-primary idol-gradient" onclick={handleGoHome}>
+				<button class="btn btn-primary ios-liquid-btn-accent" onclick={handleGoHome}>
 					<Home class="w-4 h-4" />
 					<span>{t('errors.goHome')}</span>
 				</button>
@@ -279,7 +279,7 @@
 		align-items: center;
 		gap: 0.5rem;
 		padding: 0.75rem 1.25rem;
-		border-radius: 12px;
+		border-radius: 9999px;
 		font-size: 0.875rem;
 		font-weight: 600;
 		cursor: pointer;
@@ -290,12 +290,11 @@
 
 	.btn-primary {
 		color: white;
-		box-shadow: 0 4px 12px rgba(227, 0, 15, 0.3);
 	}
 
 	.btn-primary:hover {
-		transform: translateY(-2px);
-		box-shadow: 0 6px 20px rgba(227, 0, 15, 0.4);
+		filter: brightness(1.05);
+		transform: translateY(-1px);
 	}
 
 	.btn-secondary {

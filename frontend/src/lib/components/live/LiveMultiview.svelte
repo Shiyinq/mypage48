@@ -1211,7 +1211,7 @@
 						{#if isMobile}
 							<button
 								onclick={togglePicker}
-								class="px-6 py-3 bg-red-500 hover:bg-red-600 text-white text-sm font-bold rounded-xl shadow-sm active:scale-95 transition-all flex items-center gap-2 cursor-pointer uppercase tracking-wider"
+								class="px-6 py-3 ios-liquid-btn-accent text-white text-sm font-bold rounded-full hover:brightness-105 active:scale-95 transition-all flex items-center gap-2 cursor-pointer uppercase tracking-wider"
 							>
 								<UserPlus size={18} />
 								{t('theater.live.multiview.select_member') || 'Select Member'}

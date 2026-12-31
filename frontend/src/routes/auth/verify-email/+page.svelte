@@ -103,14 +103,14 @@
 
 				<button
 					onclick={() => goto('/login')}
-					class="w-full idol-gradient text-white py-4 rounded-2xl font-bold text-lg shadow-sm hover:shadow-md hover:scale-[1.01] transition-all active:scale-95 flex items-center justify-center gap-2 cursor-pointer border border-white/20"
+					class="w-full ios-liquid-btn-accent text-white py-4 rounded-full font-bold text-lg hover:brightness-105 hover:-translate-y-0.5 transition-all active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
 				>
 					{t('auth.verifyEmail.backToLogin')}
 				</button>
 			{:else if status === 'success'}
 				<button
 					onclick={() => goto('/login')}
-					class="w-full idol-gradient text-white py-4 rounded-2xl font-bold text-lg shadow-sm hover:shadow-md hover:scale-[1.01] transition-all active:scale-95 flex items-center justify-center gap-2 cursor-pointer border border-white/20"
+					class="w-full ios-liquid-btn-accent text-white py-4 rounded-full font-bold text-lg hover:brightness-105 hover:-translate-y-0.5 transition-all active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
 				>
 					{t('auth.verifyEmail.goToLogin')}
 				</button>

@@ -264,30 +264,40 @@
 					</button>
 				</div>
 
-				<div class="flex items-center justify-between gap-2 relative w-full">
-					<span
-						class="flex-1 text-[10px] sm:text-xs font-black text-gray-700 dark:text-gray-200 bg-gray-100 dark:bg-zinc-800 px-3 py-1.5 rounded-full border border-gray-200 dark:border-zinc-700 shadow-sm whitespace-nowrap text-center"
-					>
-						{displayLabel}
-					</span>
-					<button
-						onclick={() => (isFilterOpen = !isFilterOpen)}
-						data-filter-toggle="true"
-						class={`flex-1 flex items-center justify-center gap-2 px-3 py-1.5 rounded-full font-bold text-xs shadow-sm border transition-all cursor-pointer ${
-							isFilterOpen
-								? 'bg-purple-50 dark:bg-purple-500/10 border-purple-200 dark:border-purple-500/30 text-purple-600 dark:text-purple-400'
-								: 'bg-white dark:bg-zinc-800 border-gray-200 dark:border-zinc-700 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-zinc-700'
-						}`}
-					>
-						<Filter class="w-3.5 h-3.5" />
-						<span>{t('common.filters') || 'Filters'}</span>
-					</button>
+				<div class="relative w-full">
+					<div class="relative flex items-center h-11 p-1 w-full">
+						<div class="absolute inset-0 ios-liquid-glass rounded-full pointer-events-none"></div>
+						<div class="relative z-10 flex items-center gap-1 w-full">
+							<button
+								type="button"
+								onclick={() => (isFilterOpen = !isFilterOpen)}
+								data-filter-toggle="true"
+								class="flex-1 h-9 px-3 rounded-full text-xs font-black text-gray-800 dark:text-gray-100 hover:bg-black/[0.05] dark:hover:bg-white/[0.08] whitespace-nowrap truncate text-center transition-colors cursor-pointer"
+							>
+								{displayLabel}
+							</button>
+							<div class="w-px h-5 bg-black/10 dark:bg-white/10 shrink-0"></div>
+							<button
+								type="button"
+								onclick={() => (isFilterOpen = !isFilterOpen)}
+								data-filter-toggle="true"
+								class={`flex-1 flex items-center justify-center gap-1.5 h-9 px-3 rounded-full font-bold text-xs transition-all cursor-pointer ${
+									isFilterOpen
+										? 'bg-purple-500/15 dark:bg-purple-500/25 text-purple-600 dark:text-purple-400'
+										: 'text-gray-700 dark:text-gray-200 hover:bg-black/[0.05] dark:hover:bg-white/[0.08] hover:text-purple-600 dark:hover:text-purple-400'
+								}`}
+							>
+								<Filter class="w-3.5 h-3.5" />
+								<span>{t('common.filters') || 'Filters'}</span>
+							</button>
+						</div>
+					</div>
 
 					{#if isFilterOpen}
 						<div
 							use:clickOutside
 							transition:slide={{ duration: 200 }}
-							class="absolute top-full left-0 mt-2 z-[7000] w-[calc(100vw-2rem)] md:w-[320px] max-w-[400px]"
+							class="absolute top-full left-0 mt-2.5 z-[7000] w-[calc(100vw-2rem)] md:w-[320px] max-w-[400px]"
 						>
 							<TheaterFilters
 								bind:isAllData={dashboardFilter.isAllData}

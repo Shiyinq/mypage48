@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { LayoutGrid, List, Calendar, X, ChevronDown, Search, Filter } from 'lucide-svelte';
+	import { LayoutGrid, List, Calendar, X, ChevronDown, Search, Filter, Check } from 'lucide-svelte';
 	import { useTranslation } from '$lib/i18n/useTranslation';
 	import { fly } from 'svelte/transition';
 	import { onMount } from 'svelte';
@@ -126,6 +126,24 @@
 	}
 
 	let filterButton: HTMLButtonElement | undefined = $state();
+	let setlistDropdownRef: HTMLDivElement | undefined = $state();
+	let showSetlistMenu = $state(false);
+
+	function selectTitle(nextTitle: string) {
+		title = nextTitle;
+		showSetlistMenu = false;
+		updateFilters();
+	}
+
+	function handleSetlistOutsideClick(event: MouseEvent) {
+		if (
+			showSetlistMenu &&
+			setlistDropdownRef &&
+			!setlistDropdownRef.contains(event.target as Node)
+		) {
+			showSetlistMenu = false;
+		}
+	}
 
 	$effect(() => {
 		activeFilterCount =
@@ -137,114 +155,158 @@
 	});
 </script>
 
+<svelte:window onclick={handleSetlistOutsideClick} />
+
 <div class="flex flex-col gap-4 w-full relative">
 	{#if !cardOnly}
 		<div
 			class={isSidebar
-				? 'flex items-center gap-2 w-full'
-				: 'ios-liquid-glass flex items-center gap-1 p-1 h-11 rounded-full w-full'}
+				? 'relative flex items-center h-11 p-1 w-full'
+				: 'relative inline-flex items-center h-11 p-1 w-full sm:w-auto'}
 		>
-			<!-- Title Dropdown -->
-			<div class="relative flex-1 min-w-0 group">
+			<div class="absolute inset-0 ios-liquid-glass rounded-full pointer-events-none"></div>
+
+			<div
+				class={isSidebar
+					? 'relative z-10 flex items-center gap-1 w-full'
+					: 'relative z-10 flex items-center gap-1 w-full sm:w-auto'}
+			>
+				<!-- Title Dropdown -->
 				<div
-					class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 dark:text-zinc-400 pointer-events-none"
+					class="relative {isSidebar ? 'flex-1 min-w-0' : 'flex-1 sm:flex-initial min-w-0'}"
+					bind:this={setlistDropdownRef}
 				>
-					{#if isLoadingTitles}
+					<button
+						type="button"
+						id="history-setlist-select"
+						onclick={() => {
+							showSetlistMenu = !showSetlistMenu;
+							if (showSetlistMenu) showFilters = false;
+						}}
+						class={`w-full ${isSidebar ? '' : 'sm:w-auto'} h-9 px-3.5 rounded-full text-xs sm:text-sm font-semibold flex items-center justify-between ${isSidebar ? '' : 'sm:justify-start'} gap-2 transition-all cursor-pointer ${
+							title || showSetlistMenu
+								? 'bg-red-500/15 dark:bg-red-500/25 text-red-600 dark:text-red-400'
+								: 'text-gray-800 dark:text-gray-100 hover:bg-black/[0.05] dark:hover:bg-white/[0.08]'
+						}`}
+						aria-label={t('common.allSetlists') || 'All Setlists'}
+						aria-expanded={showSetlistMenu}
+					>
+						<span class="flex items-center gap-2 min-w-0">
+							{#if isLoadingTitles}
+								<span
+									class="w-4 h-4 border-2 border-gray-300 border-t-red-500 rounded-full animate-spin shrink-0"
+								></span>
+							{:else}
+								<Search class="w-4 h-4 shrink-0 opacity-70" />
+							{/if}
+							<span class="truncate {isSidebar ? '' : 'sm:max-w-[180px]'}">
+								{title || t('common.allSetlists') || 'All Setlists'}
+							</span>
+						</span>
+						<ChevronDown
+							class="w-4 h-4 shrink-0 opacity-60 transition-transform duration-200 {showSetlistMenu
+								? 'rotate-180'
+								: ''}"
+						/>
+					</button>
+
+					{#if showSetlistMenu}
 						<div
-							class="w-4 h-4 border-2 border-gray-300 border-t-red-500 rounded-full animate-spin"
-						></div>
-					{:else}
-						<Search class="w-4 h-4" />
+							transition:fly={{ y: -8, duration: 180 }}
+							class="ios-liquid-popover absolute top-full left-0 mt-2.5 p-1.5 rounded-[22px] z-[7000] min-w-[230px] max-w-[300px] max-h-72 overflow-y-auto custom-scrollbar flex flex-col gap-0.5"
+						>
+							<button
+								type="button"
+								onclick={() => selectTitle('')}
+								class={`w-full text-left px-3 py-2 rounded-xl text-xs font-bold flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+									!title
+										? 'bg-red-500/15 dark:bg-red-500/25 text-red-600 dark:text-red-400'
+										: 'text-gray-700 dark:text-gray-200 hover:bg-black/[0.05] dark:hover:bg-white/[0.08]'
+								}`}
+							>
+								<span class="truncate">{t('common.allSetlists') || 'All Setlists'}</span>
+								{#if !title}
+									<Check class="w-3.5 h-3.5 shrink-0" />
+								{/if}
+							</button>
+							{#each availableTitles as itemTitle}
+								<button
+									type="button"
+									onclick={() => selectTitle(itemTitle)}
+									class={`w-full text-left px-3 py-2 rounded-xl text-xs font-semibold flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+										title === itemTitle
+											? 'bg-red-500/15 dark:bg-red-500/25 text-red-600 dark:text-red-400 font-bold'
+											: 'text-gray-700 dark:text-gray-200 hover:bg-black/[0.05] dark:hover:bg-white/[0.08]'
+									}`}
+								>
+									<span class="truncate">{itemTitle}</span>
+									{#if title === itemTitle}
+										<Check class="w-3.5 h-3.5 shrink-0" />
+									{/if}
+								</button>
+							{/each}
+						</div>
 					{/if}
 				</div>
 
-				<select
-					id="history-setlist-select"
-					name="setlist"
-					bind:value={title}
-					onchange={updateFilters}
-					class={isSidebar
-						? 'w-full pl-9 pr-8 py-2 bg-black/[0.04] dark:bg-white/[0.07] border border-black/[0.07] dark:border-white/[0.1] rounded-full text-sm font-medium text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all appearance-none cursor-pointer'
-						: 'w-full h-9 pl-9 pr-9 bg-transparent hover:bg-black/[0.04] dark:hover:bg-white/[0.07] rounded-full text-sm font-semibold text-gray-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-red-500/40 transition-all appearance-none cursor-pointer'}
-					aria-label={t('common.allSetlists') || 'All Setlists'}
-				>
-					<option value="">{t('common.allSetlists') || 'All Setlists'}</option>
-					{#each availableTitles as t}
-						<option value={t}>{t}</option>
-					{/each}
-				</select>
-
-				<ChevronDown
-					class="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none"
-				/>
-			</div>
-
-			{#if !isSidebar}
 				<div class="w-px h-5 bg-black/10 dark:bg-white/10 shrink-0"></div>
-			{/if}
 
-			<!-- Filter Toggle Button -->
-			<button
-				bind:this={filterButton}
-				onclick={() => (showFilters = !showFilters)}
-				data-filter-toggle="true"
-				class={`flex items-center gap-2 px-3.5 h-9 rounded-full transition-all cursor-pointer relative font-bold text-xs shrink-0 ${
-					isSidebar
-						? showFilters || activeFilterCount > 0
-							? 'bg-red-500/15 dark:bg-red-500/25 border border-red-500/25 text-red-600 dark:text-red-400'
-							: 'bg-black/[0.04] dark:bg-white/[0.07] border border-black/[0.07] dark:border-white/[0.1] text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white'
-						: showFilters || activeFilterCount > 0
+				<!-- Filter Toggle Button -->
+				<button
+					bind:this={filterButton}
+					onclick={() => {
+						showFilters = !showFilters;
+						if (showFilters) showSetlistMenu = false;
+					}}
+					data-filter-toggle="true"
+					class={`flex items-center gap-2 px-3.5 h-9 rounded-full transition-all cursor-pointer relative font-bold text-xs shrink-0 ${
+						showFilters || activeFilterCount > 0
 							? 'bg-red-500/15 dark:bg-red-500/25 text-red-600 dark:text-red-400'
 							: 'text-gray-700 dark:text-gray-200 hover:bg-black/[0.05] dark:hover:bg-white/[0.08] hover:text-red-600 dark:hover:text-red-400'
-				}`}
-				title="Advanced Filters"
-			>
-				<Filter class="w-4 h-4" />
-				<span>{t('common.filters') || 'Filters'}</span>
-				{#if activeFilterCount > 0}
-					<span
-						class="absolute -top-0.5 -right-0.5 flex h-2.5 w-2.5 items-center justify-center rounded-full bg-red-500"
-					>
+					}`}
+					title="Advanced Filters"
+				>
+					<Filter class="w-4 h-4" />
+					<span>{t('common.filters') || 'Filters'}</span>
+					{#if activeFilterCount > 0}
 						<span
-							class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"
-						></span>
-						<span class="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
-					</span>
-				{/if}
-			</button>
+							class="absolute -top-0.5 -right-0.5 flex h-2.5 w-2.5 items-center justify-center rounded-full bg-red-500"
+						>
+							<span
+								class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"
+							></span>
+							<span class="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
+						</span>
+					{/if}
+				</button>
 
-			<!-- View Toggle -->
-			{#if showViewToggle}
-				{#if !isSidebar}
+				<!-- View Toggle -->
+				{#if showViewToggle}
 					<div
 						class="w-px h-5 bg-black/10 dark:bg-white/10 shrink-0 {hideViewToggleOnMobile
 							? 'hidden md:block'
 							: ''}"
 					></div>
+					<div
+						class={`flex items-center gap-0.5 shrink-0 ${hideViewToggleOnMobile ? 'hidden md:flex' : ''}`}
+					>
+						<button
+							onclick={() => (viewMode = 'GRID')}
+							class={`w-9 h-9 flex items-center justify-center rounded-full transition-all cursor-pointer ${viewMode === 'GRID' ? 'bg-red-500/15 dark:bg-red-500/25 text-red-600 dark:text-red-400' : 'text-gray-500 dark:text-zinc-400 hover:bg-black/[0.05] dark:hover:bg-white/[0.08] hover:text-gray-800 dark:hover:text-gray-200'}`}
+							title="Grid View"
+						>
+							<LayoutGrid class="w-4 h-4" />
+						</button>
+						<button
+							onclick={() => (viewMode = 'TABLE')}
+							class={`w-9 h-9 flex items-center justify-center rounded-full transition-all cursor-pointer ${viewMode === 'TABLE' ? 'bg-red-500/15 dark:bg-red-500/25 text-red-600 dark:text-red-400' : 'text-gray-500 dark:text-zinc-400 hover:bg-black/[0.05] dark:hover:bg-white/[0.08] hover:text-gray-800 dark:hover:text-gray-200'}`}
+							title="Table View"
+						>
+							<List class="w-4 h-4" />
+						</button>
+					</div>
 				{/if}
-				<div
-					class={`flex items-center gap-0.5 shrink-0 ${
-						isSidebar
-							? 'bg-black/[0.04] dark:bg-white/[0.07] p-0.5 rounded-full border border-black/[0.07] dark:border-white/[0.1]'
-							: ''
-					} ${hideViewToggleOnMobile ? 'hidden md:flex' : ''}`}
-				>
-					<button
-						onclick={() => (viewMode = 'GRID')}
-						class={`w-9 h-9 flex items-center justify-center rounded-full transition-all cursor-pointer ${viewMode === 'GRID' ? 'bg-red-500/15 dark:bg-red-500/25 text-red-600 dark:text-red-400' : 'text-gray-500 dark:text-zinc-400 hover:bg-black/[0.05] dark:hover:bg-white/[0.08] hover:text-gray-800 dark:hover:text-gray-200'}`}
-						title="Grid View"
-					>
-						<LayoutGrid class="w-4 h-4" />
-					</button>
-					<button
-						onclick={() => (viewMode = 'TABLE')}
-						class={`w-9 h-9 flex items-center justify-center rounded-full transition-all cursor-pointer ${viewMode === 'TABLE' ? 'bg-red-500/15 dark:bg-red-500/25 text-red-600 dark:text-red-400' : 'text-gray-500 dark:text-zinc-400 hover:bg-black/[0.05] dark:hover:bg-white/[0.08] hover:text-gray-800 dark:hover:text-gray-200'}`}
-						title="Table View"
-					>
-						<List class="w-4 h-4" />
-					</button>
-				</div>
-			{/if}
+			</div>
 		</div>
 	{/if}
 

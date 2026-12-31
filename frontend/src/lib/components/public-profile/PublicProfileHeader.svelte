@@ -830,7 +830,7 @@
 						<div class="flex items-center gap-2 justify-end">
 							<button
 								type="button"
-								class="flex items-center gap-1.5 px-4 py-1.5 idol-gradient text-white rounded-xl text-xs font-bold transition-all duration-300 disabled:opacity-50 shadow-md shadow-red-500/20 cursor-pointer"
+								class="flex items-center gap-1.5 px-4 py-1.5 ios-liquid-btn-accent text-white rounded-full text-xs font-bold hover:brightness-105 active:scale-95 transition-all duration-300 disabled:opacity-50 cursor-pointer"
 								onclick={saveBio}
 								disabled={isSavingBio}
 							>

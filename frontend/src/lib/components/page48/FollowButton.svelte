@@ -94,7 +94,7 @@
 		} ${
 			canUndo
 				? 'border border-gray-300 text-gray-800 hover:border-red-300 hover:text-red-600 dark:border-zinc-700 dark:text-gray-200 dark:hover:border-red-900 dark:hover:text-red-400'
-				: 'bg-red-600 text-white hover:bg-red-700'
+				: 'ios-liquid-btn-accent text-white hover:brightness-105 active:scale-95'
 		}`}
 		onclick={toggle}
 		disabled={busy}

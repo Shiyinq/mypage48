@@ -73,7 +73,7 @@
 		<button
 			type="button"
 			onclick={() => (isCollapsed = false)}
-			class="group flex items-center gap-1 pl-2 pr-2 py-2 rounded-l-full text-white border border-r-0 border-white/25 transition-all duration-300 hover:pr-3 hover:brightness-105 cursor-pointer idol-gradient shadow-lg shadow-red-500/30"
+			class="group flex items-center gap-1 pl-2 pr-2 py-2 rounded-l-full text-white ios-liquid-btn-accent !border-r-0 transition-all duration-300 hover:pr-3 hover:brightness-105 cursor-pointer"
 			aria-label={t('wrapped.screenshot.label')}
 			title={t('wrapped.screenshot.label')}
 		>
@@ -84,7 +84,7 @@
 		</button>
 	{:else}
 		<div
-			class="flex flex-col rounded-[18px] text-white border border-white/20 overflow-hidden transition-transform duration-300 idol-gradient shadow-lg shadow-red-500/30 {showMenu ||
+			class="flex flex-col rounded-[22px] text-white ios-liquid-btn-accent overflow-hidden transition-transform duration-300 {showMenu ||
 			isCapturing
 				? ''
 				: 'hover:scale-[1.03]'}"

@@ -323,7 +323,7 @@
 							'Mohon maaf, data statistik, chat, dan detail tangkapan layar untuk live ini belum didukung atau tidak ditemukan di sistem.'}
 					</p>
 					<button
-						class="px-6 py-2.5 bg-red-500 hover:bg-red-600 text-white text-sm font-bold rounded-full transition-colors shadow-sm cursor-pointer"
+						class="px-6 py-2.5 ios-liquid-btn-accent text-white text-sm font-bold rounded-full hover:brightness-105 active:scale-95 transition-all cursor-pointer"
 						onclick={() => history.back()}
 					>
 						<div class="flex items-center gap-2">
@@ -433,7 +433,7 @@
 								{#if canShowReplay && data.youtube_id}
 									<button
 										onclick={() => goToReplay(data)}
-										class="hidden lg:inline-flex items-center gap-2 mt-3 px-4 py-2 bg-red-500 hover:bg-red-600 text-white text-xs font-bold rounded-full transition-colors shadow-sm w-fit cursor-pointer"
+										class="hidden lg:inline-flex items-center gap-2 mt-3 px-4 py-2 ios-liquid-btn-accent text-white text-xs font-bold rounded-full hover:brightness-105 active:scale-95 transition-all w-fit cursor-pointer"
 									>
 										<Play size={14} />
 										{t('liveHistory.detail.watchReplay') || 'Watch Replay'}
@@ -445,7 +445,7 @@
 						{#if canShowReplay && data.youtube_id}
 							<button
 								onclick={() => goToReplay(data)}
-								class="lg:hidden inline-flex items-center justify-center gap-2 mt-3 px-4 py-2.5 bg-red-500 hover:bg-red-600 text-white text-xs font-bold rounded-full transition-colors shadow-sm w-full cursor-pointer"
+								class="lg:hidden inline-flex items-center justify-center gap-2 mt-3 px-4 py-2.5 ios-liquid-btn-accent text-white text-xs font-bold rounded-full hover:brightness-105 active:scale-95 transition-all w-full cursor-pointer"
 							>
 								<Play size={14} />
 								{t('liveHistory.detail.watchReplay') || 'Watch Replay'}

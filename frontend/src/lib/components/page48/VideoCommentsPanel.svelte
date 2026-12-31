@@ -379,7 +379,7 @@
 			<div class="p-4">
 				<a
 					href="/login"
-					class="block rounded-full bg-red-600 px-5 py-2.5 text-center text-[13px] font-semibold text-white transition-colors hover:bg-red-700"
+					class="block rounded-full ios-liquid-btn-accent px-5 py-2.5 text-center text-[13px] font-semibold text-white hover:brightness-105 active:scale-95 transition-all"
 				>
 					{t('page48.video.commentsSignIn')}
 				</a>
