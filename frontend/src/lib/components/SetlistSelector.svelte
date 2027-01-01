@@ -236,9 +236,10 @@
 				class="p-6 border-t border-gray-100 dark:border-zinc-800 bg-white/70 dark:bg-zinc-900/70 backdrop-blur-md flex justify-end gap-3 z-10"
 			>
 				<button
+				<button
 					type="button"
 					onclick={close}
-					class="px-4 py-2 rounded-xl text-gray-500 hover:text-gray-700 font-bold text-sm transition-colors cursor-pointer"
+					class="px-4 py-2 rounded-full text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 font-bold text-sm transition-colors cursor-pointer"
 				>
 					{t('common.cancel')}
 				</button>
@@ -246,7 +247,7 @@
 					type="button"
 					disabled={!selectedOption}
 					onclick={confirmSelection}
-					class="idol-gradient text-white px-6 py-2 rounded-xl font-bold text-sm shadow-lg shadow-red-200 hover:shadow-xl hover:scale-105 transition-all disabled:opacity-50 disabled:scale-100 disabled:shadow-none cursor-pointer"
+					class="ios-liquid-btn-accent text-white px-6 py-2 rounded-full font-bold text-sm hover:brightness-105 active:scale-95 transition-all disabled:opacity-50 disabled:hover:brightness-100 cursor-pointer"
 				>
 					{t('common.confirmSelection')}
 				</button>
