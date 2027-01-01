@@ -77,7 +77,7 @@
 					class="w-full h-32 border-2 border-dashed rounded-xl transition-all flex items-center justify-center overflow-hidden relative group
 					{isDragging
 						? 'border-red-500 bg-red-50 dark:bg-red-900/10 scale-[1.02] ring-4 ring-red-500/20'
-						: 'border-red-200 dark:border-red-900/30 ios-liquid-glass hover:bg-red-50 dark:hover:bg-red-900/10'}"
+						: 'border-red-200 dark:border-red-900/30 bg-gray-50 dark:bg-zinc-900 hover:bg-red-50 dark:hover:bg-red-900/10'}"
 				>
 					{#if twoShotImage}
 						<img src={twoShotImage} alt="2shot" class="w-full h-full object-contain" />
@@ -143,7 +143,7 @@
 							onchange={(e) => {
 								twoShotPrice = TWO_SHOT_DEFAULT_PRICE[e.currentTarget.value as TwoShotType];
 							}}
-							class="w-full pl-9 pr-8 py-3 ios-liquid-glass border border-black/5 dark:border-white/10 rounded-xl focus:ring-red-500 outline-none text-sm font-medium text-gray-900 dark:text-gray-100 appearance-none cursor-pointer"
+							class="w-full pl-9 pr-8 py-3 bg-gray-50 dark:bg-zinc-900 border border-black/5 dark:border-white/10 rounded-xl focus:ring-red-500 outline-none text-sm font-medium text-gray-900 dark:text-gray-100 appearance-none cursor-pointer"
 						>
 							{#each TWO_SHOT_TYPES as twoShotTypeOption}
 								<option value={twoShotTypeOption}>{twoShotTypeOption}</option>
@@ -171,7 +171,7 @@
 							bind:value={twoShotPrice}
 							onkeydown={preventNonNumericInput}
 							oninput={() => (twoShotPrice = enforceMin(twoShotPrice, 0))}
-							class="w-full pl-9 pr-3 py-3 ios-liquid-glass border border-black/5 dark:border-white/10 rounded-xl focus:ring-red-500 outline-none text-sm font-medium text-gray-900 dark:text-gray-100"
+							class="w-full pl-9 pr-3 py-3 bg-gray-50 dark:bg-zinc-900 border border-black/5 dark:border-white/10 rounded-xl focus:ring-red-500 outline-none text-sm font-medium text-gray-900 dark:text-gray-100"
 						/>
 					</div>
 				</div>
