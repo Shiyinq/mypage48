@@ -108,7 +108,6 @@
 	<div
 		class="ticket-mask ios-liquid-glass cv-card rounded-2xl overflow-hidden flex flex-row h-[210px] w-full"
 	>
-		<!-- Image Section (Left) -->
 		<div class="w-[140px] sm:w-[180px] h-full relative bg-gray-50 overflow-hidden flex-shrink-0">
 			{#if posterImage || userImage}
 				<div class="w-full h-full relative">
