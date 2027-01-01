@@ -126,11 +126,14 @@
 
 <div class="space-y-6">
 	<div
-		class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 bg-white dark:bg-zinc-800 p-4 rounded-3xl shadow-sm border border-slate-100 dark:border-zinc-700"
+		class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 ios-liquid-glass p-4 rounded-3xl"
 	>
 		<div class="flex items-center gap-4">
 			<h2 class="text-xl font-bold text-gray-800 dark:text-white flex items-center gap-2 min-w-fit">
-				<MessageSquare class="w-5 h-5 text-cyan-600 dark:text-cyan-400" />
+				<span
+					class="p-2 rounded-xl bg-black/5 dark:bg-white/10 flex items-center justify-center shrink-0"
+					><MessageSquare class="w-5 h-5 text-cyan-600 dark:text-cyan-400" /></span
+				>
 				{t('admin.feedback.title')} ({feedbackStore.meta.total_data})
 			</h2>
 			<p
@@ -229,7 +232,7 @@
 				<!-- svelte-ignore a11y_click_events_have_key_events -->
 				<!-- svelte-ignore a11y_no_static_element_interactions -->
 				<div
-					class="p-5 rounded-2xl bg-white dark:bg-zinc-900/50 border border-slate-200 dark:border-zinc-800 hover:border-cyan-200 dark:hover:border-cyan-900/30 transition-all group cursor-pointer"
+					class="p-5 rounded-2xl ios-liquid-glass transition-all group cursor-pointer"
 					onclick={() => openModal(item)}
 				>
 					<div class="flex items-start gap-4">

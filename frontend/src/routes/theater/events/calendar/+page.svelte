@@ -137,7 +137,7 @@
 <div class="space-y-6">
 	<!-- Main Calendar Container -->
 	<div
-		class="h-[calc(100vh-250px)] md:h-[calc(100vh-100px)] flex flex-col bg-white dark:bg-zinc-900 rounded-xl shadow-sm border border-gray-200 dark:border-zinc-800 overflow-hidden"
+		class="h-[calc(100vh-250px)] md:h-[calc(100vh-100px)] flex flex-col ios-liquid-glass rounded-xl overflow-hidden"
 	>
 		<!-- Header -->
 		<!-- Header -->
@@ -173,7 +173,7 @@
 
 					<!-- Popover -->
 					<div
-						class="absolute top-full left-0 mt-2 bg-white dark:bg-zinc-800 rounded-xl shadow-xl border border-gray-200 dark:border-zinc-700 p-4 z-20 min-w-[280px]"
+						class="absolute top-full left-0 mt-2 ios-liquid-popover rounded-xl p-4 z-20 min-w-[280px]"
 					>
 						<!-- Year Selector -->
 						<div class="flex items-center justify-between mb-4 px-2">
@@ -228,21 +228,21 @@
 					class="hidden lg:flex items-center gap-2 md:gap-3 ml-2 md:ml-4 mr-auto text-xs font-medium text-gray-500 dark:text-gray-400"
 				>
 					<span
-						class="flex items-center gap-1.5 bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300 px-2 py-1 rounded-full border border-blue-100 dark:border-blue-900/30"
+						class="flex items-center gap-1.5 text-blue-700 dark:text-blue-300 px-2 py-1 rounded-full ios-liquid-glass"
 					>
 						<span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
 						{currentMonthEvents.filter((e) => e.type === 'SHOW' || (!e.type && e.setlistId)).length}
 						<span class="hidden sm:inline">{t('theater.events.setlist')}</span>
 					</span>
 					<span
-						class="flex items-center gap-1.5 bg-pink-50 dark:bg-pink-900/20 text-pink-700 dark:text-pink-300 px-2 py-1 rounded-full border border-pink-100 dark:border-pink-900/30"
+						class="flex items-center gap-1.5 text-pink-700 dark:text-pink-300 px-2 py-1 rounded-full ios-liquid-glass"
 					>
 						<span class="w-1.5 h-1.5 rounded-full bg-pink-500"></span>
 						{currentMonthEvents.filter((e) => e.type === 'BIRTHDAY' || e.isBirthday).length}
 						<span class="hidden sm:inline">{t('theater.events.birthday')}</span>
 					</span>
 					<span
-						class="flex items-center gap-1.5 bg-purple-50 dark:bg-purple-900/20 text-purple-700 dark:text-purple-300 px-2 py-1 rounded-full border border-purple-100 dark:border-purple-900/30"
+						class="flex items-center gap-1.5 text-purple-700 dark:text-purple-300 px-2 py-1 rounded-full ios-liquid-glass"
 					>
 						<span class="w-1.5 h-1.5 rounded-full bg-purple-500"></span>
 						{currentMonthEvents.filter(
@@ -264,7 +264,7 @@
 						const now = new Date();
 						goto(`?year=${now.getFullYear()}&month=${now.getMonth() + 1}`);
 					}}
-					class="hidden md:block cursor-pointer px-4 py-1.5 text-sm font-medium border border-gray-300 dark:border-zinc-700 rounded-full hover:bg-gray-50 dark:hover:bg-zinc-800 transition-colors text-gray-700 dark:text-gray-300 shadow-sm"
+					class="hidden md:block cursor-pointer px-4 py-1.5 text-sm font-medium rounded-full transition-colors text-gray-700 dark:text-gray-300 ios-liquid-glass"
 				>
 					{t('theater.events.today') || 'Today'}
 				</button>
@@ -273,24 +273,24 @@
 						const now = new Date();
 						goto(`?year=${now.getFullYear()}&month=${now.getMonth() + 1}`);
 					}}
-					class="md:hidden cursor-pointer px-3 py-1.5 text-sm font-medium border border-gray-300 dark:border-zinc-700 rounded-full hover:bg-gray-50 dark:hover:bg-zinc-800 transition-colors text-gray-700 dark:text-gray-300 shadow-sm"
+					class="md:hidden cursor-pointer px-3 py-1.5 text-sm font-medium rounded-full transition-colors text-gray-700 dark:text-gray-300 ios-liquid-glass"
 					aria-label="Today"
 				>
 					{t('theater.events.today') || 'Today'}
 				</button>
 
 				<!-- Arrows -->
-				<div class="flex items-center bg-gray-100 dark:bg-zinc-800 rounded-full p-0.5">
+				<div class="flex items-center ios-liquid-glass rounded-full p-0.5">
 					<button
 						onclick={() => changeMonth(-1)}
-						class="cursor-pointer p-1.5 hover:bg-white dark:hover:bg-zinc-700 rounded-full transition-all text-gray-600 dark:text-gray-400 shadow-sm hover:shadow"
+						class="cursor-pointer p-1.5 hover:bg-white/70 dark:hover:bg-white/10 rounded-full transition-all text-gray-600 dark:text-gray-400"
 						aria-label="Previous month"
 					>
 						<ChevronLeft class="w-4 h-4" />
 					</button>
 					<button
 						onclick={() => changeMonth(1)}
-						class="cursor-pointer p-1.5 hover:bg-white dark:hover:bg-zinc-700 rounded-full transition-all text-gray-600 dark:text-gray-400 shadow-sm hover:shadow"
+						class="cursor-pointer p-1.5 hover:bg-white/70 dark:hover:bg-white/10 rounded-full transition-all text-gray-600 dark:text-gray-400"
 						aria-label="Next month"
 					>
 						<ChevronRight class="w-4 h-4" />

@@ -59,11 +59,14 @@
 
 <div>
 	<div
-		class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 bg-white dark:bg-zinc-800 p-4 rounded-3xl shadow-sm"
+		class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 ios-liquid-glass p-4 rounded-3xl"
 	>
 		<div class="flex flex-col sm:flex-row sm:items-center gap-4 flex-1">
 			<h2 class="text-xl font-bold text-gray-800 dark:text-white flex items-center gap-2 min-w-fit">
-				<UserCheck class="w-5 h-5 text-red-500" />
+				<span
+					class="p-2 rounded-xl bg-black/5 dark:bg-white/10 flex items-center justify-center shrink-0"
+					><UserCheck class="w-5 h-5 text-red-500" /></span
+				>
 				{t('admin.users.title')} ({adminStore.users.total})
 			</h2>
 
@@ -77,7 +80,7 @@
 					bind:value={searchQuery}
 					oninput={handleSearch}
 					placeholder={t('admin.users.searchPlaceholder')}
-					class="w-full pl-9 pr-8 py-2 bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-700 rounded-xl text-sm focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none transition-all"
+					class="w-full pl-9 pr-8 py-2 bg-white/70 dark:bg-zinc-900/70 backdrop-blur-md border border-black/5 dark:border-white/10 rounded-xl text-sm focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none transition-all"
 					aria-label={t('admin.users.searchPlaceholder')}
 				/>
 				{#if searchQuery}
@@ -103,12 +106,12 @@
 			]}
 		/>
 	{:else}
-		<div class="glass-panel rounded-3xl overflow-hidden shadow-sm">
+		<div class="ios-liquid-glass rounded-3xl overflow-hidden">
 			<div class="overflow-x-auto">
 				<table class="w-full text-left border-collapse">
 					<thead>
 						<tr
-							class="bg-gray-50/80 dark:bg-zinc-800/80 border-b border-gray-200 dark:border-zinc-700 text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400 font-bold"
+							class="bg-black/[0.03] dark:bg-white/[0.04] border-b border-black/5 dark:border-white/10 text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400 font-bold"
 						>
 							<th class="p-4">{t('admin.users.table.userInfo')}</th>
 							<th class="p-4">{t('admin.users.table.status')}</th>
@@ -116,9 +119,7 @@
 							<th class="p-4">{t('admin.users.table.lastActive')}</th>
 						</tr>
 					</thead>
-					<tbody
-						class="bg-white/50 dark:bg-zinc-900/50 divide-y divide-gray-100 dark:divide-zinc-700"
-					>
+					<tbody class="divide-y divide-black/5 dark:divide-white/10">
 						{#each usersList as user}
 							<tr class="hover:bg-gray-50/50 dark:hover:bg-zinc-800/50 transition-colors">
 								<td class="p-4">

@@ -436,7 +436,7 @@
 				<div class="ios-liquid-glass p-4 rounded-2xl">
 					<div class="flex items-center gap-4">
 						<div
-							class="p-3 bg-gray-100 dark:bg-zinc-700 rounded-xl text-gray-600 dark:text-gray-300 shrink-0"
+							class="p-3 bg-gradient-to-br from-sky-400 to-sky-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(14,165,233,0.45)] text-white rounded-xl shrink-0"
 						>
 							<Newspaper class="w-6 h-6" />
 						</div>

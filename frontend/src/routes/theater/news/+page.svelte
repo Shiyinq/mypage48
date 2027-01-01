@@ -174,7 +174,7 @@
 			{#each list as item (item.news_id)}
 				<a
 					href={`/theater/news/${item.link}`}
-					class="group flex flex-row md:flex-col bg-white dark:bg-zinc-900 shadow-sm hover:shadow-xl rounded-2xl border border-gray-100 dark:border-white/5 transition-all duration-300 overflow-hidden"
+					class="group flex flex-row md:flex-col ios-liquid-glass-flat hover:shadow-xl rounded-2xl transition-all duration-300 overflow-hidden"
 					in:fade={{ duration: 300 }}
 				>
 					<!-- Image / Placeholder -->
@@ -254,7 +254,7 @@
 				<div class="flex flex-wrap justify-center gap-1.5 md:gap-2 max-w-full">
 					<!-- Previous Button -->
 					<button
-						class="w-9 h-9 md:w-10 md:h-10 flex items-center justify-center rounded-md bg-white dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50 dark:hover:bg-zinc-700 transition-colors"
+						class="w-9 h-9 md:w-10 md:h-10 flex items-center justify-center rounded-md ios-liquid-glass cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
 						disabled={pagination.current_page === 1}
 						onclick={() => handlePageChange(pagination.current_page - 1)}
 					>
@@ -270,10 +270,10 @@
 							>
 						{:else}
 							<button
-								class="w-9 h-9 md:w-10 md:h-10 flex items-center justify-center text-xs md:text-sm rounded-md border transition-colors cursor-pointer {page ===
+								class="w-9 h-9 md:w-10 md:h-10 flex items-center justify-center text-xs md:text-sm rounded-md transition-colors cursor-pointer {page ===
 								pagination.current_page
 									? 'bg-red-500 text-white border-red-500'
-									: 'bg-white dark:bg-zinc-800 border-gray-200 dark:border-zinc-700 hover:bg-gray-50 dark:hover:bg-zinc-700'}"
+									: 'ios-liquid-glass'}"
 								onclick={() => handlePageChange(Number(page))}
 							>
 								{page}
@@ -283,7 +283,7 @@
 
 					<!-- Next Button -->
 					<button
-						class="w-9 h-9 md:w-10 md:h-10 flex items-center justify-center rounded-md bg-white dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50 dark:hover:bg-zinc-700 transition-colors"
+						class="w-9 h-9 md:w-10 md:h-10 flex items-center justify-center rounded-md ios-liquid-glass cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
 						disabled={pagination.current_page === pagination.last_page}
 						onclick={() => handlePageChange(pagination.current_page + 1)}
 					>

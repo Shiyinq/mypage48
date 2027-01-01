@@ -172,7 +172,7 @@
 						{#if isActive}
 							<div
 								class="absolute inset-0 {entry.activeClass ||
-									'bg-red-600 shadow-red-500/25'} rounded-full shadow-lg ring-1 ring-white/25 z-0 transition-all duration-300"
+									'ios-liquid-btn-accent'} rounded-full z-0 transition-all duration-300"
 								in:receive={{ key: 'nav-active-pill' }}
 								out:send={{ key: 'nav-active-pill' }}
 							></div>
@@ -253,7 +253,7 @@
 						{#if isActive}
 							<div
 								class="absolute inset-0 {entry.activeClass ||
-									'bg-red-600 shadow-red-500/25'} rounded-full shadow-lg ring-1 ring-white/25 z-0 transition-all duration-300"
+									'ios-liquid-btn-accent'} rounded-full z-0 transition-all duration-300"
 								in:receive={{ key: 'nav-active-pill' }}
 								out:send={{ key: 'nav-active-pill' }}
 							></div>

@@ -297,11 +297,14 @@
 
 <div class="space-y-6">
 	<div
-		class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-2 bg-white dark:bg-zinc-800 p-4 rounded-3xl shadow-sm border border-slate-100 dark:border-zinc-700"
+		class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-2 ios-liquid-glass p-4 rounded-3xl"
 	>
 		<div class="flex items-center gap-4">
 			<h2 class="text-xl font-bold text-gray-800 dark:text-white flex items-center gap-2 min-w-fit">
-				<Flag class="w-5 h-5 text-rose-600 dark:text-rose-400" />
+				<span
+					class="p-2 rounded-xl bg-black/5 dark:bg-white/10 flex items-center justify-center shrink-0"
+					><Flag class="w-5 h-5 text-rose-600 dark:text-rose-400" /></span
+				>
 				{tab === 'banned'
 					? t('admin.reports.bannedTitle', { count: bannedTotal })
 					: t('admin.reports.title')}
@@ -332,10 +335,10 @@
 				<div class="flex flex-wrap items-center gap-1.5">
 					{#each statusOptions as option (option.key)}
 						<button
-							class="cursor-pointer px-3 py-1.5 rounded-lg text-xs font-bold transition-all border {status ===
+							class="cursor-pointer px-3 py-1.5 rounded-lg text-xs font-bold transition-all {status ===
 							option.key
-								? 'bg-slate-800 text-white border-slate-800 dark:bg-slate-200 dark:text-slate-900 dark:border-slate-200'
-								: 'bg-white text-slate-500 border-slate-200 hover:bg-slate-100 dark:bg-zinc-800/50 dark:text-slate-400 dark:border-zinc-700 dark:hover:bg-zinc-800'}"
+								? 'bg-slate-800 text-white border border-slate-800 dark:bg-slate-200 dark:text-slate-900 dark:border-slate-200'
+								: 'ios-liquid-glass-flat text-slate-500 dark:text-slate-400'}"
 							onclick={() => setStatus(option.key)}
 						>
 							{t(option.label)}
@@ -368,9 +371,7 @@
 		{:else}
 			<div class="grid gap-4">
 				{#each banned as user (user.userId)}
-					<div
-						class="p-5 rounded-2xl bg-white dark:bg-zinc-900/50 border border-slate-200 dark:border-zinc-800 flex items-start gap-3"
-					>
+					<div class="p-5 rounded-2xl ios-liquid-glass flex items-start gap-3">
 						<div
 							class="w-10 h-10 rounded-full overflow-hidden bg-gray-200 dark:bg-zinc-700 shrink-0"
 						>
@@ -445,9 +446,7 @@
 				{@const href = getTargetHref(group)}
 				{@const shown = group.reporters.slice(0, REPORTERS_SHOWN)}
 				{@const extra = group.reporters.length - shown.length}
-				<div
-					class="p-5 rounded-2xl bg-white dark:bg-zinc-900/50 border border-slate-200 dark:border-zinc-800"
-				>
+				<div class="p-5 rounded-2xl ios-liquid-glass">
 					<div class="flex flex-wrap items-center justify-between gap-2 mb-3">
 						<div class="flex flex-wrap items-center gap-2">
 							<span
@@ -617,12 +616,13 @@
 	<div
 		class="fixed inset-0 z-[1000] flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm"
 	>
-		<div
-			class="w-full max-w-md rounded-3xl bg-white dark:bg-zinc-900 p-6 shadow-2xl border border-slate-100 dark:border-zinc-800"
-		>
+		<div class="w-full max-w-md rounded-3xl ios-liquid-glass p-6">
 			<div class="flex items-center justify-between mb-4">
 				<h3 class="text-lg font-bold text-gray-900 dark:text-white flex items-center gap-2">
-					<Ban class="w-5 h-5 text-orange-500" />
+					<span
+						class="p-2 rounded-xl bg-black/5 dark:bg-white/10 flex items-center justify-center shrink-0"
+						><Ban class="w-5 h-5 text-orange-500" /></span
+					>
 					{t('admin.reports.ban.title')}
 				</h3>
 				<button
@@ -710,9 +710,7 @@
 	<div
 		class="fixed inset-0 z-[1000] flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm"
 	>
-		<div
-			class="w-full max-w-sm rounded-3xl bg-white dark:bg-zinc-900 p-6 shadow-2xl border border-slate-100 dark:border-zinc-800"
-		>
+		<div class="w-full max-w-sm rounded-3xl ios-liquid-glass p-6">
 			<p class="text-sm text-gray-800 dark:text-gray-100 whitespace-pre-wrap break-words">
 				{confirmState.message}
 			</p>

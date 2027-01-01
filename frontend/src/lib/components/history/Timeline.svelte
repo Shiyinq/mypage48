@@ -15,7 +15,7 @@
 	const { t } = useTranslation();
 </script>
 
-<div class="bg-white dark:bg-zinc-900 border border-gray-100 dark:border-zinc-800 rounded-3xl p-6">
+<div class="ios-liquid-glass rounded-3xl p-6">
 	<h3 class="font-bold text-gray-900 dark:text-white mb-6 flex items-center gap-2">
 		<Calendar class="w-5 h-5 text-purple-600" />
 		{t('theater.setlists.timeline')}

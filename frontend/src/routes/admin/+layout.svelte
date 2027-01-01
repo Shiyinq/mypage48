@@ -75,44 +75,44 @@
 			label: t('admin.dashboard.tabs.dashboard'),
 			icon: ShieldCheck,
 			exact: true,
-			activeClass: 'bg-indigo-500 shadow-indigo-500/20'
+			activeClass: 'ios-liquid-btn-indigo ios-liquid-btn-tint'
 		},
 		{
 			href: '/admin/users',
 			label: t('admin.dashboard.tabs.users'),
 			icon: UserCheck,
 			exact: true,
-			activeClass: 'bg-red-500 shadow-red-500/20'
+			activeClass: 'ios-liquid-btn-accent'
 		},
 		{
 			href: '/admin/members',
 			label: t('admin.dashboard.tabs.members'),
 			icon: Users,
-			activeClass: 'bg-pink-500 shadow-pink-500/20'
+			activeClass: 'ios-liquid-btn-pink ios-liquid-btn-tint'
 		},
 		{
 			href: '/admin/setlists',
 			label: t('admin.dashboard.tabs.setlists'),
 			icon: Music,
-			activeClass: 'bg-purple-500 shadow-purple-500/20'
+			activeClass: 'ios-liquid-btn-purple ios-liquid-btn-tint'
 		},
 		{
 			href: '/admin/feedback',
 			label: t('admin.dashboard.tabs.feedback'),
 			icon: MessageSquare,
-			activeClass: 'bg-cyan-500 shadow-cyan-500/20'
+			activeClass: 'ios-liquid-btn-cyan ios-liquid-btn-tint'
 		},
 		{
 			href: '/admin/reports',
 			label: t('admin.dashboard.tabs.reports'),
 			icon: Flag,
-			activeClass: 'bg-rose-500 shadow-rose-500/20'
+			activeClass: 'ios-liquid-btn-rose ios-liquid-btn-tint'
 		},
 		{
 			href: '/admin/settings',
 			label: t('admin.dashboard.tabs.settings'),
 			icon: Settings,
-			activeClass: 'bg-slate-500 shadow-slate-500/20'
+			activeClass: 'ios-liquid-btn-slate ios-liquid-btn-tint'
 		}
 	]);
 

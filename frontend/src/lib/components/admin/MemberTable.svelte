@@ -22,7 +22,7 @@
 		<table class="w-full text-left border-collapse">
 			<thead>
 				<tr
-					class="bg-gray-50/80 dark:bg-zinc-800/80 border-b border-gray-200 dark:border-zinc-700 text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400 font-bold"
+					class="bg-black/[0.03] dark:bg-white/[0.04] border-b border-black/5 dark:border-white/10 text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400 font-bold"
 				>
 					<th class="p-4">{t('admin.members.table.memberInfo')}</th>
 					<th class="p-4">{t('admin.members.table.generation')}</th>
@@ -31,7 +31,7 @@
 					<th class="p-4 text-right">{t('admin.members.table.actions')}</th>
 				</tr>
 			</thead>
-			<tbody class="bg-white/50 dark:bg-zinc-900/50 divide-y divide-gray-100 dark:divide-zinc-700">
+			<tbody class="divide-y divide-black/5 dark:divide-white/10">
 				{#each members as member (member.id)}
 					<tr
 						class="group border-b border-gray-100 dark:border-zinc-700 hover:bg-red-50/30 dark:hover:bg-red-900/10 transition-colors"
@@ -39,7 +39,7 @@
 						<td class="p-4">
 							<div class="flex items-center gap-3">
 								<div
-									class="w-10 h-10 rounded-full bg-gray-100 dark:bg-zinc-800 overflow-hidden flex-shrink-0 border border-gray-200 dark:border-zinc-700"
+									class="w-10 h-10 rounded-full bg-black/5 dark:bg-white/10 overflow-hidden flex-shrink-0 border border-black/5 dark:border-white/10"
 								>
 									{#if member.img}
 										<OptimizedImage

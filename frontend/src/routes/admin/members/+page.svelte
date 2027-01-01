@@ -123,11 +123,14 @@
 
 <div>
 	<div
-		class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 bg-white dark:bg-zinc-800 p-4 rounded-3xl shadow-sm"
+		class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 ios-liquid-glass p-4 rounded-3xl"
 	>
 		<div class="flex flex-col sm:flex-row sm:items-center gap-4 flex-1">
 			<h2 class="text-xl font-bold text-gray-800 dark:text-white flex items-center gap-2 min-w-fit">
-				<Users class="w-5 h-5 text-pink-500" />
+				<span
+					class="p-2 rounded-xl bg-black/5 dark:bg-white/10 flex items-center justify-center shrink-0"
+					><Users class="w-5 h-5 text-pink-500" /></span
+				>
 				{t('admin.members.title')} ({adminStore.members.total})
 			</h2>
 
@@ -141,7 +144,7 @@
 					bind:value={searchQuery}
 					oninput={handleSearch}
 					placeholder={t('admin.members.searchPlaceholder')}
-					class="w-full pl-9 pr-8 py-2 bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-700 rounded-xl text-sm focus:ring-2 focus:ring-pink-500 focus:border-pink-500 outline-none transition-all"
+					class="w-full pl-9 pr-8 py-2 bg-white/70 dark:bg-zinc-900/70 backdrop-blur-md border border-black/5 dark:border-white/10 rounded-xl text-sm focus:ring-2 focus:ring-pink-500 focus:border-pink-500 outline-none transition-all"
 					aria-label={t('admin.members.searchPlaceholder')}
 				/>
 				{#if searchQuery}

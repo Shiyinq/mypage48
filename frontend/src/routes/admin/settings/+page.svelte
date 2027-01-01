@@ -116,9 +116,7 @@
 		</div>
 	{/if}
 
-	<div
-		class="rounded-xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900"
-	>
+	<div class="rounded-xl ios-liquid-glass p-6">
 		<div class="mb-6">
 			<h2 class="text-lg font-semibold text-zinc-900 dark:text-white">
 				{t('admin.settings.idnLivePlus.title')}
