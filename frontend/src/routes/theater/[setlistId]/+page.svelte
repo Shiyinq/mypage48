@@ -330,7 +330,7 @@
 								href={`/theater/${encodeURIComponent(String(s.setlistId))}`}
 								class="w-full cursor-pointer group flex items-start p-2.5 rounded-xl transition-all duration-200 border {isActive
 									? 'bg-purple-50 dark:bg-purple-500/10 border-purple-200 dark:border-purple-500/30'
-									: 'border-transparent hover:bg-slate-100 dark:hover:bg-white/10/50'}"
+									: 'border-transparent hover:bg-black/5 dark:hover:bg-white/10'}"
 								onclick={() => {
 									if (innerWidth < 768) isSidebarVisible = false;
 								}}

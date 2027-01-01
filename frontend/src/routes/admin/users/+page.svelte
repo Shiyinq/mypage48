@@ -121,7 +121,7 @@
 					</thead>
 					<tbody class="divide-y divide-black/5 dark:divide-white/10">
 						{#each usersList as user}
-							<tr class="hover:bg-gray-50/50 dark:hover:bg-white/10/50 transition-colors">
+							<tr class="hover:bg-gray-50/50 dark:hover:bg-white/10 transition-colors">
 								<td class="p-4">
 									<div class="flex items-center gap-3">
 										{#if user.profilePicture}

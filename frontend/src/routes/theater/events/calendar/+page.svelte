@@ -325,7 +325,7 @@
 							class="border-b border-r border-gray-100 dark:border-zinc-800 p-1 flex flex-col items-center"
 						>
 							<div class="mt-1 mb-1 w-6 h-6 rounded-full bg-gray-200 dark:bg-zinc-800"></div>
-							<div class="w-full h-8 bg-black/5 dark:bg-white/10/50 rounded mt-1"></div>
+							<div class="w-full h-8 bg-black/5 dark:bg-white/10 rounded mt-1"></div>
 						</div>
 					{/each}
 				</div>
