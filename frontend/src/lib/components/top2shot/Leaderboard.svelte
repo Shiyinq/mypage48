@@ -22,11 +22,9 @@
 		}).format(val);
 </script>
 
-<div
-	class="bg-white dark:bg-zinc-800 rounded-3xl border border-gray-100 dark:border-zinc-700 shadow-sm overflow-hidden"
->
+<div class="ios-liquid-glass rounded-3xl overflow-hidden">
 	<div
-		class="p-6 border-b border-gray-100 dark:border-zinc-700 flex justify-between items-center bg-gray-50/50 dark:bg-zinc-800/50"
+		class="p-6 border-b border-gray-100 dark:border-zinc-700 flex justify-between items-center bg-white/60 dark:bg-zinc-900/60 backdrop-blur-md"
 	>
 		<div>
 			<h3 class="font-bold text-gray-800 dark:text-gray-200 text-lg">

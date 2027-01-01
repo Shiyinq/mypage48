@@ -166,11 +166,11 @@
 
 		<!-- Modal Content -->
 		<div
-			class="relative w-full max-w-2xl bg-white dark:bg-zinc-900 rounded-3xl shadow-2xl overflow-hidden animate-fade-in flex flex-col max-h-[85vh]"
+			class="relative w-full max-w-2xl ios-liquid-glass rounded-3xl shadow-2xl overflow-hidden animate-fade-in flex flex-col max-h-[85vh]"
 		>
 			<!-- Header -->
 			<div
-				class="p-6 border-b border-gray-100 dark:border-zinc-800 flex justify-between items-center bg-white dark:bg-zinc-900 z-10"
+				class="p-6 border-b border-gray-100 dark:border-zinc-800 flex justify-between items-center bg-white/70 dark:bg-zinc-900/70 backdrop-blur-md z-10"
 			>
 				<div>
 					<h3 class="text-xl font-black text-gray-800 dark:text-white">
@@ -302,7 +302,7 @@
 
 			<!-- Footer Action -->
 			<div
-				class="p-6 border-t border-gray-100 dark:border-zinc-800 bg-white dark:bg-zinc-900 flex justify-end gap-3 z-10"
+				class="p-6 border-t border-gray-100 dark:border-zinc-800 bg-white/70 dark:bg-zinc-900/70 backdrop-blur-md flex justify-end gap-3 z-10"
 			>
 				<button
 					type="button"

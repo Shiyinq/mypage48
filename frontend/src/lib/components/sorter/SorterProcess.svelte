@@ -93,8 +93,7 @@
 			fillIcon: false,
 			iconAnim: '',
 			showSheen: false,
-			badgeClass:
-				'bg-white/90 dark:bg-zinc-900/90 text-slate-700 dark:text-zinc-200 border-black/10 dark:border-white/10 shadow-sm'
+			badgeClass: 'ios-liquid-glass text-slate-700 dark:text-zinc-200'
 		};
 	});
 
@@ -284,7 +283,7 @@
 					class={`px-2 py-0.5 rounded-full text-xs font-black tabular-nums tracking-wider transition-all duration-300 ${
 						isFinalStretch
 							? 'bg-amber-500/15 text-amber-600 dark:text-amber-400 ring-1 ring-amber-500/30'
-							: 'bg-white/80 dark:bg-zinc-900/80 text-red-600 dark:text-red-400 ring-1 ring-black/5 dark:ring-white/10'
+							: 'ios-liquid-glass text-red-600 dark:text-red-400'
 					} ${isAnimating ? 'scale-110' : 'scale-100'}`}
 				>
 					{displayProgress}%
@@ -354,7 +353,7 @@
 						? 'bg-gradient-to-br from-amber-400 to-yellow-500 text-amber-950 border-amber-200 shadow-lg shadow-amber-500/40 scale-110'
 						: displayProgress >= 55
 							? 'bg-rose-50 dark:bg-rose-950/40 text-rose-500 dark:text-rose-400 border-rose-200 dark:border-rose-900/50'
-							: 'bg-white/80 dark:bg-zinc-900/80 text-slate-300 dark:text-zinc-600 border-black/10 dark:border-white/10'
+							: 'ios-liquid-glass text-slate-300 dark:text-zinc-600'
 				}`}
 			>
 				<Crown class="w-3.5 h-3.5" fill={isFinalStretch ? 'currentColor' : 'none'} />

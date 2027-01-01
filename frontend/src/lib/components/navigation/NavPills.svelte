@@ -149,7 +149,7 @@
 
 			{#if hasChildren}
 				<li
-					class="relative"
+					class="relative self-stretch"
 					onmouseenter={() => openDropdown(entry.href)}
 					onmouseleave={() => scheduleClose(entry.href)}
 				>
@@ -161,7 +161,7 @@
 						}}
 						aria-expanded={isOpen}
 						aria-haspopup="menu"
-						class="relative px-3 lg:px-4 py-2 rounded-full text-[11px] font-black uppercase tracking-widest transition-all duration-200 flex items-center justify-center gap-1 active:scale-95 cursor-pointer {isActive
+						class="relative h-full px-3 lg:px-4 py-2 rounded-full text-[11px] font-black uppercase tracking-widest transition-all duration-200 flex items-center justify-center gap-1 active:scale-95 cursor-pointer {isActive
 							? 'text-white'
 							: isOpen
 								? 'text-slate-950 dark:text-white bg-black/[0.06] dark:bg-white/[0.12]'
@@ -237,14 +237,14 @@
 					{/if}
 				</li>
 			{:else}
-				<li>
+				<li class="self-stretch">
 					<a
 						href={entry.disabled ? undefined : entry.href}
 						onclick={(event) => {
 							openDropdownHref = null;
 							if (onNavigate?.(entry.href, event)) event.preventDefault();
 						}}
-						class="relative px-3 lg:px-4 py-2 rounded-full text-[11px] font-black uppercase tracking-widest transition-all duration-200 flex items-center justify-center gap-1.5 active:scale-95 {isActive
+						class="relative h-full px-3 lg:px-4 py-2 rounded-full text-[11px] font-black uppercase tracking-widest transition-all duration-200 flex items-center justify-center gap-1.5 active:scale-95 {isActive
 							? 'text-white'
 							: 'text-slate-600 dark:text-zinc-300 hover:text-slate-950 dark:hover:text-white hover:bg-black/[0.05] dark:hover:bg-white/[0.1]'} {entry.disabled
 							? 'pointer-events-none opacity-40 cursor-not-allowed'

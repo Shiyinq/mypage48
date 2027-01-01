@@ -22,7 +22,7 @@
 
 <div class="relative group">
 	<div
-		class="relative overflow-hidden bg-white dark:bg-zinc-800 rounded-3xl shadow-sm border border-gray-100 dark:border-zinc-700 p-8 transition-all duration-300 hover:shadow-xl"
+		class="relative overflow-hidden ios-liquid-glass rounded-3xl p-8 transition-all duration-300 hover:shadow-xl"
 	>
 		<!-- Decorative Header Background -->
 		<div
@@ -38,9 +38,7 @@
 			</div>
 
 			<div class="relative mb-6 group-hover:scale-105 transition-transform duration-500">
-				<div
-					class="w-36 h-36 rounded-full p-1.5 bg-white dark:bg-zinc-800 shadow-xl ring-1 ring-gray-100 dark:ring-zinc-700 relative z-10"
-				>
+				<div class="w-36 h-36 rounded-full p-1.5 ios-liquid-glass relative z-10">
 					<div
 						class="w-full h-full rounded-full overflow-hidden bg-gray-100 dark:bg-zinc-700 relative"
 					>

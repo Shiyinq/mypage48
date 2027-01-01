@@ -44,9 +44,7 @@
 </script>
 
 <div in:fade={{ duration: 300 }} class="w-full max-w-2xl px-4 space-y-6">
-	<div
-		class="bg-white dark:bg-zinc-900 rounded-2xl p-6 shadow-md border border-gray-100 dark:border-zinc-800 space-y-6"
-	>
+	<div class="ios-liquid-glass rounded-2xl p-6 space-y-6">
 		<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
 			<div class="flex gap-2 font-black items-center">
 				<button

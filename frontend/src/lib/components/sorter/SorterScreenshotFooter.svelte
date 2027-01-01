@@ -8,7 +8,7 @@
 >
 	<div
 		data-screenshot-nowrap="true"
-		class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/80 dark:bg-zinc-900/80 border border-zinc-200/70 dark:border-zinc-800 shadow-sm whitespace-nowrap shrink-0"
+		class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full ios-liquid-glass whitespace-nowrap shrink-0"
 	>
 		<div
 			class="w-6 h-6 rounded-full idol-gradient flex items-center justify-center text-white shadow-sm shrink-0"

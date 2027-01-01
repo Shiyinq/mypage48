@@ -207,7 +207,7 @@
 			<button
 				type="button"
 				onclick={revealAllNow}
-				class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-black uppercase tracking-wider bg-white/95 dark:bg-zinc-900/95 hover:bg-red-50 dark:hover:bg-red-950/60 text-red-600 dark:text-red-400 border border-red-200/80 dark:border-red-900/50 shadow-xl shadow-black/10 backdrop-blur-md transition-all cursor-pointer active:scale-95 whitespace-nowrap"
+				class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-black uppercase tracking-wider ios-liquid-glass hover:bg-red-50/60 dark:hover:bg-red-950/60 text-red-600 dark:text-red-400 transition-all cursor-pointer active:scale-95 whitespace-nowrap"
 			>
 				<Eye class="w-3.5 h-3.5" />
 				{t('theater.sorter.revealAll') || 'Buka Semua'}
@@ -461,7 +461,7 @@
 										duration: 480,
 										easing: quintOut
 									}}
-									class={`flex items-center gap-3 bg-white dark:bg-zinc-900 rounded-xl p-2.5 border transition-all hover:scale-[1.02] hover:shadow-xl group relative overflow-hidden shadow-sm cursor-pointer ${
+									class={`flex items-center gap-3 ios-liquid-glass rounded-xl p-2.5 transition-all hover:scale-[1.02] hover:shadow-xl group relative overflow-hidden shadow-sm cursor-pointer ${
 										isPublic
 											? 'border-slate-100 dark:border-zinc-800 hover:border-red-600'
 											: 'border-zinc-100 dark:border-zinc-800 hover:border-red-600'

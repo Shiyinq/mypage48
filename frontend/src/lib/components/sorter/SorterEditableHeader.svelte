@@ -62,7 +62,7 @@
 	<!-- Date if available -->
 	{#if date}
 		<div
-			class="inline-flex w-fit items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 dark:bg-zinc-900/80 border border-zinc-200/70 dark:border-zinc-800 shadow-sm text-[10px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider"
+			class="inline-flex w-fit items-center gap-1.5 px-3 py-1.5 rounded-full ios-liquid-glass text-[10px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider"
 		>
 			<Calendar size={12} class="text-red-600 shrink-0" />
 			<span data-screenshot-nowrap="true" class="whitespace-nowrap">{date}</span>
@@ -71,7 +71,7 @@
 
 	<!-- TITLE -->
 	<div
-		class="flex items-center gap-2 w-fit max-w-full rounded-2xl bg-white/80 dark:bg-zinc-900/80 border border-zinc-200/70 dark:border-zinc-800 shadow-sm px-4 py-2 sm:px-5 sm:py-2.5"
+		class="flex items-center gap-2 w-fit max-w-full rounded-2xl ios-liquid-glass px-4 py-2 sm:px-5 sm:py-2.5"
 	>
 		{#if isEditingTitle}
 			<div
@@ -152,7 +152,7 @@
 
 	<!-- DESCRIPTION -->
 	<div
-		class="flex items-start gap-2 w-fit max-w-full rounded-2xl bg-white/80 dark:bg-zinc-900/80 border border-zinc-200/70 dark:border-zinc-800 shadow-sm px-4 py-2 sm:px-5 sm:py-2.5"
+		class="flex items-start gap-2 w-fit max-w-full rounded-2xl ios-liquid-glass px-4 py-2 sm:px-5 sm:py-2.5"
 	>
 		{#if isEditingDescription}
 			<div
@@ -244,7 +244,7 @@
 			{#each filters as filter}
 				<span
 					data-screenshot-nowrap="true"
-					class="inline-flex items-center px-2.5 py-1 rounded-full text-[9px] font-black tracking-wider uppercase border transition-all hover:scale-105 select-none whitespace-nowrap shrink-0 bg-white/80 dark:bg-zinc-900/80 border-zinc-200/70 dark:border-zinc-800 shadow-sm text-red-600 dark:text-red-400"
+					class="inline-flex items-center px-2.5 py-1 rounded-full text-[9px] font-black tracking-wider uppercase transition-all hover:scale-105 select-none whitespace-nowrap shrink-0 ios-liquid-glass text-red-600 dark:text-red-400"
 				>
 					{filter.match(/^\d+$/)
 						? t('theater.sorter.genLabel', { gen: filter })

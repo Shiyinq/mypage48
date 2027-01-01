@@ -141,7 +141,7 @@
 					<div
 						in:fly={{ y: 20, delay: i * 50, duration: 400 }}
 						onclick={() => sorter.viewHistoryDetail(item)}
-						class="group relative bg-white/80 dark:bg-zinc-900/80 border border-zinc-200/70 dark:border-zinc-800 shadow-sm rounded-3xl p-5 hover:border-red-400 dark:hover:border-red-600/50 transition-all hover:scale-[1.01] hover:shadow-xl hover:shadow-red-600/[0.02] flex flex-col justify-between min-h-[190px] cursor-pointer"
+						class="group relative ios-liquid-glass rounded-3xl p-5 hover:border-red-400 dark:hover:border-red-600/50 transition-all hover:scale-[1.01] hover:shadow-xl hover:shadow-red-600/[0.02] flex flex-col justify-between min-h-[190px] cursor-pointer"
 					>
 						<div class="space-y-3">
 							<!-- Top: Date and delete icon -->
