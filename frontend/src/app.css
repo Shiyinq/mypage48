@@ -174,6 +174,12 @@
 		contain-intrinsic-size: auto 320px;
 	}
 
+	/* List-item glass WITHOUT per-frame backdrop cost (near-identical on dark bg) */
+	.ios-liquid-glass-flat {
+		background: var(--ios-glass-bg);
+		border: 1px solid var(--ios-glass-border);
+		box-shadow: var(--ios-glass-shadow);
+	}
 	.ios-liquid-glass {
 		background: var(--ios-glass-bg);
 		backdrop-filter: var(--ios-glass-blur);
