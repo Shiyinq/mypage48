@@ -271,7 +271,8 @@
 				<!-- Seat -->
 				<div class="col-span-2 flex items-center mt-1">
 					<div
-						class="w-5 h-5 rounded-full bg-gradient-to-br from-red-400 to-red-600 border border-white/40 flex items-center justify-center mr-1.5 flex-shrink-0 text-white"
+						<div
+						class="w-5 h-5 rounded-full border border-red-200 dark:border-red-900/40 flex items-center justify-center mr-1.5 flex-shrink-0 text-red-500"
 					>
 						<MapPin class="w-2.5 h-2.5" />
 					</div>
