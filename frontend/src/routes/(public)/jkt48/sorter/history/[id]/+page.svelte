@@ -9,7 +9,6 @@
 	import type { SorterResponse } from '$lib/apis/sorter';
 	import SorterRankDisplay from '$lib/components/sorter/SorterRankDisplay.svelte';
 	import SorterEditableHeader from '$lib/components/sorter/SorterEditableHeader.svelte';
-	import SorterDownloadButton from '$lib/components/sorter/SorterDownloadButton.svelte';
 	import SorterScreenshotFooter from '$lib/components/sorter/SorterScreenshotFooter.svelte';
 
 	let { data }: { data: { id: string } } = $props();
@@ -184,7 +183,14 @@
 			pageType: 'history-detail',
 			layoutMode,
 			onSetLayout: (mode) => (layoutMode = mode),
-			onShare: shareResult
+			onShare: shareResult,
+			download: historyItem
+				? {
+						targetEl: captureRef,
+						title: historyItem.title,
+						onBeforeCapture: prepareScreenshot
+					}
+				: undefined
 		});
 		return () => {
 			sorterNavbarStore.reset();
@@ -238,13 +244,6 @@
 				<SorterScreenshotFooter />
 			</div>
 		</div>
-
-		<SorterDownloadButton
-			targetEl={captureRef}
-			title={historyItem.title}
-			{layoutMode}
-			onBeforeCapture={prepareScreenshot}
-		/>
 	{:else}
 		<div class="flex items-center justify-center min-h-[50vh]">
 			<p class="text-zinc-500 font-semibold">

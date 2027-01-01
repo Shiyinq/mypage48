@@ -20,6 +20,7 @@
 	import { AppBackground } from '$lib/components/common';
 	import { safeCrossfade } from '$lib/utils/transitions';
 	import { cubicOut } from 'svelte/easing';
+	import SorterDownloadButton from '$lib/components/sorter/SorterDownloadButton.svelte';
 
 	const [send, receive] = safeCrossfade({
 		duration: 280,
@@ -176,7 +177,7 @@
 									<button
 										onclick={() => sorterNavbarStore.onSave?.()}
 										disabled={sorterNavbarStore.isSaving}
-										class="w-9 h-9 bg-green-600 hover:bg-green-700 text-white font-black rounded-full transition-all shadow-md flex items-center justify-center cursor-pointer disabled:opacity-50"
+										class="w-9 h-9 ios-liquid-btn-success text-white font-black rounded-full transition-all flex items-center justify-center cursor-pointer disabled:opacity-50 hover:brightness-110 active:scale-95"
 										title={t('theater.sorter.save') || 'Save Results'}
 									>
 										{#if sorterNavbarStore.isSaving}
@@ -200,7 +201,7 @@
 							{#if sorterNavbarStore.pageType === 'sorter'}
 								<button
 									onclick={() => sorterNavbarStore.onRestart?.()}
-									class="w-9 h-9 bg-black/[0.04] dark:bg-white/[0.08] font-black rounded-full transition-all flex items-center justify-center cursor-pointer text-themed hover:bg-black/[0.08] dark:hover:bg-white/[0.14]"
+									class="w-9 h-9 ios-liquid-btn-warning font-black rounded-full transition-all flex items-center justify-center cursor-pointer text-white hover:brightness-110 active:scale-95 max-sm:hidden"
 									title={t('theater.sorter.restart')}
 								>
 									<RotateCcw size={14} />
@@ -208,17 +209,26 @@
 							{/if}
 						{/if}
 
+						{#if sorterNavbarStore.download}
+							<SorterDownloadButton
+								targetEl={sorterNavbarStore.download.targetEl}
+								title={sorterNavbarStore.download.title}
+								layoutMode={sorterNavbarStore.layoutMode}
+								onBeforeCapture={sorterNavbarStore.download.onBeforeCapture}
+							/>
+						{/if}
+
 						<div class="flex bg-black/[0.04] dark:bg-white/[0.07] rounded-full p-0.5">
 							<button
 								onclick={() => sorterNavbarStore.onSetLayout?.('card')}
-								class={`p-1.5 rounded-full transition-all cursor-pointer ${sorterNavbarStore.layoutMode === 'card' ? 'bg-red-600 text-white shadow-md shadow-red-600/20' : 'text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white'}`}
+								class={`p-1.5 rounded-full border border-transparent transition-[color,border-color,box-shadow] duration-150 cursor-pointer ${sorterNavbarStore.layoutMode === 'card' ? 'ios-liquid-btn-accent text-white' : 'text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white'}`}
 								title={t('theater.sorter.gridView')}
 							>
 								<LayoutGrid size={16} />
 							</button>
 							<button
 								onclick={() => sorterNavbarStore.onSetLayout?.('list')}
-								class={`p-1.5 rounded-full transition-all cursor-pointer ${sorterNavbarStore.layoutMode === 'list' ? 'bg-red-600 text-white shadow-md shadow-red-600/20' : 'text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white'}`}
+								class={`p-1.5 rounded-full border border-transparent transition-[color,border-color,box-shadow] duration-150 cursor-pointer ${sorterNavbarStore.layoutMode === 'list' ? 'ios-liquid-btn-accent text-white' : 'text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white'}`}
 								title={t('theater.sorter.listView')}
 							>
 								<List size={16} />

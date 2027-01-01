@@ -8,7 +8,6 @@
 	import { fade } from 'svelte/transition';
 	import SorterRankDisplay from '$lib/components/sorter/SorterRankDisplay.svelte';
 	import SorterEditableHeader from '$lib/components/sorter/SorterEditableHeader.svelte';
-	import SorterDownloadButton from '$lib/components/sorter/SorterDownloadButton.svelte';
 	import SorterScreenshotFooter from '$lib/components/sorter/SorterScreenshotFooter.svelte';
 	import { sorterNavbarStore } from '$lib/stores/sorterNavbar.svelte';
 
@@ -104,7 +103,15 @@
 			numQuestion: sorter.numQuestion,
 			onSetLayout: setLayout,
 			onShare: shareResults,
-			onRestart: restart
+			onRestart: restart,
+			download:
+				sorter.currentState === 'results'
+					? {
+							targetEl: captureRef,
+							title: sorter.resultsTitle,
+							onBeforeCapture: prepareScreenshot
+						}
+					: undefined
 		});
 		return () => {
 			sorterNavbarStore.reset();
@@ -169,12 +176,5 @@
 				<SorterScreenshotFooter />
 			</div>
 		</div>
-
-		<SorterDownloadButton
-			targetEl={captureRef}
-			title={sorter.resultsTitle}
-			{layoutMode}
-			onBeforeCapture={prepareScreenshot}
-		/>
 	{/if}
 </div>

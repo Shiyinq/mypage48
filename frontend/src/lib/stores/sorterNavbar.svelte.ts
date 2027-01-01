@@ -1,6 +1,12 @@
 // Simple reactive store for sorter navbar actions data.
 // NO Svelte Snippets here — only plain serializable data to avoid Symbol bugs.
 
+export type SorterDownloadState = {
+	targetEl?: HTMLElement;
+	title: string;
+	onBeforeCapture?: () => void | Promise<void>;
+};
+
 type SorterPageState = {
 	pageType: 'sorter' | 'history-detail' | 'history-list' | 'none';
 	layoutMode: 'card' | 'list';
@@ -9,6 +15,7 @@ type SorterPageState = {
 	isSaving: boolean;
 	savedHistoryId: string | null;
 	isLocalHistory?: boolean;
+	download?: SorterDownloadState;
 	// callbacks
 	onSetLayout?: (mode: 'card' | 'list') => void;
 	onSave?: () => void;
@@ -23,7 +30,8 @@ const defaultState: SorterPageState = {
 	numQuestion: 0,
 	isSaving: false,
 	savedHistoryId: null,
-	isLocalHistory: false
+	isLocalHistory: false,
+	download: undefined
 };
 
 const state = $state<SorterPageState>({ ...defaultState });
@@ -49,6 +57,9 @@ export const sorterNavbarStore = {
 	},
 	get isLocalHistory() {
 		return state.isLocalHistory;
+	},
+	get download() {
+		return state.download;
 	},
 	get onSetLayout() {
 		return state.onSetLayout;

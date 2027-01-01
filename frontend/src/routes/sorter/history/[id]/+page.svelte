@@ -8,7 +8,6 @@
 	import { sorterApi } from '$lib/apis/sorter';
 	import SorterRankDisplay from '$lib/components/sorter/SorterRankDisplay.svelte';
 	import SorterEditableHeader from '$lib/components/sorter/SorterEditableHeader.svelte';
-	import SorterDownloadButton from '$lib/components/sorter/SorterDownloadButton.svelte';
 	import SorterScreenshotFooter from '$lib/components/sorter/SorterScreenshotFooter.svelte';
 
 	import { Info } from 'lucide-svelte';
@@ -248,7 +247,14 @@
 			isLocalHistory: data.isLocal,
 			onSetLayout: (mode) => (layoutMode = mode),
 			onShare: shareResult,
-			onSave: data.isLocal ? saveToDB : undefined
+			onSave: data.isLocal ? saveToDB : undefined,
+			download: historyItem
+				? {
+						targetEl: captureRef,
+						title: historyItem.title,
+						onBeforeCapture: prepareScreenshot
+					}
+				: undefined
 		});
 		return () => {
 			sorterNavbarStore.reset();
@@ -319,13 +325,6 @@
 				<SorterScreenshotFooter />
 			</div>
 		</div>
-
-		<SorterDownloadButton
-			targetEl={captureRef}
-			title={historyItem.title}
-			{layoutMode}
-			onBeforeCapture={prepareScreenshot}
-		/>
 	{/if}
 </div>
 

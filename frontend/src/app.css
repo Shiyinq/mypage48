@@ -301,6 +301,93 @@
 			0 2px 8px rgba(0, 0, 0, 0.45);
 	}
 
+	.ios-liquid-btn-success {
+		background: linear-gradient(145deg, rgba(34, 197, 94, 0.94) 0%, rgba(21, 128, 61, 0.92) 100%);
+		backdrop-filter: blur(20px) saturate(180%);
+		-webkit-backdrop-filter: blur(20px) saturate(180%);
+		border: 1px solid rgba(255, 255, 255, 0.45);
+		box-shadow:
+			inset 0 1px 1px rgba(255, 255, 255, 0.6),
+			inset 0 -1px 2px rgba(20, 83, 45, 0.35),
+			0 10px 24px -4px rgba(22, 163, 74, 0.42),
+			0 2px 6px rgba(22, 163, 74, 0.22);
+	}
+
+	.dark .ios-liquid-btn-success {
+		border: 1px solid rgba(255, 255, 255, 0.28);
+		box-shadow:
+			inset 0 1px 1px rgba(255, 255, 255, 0.4),
+			inset 0 -1px 2px rgba(20, 83, 45, 0.5),
+			0 12px 28px -4px rgba(22, 163, 74, 0.5),
+			0 2px 8px rgba(0, 0, 0, 0.45);
+	}
+
+	.ios-liquid-btn-neutral {
+		background: linear-gradient(145deg, rgba(255, 255, 255, 0.8) 0%, rgba(228, 228, 231, 0.7) 100%);
+		backdrop-filter: blur(20px) saturate(180%);
+		-webkit-backdrop-filter: blur(20px) saturate(180%);
+		border: 1px solid rgba(255, 255, 255, 0.7);
+		box-shadow:
+			inset 0 1px 1px rgba(255, 255, 255, 0.8),
+			inset 0 -1px 2px rgba(0, 0, 0, 0.06),
+			0 6px 16px -4px rgba(0, 0, 0, 0.12);
+	}
+
+	.dark .ios-liquid-btn-neutral {
+		background: linear-gradient(
+			145deg,
+			rgba(255, 255, 255, 0.16) 0%,
+			rgba(255, 255, 255, 0.08) 100%
+		);
+		border: 1px solid rgba(255, 255, 255, 0.22);
+		box-shadow:
+			inset 0 1px 1px rgba(255, 255, 255, 0.25),
+			inset 0 -1px 2px rgba(0, 0, 0, 0.3),
+			0 6px 16px -4px rgba(0, 0, 0, 0.35);
+	}
+
+	.ios-liquid-btn-info {
+		background: linear-gradient(145deg, rgba(59, 130, 246, 0.94) 0%, rgba(29, 78, 216, 0.92) 100%);
+		backdrop-filter: blur(20px) saturate(180%);
+		-webkit-backdrop-filter: blur(20px) saturate(180%);
+		border: 1px solid rgba(255, 255, 255, 0.45);
+		box-shadow:
+			inset 0 1px 1px rgba(255, 255, 255, 0.6),
+			inset 0 -1px 2px rgba(30, 58, 138, 0.35),
+			0 10px 24px -4px rgba(37, 99, 235, 0.42),
+			0 2px 6px rgba(37, 99, 235, 0.22);
+	}
+
+	.dark .ios-liquid-btn-info {
+		border: 1px solid rgba(255, 255, 255, 0.28);
+		box-shadow:
+			inset 0 1px 1px rgba(255, 255, 255, 0.4),
+			inset 0 -1px 2px rgba(30, 58, 138, 0.5),
+			0 12px 28px -4px rgba(37, 99, 235, 0.5),
+			0 2px 8px rgba(0, 0, 0, 0.45);
+	}
+
+	.ios-liquid-btn-warning {
+		background: linear-gradient(145deg, rgba(245, 158, 11, 0.94) 0%, rgba(217, 119, 6, 0.92) 100%);
+		backdrop-filter: blur(20px) saturate(180%);
+		-webkit-backdrop-filter: blur(20px) saturate(180%);
+		border: 1px solid rgba(255, 255, 255, 0.45);
+		box-shadow:
+			inset 0 1px 1px rgba(255, 255, 255, 0.6),
+			inset 0 -1px 2px rgba(120, 53, 15, 0.35),
+			0 10px 24px -4px rgba(217, 119, 6, 0.42),
+			0 2px 6px rgba(217, 119, 6, 0.22);
+	}
+
+	.dark .ios-liquid-btn-warning {
+		border: 1px solid rgba(255, 255, 255, 0.28);
+		box-shadow:
+			inset 0 1px 1px rgba(255, 255, 255, 0.4),
+			inset 0 -1px 2px rgba(120, 53, 15, 0.5),
+			0 12px 28px -4px rgba(217, 119, 6, 0.5),
+			0 2px 8px rgba(0, 0, 0, 0.45);
+	}
+
 	.ios-edge-fade-bottom {
 		background: linear-gradient(
 			to top,
