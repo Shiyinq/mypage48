@@ -104,7 +104,7 @@
 
 <div class="shadow-sm hover:shadow-xl transition-all duration-300 w-full group rounded-2xl">
 	<div
-		class="ticket-mask ios-liquid-glass-flat cv-card rounded-2xl overflow-hidden flex flex-row h-[210px] w-full"
+		class="ticket-mask ios-liquid-glass-flat rounded-2xl overflow-hidden flex flex-row h-[210px] w-full"
 	>
 		<div class="w-[140px] sm:w-[180px] h-full relative bg-gray-50 overflow-hidden flex-shrink-0">
 			{#if posterImage || userImage}

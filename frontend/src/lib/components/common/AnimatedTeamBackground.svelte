@@ -64,7 +64,7 @@
 	});
 </script>
 
-<svelte:window onmousemove={handleMouseMove} bind:scrollY />
+<svelte:window onmousemove={handleMouseMove} />
 
 <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
 	<div
