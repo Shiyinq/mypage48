@@ -267,15 +267,15 @@
 				<div class="flex items-center ios-liquid-glass rounded-full p-0.5 scale-90 md:scale-100">
 					<button
 						onclick={() => changeMonth(-1)}
-						class="p-1.5 hover:bg-black/5 dark:hover:bg-white/10 rounded-full transition-all text-slate-600 hover:text-red-600 cursor-pointer active:scale-90"
+						class="p-1 hover:bg-black/5 dark:hover:bg-white/10 rounded-full transition-all text-slate-600 hover:text-red-600 cursor-pointer active:scale-90"
 					>
-						<ChevronLeft class="w-4 h-4 md:w-5 md:h-5" />
+						<ChevronLeft class="w-4 h-4" />
 					</button>
 					<button
 						onclick={() => changeMonth(1)}
-						class="p-1.5 hover:bg-black/5 dark:hover:bg-white/10 rounded-full transition-all text-slate-600 hover:text-red-600 cursor-pointer active:scale-90"
+						class="p-1 hover:bg-black/5 dark:hover:bg-white/10 rounded-full transition-all text-slate-600 hover:text-red-600 cursor-pointer active:scale-90"
 					>
-						<ChevronRight class="w-4 h-4 md:w-5 md:h-5" />
+						<ChevronRight class="w-4 h-4" />
 					</button>
 				</div>
 			</div>
