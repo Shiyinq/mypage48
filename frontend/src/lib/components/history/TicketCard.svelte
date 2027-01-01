@@ -254,11 +254,7 @@
 			<div class="px-3 py-2 grid grid-cols-2 gap-x-2 gap-y-1 text-xs">
 				<!-- Date & Time -->
 				<div class="flex items-center text-gray-600 dark:text-gray-400">
-					<div
-						class="w-5 h-5 rounded-full bg-gradient-to-br from-red-400 to-red-600 border border-white/40 flex items-center justify-center mr-1.5 flex-shrink-0 text-white"
-					>
-						<Calendar class="w-2.5 h-2.5" />
-					</div>
+					<Calendar class="w-3 h-3 mr-1.5 text-red-500 flex-shrink-0" />
 					<span class="truncate"
 						>{formatDate(ticket.event.date, {
 							day: 'numeric',
@@ -269,11 +265,7 @@
 				</div>
 
 				<div class="flex items-center text-gray-600 dark:text-gray-400">
-					<div
-						class="w-5 h-5 rounded-full bg-gradient-to-br from-red-400 to-red-600 border border-white/40 flex items-center justify-center mr-1.5 flex-shrink-0 text-white"
-					>
-						<Clock class="w-2.5 h-2.5" />
-					</div>
+					<Clock class="w-3 h-3 mr-1.5 text-red-500 flex-shrink-0" />
 					<span>{ticket.event.time}</span>
 				</div>
 				<!-- Seat -->
