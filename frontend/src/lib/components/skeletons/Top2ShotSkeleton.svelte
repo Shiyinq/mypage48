@@ -5,15 +5,15 @@
 	<!-- Skeleton: Kami Oshi Card -->
 	<div class="lg:col-span-1">
 		<div
-			class="relative overflow-hidden bg-white dark:bg-zinc-800 rounded-3xl shadow-sm border border-gray-100 dark:border-zinc-700 p-8 flex flex-col items-center"
+			class="relative overflow-hidden ios-liquid-glass rounded-3xl shadow-sm border border-gray-100 dark:border-zinc-700 p-8 flex flex-col items-center"
 		>
 			<div class="h-6 w-32 bg-gray-200 dark:bg-zinc-700 rounded-full mb-6 animate-pulse"></div>
 			<div class="w-36 h-36 rounded-full bg-gray-200 dark:bg-zinc-700 mb-6 animate-pulse"></div>
 			<div class="h-8 w-48 bg-gray-200 dark:bg-zinc-700 rounded mb-4 animate-pulse"></div>
 			<div class="h-6 w-24 bg-gray-200 dark:bg-zinc-700 rounded mb-8 animate-pulse"></div>
 			<div class="grid grid-cols-2 gap-4 w-full">
-				<div class="h-20 bg-gray-100 dark:bg-zinc-700/50 rounded-2xl animate-pulse"></div>
-				<div class="h-20 bg-gray-100 dark:bg-zinc-700/50 rounded-2xl animate-pulse"></div>
+				<div class="h-20 bg-black/5 dark:bg-white/10/50 rounded-2xl animate-pulse"></div>
+				<div class="h-20 bg-black/5 dark:bg-white/10/50 rounded-2xl animate-pulse"></div>
 			</div>
 		</div>
 	</div>
@@ -21,7 +21,7 @@
 	<!-- Skeleton: Leaderboard -->
 	<div class="lg:col-span-2">
 		<div
-			class="bg-white dark:bg-zinc-800 rounded-3xl border border-gray-100 dark:border-zinc-700 shadow-sm overflow-hidden"
+			class="ios-liquid-glass rounded-3xl border border-gray-100 dark:border-zinc-700 shadow-sm overflow-hidden"
 		>
 			<div
 				class="p-6 border-b border-gray-100 dark:border-zinc-700 flex justify-between items-center"

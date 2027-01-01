@@ -60,12 +60,12 @@
 		transition:fade={{ duration: 300 }}
 	>
 		<div
-			class="bg-white dark:bg-zinc-900 rounded-[2.5rem] shadow-2xl w-full max-w-lg overflow-hidden border border-gray-100 dark:border-zinc-800"
+			class="ios-liquid-glass rounded-[2.5rem] shadow-2xl w-full max-w-lg overflow-hidden border border-gray-100 dark:border-zinc-800"
 			transition:scale={{ duration: 300, start: 0.95 }}
 		>
 			<!-- Header -->
 			<div
-				class="px-8 py-6 border-b border-gray-50 dark:border-zinc-800 flex items-center justify-between bg-white dark:bg-zinc-900 sticky top-0 z-10"
+				class="px-8 py-6 border-b border-gray-50 dark:border-zinc-800 flex items-center justify-between ios-liquid-glass sticky top-0 z-10"
 			>
 				<div class="flex items-center gap-4">
 					<div
@@ -115,7 +115,7 @@
 										? '_blank'
 										: null
 									: undefined}
-								class="group block relative bg-white dark:bg-zinc-800/50 p-5 rounded-[2rem] border border-gray-100 dark:border-zinc-800 hover:border-red-200 dark:hover:border-red-900/30 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300"
+								class="group block relative ios-liquid-glass/50 p-5 rounded-[2rem] border border-gray-100 dark:border-zinc-800 hover:border-red-200 dark:hover:border-red-900/30 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300"
 							>
 								<div class="flex items-start justify-between gap-4">
 									<div class="space-y-3 flex-1">

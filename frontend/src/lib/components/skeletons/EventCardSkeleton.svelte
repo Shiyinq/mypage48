@@ -10,7 +10,7 @@
 </script>
 
 <div
-	class="relative flex flex-row sm:block h-[8.5rem] sm:h-auto sm:aspect-[2/3] bg-white dark:bg-zinc-900 shadow-sm rounded-[20px] sm:rounded-2xl overflow-hidden animate-pulse {className}"
+	class="relative flex flex-row sm:block h-[8.5rem] sm:h-auto sm:aspect-[2/3] ios-liquid-glass shadow-sm rounded-[20px] sm:rounded-2xl overflow-hidden animate-pulse {className}"
 	role="status"
 	aria-label="Loading Event"
 >

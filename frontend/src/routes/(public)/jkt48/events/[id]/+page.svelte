@@ -280,14 +280,14 @@
 									</p>
 								</div>
 								<div
-									class="w-8 h-8 flex items-center justify-center rounded-full bg-white dark:bg-zinc-900 shadow-sm border border-slate-100 dark:border-zinc-700 group-open:-rotate-180 transition-transform duration-300 text-slate-500 shrink-0"
+									class="w-8 h-8 flex items-center justify-center rounded-full ios-liquid-glass shadow-sm border border-slate-100 dark:border-zinc-700 group-open:-rotate-180 transition-transform duration-300 text-slate-500 shrink-0"
 								>
 									<ChevronDown class="w-4 h-4" />
 								</div>
 							</summary>
 
 							<div
-								class="p-4 sm:p-5 border-t border-slate-100 dark:border-zinc-700/50 bg-white dark:bg-zinc-900/30"
+								class="p-4 sm:p-5 border-t border-slate-100 dark:border-zinc-700/50 ios-liquid-glass/30"
 							>
 								<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
 									{#if session.session_detail && session.session_detail.length > 0}
@@ -390,7 +390,7 @@
 							</div>
 
 							<div
-								class="bg-white dark:bg-zinc-900/50 rounded-xl p-3 text-sm flex items-start gap-3 mb-4 shadow-sm border border-slate-100 dark:border-zinc-700/50"
+								class="ios-liquid-glass/50 rounded-xl p-3 text-sm flex items-start gap-3 mb-4 shadow-sm border border-slate-100 dark:border-zinc-700/50"
 							>
 								<Calendar class="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
 								<div class="flex flex-col gap-0.5 text-xs text-slate-600 dark:text-slate-300">

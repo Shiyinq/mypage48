@@ -137,7 +137,7 @@
 					<img
 						src={avatarUrl(post)}
 						alt={post.username}
-						class="w-6 h-6 rounded-full object-cover bg-gray-100 dark:bg-zinc-800 shrink-0"
+						class="w-6 h-6 rounded-full object-cover bg-black/5 dark:bg-white/10 shrink-0"
 						loading="lazy"
 					/>
 					<span class="truncate font-semibold text-gray-900 dark:text-gray-100">

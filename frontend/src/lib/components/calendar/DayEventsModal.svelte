@@ -41,7 +41,7 @@
 		role="presentation"
 	>
 		<div
-			class="w-full max-w-md bg-white dark:bg-zinc-900 rounded-2xl shadow-xl border border-gray-200 dark:border-zinc-800 overflow-hidden transform transition-all scale-100 opacity-100"
+			class="w-full max-w-md ios-liquid-glass rounded-2xl shadow-xl border border-gray-200 dark:border-zinc-800 overflow-hidden transform transition-all scale-100 opacity-100"
 		>
 			<!-- Header -->
 			<div
@@ -62,7 +62,7 @@
 				<button
 					onclick={close}
 					aria-label="Close modal"
-					class="p-2 hover:bg-gray-100 dark:hover:bg-zinc-800 rounded-full transition-colors text-gray-500"
+					class="p-2 hover:bg-black/5 dark:hover:bg-white/10 rounded-full transition-colors text-gray-500"
 				>
 					<svg
 						xmlns="http://www.w3.org/2000/svg"
@@ -95,7 +95,7 @@
 							<a
 								href={getEventUrl(event, basePath)}
 								target={getEventUrl(event, basePath).startsWith('http') ? '_blank' : null}
-								class="block p-3 hover:bg-gray-50 dark:hover:bg-zinc-800/50 rounded-xl transition-colors group"
+								class="block p-3 hover:bg-black/5 dark:hover:bg-white/10 rounded-xl transition-colors group"
 							>
 								<div class="flex items-start gap-4">
 									<!-- Time -->

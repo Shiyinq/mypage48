@@ -327,7 +327,7 @@
 
 	<!-- Modal Content -->
 	<div
-		class="bg-white dark:bg-zinc-900 w-full max-w-5xl h-[90vh] rounded-3xl shadow-2xl overflow-y-auto custom-scrollbar relative z-10 animate-fade-in"
+		class="ios-liquid-glass w-full max-w-5xl h-[90vh] rounded-3xl shadow-2xl overflow-y-auto custom-scrollbar relative z-10 animate-fade-in"
 	>
 		<div class="max-w-5xl mx-auto p-4 md:p-8 pb-24">
 			<!-- Header -->
@@ -350,7 +350,7 @@
 
 				<button
 					onclick={() => onclose?.()}
-					class="text-sm font-bold text-gray-500 dark:text-gray-400 hover:text-red-600 bg-white dark:bg-zinc-800 px-4 py-2 rounded-full shadow-sm border border-gray-200 dark:border-zinc-700 cursor-pointer"
+					class="text-sm font-bold text-gray-500 dark:text-gray-400 hover:text-red-600 ios-liquid-glass px-4 py-2 rounded-full shadow-sm border border-black/5 dark:border-white/10 cursor-pointer"
 				>
 					{t('forms.cancel')}
 				</button>

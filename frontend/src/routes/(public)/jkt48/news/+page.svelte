@@ -120,7 +120,7 @@
 				>
 					<!-- Image / Placeholder -->
 					<div
-						class="relative w-[38%] md:w-full shrink-0 overflow-hidden bg-gray-100 dark:bg-zinc-800 aspect-square md:aspect-[4/3]"
+						class="relative w-[38%] md:w-full shrink-0 overflow-hidden bg-black/5 dark:bg-white/10 aspect-square md:aspect-[4/3]"
 					>
 						{#if item.background_image}
 							<OptimizedImage
@@ -196,7 +196,7 @@
 				<div class="flex flex-wrap justify-center gap-2 max-w-full">
 					<!-- Previous Button -->
 					<button
-						class="w-10 h-10 flex items-center justify-center rounded-full bg-white dark:bg-zinc-900 border border-gray-100 dark:border-zinc-800 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed hover:bg-red-50 dark:hover:bg-red-900/10 hover:text-red-600 hover:border-red-200 transition-all shadow-sm"
+						class="w-10 h-10 flex items-center justify-center rounded-full ios-liquid-glass border border-gray-100 dark:border-zinc-800 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed hover:bg-red-50 dark:hover:bg-red-900/10 hover:text-red-600 hover:border-red-200 transition-all shadow-sm"
 						disabled={pagination.current_page === 1}
 						onclick={() => handlePageChange(pagination.current_page - 1)}
 					>
@@ -215,7 +215,7 @@
 								class="w-10 h-10 flex items-center justify-center text-sm font-bold rounded-full border transition-all cursor-pointer {page ===
 								pagination.current_page
 									? 'bg-red-600 text-white border-red-600 shadow-lg shadow-red-500/30'
-									: 'bg-white dark:bg-zinc-900 border-gray-100 dark:border-zinc-800 text-gray-500 hover:text-red-600 hover:border-red-200 shadow-sm'}"
+									: 'ios-liquid-glass border-gray-100 dark:border-zinc-800 text-gray-500 hover:text-red-600 hover:border-red-200 shadow-sm'}"
 								onclick={() => handlePageChange(Number(page))}
 							>
 								{page}
@@ -225,7 +225,7 @@
 
 					<!-- Next Button -->
 					<button
-						class="w-10 h-10 flex items-center justify-center rounded-full bg-white dark:bg-zinc-900 border border-gray-100 dark:border-zinc-800 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed hover:bg-red-50 dark:hover:bg-red-900/10 hover:text-red-600 hover:border-red-200 transition-all shadow-sm"
+						class="w-10 h-10 flex items-center justify-center rounded-full ios-liquid-glass border border-gray-100 dark:border-zinc-800 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed hover:bg-red-50 dark:hover:bg-red-900/10 hover:text-red-600 hover:border-red-200 transition-all shadow-sm"
 						disabled={pagination.current_page === pagination.last_page}
 						onclick={() => handlePageChange(pagination.current_page + 1)}
 					>

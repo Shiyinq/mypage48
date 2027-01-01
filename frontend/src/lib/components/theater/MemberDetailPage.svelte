@@ -256,7 +256,7 @@
 />
 
 <div
-	class="-mt-[calc(4.25rem+env(safe-area-inset-top))] md:mt-0 md:pt-0 h-[100dvh] md:h-[calc(100dvh-4.5rem)] flex flex-col bg-white dark:bg-zinc-950 md:border-t md:border-black/[0.05] md:dark:border-white/[0.06] overflow-hidden relative"
+	class="-mt-[calc(4.25rem+env(safe-area-inset-top))] md:mt-0 md:pt-0 h-[100dvh] md:h-[calc(100dvh-4.5rem)] flex flex-col ios-liquid-glass md:border-t md:border-black/[0.05] md:dark:border-white/[0.06] overflow-hidden relative"
 >
 	<div class="flex-1 flex flex-col md:flex-row overflow-hidden relative">
 		<!-- Mobile Sidebar Backdrop -->
@@ -313,7 +313,7 @@
 						</div>
 						<button
 							onclick={toggleSidebar}
-							class="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 text-gray-400 hover:text-gray-600 dark:hover:text-zinc-300 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-800 cursor-pointer"
+							class="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 text-gray-400 hover:text-gray-600 dark:hover:text-zinc-300 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 cursor-pointer"
 							title={t('member.closeSidebar')}
 						>
 							<PanelLeftClose class="w-4 h-4" />
@@ -392,7 +392,7 @@
 						>
 							<!-- Photo -->
 							<div
-								class="relative w-full md:w-72 aspect-[4/5] shrink-0 rounded-2xl overflow-hidden border-[4px] border-white dark:border-zinc-800 shadow-xl bg-white dark:bg-zinc-800"
+								class="relative w-full md:w-72 aspect-[4/5] shrink-0 rounded-2xl overflow-hidden border-[4px] border-white dark:border-zinc-800 shadow-xl ios-liquid-glass"
 							>
 								<OptimizedImage
 									src={getExternalMediaUrl(currentMember.img)}
@@ -839,7 +839,7 @@
 									</div>
 								{:else if allEvents.length === 0}
 									<div
-										class="text-center py-8 text-gray-500 bg-gray-50/50 dark:bg-zinc-800/20 rounded-2xl border border-dashed border-gray-100 dark:border-zinc-800"
+										class="text-center py-8 text-gray-500 bg-black/[0.03] dark:bg-white/[0.04] rounded-2xl border border-dashed border-gray-100 dark:border-zinc-800"
 									>
 										<Music class="w-8 h-8 mx-auto mb-2 opacity-50" />
 										<p class="text-sm font-medium">{t('member.eventEmpty')}</p>
@@ -900,7 +900,7 @@
 											<button
 												onclick={loadMoreEvents}
 												disabled={loadingMoreEvents}
-												class="px-6 py-2.5 bg-gray-50 hover:bg-gray-100 dark:bg-zinc-800/30 dark:hover:bg-zinc-700/40 text-gray-600 dark:text-gray-400 rounded-xl font-bold text-sm transition-all active:scale-95 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 border border-gray-100 dark:border-zinc-800"
+												class="px-6 py-2.5 bg-gray-50 hover:bg-black/5 dark:bg-white/10/30 dark:hover:bg-zinc-700/40 text-gray-600 dark:text-gray-400 rounded-xl font-bold text-sm transition-all active:scale-95 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 border border-gray-100 dark:border-zinc-800"
 											>
 												{#if loadingMoreEvents}
 													<LoaderCircle class="w-4 h-4 animate-spin inline" />
@@ -926,7 +926,7 @@
 									<div class="space-y-2 animate-pulse">
 										{#each [1, 2, 3] as _}
 											<div
-												class="flex items-center gap-3 p-3 rounded-xl bg-gray-50/50 dark:bg-zinc-800/20 border border-gray-100 dark:border-zinc-800/50"
+												class="flex items-center gap-3 p-3 rounded-xl bg-black/[0.03] dark:bg-white/[0.04] border border-gray-100 dark:border-zinc-800/50"
 											>
 												<div
 													class="w-10 h-10 rounded-xl bg-gray-200 dark:bg-zinc-700 shrink-0"
@@ -940,7 +940,7 @@
 									</div>
 								{:else if allLiveHistory.length === 0}
 									<div
-										class="text-center py-8 text-gray-500 bg-gray-50/50 dark:bg-zinc-800/20 rounded-2xl border border-dashed border-gray-100 dark:border-zinc-800"
+										class="text-center py-8 text-gray-500 bg-black/[0.03] dark:bg-white/[0.04] rounded-2xl border border-dashed border-gray-100 dark:border-zinc-800"
 									>
 										<History class="w-8 h-8 mx-auto mb-2 opacity-50" />
 										<p class="text-sm font-medium">{t('member.liveEmpty')}</p>
@@ -952,7 +952,7 @@
 												href="{basePath.includes('/jkt48')
 													? '/jkt48'
 													: ''}/live/history/live/{live.live_id}"
-												class="flex items-center gap-3 p-3 rounded-xl bg-gray-50/50 dark:bg-zinc-800/20 border border-gray-100 dark:border-zinc-800/50 hover:border-red-200 dark:hover:border-red-900/30 transition-all group cursor-pointer"
+												class="flex items-center gap-3 p-3 rounded-xl bg-black/[0.03] dark:bg-white/[0.04] border border-gray-100 dark:border-zinc-800/50 hover:border-red-200 dark:hover:border-red-900/30 transition-all group cursor-pointer"
 											>
 												<div
 													class="w-10 h-10 rounded-xl overflow-hidden bg-gray-200 dark:bg-zinc-700 shrink-0"
@@ -1000,7 +1000,7 @@
 														{live.platform}
 													</span>
 													<span
-														class="px-2 py-0.5 rounded-full bg-gray-100 dark:bg-zinc-700/50 text-[9px] font-bold text-gray-500 dark:text-zinc-400"
+														class="px-2 py-0.5 rounded-full bg-black/5 dark:bg-white/10/50 text-[9px] font-bold text-gray-500 dark:text-zinc-400"
 													>
 														{live.view_num}
 														{t('member.viewers')}
@@ -1015,7 +1015,7 @@
 											<button
 												onclick={loadMoreLive}
 												disabled={loadingMoreLive}
-												class="px-6 py-2.5 bg-gray-50 hover:bg-gray-100 dark:bg-zinc-800/30 dark:hover:bg-zinc-700/40 text-gray-600 dark:text-gray-400 rounded-xl font-bold text-sm transition-all active:scale-95 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 border border-gray-100 dark:border-zinc-800"
+												class="px-6 py-2.5 bg-gray-50 hover:bg-black/5 dark:bg-white/10/30 dark:hover:bg-zinc-700/40 text-gray-600 dark:text-gray-400 rounded-xl font-bold text-sm transition-all active:scale-95 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 border border-gray-100 dark:border-zinc-800"
 											>
 												{#if loadingMoreLive}
 													<LoaderCircle class="w-4 h-4 animate-spin inline" />

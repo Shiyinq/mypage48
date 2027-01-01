@@ -136,7 +136,7 @@
 				type="button"
 				onclick={onCancel}
 				disabled={isSubmitting}
-				class="inline-flex items-center justify-center text-xs sm:text-sm font-bold text-gray-500 dark:text-gray-400 hover:text-red-600 bg-white dark:bg-zinc-800 px-3 sm:px-4 py-2 rounded-full shadow-sm border border-gray-200 dark:border-zinc-700 cursor-pointer whitespace-nowrap disabled:opacity-50"
+				class="inline-flex items-center justify-center text-xs sm:text-sm font-bold text-gray-500 dark:text-gray-400 hover:text-red-600 ios-liquid-glass px-3 sm:px-4 py-2 rounded-full shadow-sm border border-black/5 dark:border-white/10 cursor-pointer whitespace-nowrap disabled:opacity-50"
 			>
 				{t('forms.cancel')}
 			</button>
@@ -169,7 +169,7 @@
 
 	<!-- Controls Toolbar -->
 	<div
-		class="mb-5 p-3 sm:p-4 rounded-2xl bg-white/85 dark:bg-zinc-800/85 backdrop-blur-xl border border-gray-200 dark:border-zinc-700 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-3"
+		class="mb-5 p-3 sm:p-4 rounded-2xl bg-white/85 dark:bg-zinc-800/85 backdrop-blur-xl border border-black/5 dark:border-white/10 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-3"
 	>
 		<!-- Filter Pills -->
 		<div class="flex flex-wrap items-center gap-2">
@@ -179,7 +179,7 @@
 				class="px-3 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer {filter ===
 				'all'
 					? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900'
-					: 'bg-gray-100 dark:bg-zinc-700 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-zinc-600'}"
+					: 'bg-black/5 dark:bg-white/10 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-zinc-600'}"
 			>
 				{t('upload.multi.filterAll')} ({drafts.length})
 			</button>
@@ -231,7 +231,7 @@
 					<button
 						type="button"
 						onclick={() => (showOriginalPhoto = true)}
-						class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-gray-100 dark:bg-zinc-700 text-gray-700 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-zinc-600 transition-colors cursor-pointer"
+						class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-black/5 dark:bg-white/10 text-gray-700 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-zinc-600 transition-colors cursor-pointer"
 					>
 						<Eye class="w-3.5 h-3.5" />
 						{t('upload.multi.viewOriginalPhoto')}
@@ -254,7 +254,7 @@
 	<!-- Ticket List -->
 	{#if filteredIndices.length === 0}
 		<div
-			class="p-10 rounded-3xl bg-white/80 dark:bg-zinc-800/80 border border-gray-200 dark:border-zinc-700 text-center space-y-3"
+			class="p-10 rounded-3xl bg-white/80 dark:bg-zinc-800/80 border border-black/5 dark:border-white/10 text-center space-y-3"
 		>
 			<p class="text-sm font-bold text-gray-600 dark:text-gray-300">
 				{drafts.length === 0 ? t('upload.multi.emptyList') : t('upload.multi.emptyFilter')}
@@ -263,7 +263,7 @@
 				<button
 					type="button"
 					onclick={() => (filter = 'all')}
-					class="px-4 py-2 rounded-full text-xs font-bold bg-gray-100 dark:bg-zinc-700 text-gray-700 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-zinc-600 cursor-pointer"
+					class="px-4 py-2 rounded-full text-xs font-bold bg-black/5 dark:bg-white/10 text-gray-700 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-zinc-600 cursor-pointer"
 				>
 					{t('upload.multi.showAll')}
 				</button>
@@ -358,7 +358,7 @@
 		></button>
 
 		<div
-			class="relative bg-white dark:bg-zinc-900 rounded-3xl max-w-4xl w-full max-h-[85vh] overflow-hidden shadow-2xl border border-gray-200 dark:border-zinc-800 p-4 flex flex-col gap-3"
+			class="relative ios-liquid-glass rounded-3xl max-w-4xl w-full max-h-[85vh] overflow-hidden shadow-2xl border border-gray-200 dark:border-zinc-800 p-4 flex flex-col gap-3"
 			onclick={(e) => e.stopPropagation()}
 			role="presentation"
 		>
@@ -369,7 +369,7 @@
 				<button
 					type="button"
 					onclick={() => (showOriginalPhoto = false)}
-					class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-zinc-800 text-gray-500 dark:text-gray-300 cursor-pointer"
+					class="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 text-gray-500 dark:text-gray-300 cursor-pointer"
 					aria-label={t('common.close')}
 				>
 					<X class="w-5 h-5" />

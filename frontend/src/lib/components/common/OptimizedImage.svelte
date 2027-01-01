@@ -118,7 +118,7 @@
 <div
 	class="relative overflow-hidden isolate z-0 {noBackground
 		? ''
-		: 'bg-gray-100 dark:bg-zinc-800'} transition-colors duration-300 {className}"
+		: 'bg-black/5 dark:bg-white/10'} transition-colors duration-300 {className}"
 	style="aspect-ratio: {aspectRatio}; {style}; -webkit-mask-image: -webkit-radial-gradient(white, black);"
 	{onclick}
 	{onkeydown}

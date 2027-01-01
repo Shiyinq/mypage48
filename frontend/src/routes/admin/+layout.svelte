@@ -378,7 +378,7 @@
 						>
 							<div
 								class="w-10 h-10 rounded-2xl flex items-center justify-center {isActive
-									? 'bg-white dark:bg-zinc-800 shadow-xs'
+									? 'ios-liquid-glass shadow-xs'
 									: 'bg-black/[0.04] dark:bg-white/[0.07]'} shrink-0"
 							>
 								<link.icon size={19} />

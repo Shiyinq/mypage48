@@ -1,7 +1,7 @@
 <script lang="ts">
 </script>
 
-<div class="animate-pulse bg-white dark:bg-zinc-900 overflow-hidden">
+<div class="animate-pulse ios-liquid-glass overflow-hidden">
 	<!-- Hero Skeleton -->
 	<div class="relative w-full flex flex-col">
 		<div
@@ -42,7 +42,7 @@
 			<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
 				{#each Array(6) as _}
 					<div
-						class="bg-white dark:bg-zinc-900 border border-gray-100 dark:border-zinc-800 p-4 rounded-2xl flex items-center gap-3.5"
+						class="ios-liquid-glass border border-gray-100 dark:border-zinc-800 p-4 rounded-2xl flex items-center gap-3.5"
 					>
 						<div
 							class="w-11 h-11 md:w-12 md:h-12 bg-gray-200 dark:bg-zinc-800 rounded-xl shrink-0"
@@ -68,7 +68,7 @@
 				<div class="space-y-3">
 					{#each Array(3) as _}
 						<div
-							class="bg-white dark:bg-zinc-900 rounded-2xl border border-gray-100 dark:border-zinc-800 overflow-hidden p-1"
+							class="ios-liquid-glass rounded-2xl border border-gray-100 dark:border-zinc-800 overflow-hidden p-1"
 						>
 							<div class="flex items-center gap-4 p-4 pl-6">
 								<div class="w-14 h-14 bg-gray-200 dark:bg-zinc-800 rounded-xl shrink-0"></div>
@@ -92,7 +92,7 @@
 				<div class="space-y-3">
 					{#each Array(2) as _}
 						<div
-							class="flex items-center gap-4 bg-white dark:bg-zinc-900 border border-gray-100 dark:border-zinc-800 p-3 rounded-2xl"
+							class="flex items-center gap-4 ios-liquid-glass border border-gray-100 dark:border-zinc-800 p-3 rounded-2xl"
 						>
 							<div class="w-12 h-12 rounded-xl bg-gray-200 dark:bg-zinc-800 shrink-0"></div>
 							<div class="flex-1 space-y-2">

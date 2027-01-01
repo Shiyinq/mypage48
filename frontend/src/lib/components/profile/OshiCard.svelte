@@ -183,7 +183,7 @@
 						<div class="h-8 w-48 bg-gray-200 dark:bg-zinc-700 rounded-lg animate-pulse"></div>
 						<div class="h-5 w-24 bg-gray-200 dark:bg-zinc-700 rounded-md animate-pulse"></div>
 					</div>
-					<div class="h-16 w-full bg-gray-100 dark:bg-zinc-800 rounded-xl animate-pulse mt-2"></div>
+					<div class="h-16 w-full bg-black/5 dark:bg-white/10 rounded-xl animate-pulse mt-2"></div>
 					<div class="flex gap-2 mt-3 justify-center md:justify-start">
 						<div class="w-8 h-8 rounded-full bg-gray-200 dark:bg-zinc-700 animate-pulse"></div>
 						<div class="w-8 h-8 rounded-full bg-gray-200 dark:bg-zinc-700 animate-pulse"></div>
@@ -418,7 +418,7 @@
 				class="grid grid-cols-3 gap-2 md:gap-3 border-t border-gray-100 dark:border-zinc-800 pt-4"
 			>
 				<div
-					class="flex flex-col md:flex-row items-center justify-center md:justify-start gap-1 md:gap-3 p-2 rounded-xl hover:bg-gray-50 dark:hover:bg-zinc-800/50 transition-colors"
+					class="flex flex-col md:flex-row items-center justify-center md:justify-start gap-1 md:gap-3 p-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
 				>
 					<div
 						class="p-2 rounded-lg bg-gradient-to-br from-red-400 to-red-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(239,68,68,0.45)] text-white"
@@ -435,7 +435,7 @@
 					</div>
 				</div>
 				<div
-					class="flex flex-col md:flex-row items-center justify-center md:justify-start gap-1 md:gap-3 p-2 rounded-xl hover:bg-gray-50 dark:hover:bg-zinc-800/50 transition-colors"
+					class="flex flex-col md:flex-row items-center justify-center md:justify-start gap-1 md:gap-3 p-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
 				>
 					<div
 						class="p-2 rounded-lg bg-gradient-to-br from-amber-400 to-amber-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(245,158,11,0.45)] text-white"
@@ -452,7 +452,7 @@
 					</div>
 				</div>
 				<div
-					class="flex flex-col md:flex-row items-center justify-center md:justify-start gap-1 md:gap-3 p-2 rounded-xl hover:bg-gray-50 dark:hover:bg-zinc-800/50 transition-colors"
+					class="flex flex-col md:flex-row items-center justify-center md:justify-start gap-1 md:gap-3 p-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
 				>
 					<div
 						class="p-2 rounded-lg bg-gradient-to-br from-pink-400 to-pink-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(236,72,153,0.45)] text-white"
@@ -476,7 +476,7 @@
 			<div class="relative mb-4 group cursor-pointer">
 				<button
 					onclick={onOpenOshiModal}
-					class="w-24 h-24 rounded-full bg-white dark:bg-zinc-800 shadow-lg flex items-center justify-center border-4 border-dashed border-gray-200 dark:border-zinc-700 group-hover:border-red-300 transition-colors cursor-pointer"
+					class="w-24 h-24 rounded-full ios-liquid-glass shadow-lg flex items-center justify-center border-4 border-dashed border-black/5 dark:border-white/10 group-hover:border-red-300 transition-colors cursor-pointer"
 				>
 					<Plus class="w-8 h-8 text-gray-300 group-hover:text-red-400" />
 				</button>

@@ -48,7 +48,7 @@
 					id="event-date"
 					type="date"
 					bind:value={date}
-					class="w-full pl-9 pr-3 py-3 bg-gray-50 dark:bg-zinc-900 border border-gray-200 dark:border-zinc-700 rounded-xl focus:ring-red-500 outline-none text-sm font-medium text-gray-900 dark:text-gray-100"
+					class="w-full pl-9 pr-3 py-3 bg-gray-50 dark:bg-zinc-900 border border-black/5 dark:border-white/10 rounded-xl focus:ring-red-500 outline-none text-sm font-medium text-gray-900 dark:text-gray-100"
 				/>
 			</div>
 		</div>
@@ -65,7 +65,7 @@
 					id="event-time"
 					type="time"
 					bind:value={time}
-					class="w-full pl-9 pr-3 py-3 bg-gray-50 dark:bg-zinc-900 border border-gray-200 dark:border-zinc-700 rounded-xl focus:ring-red-500 outline-none text-sm font-medium text-gray-900 dark:text-gray-100"
+					class="w-full pl-9 pr-3 py-3 bg-gray-50 dark:bg-zinc-900 border border-black/5 dark:border-white/10 rounded-xl focus:ring-red-500 outline-none text-sm font-medium text-gray-900 dark:text-gray-100"
 				/>
 			</div>
 		</div>

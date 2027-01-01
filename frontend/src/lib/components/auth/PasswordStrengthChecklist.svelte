@@ -40,7 +40,7 @@
 </script>
 
 <div
-	class="grid grid-cols-2 gap-x-2 gap-y-0.5 mt-2 p-2 bg-gray-50 dark:bg-zinc-800/30 rounded-lg border border-gray-100 dark:border-zinc-800"
+	class="grid grid-cols-2 gap-x-2 gap-y-0.5 mt-2 p-2 bg-black/5 dark:bg-white/10/30 rounded-lg border border-gray-100 dark:border-zinc-800"
 >
 	{#each requirements as req}
 		<div

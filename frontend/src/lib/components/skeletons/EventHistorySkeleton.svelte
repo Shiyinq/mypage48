@@ -21,7 +21,7 @@
 		<table class="w-full text-left border-collapse">
 			<thead>
 				<tr
-					class="bg-white/60 dark:bg-white/5 border-b border-gray-200 dark:border-zinc-700 text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400 font-bold"
+					class="bg-white/60 dark:bg-white/5 border-b border-black/5 dark:border-white/10 text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400 font-bold"
 				>
 					<th class="p-4">{t('common.date')}</th>
 					<th class="p-4">{t('theater.events.eventName')}</th>

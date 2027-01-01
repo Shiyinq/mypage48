@@ -57,7 +57,7 @@
 	></div>
 
 	<div
-		class="relative w-full max-w-md rounded-2xl bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 p-5 shadow-2xl"
+		class="relative w-full max-w-md rounded-2xl ios-liquid-glass border border-gray-200 dark:border-zinc-800 p-5 shadow-2xl"
 	>
 		<div class="flex items-start justify-between gap-3">
 			<div class="flex items-center gap-2">
@@ -67,7 +67,7 @@
 				</h3>
 			</div>
 			<button
-				class="p-1 rounded-full text-gray-400 hover:bg-gray-100 dark:hover:bg-zinc-800 cursor-pointer"
+				class="p-1 rounded-full text-gray-400 hover:bg-black/5 dark:hover:bg-white/10 cursor-pointer"
 				onclick={onClose}
 				aria-label={t('page48.aria.close')}
 			>
@@ -111,7 +111,7 @@
 				bind:value={note}
 				rows="3"
 				maxlength="500"
-				class="w-full rounded-xl bg-gray-50 dark:bg-zinc-800/60 border border-gray-200 dark:border-zinc-800 p-3 text-[14px] text-gray-900 dark:text-gray-100 outline-none resize-none focus:border-red-300 dark:focus:border-red-900"
+				class="w-full rounded-xl bg-black/5 dark:bg-white/10/60 border border-gray-200 dark:border-zinc-800 p-3 text-[14px] text-gray-900 dark:text-gray-100 outline-none resize-none focus:border-red-300 dark:focus:border-red-900"
 			></textarea>
 		</div>
 

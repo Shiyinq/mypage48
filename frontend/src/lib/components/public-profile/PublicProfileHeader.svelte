@@ -530,7 +530,7 @@
 						class="w-24 h-24 sm:w-28 sm:h-28 rounded-full p-1 bg-gradient-to-tr from-red-500/80 via-pink-400/80 to-rose-300/80 shadow-lg shadow-red-500/15"
 					>
 						<div
-							class="w-full h-full rounded-full border-2 border-white dark:border-zinc-900 overflow-hidden bg-gray-100 dark:bg-zinc-800 relative"
+							class="w-full h-full rounded-full border-2 border-white dark:border-zinc-900 overflow-hidden bg-black/5 dark:bg-white/10 relative"
 						>
 							{#if profile.profilePicture}
 								<OptimizedImage
@@ -586,11 +586,11 @@
 									? 'bg-[var(--rcpt-paper)] border border-[var(--rcpt-border-strong)]'
 									: isIdol
 										? 'bg-[var(--idol-surface)] border border-[var(--idol-gold)]'
-										: 'bg-white dark:bg-zinc-900 border border-gray-100 dark:border-zinc-700'}"
+										: 'ios-liquid-glass border border-gray-100 dark:border-zinc-700'}"
 					>
 						<button
 							type="button"
-							class="block p-0 m-0 shrink-0 w-8 h-8 sm:w-9 sm:h-9 rounded-full overflow-hidden border-2 bg-gray-100 dark:bg-zinc-800 cursor-help group/oshi relative focus:outline-none aspect-square flex items-center justify-center {isDiary
+							class="block p-0 m-0 shrink-0 w-8 h-8 sm:w-9 sm:h-9 rounded-full overflow-hidden border-2 bg-black/5 dark:bg-white/10 cursor-help group/oshi relative focus:outline-none aspect-square flex items-center justify-center {isDiary
 								? 'border-[var(--diary-rose)]'
 								: isMagazine
 									? 'border-[var(--mag-accent)]'
@@ -758,7 +758,7 @@
 											style="z-index: {profile.oshis.length - index};"
 										>
 											<div
-												class="relative w-6 h-6 rounded-full overflow-hidden border-2 border-white dark:border-zinc-900 transition-transform duration-300 group-hover/oshi:scale-125 group-focus/oshi:scale-125 bg-gray-100 dark:bg-zinc-800"
+												class="relative w-6 h-6 rounded-full overflow-hidden border-2 border-white dark:border-zinc-900 transition-transform duration-300 group-hover/oshi:scale-125 group-focus/oshi:scale-125 bg-black/5 dark:bg-white/10"
 											>
 												<OptimizedImage
 													src={getExternalMediaUrl(oshi.profilePicture)}
@@ -814,7 +814,7 @@
 											? 'rounded-[3px] border-[var(--rcpt-border-strong)] bg-[var(--rcpt-paper-alt)] text-[var(--rcpt-ink)] focus:ring-2 focus:ring-[var(--rcpt-accent)]'
 											: isIdol
 												? 'rounded-xl border-[var(--idol-gold-border)] bg-[var(--idol-surface-alt)] text-[var(--idol-ink)] focus:ring-2 focus:ring-[var(--idol-accent)]'
-												: 'border-gray-200 dark:border-zinc-700 bg-white dark:bg-zinc-800/70 text-gray-900 dark:text-white focus:ring-2 focus:ring-red-500 focus:border-transparent'}"
+												: 'border-black/5 dark:border-white/10 ios-liquid-glass/70 text-gray-900 dark:text-white focus:ring-2 focus:ring-red-500 focus:border-transparent'}"
 								placeholder={t('settings.publicProfile.bioPlaceholder')}
 								rows="3"
 								maxlength="300"
@@ -843,7 +843,7 @@
 							</button>
 							<button
 								type="button"
-								class="flex items-center gap-1.5 px-4 py-1.5 bg-gray-100 dark:bg-zinc-800 hover:bg-gray-200 dark:hover:bg-zinc-700 text-gray-600 dark:text-gray-400 rounded-xl text-xs font-bold transition-all duration-300 cursor-pointer"
+								class="flex items-center gap-1.5 px-4 py-1.5 bg-black/5 dark:bg-white/10 hover:bg-gray-200 dark:hover:bg-zinc-700 text-gray-600 dark:text-gray-400 rounded-xl text-xs font-bold transition-all duration-300 cursor-pointer"
 								onclick={cancelEdit}
 								disabled={isSavingBio}
 							>

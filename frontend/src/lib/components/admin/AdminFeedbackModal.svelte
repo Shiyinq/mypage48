@@ -113,7 +113,7 @@
 								id="status"
 								name="status"
 								bind:value={formData.status}
-								class="w-full px-4 pr-10 py-3 bg-gray-50 dark:bg-zinc-800/50 border border-gray-200 dark:border-zinc-700 rounded-xl focus:ring-2 focus:ring-cyan-500 focus:border-transparent outline-none transition-all cursor-pointer appearance-none font-medium"
+								class="w-full px-4 pr-10 py-3 bg-black/5 dark:bg-white/10 border border-black/5 dark:border-white/10 rounded-xl focus:ring-2 focus:ring-cyan-500 focus:border-transparent outline-none transition-all cursor-pointer appearance-none font-medium"
 							>
 								<option value="pending">{t('feedback.status.pending')}</option>
 								<option value="noted">{t('feedback.status.noted')}</option>
@@ -155,7 +155,7 @@
 							rows="4"
 							maxlength="1000"
 							placeholder={t('admin.feedback.modal.notesPlaceholder')}
-							class="w-full px-4 py-3 bg-gray-50 dark:bg-zinc-800/50 border border-gray-200 dark:border-zinc-700 rounded-xl focus:ring-2 focus:ring-cyan-500 focus:border-transparent outline-none transition-all resize-y min-h-[100px] max-h-[300px] text-sm font-medium"
+							class="w-full px-4 py-3 bg-black/5 dark:bg-white/10 border border-black/5 dark:border-white/10 rounded-xl focus:ring-2 focus:ring-cyan-500 focus:border-transparent outline-none transition-all resize-y min-h-[100px] max-h-[300px] text-sm font-medium"
 						></textarea>
 						<p class="text-xs text-slate-500 dark:text-slate-400 ml-1 leading-relaxed">
 							{t('admin.feedback.modal.notesInfo')}
@@ -166,7 +166,7 @@
 						<button
 							type="button"
 							onclick={handleClose}
-							class="flex-1 px-3 sm:px-4 py-3 rounded-xl text-sm sm:text-base font-bold text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-zinc-800 hover:bg-gray-200 dark:hover:bg-zinc-700 transition-colors cursor-pointer"
+							class="flex-1 px-3 sm:px-4 py-3 rounded-xl text-sm sm:text-base font-bold text-gray-600 dark:text-gray-300 bg-black/5 dark:bg-white/10 hover:bg-gray-200 dark:hover:bg-zinc-700 transition-colors cursor-pointer"
 						>
 							{t('common.cancel')}
 						</button>

@@ -338,7 +338,7 @@
 			aria-label={t('common.close')}
 		></div>
 		<div
-			class="relative w-full max-w-sm bg-white dark:bg-zinc-900 rounded-3xl shadow-2xl p-6"
+			class="relative w-full max-w-sm ios-liquid-glass rounded-3xl shadow-2xl p-6"
 			transition:scale={{ duration: 200, start: 0.95 }}
 		>
 			<h3 class="text-lg font-black text-gray-800 dark:text-white mb-2">
@@ -353,7 +353,7 @@
 						showRemoveConfirm = false;
 						removeTargetId = null;
 					}}
-					class="px-4 py-2 rounded-xl bg-gray-100 dark:bg-zinc-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-zinc-700 font-bold text-sm transition-colors cursor-pointer"
+					class="px-4 py-2 rounded-xl bg-black/5 dark:bg-white/10 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-zinc-700 font-bold text-sm transition-colors cursor-pointer"
 				>
 					{t('profile.oshiModal.cancel')}
 				</button>

@@ -120,7 +120,7 @@
 		{#if item.background_image}
 			<button
 				onclick={() => openLightbox(getExternalMediaUrl(item.background_image), item.title)}
-				class="w-full rounded-2xl md:rounded-[2.5rem] overflow-hidden bg-gray-100 dark:bg-zinc-800 shadow-2xl group/img cursor-pointer transition-transform hover:scale-[1.012] active:scale-[0.99] duration-500"
+				class="w-full rounded-2xl md:rounded-[2.5rem] overflow-hidden bg-black/5 dark:bg-white/10 shadow-2xl group/img cursor-pointer transition-transform hover:scale-[1.012] active:scale-[0.99] duration-500"
 			>
 				<OptimizedImage
 					src={getExternalMediaUrl(item.background_image)}
@@ -131,7 +131,7 @@
 		{/if}
 
 		<div
-			class="prose prose-red dark:prose-invert prose-responsive-colors max-w-none prose-img:rounded-2xl md:prose-img:rounded-3xl prose-img:cursor-zoom-in prose-img:shadow-xl hover:prose-img:scale-[1.02] prose-img:transition-all prose-img:duration-500 prose-a:text-red-500 hover:prose-a:text-red-600 space-y-4 md:space-y-6 text-slate-800 dark:text-slate-300 leading-relaxed text-sm md:text-base md:text-lg font-medium bg-white dark:bg-zinc-900/50 p-5 md:p-10 rounded-2xl md:rounded-[2.5rem] border border-gray-100 dark:border-white/5"
+			class="prose prose-red dark:prose-invert prose-responsive-colors max-w-none prose-img:rounded-2xl md:prose-img:rounded-3xl prose-img:cursor-zoom-in prose-img:shadow-xl hover:prose-img:scale-[1.02] prose-img:transition-all prose-img:duration-500 prose-a:text-red-500 hover:prose-a:text-red-600 space-y-4 md:space-y-6 text-slate-800 dark:text-slate-300 leading-relaxed text-sm md:text-base md:text-lg font-medium ios-liquid-glass/50 p-5 md:p-10 rounded-2xl md:rounded-[2.5rem] border border-gray-100 dark:border-white/5"
 			onclick={handleContentClick}
 			onkeydown={handleContentClick}
 			role="presentation"
@@ -237,7 +237,7 @@
 				{#each recentNews as recent}
 					<a
 						href={`/jkt48/news/${recent.link}`}
-						class="group bg-white dark:bg-zinc-900/50 p-6 rounded-[2rem] border border-gray-100 dark:border-white/5 hover:shadow-xl transition-all"
+						class="group ios-liquid-glass/50 p-6 rounded-[2rem] border border-gray-100 dark:border-white/5 hover:shadow-xl transition-all"
 						data-sveltekit-reload
 					>
 						<div class="flex items-center gap-3 mb-4">

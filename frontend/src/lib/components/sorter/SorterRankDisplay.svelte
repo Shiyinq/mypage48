@@ -290,8 +290,8 @@
 													: i === 2
 														? 'bg-amber-700 text-white border-2 border-amber-500'
 														: isPublic
-															? 'bg-white dark:bg-zinc-900 text-slate-900 dark:text-white border-2 border-slate-50 dark:border-zinc-800'
-															: 'bg-white dark:bg-zinc-900 text-themed border-2 border-zinc-50 dark:border-zinc-800'
+															? 'ios-liquid-glass text-slate-900 dark:text-white border-2 border-slate-50 dark:border-zinc-800'
+															: 'ios-liquid-glass text-themed border-2 border-zinc-50 dark:border-zinc-800'
 										}`}
 									>
 										{member.rank || i + 1}

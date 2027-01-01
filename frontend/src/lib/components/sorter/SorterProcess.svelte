@@ -384,7 +384,7 @@
 				<div
 					aria-hidden="true"
 					out:fade={{ duration: 200 }}
-					class={`deck-card-back-1 absolute inset-0 rounded-2xl md:rounded-3xl pointer-events-none transition-transform duration-200 bg-white dark:bg-zinc-800 shadow-lg ${
+					class={`deck-card-back-1 absolute inset-0 rounded-2xl md:rounded-3xl pointer-events-none transition-transform duration-200 ios-liquid-glass shadow-lg ${
 						lastSelectedSide === 'right'
 							? 'translate-y-0 translate-x-0 scale-x-100 rotate-0 opacity-100'
 							: '-translate-y-2.5 scale-x-[0.94] -rotate-[1deg] md:translate-y-1.5 md:-translate-x-1.5 md:scale-x-100 md:-rotate-[1.5deg] md:group-hover/deck:-rotate-2 md:group-hover/deck:-translate-x-2'
@@ -399,7 +399,7 @@
 				onmouseleave={() => (hoveredSide = null)}
 				disabled={isAnimating}
 				style="--team-accent: {leftColors.badgeBg}; --team-glow: {leftGlowColor};"
-				class={`duel-card duel-card-top group relative z-10 w-full h-full rounded-2xl md:rounded-3xl overflow-hidden border-0 transition-shadow duration-200 cursor-pointer touch-manipulation bg-white dark:bg-zinc-900 md:bg-zinc-900 text-left ${
+				class={`duel-card duel-card-top group relative z-10 w-full h-full rounded-2xl md:rounded-3xl overflow-hidden border-0 transition-shadow duration-200 cursor-pointer touch-manipulation ios-liquid-glass md:bg-zinc-900 text-left ${
 					lastSelectedSide === 'left' || lastSelectedSide === 'tie'
 						? 'win-animation duel-card-active'
 						: lastSelectedSide === 'right'
@@ -618,7 +618,7 @@
 				<div
 					aria-hidden="true"
 					out:fade={{ duration: 200 }}
-					class={`deck-card-back-1 absolute inset-0 rounded-2xl md:rounded-3xl pointer-events-none transition-transform duration-200 bg-white dark:bg-zinc-800 shadow-lg ${
+					class={`deck-card-back-1 absolute inset-0 rounded-2xl md:rounded-3xl pointer-events-none transition-transform duration-200 ios-liquid-glass shadow-lg ${
 						lastSelectedSide === 'left'
 							? 'translate-y-0 translate-x-0 scale-x-100 rotate-0 opacity-100'
 							: 'translate-y-2.5 scale-x-[0.94] rotate-[1deg] md:translate-y-1.5 md:translate-x-1.5 md:scale-x-100 md:rotate-[1.5deg] md:group-hover/deck:rotate-2 md:group-hover/deck:translate-x-2'
@@ -633,7 +633,7 @@
 				onmouseleave={() => (hoveredSide = null)}
 				disabled={isAnimating}
 				style="--team-accent: {rightColors.badgeBg}; --team-glow: {rightGlowColor};"
-				class={`duel-card duel-card-bottom group relative z-10 w-full h-full rounded-2xl md:rounded-3xl overflow-hidden border-0 transition-shadow duration-200 cursor-pointer touch-manipulation bg-white dark:bg-zinc-900 md:bg-zinc-900 text-right md:text-left ${
+				class={`duel-card duel-card-bottom group relative z-10 w-full h-full rounded-2xl md:rounded-3xl overflow-hidden border-0 transition-shadow duration-200 cursor-pointer touch-manipulation ios-liquid-glass md:bg-zinc-900 text-right md:text-left ${
 					lastSelectedSide === 'right' || lastSelectedSide === 'tie'
 						? 'win-animation duel-card-active'
 						: lastSelectedSide === 'left'

@@ -179,7 +179,7 @@
 				>
 					<!-- Image / Placeholder -->
 					<div
-						class="relative w-[38%] md:w-full shrink-0 overflow-hidden bg-gray-100 dark:bg-zinc-800 aspect-square md:aspect-[4/3]"
+						class="relative w-[38%] md:w-full shrink-0 overflow-hidden bg-black/5 dark:bg-white/10 aspect-square md:aspect-[4/3]"
 					>
 						{#if item.background_image}
 							<OptimizedImage

@@ -55,7 +55,7 @@
 		</div>
 	{:else if birthdays.length === 0}
 		<div
-			class="p-6 rounded-xl bg-gray-100 dark:bg-zinc-800/50 border border-dashed border-gray-300 dark:border-zinc-700 text-center text-gray-500"
+			class="p-6 rounded-xl bg-black/5 dark:bg-white/10/50 border border-dashed border-gray-300 dark:border-zinc-700 text-center text-gray-500"
 		>
 			{t('theater.birthdays.empty') || 'No upcoming birthdays in the next 30 days.'}
 		</div>
@@ -68,7 +68,7 @@
 				<div class="flex-none w-40 snap-start">
 					<a
 						href={`/theater/members/${member.id}`}
-						class="relative block group aspect-[3/4] rounded-xl overflow-hidden bg-gray-100 dark:bg-zinc-800 shadow-sm hover:shadow-md transition-all mb-2"
+						class="relative block group aspect-[3/4] rounded-xl overflow-hidden bg-black/5 dark:bg-white/10 shadow-sm hover:shadow-md transition-all mb-2"
 					>
 						{#if member.img}
 							<OptimizedImage

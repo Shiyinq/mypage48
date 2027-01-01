@@ -35,7 +35,7 @@
 		aria-label="Close confirmation modal"
 	>
 		<div
-			class="bg-white dark:bg-zinc-900 rounded-3xl shadow-2xl max-w-sm w-full p-6"
+			class="ios-liquid-glass rounded-3xl shadow-2xl max-w-sm w-full p-6"
 			onclick={(e) => e.stopPropagation()}
 			onkeydown={(e) => e.stopPropagation()}
 			transition:scale={{ duration: 200, start: 0.95 }}
@@ -60,7 +60,7 @@
 				<button
 					onclick={onCancel}
 					disabled={isDeleting}
-					class="px-4 py-2.5 rounded-xl font-bold text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+					class="px-4 py-2.5 rounded-xl font-bold text-gray-600 dark:text-gray-300 hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
 				>
 					{t('common.cancel')}
 				</button>

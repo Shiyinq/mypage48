@@ -209,7 +209,7 @@
 					</span>
 					<div class="flex gap-2">
 						<button
-							class="w-10 h-10 flex items-center justify-center rounded-full bg-white dark:bg-zinc-900 border border-gray-100 dark:border-zinc-800 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-all hover:border-red-600 hover:text-red-600 shadow-sm"
+							class="w-10 h-10 flex items-center justify-center rounded-full ios-liquid-glass border border-gray-100 dark:border-zinc-800 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-all hover:border-red-600 hover:text-red-600 shadow-sm"
 							disabled={paginationObj.current_page === 1}
 							onclick={() => handlePageChange(paginationObj.current_page - 1)}
 						>
@@ -220,7 +220,7 @@
 								class="w-10 h-10 flex items-center justify-center text-xs font-black rounded-full border transition-all {page ===
 								paginationObj.current_page
 									? 'bg-red-600 text-white border-red-600 shadow-lg shadow-red-500/30'
-									: 'bg-white dark:bg-zinc-900 border-gray-100 dark:border-zinc-800 text-slate-500 hover:border-red-600 hover:text-red-600 shadow-sm'} {typeof page ===
+									: 'ios-liquid-glass border-gray-100 dark:border-zinc-800 text-slate-500 hover:border-red-600 hover:text-red-600 shadow-sm'} {typeof page ===
 								'number'
 									? 'cursor-pointer'
 									: 'cursor-default'}"
@@ -231,7 +231,7 @@
 							</button>
 						{/each}
 						<button
-							class="w-10 h-10 flex items-center justify-center rounded-full bg-white dark:bg-zinc-900 border border-gray-100 dark:border-zinc-800 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-all hover:border-red-600 hover:text-red-600 shadow-sm"
+							class="w-10 h-10 flex items-center justify-center rounded-full ios-liquid-glass border border-gray-100 dark:border-zinc-800 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-all hover:border-red-600 hover:text-red-600 shadow-sm"
 							disabled={paginationObj.current_page === paginationObj.last_page}
 							onclick={() => handlePageChange(paginationObj.current_page + 1)}
 						>

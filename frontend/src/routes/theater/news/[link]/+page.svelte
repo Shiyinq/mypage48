@@ -167,7 +167,7 @@
 					</h2>
 					<button
 						onclick={toggleSidebar}
-						class="p-1.5 text-gray-400 hover:text-gray-600 dark:hover:text-zinc-300 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-800 cursor-pointer"
+						class="p-1.5 text-gray-400 hover:text-gray-600 dark:hover:text-zinc-300 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 cursor-pointer"
 						title={t('theater.closeSidebar') || 'Close sidebar'}
 					>
 						<PanelLeftClose class="w-4 h-4" />
@@ -492,7 +492,7 @@
 											<!-- Copy Link -->
 											<button
 												onclick={copyLink}
-												class="w-10 h-10 flex items-center justify-center rounded-full bg-black/5 dark:bg-white/10 text-gray-600 dark:text-gray-300 hover:scale-110 transition-transform shadow-sm border border-gray-200 dark:border-zinc-700 cursor-pointer"
+												class="w-10 h-10 flex items-center justify-center rounded-full bg-black/5 dark:bg-white/10 text-gray-600 dark:text-gray-300 hover:scale-110 transition-transform shadow-sm border border-black/5 dark:border-white/10 cursor-pointer"
 												title={t('common.copyLink')}
 											>
 												<Copy class="w-4 h-4" />

@@ -113,7 +113,7 @@
 			{#if hideable}
 				<button
 					onclick={toggleVisibility}
-					class="p-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-800 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors cursor-pointer"
+					class="p-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors cursor-pointer"
 					title={isHidden ? 'Show value' : 'Hide value'}
 				>
 					{#if isHidden}

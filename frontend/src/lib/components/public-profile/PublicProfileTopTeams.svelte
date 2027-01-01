@@ -250,7 +250,7 @@
 							style="background: linear-gradient(135deg, {topColors.ring}, {topColors.glow}99);"
 						>
 							<div
-								class="w-full h-full rounded-full overflow-hidden flex items-center justify-center border-2 border-white dark:border-zinc-900 bg-white dark:bg-zinc-900"
+								class="w-full h-full rounded-full overflow-hidden flex items-center justify-center border-2 border-white dark:border-zinc-900 ios-liquid-glass"
 								style="color: {topColors.badgeText};"
 							>
 								<div

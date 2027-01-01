@@ -536,7 +536,7 @@
 							onclick={openSettings}
 							title={t('page48.userPage.editInSettings')}
 							aria-label={t('page48.userPage.editInSettings')}
-							class="p-1 rounded-full text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+							class="p-1 rounded-full text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
 						>
 							<Settings class="w-5 h-5" />
 						</button>
@@ -633,7 +633,7 @@
 					aria-label={t('page48.aria.profilePhoto')}
 				>
 					<div
-						class="w-36 h-36 rounded-full overflow-hidden bg-gray-100 dark:bg-zinc-800 ring-2 ring-white shadow-sm dark:ring-zinc-900"
+						class="w-36 h-36 rounded-full overflow-hidden bg-black/5 dark:bg-white/10 ring-2 ring-white shadow-sm dark:ring-zinc-900"
 					>
 						<OptimizedImage
 							src={getAvatarUrl(profile)}
@@ -749,7 +749,7 @@
 						{#if cover}
 							<a
 								href={`/page48/post/${post.postId}`}
-								class="relative block aspect-square bg-gray-100 dark:bg-zinc-800 overflow-hidden cursor-pointer group"
+								class="relative block aspect-square bg-black/5 dark:bg-white/10 overflow-hidden cursor-pointer group"
 							>
 								<OptimizedImage
 									src={cover.url}
@@ -794,7 +794,7 @@
 						{#if clip?.url}
 							<a
 								href={`/page48/post/${post.postId}`}
-								class="relative block aspect-square bg-gray-100 dark:bg-zinc-800 overflow-hidden cursor-pointer group"
+								class="relative block aspect-square bg-black/5 dark:bg-white/10 overflow-hidden cursor-pointer group"
 								aria-label={t('page48.video.play')}
 							>
 								<video

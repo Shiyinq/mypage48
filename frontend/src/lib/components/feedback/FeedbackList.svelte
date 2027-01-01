@@ -61,7 +61,7 @@
 		<div class="space-y-4">
 			{#each [1, 2, 3] as _}
 				<div
-					class="bg-white dark:bg-zinc-900 rounded-3xl p-6 shadow-sm border border-slate-100 dark:border-zinc-800 animate-pulse"
+					class="ios-liquid-glass rounded-3xl p-6 shadow-sm border border-slate-100 dark:border-zinc-800 animate-pulse"
 				>
 					<div class="flex flex-wrap items-start justify-between gap-4 mb-4">
 						<div class="flex items-center gap-3">
@@ -174,7 +174,7 @@
 
 		<!-- Modal Content -->
 		<div
-			class="bg-white dark:bg-zinc-900 w-full max-w-sm rounded-3xl shadow-2xl relative z-50 pointer-events-auto overflow-hidden border border-slate-100 dark:border-zinc-800"
+			class="ios-liquid-glass w-full max-w-sm rounded-3xl shadow-2xl relative z-50 pointer-events-auto overflow-hidden border border-slate-100 dark:border-zinc-800"
 			transition:fade={{ duration: 200 }}
 		>
 			<div class="p-6">

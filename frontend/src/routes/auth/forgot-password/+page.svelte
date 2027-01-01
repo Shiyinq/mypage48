@@ -102,7 +102,7 @@
 						type="email"
 						bind:value={email}
 						oninput={() => validateField('email', email)}
-						class={`w-full pl-12 pr-4 py-3.5 bg-white/80 dark:bg-zinc-800/50 border rounded-xl focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none font-medium text-gray-900 dark:text-white transition-all placeholder-gray-400 dark:placeholder-zinc-600 ${errors.email ? 'border-red-500' : 'border-gray-200 dark:border-zinc-700'}`}
+						class={`w-full pl-12 pr-4 py-3.5 bg-white/80 dark:bg-zinc-800/50 border rounded-xl focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none font-medium text-gray-900 dark:text-white transition-all placeholder-gray-400 dark:placeholder-zinc-600 ${errors.email ? 'border-red-500' : 'border-black/5 dark:border-white/10'}`}
 						placeholder="member@mypage48.com"
 					/>
 				</div>
@@ -130,7 +130,7 @@
 		<div class="space-y-4">
 			<button
 				onclick={() => (isSent = false)}
-				class="w-full py-4 rounded-2xl font-bold text-lg text-gray-700 dark:text-gray-200 bg-gray-100 dark:bg-zinc-800 hover:bg-gray-200 dark:hover:bg-zinc-700 transition-all cursor-pointer"
+				class="w-full py-4 rounded-2xl font-bold text-lg text-gray-700 dark:text-gray-200 bg-black/5 dark:bg-white/10 hover:bg-gray-200 dark:hover:bg-zinc-700 transition-all cursor-pointer"
 			>
 				{t('auth.forgotPassword.tryAnother')}
 			</button>

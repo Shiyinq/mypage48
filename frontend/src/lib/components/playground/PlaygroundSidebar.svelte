@@ -108,7 +108,7 @@
 			>
 				<!-- Session Toggle -->
 				<div
-					class="flex items-center justify-between p-2.5 bg-black/[0.03] dark:bg-white/[0.04]inc-800/30 rounded-xl border border-gray-100 dark:border-white/5 group/session transition-all hover:bg-gray-50 dark:hover:bg-zinc-800/50"
+					class="flex items-center justify-between p-2.5 bg-black/[0.03] dark:bg-white/[0.04]inc-800/30 rounded-xl border border-gray-100 dark:border-white/5 group/session transition-all hover:bg-black/5 dark:hover:bg-white/10"
 				>
 					<div class="flex flex-col">
 						<div class="flex items-center gap-2">

@@ -126,7 +126,7 @@
 					</span>
 				</div>
 				<div
-					class="w-full bg-gray-100 dark:bg-zinc-800 sm:bg-white/20 rounded-full h-1 sm:h-1.5 overflow-hidden"
+					class="w-full bg-black/5 dark:bg-white/10 sm:bg-white/20 rounded-full h-1 sm:h-1.5 overflow-hidden"
 				>
 					<div
 						class={`h-full rounded-full transition-all duration-1000 ease-out ${

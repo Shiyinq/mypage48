@@ -34,7 +34,7 @@
 				class="p-4 rounded-2xl border-2 transition-all flex md:flex-col items-center justify-between md:justify-center gap-4 cursor-pointer h-full {locale.value ===
 				localeOption.code
 					? 'border-red-500 bg-red-50/50 dark:bg-red-900/20 shadow-sm'
-					: 'border-gray-100 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:border-gray-200 dark:hover:border-zinc-600 hover:bg-gray-50 dark:hover:bg-zinc-800'}"
+					: 'border-gray-100 dark:border-zinc-700 ios-liquid-glass hover:border-gray-200 dark:hover:border-zinc-600 hover:bg-gray-50 dark:hover:bg-zinc-800'}"
 			>
 				<div class="flex items-center md:flex-col gap-4 md:gap-3">
 					<span class="text-3xl drop-shadow-sm filter flex-shrink-0">{localeOption.flag}</span>
@@ -55,7 +55,7 @@
 						class="w-6 h-6 rounded-full border-2 flex items-center justify-center transition-colors shadow-sm {locale.value ===
 						localeOption.code
 							? 'border-red-500 bg-red-500'
-							: 'border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-zinc-800'}"
+							: 'border-gray-200 dark:border-gray-700 bg-black/5 dark:bg-white/10'}"
 					>
 						{#if locale.value === localeOption.code}
 							<Check class="w-3.5 h-3.5 text-white" />

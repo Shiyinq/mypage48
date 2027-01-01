@@ -39,7 +39,7 @@
 				<select
 					id="seat-section"
 					bind:value={section}
-					class="w-full p-3 bg-gray-50 dark:bg-zinc-900 border border-gray-200 dark:border-zinc-700 rounded-xl focus:ring-red-500 outline-none text-center font-black text-lg text-gray-900 dark:text-gray-100 appearance-none cursor-pointer"
+					class="w-full p-3 bg-gray-50 dark:bg-zinc-900 border border-black/5 dark:border-white/10 rounded-xl focus:ring-red-500 outline-none text-center font-black text-lg text-gray-900 dark:text-gray-100 appearance-none cursor-pointer"
 				>
 					<option value="" disabled>-</option>
 					{#each rowOptions as r}<option value={r}>{r}</option>{/each}
@@ -61,7 +61,7 @@
 				bind:value={number}
 				onkeydown={preventNonNumericInput}
 				oninput={() => (number = enforceMin(number, 1))}
-				class="w-full p-3 bg-gray-50 dark:bg-zinc-900 border border-gray-200 dark:border-zinc-700 rounded-xl focus:ring-red-500 outline-none text-center font-black text-lg text-gray-900 dark:text-gray-100 placeholder-gray-300 dark:placeholder-gray-600"
+				class="w-full p-3 bg-gray-50 dark:bg-zinc-900 border border-black/5 dark:border-white/10 rounded-xl focus:ring-red-500 outline-none text-center font-black text-lg text-gray-900 dark:text-gray-100 placeholder-gray-300 dark:placeholder-gray-600"
 			/>
 		</div>
 	</div>
@@ -82,7 +82,7 @@
 					bind:value={price}
 					onkeydown={preventNonNumericInput}
 					oninput={() => (price = enforceMin(price, 0))}
-					class="w-full pl-9 pr-3 py-3 bg-gray-50 dark:bg-zinc-900 border border-gray-200 dark:border-zinc-700 rounded-xl focus:ring-red-500 outline-none font-medium text-gray-900 dark:text-gray-100"
+					class="w-full pl-9 pr-3 py-3 bg-gray-50 dark:bg-zinc-900 border border-black/5 dark:border-white/10 rounded-xl focus:ring-red-500 outline-none font-medium text-gray-900 dark:text-gray-100"
 				/>
 			</div>
 		</div>
@@ -99,7 +99,7 @@
 					id="ticket-id"
 					type="text"
 					bind:value={ticket_id}
-					class="w-full pl-9 pr-3 py-3 bg-gray-50 dark:bg-zinc-900 border border-gray-200 dark:border-zinc-700 rounded-xl focus:ring-red-500 outline-none text-sm font-medium text-gray-900 dark:text-gray-100"
+					class="w-full pl-9 pr-3 py-3 bg-gray-50 dark:bg-zinc-900 border border-black/5 dark:border-white/10 rounded-xl focus:ring-red-500 outline-none text-sm font-medium text-gray-900 dark:text-gray-100"
 					placeholder="T123456"
 				/>
 			</div>

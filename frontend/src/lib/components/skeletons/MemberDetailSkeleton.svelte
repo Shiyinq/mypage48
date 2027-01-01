@@ -77,7 +77,7 @@
 				<div class="absolute top-3 left-0 z-[20]">
 					<button
 						onclick={() => (isSidebarVisible = true)}
-						class="flex items-center justify-center w-8 h-10 bg-white dark:bg-zinc-900 border-y border-r border-gray-200 dark:border-white/10 rounded-r-xl shadow-lg text-gray-400 hover:text-red-500 transition-all hover:w-10 active:scale-95 cursor-pointer"
+						class="flex items-center justify-center w-8 h-10 ios-liquid-glass border-y border-r border-gray-200 dark:border-white/10 rounded-r-xl shadow-lg text-gray-400 hover:text-red-500 transition-all hover:w-10 active:scale-95 cursor-pointer"
 					>
 						<PanelLeft class="w-4 h-4 ml-1" />
 					</button>
@@ -85,7 +85,7 @@
 			{/if}
 
 			<div
-				class="flex-1 flex flex-col overflow-y-auto md:overflow-y-auto custom-scrollbar bg-white dark:bg-zinc-900 relative pb-16 md:pb-0"
+				class="flex-1 flex flex-col overflow-y-auto md:overflow-y-auto custom-scrollbar ios-liquid-glass relative pb-16 md:pb-0"
 			>
 				<div class="w-full max-w-6xl mx-auto p-4 md:p-8 space-y-10 animate-pulse">
 					<!-- Bio Card Skeleton -->
@@ -188,7 +188,7 @@
 							<div class="space-y-2">
 								{#each [1, 2, 3] as _}
 									<div
-										class="flex items-center gap-3 p-3 rounded-xl bg-gray-50/50 dark:bg-zinc-800/20 border border-gray-100 dark:border-zinc-800/50"
+										class="flex items-center gap-3 p-3 rounded-xl bg-black/[0.03] dark:bg-white/[0.04] border border-gray-100 dark:border-zinc-800/50"
 									>
 										<div class="w-10 h-10 rounded-xl bg-gray-200 dark:bg-zinc-700 shrink-0"></div>
 										<div class="flex-1 space-y-2">

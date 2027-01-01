@@ -257,7 +257,7 @@
 	<div
 		class="min-h-screen flex flex-col relative overflow-x-hidden {isAuthenticated.value
 			? 'selection:bg-red-500/20'
-			: ''} {isCleanWorkspaceRoute ? 'bg-white dark:bg-zinc-950' : ''}"
+			: ''} {isCleanWorkspaceRoute ? 'ios-liquid-glass' : ''}"
 	>
 		{#if isAuthenticated.value && !isFullScreenRoute && !isImmersive.value && !isCleanWorkspaceRoute && !isPublicProfileRoute}
 			<AppBackground hideDecorationsOnMobile={true} />

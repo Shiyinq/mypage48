@@ -13,10 +13,10 @@
 	const { t } = useTranslation();
 </script>
 
-<div class="relative w-full flex flex-col bg-white dark:bg-zinc-900">
+<div class="relative w-full flex flex-col ios-liquid-glass">
 	<div class="relative w-full min-h-[280px] sm:min-h-[350px] flex flex-col justify-end">
 		<!-- Background Image -->
-		<div class="absolute inset-0 w-full h-full overflow-hidden bg-gray-100 dark:bg-zinc-800">
+		<div class="absolute inset-0 w-full h-full overflow-hidden bg-black/5 dark:bg-white/10">
 			<OptimizedImage
 				src={detail.imageUrl}
 				srcMedium={detail.imageUrl_medium}
@@ -47,7 +47,7 @@
 							</span>
 						{/if}
 						<span
-							class="px-2.5 py-1 bg-gray-100 dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700 text-gray-800 dark:text-gray-200 text-[10px] md:text-xs font-medium rounded-full"
+							class="px-2.5 py-1 bg-black/5 dark:bg-white/10 border border-black/5 dark:border-white/10 text-gray-800 dark:text-gray-200 text-[10px] md:text-xs font-medium rounded-full"
 						>
 							{detail.type === 'setlist'
 								? t('theater.setlists.section')

@@ -113,7 +113,7 @@
 		role="presentation"
 	>
 		<div
-			class="absolute w-48 rounded-xl border border-gray-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-xl overflow-hidden"
+			class="absolute w-48 rounded-xl border border-gray-200 dark:border-zinc-800 ios-liquid-glass shadow-xl overflow-hidden"
 			style={`left:${x}px; top:${y}px;`}
 			onclick={(e) => e.stopPropagation()}
 			role="presentation"

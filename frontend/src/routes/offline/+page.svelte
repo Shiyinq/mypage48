@@ -18,7 +18,7 @@
 				class="absolute inset-0 bg-red-500/20 dark:bg-red-500/10 rounded-full blur-2xl animate-pulse"
 			></div>
 			<div
-				class="relative w-28 h-28 flex items-center justify-center bg-white dark:bg-zinc-900 border-4 border-red-50 dark:border-zinc-800 rounded-full shadow-2xl"
+				class="relative w-28 h-28 flex items-center justify-center ios-liquid-glass border-4 border-red-50 dark:border-zinc-800 rounded-full shadow-2xl"
 			>
 				<svg
 					class="w-12 h-12 text-red-500"

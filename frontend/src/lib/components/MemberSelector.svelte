@@ -147,7 +147,7 @@
 				if (memberList.length === 0) loadMembers(true);
 			}
 		}}
-		class="w-full pl-9 pr-10 py-3 bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-700 rounded-xl focus:ring-red-500 outline-none text-sm font-medium text-gray-900 dark:text-gray-100 cursor-pointer"
+		class="w-full pl-9 pr-10 py-3 ios-liquid-glass border border-black/5 dark:border-white/10 rounded-xl focus:ring-red-500 outline-none text-sm font-medium text-gray-900 dark:text-gray-100 cursor-pointer"
 		{placeholder}
 	/>
 	<div class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none">
@@ -183,14 +183,14 @@
 				<button
 					type="button"
 					onclick={close}
-					class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-zinc-800 text-gray-500 dark:text-gray-400 transition-colors cursor-pointer"
+					class="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 text-gray-500 dark:text-gray-400 transition-colors cursor-pointer"
 				>
 					<X class="w-5 h-5" />
 				</button>
 			</div>
 
 			<!-- Search -->
-			<div class="p-4 bg-gray-50 dark:bg-zinc-800/50 border-b border-gray-100 dark:border-zinc-800">
+			<div class="p-4 bg-black/5 dark:bg-white/10 border-b border-gray-100 dark:border-zinc-800">
 				<div class="relative">
 					<Search class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
 					<input
@@ -200,7 +200,7 @@
 						bind:value={searchQuery}
 						oninput={handleSearch}
 						placeholder={t('profile.oshiModal.searchPlaceholder')}
-						class="w-full pl-10 pr-4 py-2 rounded-xl border border-gray-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-gray-900 dark:text-white focus:outline-none focus:border-red-300 focus:ring-4 focus:ring-red-50 dark:focus:ring-red-900/30 transition-all font-medium text-sm"
+						class="w-full pl-10 pr-4 py-2 rounded-xl border border-black/5 dark:border-white/10 ios-liquid-glass text-gray-900 dark:text-white focus:outline-none focus:border-red-300 focus:ring-4 focus:ring-red-50 dark:focus:ring-red-900/30 transition-all font-medium text-sm"
 					/>
 				</div>
 			</div>
@@ -274,7 +274,7 @@
 								<div class="flex items-center gap-1 flex-wrap justify-center">
 									{#if member.generation && member.generation !== '-'}
 										<span
-											class="text-[9px] md:text-[10px] font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wide bg-gray-100 dark:bg-zinc-800 px-1.5 md:px-2 py-0.5 rounded-full group-hover:bg-white dark:group-hover:bg-zinc-700 transition-colors"
+											class="text-[9px] md:text-[10px] font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wide bg-black/5 dark:bg-white/10 px-1.5 md:px-2 py-0.5 rounded-full group-hover:bg-white dark:group-hover:bg-zinc-700 transition-colors"
 										>
 											{t('profile.oshiModal.generation', { gen: member.generation })}
 										</span>

@@ -212,7 +212,7 @@
 					</a>
 				{/each}
 
-				<div class="h-px bg-gray-100 dark:bg-zinc-900 my-4"></div>
+				<div class="h-px bg-black/5 dark:bg-white/10 my-4"></div>
 
 				<div class="flex items-center justify-between px-2">
 					<div class="flex items-center gap-4">

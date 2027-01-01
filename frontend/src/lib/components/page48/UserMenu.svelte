@@ -63,7 +63,7 @@
 <button
 	bind:this={btn}
 	onclick={toggle}
-	class="p-1 rounded-full text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+	class="p-1 rounded-full text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
 	aria-label={t('page48.aria.more')}
 	aria-haspopup="menu"
 	aria-expanded={open}
@@ -85,7 +85,7 @@
 		role="presentation"
 	>
 		<div
-			class="absolute w-56 rounded-xl border border-gray-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-xl overflow-hidden"
+			class="absolute w-56 rounded-xl border border-gray-200 dark:border-zinc-800 ios-liquid-glass shadow-xl overflow-hidden"
 			style={`left:${x}px; top:${y}px;`}
 			onclick={(e) => e.stopPropagation()}
 			role="presentation"

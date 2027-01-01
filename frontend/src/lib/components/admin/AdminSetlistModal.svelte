@@ -177,7 +177,7 @@
 								type="text"
 								bind:value={formData.title}
 								placeholder="e.g. Ramune no Nomikata"
-								class="w-full px-4 py-3 bg-gray-50 dark:bg-zinc-800/50 border border-gray-200 dark:border-zinc-700 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent outline-none transition-all"
+								class="w-full px-4 py-3 bg-black/5 dark:bg-white/10 border border-black/5 dark:border-white/10 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent outline-none transition-all"
 							/>
 							{#if !isTitleValid && formData.title.length > 0}
 								<p class="text-xs text-red-500 ml-1">
@@ -198,7 +198,7 @@
 								type="text"
 								bind:value={formData.titleJapanese}
 								placeholder="e.g. ラムネの飲み方"
-								class="w-full px-4 py-3 bg-gray-50 dark:bg-zinc-800/50 border border-gray-200 dark:border-zinc-700 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent outline-none transition-all"
+								class="w-full px-4 py-3 bg-black/5 dark:bg-white/10 border border-black/5 dark:border-white/10 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent outline-none transition-all"
 							/>
 						</div>
 					</div>
@@ -217,7 +217,7 @@
 									name="description"
 									bind:value={formData.description}
 									placeholder="Brief description of the setlist or event..."
-									class="w-full px-4 py-3 bg-gray-50 dark:bg-zinc-800/50 border border-gray-200 dark:border-zinc-700 rounded-xl focus:ring-2 focus:ring-purple-500 outline-none transition-all min-h-[100px] text-sm"
+									class="w-full px-4 py-3 bg-black/5 dark:bg-white/10 border border-black/5 dark:border-white/10 rounded-xl focus:ring-2 focus:ring-purple-500 outline-none transition-all min-h-[100px] text-sm"
 								></textarea>
 							</div>
 
@@ -292,7 +292,7 @@
 						<button
 							type="button"
 							onclick={handleClose}
-							class="flex-1 px-4 py-3 rounded-xl font-bold text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-zinc-800 hover:bg-gray-200 dark:hover:bg-zinc-700 transition-colors cursor-pointer"
+							class="flex-1 px-4 py-3 rounded-xl font-bold text-gray-600 dark:text-gray-300 bg-black/5 dark:bg-white/10 hover:bg-gray-200 dark:hover:bg-zinc-700 transition-colors cursor-pointer"
 						>
 							{t('common.cancel')}
 						</button>

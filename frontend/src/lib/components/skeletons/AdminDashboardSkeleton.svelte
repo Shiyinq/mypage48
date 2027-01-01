@@ -11,10 +11,10 @@
 			{#each Array(4) as _}
 				<div class="ios-liquid-glass p-4 rounded-2xl h-[88px]">
 					<div class="flex items-center gap-4 h-full">
-						<div class="w-12 h-12 rounded-xl bg-gray-100 dark:bg-zinc-700 shrink-0"></div>
+						<div class="w-12 h-12 rounded-xl bg-black/5 dark:bg-white/10 shrink-0"></div>
 						<div class="flex-1 space-y-2">
 							<div class="h-5 bg-gray-200 dark:bg-zinc-600 rounded-md w-1/2"></div>
-							<div class="h-3 bg-gray-100 dark:bg-zinc-700 rounded-md w-3/4"></div>
+							<div class="h-3 bg-black/5 dark:bg-white/10 rounded-md w-3/4"></div>
 						</div>
 					</div>
 				</div>
@@ -34,10 +34,10 @@
 			{#each Array(3) as _}
 				<div class="ios-liquid-glass p-4 rounded-2xl h-[88px]">
 					<div class="flex items-center gap-4 h-full">
-						<div class="w-12 h-12 rounded-xl bg-gray-100 dark:bg-zinc-700 shrink-0"></div>
+						<div class="w-12 h-12 rounded-xl bg-black/5 dark:bg-white/10 shrink-0"></div>
 						<div class="flex-1 space-y-2">
 							<div class="h-5 bg-gray-200 dark:bg-zinc-600 rounded-md w-1/2"></div>
-							<div class="h-3 bg-gray-100 dark:bg-zinc-700 rounded-md w-3/4"></div>
+							<div class="h-3 bg-black/5 dark:bg-white/10 rounded-md w-3/4"></div>
 						</div>
 					</div>
 				</div>
@@ -57,10 +57,10 @@
 			{#each Array(7) as _}
 				<div class="ios-liquid-glass p-4 rounded-2xl h-[88px]">
 					<div class="flex items-center gap-4 h-full">
-						<div class="w-12 h-12 rounded-xl bg-gray-100 dark:bg-zinc-700 shrink-0"></div>
+						<div class="w-12 h-12 rounded-xl bg-black/5 dark:bg-white/10 shrink-0"></div>
 						<div class="flex-1 space-y-2">
 							<div class="h-5 bg-gray-200 dark:bg-zinc-600 rounded-md w-1/2"></div>
-							<div class="h-3 bg-gray-100 dark:bg-zinc-700 rounded-md w-3/4"></div>
+							<div class="h-3 bg-black/5 dark:bg-white/10 rounded-md w-3/4"></div>
 						</div>
 					</div>
 				</div>

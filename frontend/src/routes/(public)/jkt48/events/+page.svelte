@@ -109,7 +109,7 @@
 					{t('theater.upcomingEvents.title') || 'Upcoming Shows'}
 					{#if mounted && !loading}
 						<span
-							class="px-3 py-1 rounded-full bg-white dark:bg-zinc-900 text-xs font-black text-gray-500 dark:text-gray-400 border border-gray-100 dark:border-zinc-800 shadow-sm transition-all"
+							class="px-3 py-1 rounded-full ios-liquid-glass text-xs font-black text-gray-500 dark:text-gray-400 border border-gray-100 dark:border-zinc-800 shadow-sm transition-all"
 						>
 							{eventsList.length}
 						</span>
@@ -169,7 +169,7 @@
 
 						<!-- Image / Placeholder (Left side) -->
 						<div
-							class="relative w-1/3 sm:w-2/5 shrink-0 overflow-hidden bg-gray-50 dark:bg-zinc-800 z-10"
+							class="relative w-1/3 sm:w-2/5 shrink-0 overflow-hidden bg-black/5 dark:bg-white/10 z-10"
 						>
 							{#if event.imageUrl}
 								<OptimizedImage
@@ -274,7 +274,7 @@
 
 									{#if event.setlistId}
 										<div
-											class="flex items-center gap-1 border-l border-gray-200 dark:border-zinc-700 pl-2"
+											class="flex items-center gap-1 border-l border-black/5 dark:border-white/10 pl-2"
 										>
 											<Clock class="w-3 h-3 text-gray-400" />
 											<span>{formatTime(event.date, { hour: '2-digit', minute: '2-digit' })}</span>
@@ -309,7 +309,7 @@
 				{t('theater.birthdays.title') || 'Upcoming Birthdays'}
 				{#if mounted && !birthdaysLoading}
 					<span
-						class="px-3 py-1 rounded-full bg-white dark:bg-zinc-900 text-xs font-black text-gray-500 dark:text-gray-400 border border-gray-100 dark:border-zinc-800 shadow-sm transition-all"
+						class="px-3 py-1 rounded-full ios-liquid-glass text-xs font-black text-gray-500 dark:text-gray-400 border border-gray-100 dark:border-zinc-800 shadow-sm transition-all"
 					>
 						{birthdays.length}
 					</span>

@@ -147,7 +147,7 @@
 			<!-- Left: Month Title / Picker Toggle -->
 			<div class="relative">
 				<button
-					class="text-lg md:text-xl font-bold text-gray-800 dark:text-gray-100 cursor-pointer hover:bg-gray-100 dark:hover:bg-zinc-800 px-2 py-1 rounded-lg transition-colors flex items-center gap-1 md:gap-2"
+					class="text-lg md:text-xl font-bold text-gray-800 dark:text-gray-100 cursor-pointer hover:bg-black/5 dark:hover:bg-white/10 px-2 py-1 rounded-lg transition-colors flex items-center gap-1 md:gap-2"
 					onclick={() => (isDatePickerOpen = !isDatePickerOpen)}
 				>
 					{formatDate(new Date(year, month - 1), {
@@ -325,7 +325,7 @@
 							class="border-b border-r border-gray-100 dark:border-zinc-800 p-1 flex flex-col items-center"
 						>
 							<div class="mt-1 mb-1 w-6 h-6 rounded-full bg-gray-200 dark:bg-zinc-800"></div>
-							<div class="w-full h-8 bg-gray-100 dark:bg-zinc-800/50 rounded mt-1"></div>
+							<div class="w-full h-8 bg-black/5 dark:bg-white/10/50 rounded mt-1"></div>
 						</div>
 					{/each}
 				</div>
@@ -376,7 +376,7 @@
 							}}
 							class="border-b border-r border-gray-200 dark:border-zinc-800 p-0.5 md:p-1 min-h-0 flex flex-col items-center
                             {isCurrentMonth
-								? 'bg-white dark:bg-zinc-900 hover:bg-gray-50 dark:hover:bg-zinc-800/50'
+								? 'ios-liquid-glass hover:bg-black/5 dark:hover:bg-white/10'
 								: 'bg-gray-50/80 dark:bg-zinc-950/50 bg-striped'} 
 							{isTodayDate && isCurrentMonth
 								? isSunday
@@ -483,7 +483,7 @@
 								<!-- More Indicator -->
 								{#if dayEvents.length > MAX_VISIBLE_EVENTS}
 									<button
-										class="px-1.5 py-0.5 text-[9px] font-bold text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200 text-left w-full hover:bg-gray-100 dark:hover:bg-zinc-800 rounded transition-colors cursor-pointer flex items-center gap-1"
+										class="px-1.5 py-0.5 text-[9px] font-bold text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200 text-left w-full hover:bg-black/5 dark:hover:bg-white/10 rounded transition-colors cursor-pointer flex items-center gap-1"
 										onclick={(e) => {
 											e.stopPropagation();
 											openDayModal(date, dayEvents);

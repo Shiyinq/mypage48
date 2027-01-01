@@ -90,7 +90,7 @@
 			/>
 		</UserHoverCard>
 		<span
-			class="pointer-events-none absolute -bottom-0.5 -right-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-white dark:bg-zinc-950"
+			class="pointer-events-none absolute -bottom-0.5 -right-0.5 flex h-5 w-5 items-center justify-center rounded-full ios-liquid-glass"
 		>
 			<Icon size={13} class="text-red-500" />
 		</span>

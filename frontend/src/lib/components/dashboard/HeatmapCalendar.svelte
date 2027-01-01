@@ -357,7 +357,7 @@
 		>
 			<div class="flex-1 min-h-[16px] text-center transition-opacity duration-200 sm:hidden">
 				{#if selectedCellText}
-					<span class="text-themed bg-gray-100 dark:bg-zinc-800 px-2 py-1 rounded-md">
+					<span class="text-themed bg-black/5 dark:bg-white/10 px-2 py-1 rounded-md">
 						{selectedCellText}
 					</span>
 				{/if}

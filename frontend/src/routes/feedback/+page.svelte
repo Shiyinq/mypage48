@@ -119,7 +119,7 @@
 	<!-- Content -->
 	{#if activeTab === 'submit'}
 		<div
-			class="bg-white dark:bg-zinc-900 rounded-3xl shadow-sm border border-slate-100 dark:border-zinc-800"
+			class="ios-liquid-glass rounded-3xl shadow-sm border border-slate-100 dark:border-zinc-800"
 		>
 			<form
 				onsubmit={(e) => {

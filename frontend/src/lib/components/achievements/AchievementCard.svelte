@@ -33,7 +33,7 @@
 	class={`relative border-2 rounded-3xl p-5 flex items-center gap-5 transition-all duration-300 h-full ${
 		achievement.isUnlocked
 			? 'bg-gradient-to-br from-amber-100/70 to-yellow-50/70 dark:from-yellow-900/25 dark:to-yellow-900/10 border-yellow-400/70 dark:border-yellow-500/50 shadow-sm hover:shadow-md hover:scale-[1.01]'
-			: 'bg-gray-50 dark:bg-zinc-900 border-gray-200 dark:border-zinc-700 opacity-70 grayscale'
+			: 'bg-gray-50 dark:bg-zinc-900 border-black/5 dark:border-white/10 opacity-70 grayscale'
 	}`}
 >
 	<!-- Icon Box -->

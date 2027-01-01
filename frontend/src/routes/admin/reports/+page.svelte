@@ -311,7 +311,7 @@
 				{#if tab !== 'banned'}({total}){/if}
 			</h2>
 			<p
-				class="hidden lg:block text-slate-500 dark:text-slate-400 text-sm border-l border-gray-200 dark:border-zinc-700 pl-4 ml-2"
+				class="hidden lg:block text-slate-500 dark:text-slate-400 text-sm border-l border-black/5 dark:border-white/10 pl-4 ml-2"
 			>
 				{tab === 'banned' ? t('admin.reports.bannedSubtitle') : t('admin.reports.subtitle')}
 			</p>

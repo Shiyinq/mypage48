@@ -94,7 +94,7 @@
 <SEO title={t('nav.journal')} description={t('seo.journal')} />
 
 <div
-	class="-mt-[calc(4.25rem+env(safe-area-inset-top))] pt-[calc(4.25rem+env(safe-area-inset-top))] md:mt-0 md:pt-0 h-[100dvh] md:h-[calc(100dvh-4.5rem)] flex flex-col bg-white dark:bg-zinc-950 md:border-t md:border-black/[0.05] md:dark:border-white/[0.06] overflow-hidden relative overscroll-none"
+	class="-mt-[calc(4.25rem+env(safe-area-inset-top))] pt-[calc(4.25rem+env(safe-area-inset-top))] md:mt-0 md:pt-0 h-[100dvh] md:h-[calc(100dvh-4.5rem)] flex flex-col ios-liquid-glass md:border-t md:border-black/[0.05] md:dark:border-white/[0.06] overflow-hidden relative overscroll-none"
 >
 	{#if loading && tickets.length === 0}
 		<JournalDetailSkeleton />
@@ -145,7 +145,7 @@
 			<!-- Sidebar Drawer -->
 			<div
 				class="h-full overflow-hidden border-r border-gray-100 dark:border-white/5 shrink-0
-					   absolute inset-y-0 left-0 z-30 md:z-[40] bg-white dark:bg-zinc-900/60 backdrop-blur-md
+					   absolute inset-y-0 left-0 z-30 md:z-[40] ios-liquid-glass/60 backdrop-blur-md
 					   transition-transform duration-300 ease-in-out w-full md:w-[320px] md:shadow-none
 					   {isSidebarVisible ? 'translate-x-0' : '-translate-x-full'}"
 			>
@@ -176,7 +176,7 @@
 					>
 						<button
 							onclick={handleToggleSidebar}
-							class="flex items-center justify-center w-8 h-10 bg-white dark:bg-zinc-900 border-y border-r border-gray-200 dark:border-white/10 rounded-r-xl shadow-lg text-gray-400 hover:text-red-500 transition-all hover:w-10 active:scale-95 cursor-pointer"
+							class="flex items-center justify-center w-8 h-10 ios-liquid-glass border-y border-r border-gray-200 dark:border-white/10 rounded-r-xl shadow-lg text-gray-400 hover:text-red-500 transition-all hover:w-10 active:scale-95 cursor-pointer"
 							title={t('journal.showSidebar')}
 						>
 							<PanelLeft class="w-4 h-4 ml-1" />

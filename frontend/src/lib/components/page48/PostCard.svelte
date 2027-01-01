@@ -350,7 +350,7 @@
 	<UserHoverCard
 		username={post.username}
 		href={`/page48/u/${post.username}`}
-		class="relative block w-10 h-10 sm:w-11 sm:h-11 rounded-full overflow-hidden bg-gray-100 dark:bg-zinc-800 shrink-0 z-10 ring-2 ring-white dark:ring-zinc-950 shadow-sm transition-transform hover:scale-105"
+		class="relative block w-10 h-10 sm:w-11 sm:h-11 rounded-full overflow-hidden bg-black/5 dark:bg-white/10 shrink-0 z-10 ring-2 ring-white dark:ring-zinc-950 shadow-sm transition-transform hover:scale-105"
 	>
 		<img
 			src={getAvatarUrl(post.userProfilePicture_small || post.userProfilePicture)}
@@ -606,7 +606,7 @@
 
 			<!-- Comment -->
 			<button
-				class={`pointer-events-auto flex items-center gap-1.5 p-2 rounded-full ${actionCursor} hover:bg-gray-100 dark:hover:bg-zinc-800/80 hover:text-gray-900 dark:hover:text-gray-200 transition-all group/btn`}
+				class={`pointer-events-auto flex items-center gap-1.5 p-2 rounded-full ${actionCursor} hover:bg-black/5 dark:hover:bg-white/10/80 hover:text-gray-900 dark:hover:text-gray-200 transition-all group/btn`}
 				aria-label={t('page48.aria.comment')}
 				aria-disabled={!canInteract}
 				onclick={() => interact(() => onComment?.(post))}
@@ -645,7 +645,7 @@
 
 				<!-- Share -->
 				<button
-					class={`pointer-events-auto flex items-center p-2 rounded-full ${actionCursor} hover:bg-gray-100 dark:hover:bg-zinc-800/80 hover:text-gray-900 dark:hover:text-gray-200 transition-all group/btn`}
+					class={`pointer-events-auto flex items-center p-2 rounded-full ${actionCursor} hover:bg-black/5 dark:hover:bg-white/10/80 hover:text-gray-900 dark:hover:text-gray-200 transition-all group/btn`}
 					aria-label={t('page48.aria.share')}
 					aria-disabled={!canInteract}
 					onclick={() => interact(() => onShare?.(post))}

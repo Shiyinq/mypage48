@@ -52,7 +52,7 @@
 		</h2>
 		<div class="flex items-center gap-1">
 			<div
-				class={`text-[10px] bg-gray-100 dark:bg-zinc-800 text-gray-500 dark:text-gray-400 font-bold px-2 py-0.5 rounded-full flex items-center gap-1.5 transition-all ${loading ? 'opacity-70 ring-1 ring-red-500/10' : ''}`}
+				class={`text-[10px] bg-black/5 dark:bg-white/10 text-gray-500 dark:text-gray-400 font-bold px-2 py-0.5 rounded-full flex items-center gap-1.5 transition-all ${loading ? 'opacity-70 ring-1 ring-red-500/10' : ''}`}
 			>
 				{#if loading}
 					<div
@@ -64,7 +64,7 @@
 			</div>
 			<button
 				onclick={() => ontoggleSidebar?.()}
-				class="hidden md:flex p-1.5 text-gray-400 hover:text-gray-900 hover:bg-gray-100 dark:hover:bg-zinc-800 dark:hover:text-white rounded-lg transition-colors cursor-pointer shrink-0"
+				class="hidden md:flex p-1.5 text-gray-400 hover:text-gray-900 hover:bg-black/5 dark:hover:bg-white/10 dark:hover:text-white rounded-lg transition-colors cursor-pointer shrink-0"
 				title="Hide Sidebar"
 			>
 				<PanelLeftClose class="w-5 h-5" />
@@ -108,7 +108,7 @@
 							${
 								isSelected
 									? 'bg-red-50 dark:bg-red-900/20 border-red-200 dark:border-red-900/30 relative after:absolute after:left-0 after:top-1.5 after:bottom-1.5 after:w-1 after:bg-red-500 after:rounded-r'
-									: 'bg-white dark:bg-zinc-900/80 border-transparent hover:border-gray-200 dark:hover:border-zinc-800 hover:bg-white dark:hover:bg-zinc-800'
+									: 'ios-liquid-glass/80 border-transparent hover:border-gray-200 dark:hover:border-zinc-800 hover:bg-white dark:hover:bg-zinc-800'
 							}`}
 					>
 						<div class="flex items-center justify-between mb-1">

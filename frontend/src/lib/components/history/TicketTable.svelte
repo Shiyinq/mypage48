@@ -95,7 +95,7 @@
 		<table class="w-full text-left border-collapse">
 			<thead>
 				<tr
-					class="bg-white/60 dark:bg-white/5 border-b border-gray-200 dark:border-zinc-700 text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400 font-bold"
+					class="bg-white/60 dark:bg-white/5 border-b border-black/5 dark:border-white/10 text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400 font-bold"
 				>
 					<th class="p-4">{t('history.date')}</th>
 					<th class="p-4">{t('history.eventDetails')}</th>
@@ -132,7 +132,7 @@
 						<td class="p-4">
 							<div class="flex items-center gap-3">
 								<div
-									class="w-10 h-10 rounded-lg bg-gray-100 dark:bg-zinc-800 overflow-hidden flex-shrink-0 border border-gray-200 dark:border-zinc-700 relative"
+									class="w-10 h-10 rounded-lg bg-black/5 dark:bg-white/10 overflow-hidden flex-shrink-0 border border-black/5 dark:border-white/10 relative"
 								>
 									{#if poster || user}
 										{#if poster}
@@ -207,7 +207,7 @@
 						</td>
 						<td class="p-4">
 							<div
-								class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700 shadow-sm"
+								class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md ios-liquid-glass border border-black/5 dark:border-white/10 shadow-sm"
 							>
 								<span
 									class="text-xs font-bold text-red-500 bg-red-50 dark:bg-red-900/30 px-1.5 rounded"
@@ -225,7 +225,7 @@
 									<input
 										autofocus
 										bind:value={noteText}
-										class="w-full text-sm text-gray-900 dark:text-gray-100 p-2 border border-red-200 dark:border-red-500/50 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 bg-white dark:bg-zinc-800"
+										class="w-full text-sm text-gray-900 dark:text-gray-100 p-2 border border-red-200 dark:border-red-500/50 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 ios-liquid-glass"
 										onkeydown={(e) => e.key === 'Enter' && saveNote(ticket)}
 										onblur={() => saveNote(ticket)}
 									/>

@@ -78,7 +78,7 @@
 				class="w-[min(88vw,42rem)] max-w-full bg-zinc-50 dark:bg-zinc-800/50 rounded-xl sm:rounded-2xl p-2 sm:p-3 border border-zinc-200 dark:border-zinc-700/50 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-3 transition-colors"
 			>
 				<div
-					class="flex-1 relative flex items-center bg-white dark:bg-zinc-900 rounded-lg sm:rounded-xl border border-zinc-200 dark:border-zinc-700 focus-within:border-red-600 dark:focus-within:border-red-600 focus-within:ring-2 focus-within:ring-red-600/20 transition-all overflow-hidden group"
+					class="flex-1 relative flex items-center ios-liquid-glass rounded-lg sm:rounded-xl border border-zinc-200 dark:border-zinc-700 focus-within:border-red-600 dark:focus-within:border-red-600 focus-within:ring-2 focus-within:ring-red-600/20 transition-all overflow-hidden group"
 				>
 					<input
 						type="text"
@@ -122,7 +122,7 @@
 					<button
 						onclick={oncancelEditTitle}
 						disabled={isSaving}
-						class="flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-zinc-500 hover:text-red-600 hover:bg-red-50 hover:border-red-200 dark:hover:bg-red-600/10 dark:hover:border-red-600/30 transition-all cursor-pointer"
+						class="flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl ios-liquid-glass border border-zinc-200 dark:border-zinc-700 text-zinc-500 hover:text-red-600 hover:bg-red-50 hover:border-red-200 dark:hover:bg-red-600/10 dark:hover:border-red-600/30 transition-all cursor-pointer"
 						title={t('common.cancel') || 'Cancel'}
 					>
 						<X size={16} />
@@ -159,7 +159,7 @@
 				class="w-[min(88vw,42rem)] max-w-full bg-zinc-50 dark:bg-zinc-800/50 rounded-xl p-2 sm:p-3 border border-zinc-200 dark:border-zinc-700/50 flex flex-col sm:flex-row items-end sm:items-start gap-2 sm:gap-3 transition-colors"
 			>
 				<div
-					class="flex-1 w-full relative flex items-start bg-white dark:bg-zinc-900 rounded-lg sm:rounded-xl border border-zinc-200 dark:border-zinc-700 focus-within:border-red-600 dark:focus-within:border-red-600 focus-within:ring-2 focus-within:ring-red-600/20 transition-all overflow-hidden group"
+					class="flex-1 w-full relative flex items-start ios-liquid-glass rounded-lg sm:rounded-xl border border-zinc-200 dark:border-zinc-700 focus-within:border-red-600 dark:focus-within:border-red-600 focus-within:ring-2 focus-within:ring-red-600/20 transition-all overflow-hidden group"
 				>
 					<textarea
 						value={tempDescription}
@@ -204,7 +204,7 @@
 					<button
 						onclick={oncancelEditDescription}
 						disabled={isSaving}
-						class="flex items-center justify-center w-8 h-8 rounded-lg bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-zinc-500 hover:text-red-600 hover:bg-red-50 hover:border-red-200 dark:hover:bg-red-600/10 dark:hover:border-red-600/30 transition-all cursor-pointer"
+						class="flex items-center justify-center w-8 h-8 rounded-lg ios-liquid-glass border border-zinc-200 dark:border-zinc-700 text-zinc-500 hover:text-red-600 hover:bg-red-50 hover:border-red-200 dark:hover:bg-red-600/10 dark:hover:border-red-600/30 transition-all cursor-pointer"
 						title={t('common.cancel') || 'Cancel'}
 					>
 						<X size={14} />

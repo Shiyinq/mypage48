@@ -57,7 +57,7 @@
 					<UserHoverCard
 						username={user.username}
 						href={`/page48/u/${user.username}`}
-						class="w-8 h-8 rounded-full overflow-hidden bg-gray-100 dark:bg-zinc-800 shrink-0"
+						class="w-8 h-8 rounded-full overflow-hidden bg-black/5 dark:bg-white/10 shrink-0"
 					>
 						<img src={avatar(user)} alt={user.username} class="w-full h-full object-cover" />
 					</UserHoverCard>

@@ -257,7 +257,7 @@
 					</h2>
 					<button
 						onclick={toggleSidebar}
-						class="p-1.5 text-gray-400 hover:text-gray-600 dark:hover:text-zinc-300 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-800 cursor-pointer"
+						class="p-1.5 text-gray-400 hover:text-gray-600 dark:hover:text-zinc-300 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 cursor-pointer"
 						title={t('theater.closeSidebar') || 'Close sidebar'}
 					>
 						<PanelLeftClose class="w-4 h-4" />
@@ -422,7 +422,7 @@
 											{t('history.title')}
 										</h2>
 										<span
-											class="text-xs md:text-sm text-gray-500 dark:text-gray-400 font-bold bg-black/5 dark:bg-white/10 px-3 py-1 rounded-full border border-gray-200 dark:border-zinc-700"
+											class="text-xs md:text-sm text-gray-500 dark:text-gray-400 font-bold bg-black/5 dark:bg-white/10 px-3 py-1 rounded-full border border-black/5 dark:border-white/10"
 										>
 											{detail.tickets.length}
 											<span class="hidden sm:inline">{t('dashboard.theater.tickets')}</span>
@@ -465,7 +465,7 @@
 												{t('memories.twoShots') || '2-Shot'}
 											</h2>
 											<span
-												class="text-xs md:text-sm text-gray-500 dark:text-gray-400 font-bold bg-black/5 dark:bg-white/10 px-3 py-1 rounded-full border border-gray-200 dark:border-zinc-700"
+												class="text-xs md:text-sm text-gray-500 dark:text-gray-400 font-bold bg-black/5 dark:bg-white/10 px-3 py-1 rounded-full border border-black/5 dark:border-white/10"
 											>
 												{detail.stats.total2Shot}
 												<span class="hidden sm:inline">{t('top2shot.total') || 'Total'}</span>

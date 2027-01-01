@@ -98,7 +98,7 @@
 						class={`px-4 py-3 rounded-2xl text-sm font-black transition-all cursor-pointer ${
 							sorter.selectedGenerations.has(gen)
 								? 'ios-liquid-btn-accent text-white'
-								: 'bg-white dark:bg-zinc-800 border-2 border-gray-50 dark:border-zinc-700 text-slate-500 hover:border-red-600/30 shadow-sm'
+								: 'ios-liquid-glass border-2 border-gray-50 dark:border-zinc-700 text-slate-500 hover:border-red-600/30 shadow-sm'
 						}`}
 					>
 						{t('theater.sorter.genLabel', { gen })}
@@ -111,7 +111,7 @@
 						class={`px-4 py-3 rounded-2xl text-sm font-black transition-all border-2 cursor-pointer ${
 							sorter.selectedTeams.has(team)
 								? 'text-white'
-								: 'bg-white dark:bg-zinc-800 border-gray-50 dark:border-zinc-700 text-slate-500 hover:border-[var(--team-color)] shadow-sm'
+								: 'ios-liquid-glass border-gray-50 dark:border-zinc-700 text-slate-500 hover:border-[var(--team-color)] shadow-sm'
 						}`}
 						style={`--team-color: ${getTeamColors(team).badgeBorder}; ${
 							sorter.selectedTeams.has(team)

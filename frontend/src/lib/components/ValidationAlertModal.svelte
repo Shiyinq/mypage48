@@ -34,7 +34,7 @@
 		aria-label="Close dialog"
 	>
 		<div
-			class="bg-white dark:bg-zinc-900 rounded-3xl shadow-2xl max-w-sm w-full p-6"
+			class="ios-liquid-glass rounded-3xl shadow-2xl max-w-sm w-full p-6"
 			onclick={(e) => e.stopPropagation()}
 			onkeydown={(e) => e.stopPropagation()}
 			transition:scale={{ duration: 200, start: 0.95 }}

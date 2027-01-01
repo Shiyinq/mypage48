@@ -89,7 +89,7 @@
 				class="relative rounded-3xl overflow-hidden border shadow-lg group transition-all duration-200 {aspectRatio}
 				{isDragging
 					? 'border-red-500 bg-red-50 dark:bg-red-900/10 ring-4 ring-red-500/20 scale-[1.01]'
-					: 'border-gray-200 dark:border-zinc-700 bg-gray-100 dark:bg-zinc-800'}"
+					: 'border-black/5 dark:border-white/10 bg-black/5 dark:bg-white/10'}"
 			>
 				<OptimizedImage src={image} alt="Preview" class="w-full h-full p-2" objectFit="contain" />
 				<div
@@ -120,7 +120,7 @@
 				class="w-full rounded-3xl border-3 border-dashed transition-all cursor-pointer flex flex-col items-center justify-center {aspectRatio}
 				{isDragging
 					? 'border-red-500 bg-red-50 dark:bg-red-900/10 text-red-500 scale-[1.01] ring-4 ring-red-500/20'
-					: 'border-gray-200 dark:border-zinc-700 bg-gray-50 dark:bg-zinc-800 hover:bg-red-50 dark:hover:bg-red-900/20 hover:border-red-200 dark:hover:border-red-500/50 text-gray-400 dark:text-gray-500 hover:text-red-500'}"
+					: 'border-black/5 dark:border-white/10 bg-black/5 dark:bg-white/10 hover:bg-red-50 dark:hover:bg-red-900/20 hover:border-red-200 dark:hover:border-red-500/50 text-gray-400 dark:text-gray-500 hover:text-red-500'}"
 			>
 				<div
 					class="p-4 rounded-full shadow-sm mb-4 {isDragging

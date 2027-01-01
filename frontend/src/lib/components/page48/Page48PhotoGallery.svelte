@@ -190,7 +190,7 @@
 		{#each tiles as tile (tile.post.postId + ':' + tile.item.filename)}
 			<button
 				type="button"
-				class="group relative block w-full cursor-zoom-in overflow-hidden rounded-lg bg-gray-100 dark:bg-zinc-800"
+				class="group relative block w-full cursor-zoom-in overflow-hidden rounded-lg bg-black/5 dark:bg-white/10"
 				style={`aspect-ratio: ${mediaRatio(tile.item)};`}
 				onclick={() => openViewer(tile)}
 				aria-label={t('page48.aria.viewImage', { index: 1, total: tiles.length })}

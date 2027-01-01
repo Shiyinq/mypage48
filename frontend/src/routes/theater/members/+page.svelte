@@ -259,7 +259,7 @@
 						placeholder={t('common.search')}
 						value={searchQuery}
 						oninput={handleSearch}
-						class="w-full pl-9 pr-4 py-1.5 sm:py-2 h-8 sm:h-9 bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-700 rounded-full text-xs font-semibold text-themed placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-pink-500/20 focus:border-pink-500 transition-all shadow-sm"
+						class="w-full pl-9 pr-4 py-1.5 sm:py-2 h-8 sm:h-9 ios-liquid-glass border border-black/5 dark:border-white/10 rounded-full text-xs font-semibold text-themed placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-pink-500/20 focus:border-pink-500 transition-all shadow-sm"
 					/>
 				</div>
 				-->
@@ -328,7 +328,7 @@
 					{teamNames[type] || type}
 				</h2>
 				<span
-					class="px-2.5 py-0.5 rounded-full bg-gray-100 dark:bg-zinc-800 text-[10px] font-black uppercase tracking-wider text-gray-500 dark:text-gray-400 border border-gray-200/50 dark:border-zinc-700/50"
+					class="px-2.5 py-0.5 rounded-full bg-black/5 dark:bg-white/10 text-[10px] font-black uppercase tracking-wider text-gray-500 dark:text-gray-400 border border-gray-200/50 dark:border-zinc-700/50"
 				>
 					{groupedMembers[type].length}
 				</span>

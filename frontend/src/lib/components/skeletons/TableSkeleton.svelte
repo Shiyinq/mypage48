@@ -22,7 +22,7 @@
 			{#if showHeader}
 				<thead>
 					<tr
-						class="bg-white/60 dark:bg-white/5 border-b border-gray-200 dark:border-zinc-700 text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400 font-bold"
+						class="bg-white/60 dark:bg-white/5 border-b border-black/5 dark:border-white/10 text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400 font-bold"
 					>
 						{#each columns as column}
 							<th class="p-4">{column}</th>

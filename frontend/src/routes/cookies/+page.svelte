@@ -44,7 +44,7 @@
 		<!-- Content -->
 		<div class="prose prose-slate dark:prose-invert max-w-none">
 			<div
-				class="bg-white dark:bg-zinc-900 rounded-[2.5rem] p-8 md:p-10 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.08)] dark:shadow-none border border-slate-100 dark:border-zinc-800 space-y-8"
+				class="ios-liquid-glass rounded-[2.5rem] p-8 md:p-10 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.08)] dark:shadow-none border border-slate-100 dark:border-zinc-800 space-y-8"
 			>
 				<section>
 					<h2 class="text-2xl font-bold text-slate-900 dark:text-white mb-4">

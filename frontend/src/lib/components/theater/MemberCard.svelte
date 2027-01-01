@@ -20,7 +20,7 @@
 	{onclick}
 >
 	<!-- Member Photo Container -->
-	<div class="relative w-full h-full overflow-hidden bg-gray-100 dark:bg-zinc-800">
+	<div class="relative w-full h-full overflow-hidden bg-black/5 dark:bg-white/10">
 		{#if member.img}
 			<OptimizedImage
 				src={getExternalMediaUrl(member.img)}

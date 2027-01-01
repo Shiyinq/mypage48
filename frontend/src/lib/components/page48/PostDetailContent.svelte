@@ -451,7 +451,7 @@
 				</span>
 				{#if post.postId !== focused?.postId}
 					<button
-						class="p-1 rounded-full text-gray-400 hover:bg-gray-100 dark:hover:bg-zinc-800 cursor-pointer"
+						class="p-1 rounded-full text-gray-400 hover:bg-black/5 dark:hover:bg-white/10 cursor-pointer"
 						onclick={cancelReply}
 						aria-label={t('page48.aria.cancelReply')}
 					>

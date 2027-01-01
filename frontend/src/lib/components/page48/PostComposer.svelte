@@ -936,7 +936,7 @@
 <!-- The author's avatar, reused for every thread post and the active composer. -->
 {#snippet composerAvatar(sizeClass: string)}
 	<div
-		class={`${sizeClass} rounded-full overflow-hidden bg-gray-100 dark:bg-zinc-800 ring-2 ring-white dark:ring-zinc-900 shadow-sm`}
+		class={`${sizeClass} rounded-full overflow-hidden bg-black/5 dark:bg-white/10 ring-2 ring-white dark:ring-zinc-900 shadow-sm`}
 	>
 		{#if userAvatar}
 			<img

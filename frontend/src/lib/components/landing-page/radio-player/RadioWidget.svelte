@@ -10,7 +10,7 @@
 <!-- Radio Player Toggle -->
 <div class="relative z-[110] hidden lg:block">
 	<button
-		class="p-2.5 rounded-full bg-white dark:bg-zinc-900 border border-gray-100 dark:border-zinc-800 text-slate-900 dark:text-white shadow-sm transition-all active:scale-95 cursor-pointer relative group"
+		class="p-2.5 rounded-full ios-liquid-glass border border-gray-100 dark:border-zinc-800 text-slate-900 dark:text-white shadow-sm transition-all active:scale-95 cursor-pointer relative group"
 		onclick={() => (isRadioOpen = !isRadioOpen)}
 		aria-label="Toggle Radio"
 	>

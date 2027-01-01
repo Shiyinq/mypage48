@@ -109,7 +109,7 @@
 	{:else}
 		<!-- Progress Bar -->
 		<div
-			class="h-3 w-full bg-gray-100 dark:bg-zinc-800 rounded-full overflow-hidden shadow-inner mb-4"
+			class="h-3 w-full bg-black/5 dark:bg-white/10 rounded-full overflow-hidden shadow-inner mb-4"
 		>
 			<div class="h-full idol-gradient rounded-full relative" style="width: {progressPercent}%">
 				<div
@@ -119,7 +119,7 @@
 		</div>
 
 		<div
-			class="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400 font-medium bg-gray-50 dark:bg-zinc-800 p-2 rounded-lg border border-gray-100 dark:border-zinc-700"
+			class="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400 font-medium bg-black/5 dark:bg-white/10 p-2 rounded-lg border border-gray-100 dark:border-zinc-700"
 		>
 			<Sparkles class="w-3.5 h-3.5 text-yellow-500" />
 			<span>

@@ -221,7 +221,7 @@
 									class="text-left px-3 md:px-4 py-1.5 md:py-2 rounded-xl md:rounded-2xl transition-all duration-300 group relative flex items-center justify-between cursor-pointer select-none shrink-0 md:shrink {internalMemberId ===
 									m.id
 										? 'bg-red-500 text-white shadow-lg shadow-red-500/20'
-										: 'md:bg-transparent hover:bg-gray-100 dark:hover:bg-zinc-800/50 text-themed opacity-70 hover:opacity-100 border border-gray-100 dark:border-zinc-800 md:border-none'}"
+										: 'md:bg-transparent hover:bg-black/5 dark:hover:bg-white/10/50 text-themed opacity-70 hover:opacity-100 border border-gray-100 dark:border-zinc-800 md:border-none'}"
 									onclick={() => selectMember(m)}
 								>
 									<div class="flex items-center gap-2 md:gap-3 whitespace-nowrap">
@@ -289,7 +289,7 @@
 								>
 									<!-- Main Image Container -->
 									<div
-										class="relative w-full h-full z-10 rounded-3xl overflow-hidden border-x-0 md:border-[6px] border-white dark:border-zinc-800 shadow-2xl bg-white dark:bg-zinc-800"
+										class="relative w-full h-full z-10 rounded-3xl overflow-hidden border-x-0 md:border-[6px] border-white dark:border-zinc-800 shadow-2xl ios-liquid-glass"
 									>
 										<OptimizedImage
 											src={getExternalMediaUrl(currentMember.img)}

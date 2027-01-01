@@ -40,7 +40,7 @@
 			<div class="relative mb-6 group-hover:scale-105 transition-transform duration-500">
 				<div class="w-36 h-36 rounded-full p-1.5 ios-liquid-glass relative z-10">
 					<div
-						class="w-full h-full rounded-full overflow-hidden bg-gray-100 dark:bg-zinc-700 relative"
+						class="w-full h-full rounded-full overflow-hidden bg-black/5 dark:bg-white/10 relative"
 					>
 						{#if member.image}
 							<OptimizedImage

@@ -52,7 +52,7 @@
 	></div>
 
 	<div
-		class="relative w-full max-w-sm rounded-2xl bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 p-5 shadow-2xl"
+		class="relative w-full max-w-sm rounded-2xl ios-liquid-glass border border-gray-200 dark:border-zinc-800 p-5 shadow-2xl"
 	>
 		<h3 class="text-base font-bold text-gray-900 dark:text-gray-100">{title}</h3>
 		<p class="text-[14px] text-gray-500 dark:text-gray-400 mt-2 leading-relaxed">{message}</p>

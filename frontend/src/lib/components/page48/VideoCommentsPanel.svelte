@@ -349,7 +349,7 @@
 					</span>
 					<button
 						type="button"
-						class="cursor-pointer rounded-full p-1 text-gray-400 hover:bg-gray-100 dark:hover:bg-zinc-800"
+						class="cursor-pointer rounded-full p-1 text-gray-400 hover:bg-black/5 dark:hover:bg-white/10"
 						onclick={cancelReply}
 						aria-label={t('page48.aria.cancelReply')}
 					>

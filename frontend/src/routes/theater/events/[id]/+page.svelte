@@ -163,7 +163,7 @@
 					</h2>
 					<button
 						onclick={toggleSidebar}
-						class="p-1.5 text-gray-400 hover:text-gray-600 dark:hover:text-zinc-300 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-800 cursor-pointer"
+						class="p-1.5 text-gray-400 hover:text-gray-600 dark:hover:text-zinc-300 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 cursor-pointer"
 						title={t('theater.closeSidebar') || 'Close sidebar'}
 					>
 						<PanelLeftClose class="w-4 h-4" />
@@ -463,7 +463,7 @@
 													<!-- {@const isGrad = event.graduationMembers?.includes(member.name)} -->
 													<a
 														href={`/theater/members/${member.id}`}
-														class="group relative bg-white dark:bg-zinc-800 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all block text-left"
+														class="group relative ios-liquid-glass rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all block text-left"
 													>
 														{#if isSeitansai}
 															<div
@@ -535,7 +535,7 @@
 											{:else}
 												{#each Array(16) as _, _i}
 													<div
-														class="group relative bg-white dark:bg-zinc-800 rounded-xl overflow-hidden shadow-sm block text-left opacity-80"
+														class="group relative ios-liquid-glass rounded-xl overflow-hidden shadow-sm block text-left opacity-80"
 													>
 														<div
 															class="relative aspect-[3/4] overflow-hidden bg-gray-200 dark:bg-zinc-700/50"
@@ -765,7 +765,7 @@
 
 													{#if sale.pricing && sale.pricing.length > 0}
 														<div
-															class="space-y-2 border-t border-gray-200 dark:border-zinc-700 pt-3"
+															class="space-y-2 border-t border-black/5 dark:border-white/10 pt-3"
 														>
 															{#each sale.pricing as price}
 																<div class="flex justify-between items-center">

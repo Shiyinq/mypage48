@@ -167,7 +167,7 @@
 						type="button"
 						onclick={handleResendVerification}
 						disabled={isResending}
-						class="w-full bg-white dark:bg-zinc-800 border-2 border-red-100 dark:border-red-900/30 text-red-600 dark:text-red-400 py-3.5 rounded-2xl font-bold text-sm hover:bg-red-50 dark:hover:bg-red-900/20 transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+						class="w-full ios-liquid-glass border-2 border-red-100 dark:border-red-900/30 text-red-600 dark:text-red-400 py-3.5 rounded-2xl font-bold text-sm hover:bg-red-50 dark:hover:bg-red-900/20 transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
 					>
 						{t('auth.login.resendVerification')}
 						{#if isResending}
@@ -256,7 +256,7 @@
 							name="fullName"
 							bind:value={formData.fullName}
 							oninput={() => validateField('fullName')}
-							class={`w-full px-4 py-3.5 bg-white/80 dark:bg-zinc-800/50 border rounded-xl focus:ring-2 focus:ring-red-500 outline-none font-medium text-gray-900 dark:text-white transition-all placeholder-gray-400 dark:placeholder-zinc-600 ${errors.fullName ? 'border-red-500' : 'border-gray-200 dark:border-zinc-700'}`}
+							class={`w-full px-4 py-3.5 bg-white/80 dark:bg-zinc-800/50 border rounded-xl focus:ring-2 focus:ring-red-500 outline-none font-medium text-gray-900 dark:text-white transition-all placeholder-gray-400 dark:placeholder-zinc-600 ${errors.fullName ? 'border-red-500' : 'border-black/5 dark:border-white/10'}`}
 							placeholder="Catherina Vallencia"
 						/>
 						{#if errors.fullName}
@@ -282,7 +282,7 @@
 								name="email"
 								bind:value={formData.email}
 								oninput={() => validateField('email')}
-								class={`w-full pl-12 pr-4 py-3.5 bg-white/80 dark:bg-zinc-800/50 border rounded-xl focus:ring-2 focus:ring-red-500 outline-none font-medium text-gray-900 dark:text-white transition-all placeholder-gray-400 dark:placeholder-zinc-600 ${errors.email ? 'border-red-500' : 'border-gray-200 dark:border-zinc-700'}`}
+								class={`w-full pl-12 pr-4 py-3.5 bg-white/80 dark:bg-zinc-800/50 border rounded-xl focus:ring-2 focus:ring-red-500 outline-none font-medium text-gray-900 dark:text-white transition-all placeholder-gray-400 dark:placeholder-zinc-600 ${errors.email ? 'border-red-500' : 'border-black/5 dark:border-white/10'}`}
 								placeholder="erine@oline.com"
 							/>
 						</div>
@@ -308,7 +308,7 @@
 								name="username"
 								bind:value={formData.username}
 								oninput={() => validateField('username')}
-								class={`w-full pl-12 pr-4 py-3.5 bg-white/80 dark:bg-zinc-800/50 border rounded-xl focus:ring-2 focus:ring-red-500 outline-none font-medium text-gray-900 dark:text-white transition-all placeholder-gray-400 dark:placeholder-zinc-600 ${errors.username ? 'border-red-500' : 'border-gray-200 dark:border-zinc-700'}`}
+								class={`w-full pl-12 pr-4 py-3.5 bg-white/80 dark:bg-zinc-800/50 border rounded-xl focus:ring-2 focus:ring-red-500 outline-none font-medium text-gray-900 dark:text-white transition-all placeholder-gray-400 dark:placeholder-zinc-600 ${errors.username ? 'border-red-500' : 'border-black/5 dark:border-white/10'}`}
 								placeholder="olinecantik"
 							/>
 						</div>

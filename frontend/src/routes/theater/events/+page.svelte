@@ -196,7 +196,7 @@
 
 					<!-- Image / Placeholder (Left side) -->
 					<div
-						class="relative w-1/3 sm:w-2/5 shrink-0 overflow-hidden bg-gray-50 dark:bg-zinc-800 z-10"
+						class="relative w-1/3 sm:w-2/5 shrink-0 overflow-hidden bg-black/5 dark:bg-white/10 z-10"
 					>
 						{#if event.imageUrl}
 							<OptimizedImage
@@ -301,7 +301,7 @@
 
 								{#if event.setlistId}
 									<div
-										class="flex items-center gap-1 border-l border-gray-200 dark:border-zinc-700 pl-1.5 sm:pl-2 shrink-0"
+										class="flex items-center gap-1 border-l border-black/5 dark:border-white/10 pl-1.5 sm:pl-2 shrink-0"
 									>
 										<Clock class="w-3 h-3 text-gray-400 shrink-0" />
 										<span>{formatTime(event.date, { hour: '2-digit', minute: '2-digit' })}</span>

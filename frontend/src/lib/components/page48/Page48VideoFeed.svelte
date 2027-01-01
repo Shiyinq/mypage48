@@ -214,7 +214,7 @@
 	}
 </script>
 
-<div class="relative h-[100dvh] w-full bg-white dark:bg-zinc-950">
+<div class="relative h-[100dvh] w-full ios-liquid-glass">
 	<div
 		bind:this={scroller}
 		onscroll={handleScroll}
@@ -333,7 +333,7 @@
 	{#if !loading && !error && items.length > 0}
 		<div class="hidden md:flex absolute right-4 top-1/2 -translate-y-1/2 z-[5] flex-col gap-3">
 			<button
-				class="w-11 h-11 rounded-full border border-gray-200 dark:border-zinc-700 bg-white/90 dark:bg-zinc-900/90 backdrop-blur shadow-sm flex items-center justify-center text-gray-700 dark:text-gray-200 hover:bg-white dark:hover:bg-zinc-800 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
+				class="w-11 h-11 rounded-full border border-black/5 dark:border-white/10 bg-white/90 dark:bg-zinc-900/90 backdrop-blur shadow-sm flex items-center justify-center text-gray-700 dark:text-gray-200 hover:bg-white dark:hover:bg-zinc-800 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
 				onclick={() => goTo(currentIndex - 1)}
 				disabled={currentIndex <= 0}
 				aria-label={t('page48.video.prev')}
@@ -341,7 +341,7 @@
 				<ChevronUp size={20} />
 			</button>
 			<button
-				class="w-11 h-11 rounded-full border border-gray-200 dark:border-zinc-700 bg-white/90 dark:bg-zinc-900/90 backdrop-blur shadow-sm flex items-center justify-center text-gray-700 dark:text-gray-200 hover:bg-white dark:hover:bg-zinc-800 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
+				class="w-11 h-11 rounded-full border border-black/5 dark:border-white/10 bg-white/90 dark:bg-zinc-900/90 backdrop-blur shadow-sm flex items-center justify-center text-gray-700 dark:text-gray-200 hover:bg-white dark:hover:bg-zinc-800 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
 				onclick={() => goTo(currentIndex + 1)}
 				disabled={currentIndex >= items.length - 1 && !hasMore}
 				aria-label={t('page48.video.next')}
@@ -367,7 +367,7 @@
 	<!-- Uploader avatar sits above the like icon (mobile & desktop). -->
 	<a
 		href={`/page48/u/${post.username}`}
-		class="w-11 h-11 rounded-full overflow-hidden border-2 border-white dark:border-zinc-200 bg-gray-100 dark:bg-zinc-800 shadow-lg mb-1 shrink-0"
+		class="w-11 h-11 rounded-full overflow-hidden border-2 border-white dark:border-zinc-200 bg-black/5 dark:bg-white/10 shadow-lg mb-1 shrink-0"
 		aria-label={t('page48.aria.profile')}
 	>
 		<img src={avatarUrl(post)} alt={post.username} class="w-full h-full object-cover" />

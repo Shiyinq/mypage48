@@ -188,7 +188,7 @@
 							<div class="flex flex-wrap gap-1 max-w-[70%]">
 								{#each item.filters as gen}
 									<span
-										class="px-2 py-1 rounded-full text-[9px] font-black tracking-wider uppercase bg-white dark:bg-zinc-900 border border-zinc-200/70 dark:border-zinc-800 shadow-sm text-red-600 dark:text-red-400 select-none"
+										class="px-2 py-1 rounded-full text-[9px] font-black tracking-wider uppercase ios-liquid-glass border border-zinc-200/70 dark:border-zinc-800 shadow-sm text-red-600 dark:text-red-400 select-none"
 									>
 										{gen.match(/^\d+$/)
 											? t('theater.sorter.genLabel', { gen })
@@ -203,7 +203,7 @@
 									e.stopPropagation();
 									sorter.viewHistoryDetail(item);
 								}}
-								class="flex items-center justify-center w-8 h-8 rounded-full bg-white dark:bg-zinc-900 border border-zinc-200/70 dark:border-zinc-800 shadow-sm text-slate-700 dark:text-zinc-200 hover:bg-red-600 hover:text-white hover:border-red-600 transition-all cursor-pointer group-hover:shadow-md group-hover:shadow-red-600/10"
+								class="flex items-center justify-center w-8 h-8 rounded-full ios-liquid-glass border border-zinc-200/70 dark:border-zinc-800 shadow-sm text-slate-700 dark:text-zinc-200 hover:bg-red-600 hover:text-white hover:border-red-600 transition-all cursor-pointer group-hover:shadow-md group-hover:shadow-red-600/10"
 								title={t('theater.sorter.detail')}
 								aria-label={t('theater.sorter.detail')}
 							>

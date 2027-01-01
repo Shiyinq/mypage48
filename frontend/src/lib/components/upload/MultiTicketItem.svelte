@@ -237,7 +237,7 @@
 					class="p-3 sm:p-4 rounded-2xl ios-liquid-glass border border-gray-200/80 dark:border-zinc-700/80 flex flex-col sm:flex-row items-start sm:items-center gap-4"
 				>
 					<div
-						class="w-24 h-28 shrink-0 rounded-xl overflow-hidden border border-black/5 dark:border-white/10 bg-white dark:bg-zinc-800 flex items-center justify-center"
+						class="w-24 h-28 shrink-0 rounded-xl overflow-hidden border border-black/5 dark:border-white/10 ios-liquid-glass flex items-center justify-center"
 					>
 						{#if draft.image}
 							<img
@@ -275,7 +275,7 @@
 									type="button"
 									onclick={onRecropFromOriginal}
 									{disabled}
-									class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-zinc-800 text-gray-700 dark:text-gray-200 border border-black/5 dark:border-white/10 hover:border-red-400 hover:text-red-600 dark:hover:text-red-400 transition-colors cursor-pointer disabled:opacity-50"
+									class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold ios-liquid-glass text-gray-700 dark:text-gray-200 border border-black/5 dark:border-white/10 hover:border-red-400 hover:text-red-600 dark:hover:text-red-400 transition-colors cursor-pointer disabled:opacity-50"
 								>
 									<Crop class="w-3.5 h-3.5" />
 									{t('upload.multi.cropFromOriginal')}
@@ -286,7 +286,7 @@
 								type="button"
 								onclick={onReplacePhoto}
 								{disabled}
-								class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-zinc-800 text-gray-700 dark:text-gray-200 border border-black/5 dark:border-white/10 hover:border-gray-400 transition-colors cursor-pointer disabled:opacity-50"
+								class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold ios-liquid-glass text-gray-700 dark:text-gray-200 border border-black/5 dark:border-white/10 hover:border-gray-400 transition-colors cursor-pointer disabled:opacity-50"
 							>
 								<ImagePlus class="w-3.5 h-3.5" />
 								{draft.image ? t('forms.changePhoto') : t('forms.uploadPhoto')}

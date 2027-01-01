@@ -186,7 +186,7 @@
 									<div
 										class="w-11 h-11 {usePortraitCards
 											? 'sm:w-16 sm:h-16'
-											: 'sm:w-12 sm:h-12'} overflow-hidden bg-gray-100 dark:bg-zinc-800"
+											: 'sm:w-12 sm:h-12'} overflow-hidden bg-black/5 dark:bg-white/10"
 									>
 										{#if oshi.profilePicture}
 											<OptimizedImage
@@ -238,7 +238,7 @@
 										: 'sm:w-12 sm:h-12'} rounded-full p-0.5 bg-gradient-to-tr from-pink-400 via-rose-500 to-red-500 flex-shrink-0"
 								>
 									<div
-										class="w-full h-full rounded-full overflow-hidden border-2 border-white dark:border-zinc-900 bg-gray-100 dark:bg-zinc-800"
+										class="w-full h-full rounded-full overflow-hidden border-2 border-white dark:border-zinc-900 bg-black/5 dark:bg-white/10"
 									>
 										{#if oshi.profilePicture}
 											<OptimizedImage
@@ -579,7 +579,7 @@
 								class="w-20 h-20 sm:w-28 sm:h-28 rounded-full p-1 idol-gradient shadow-lg sm:shadow-xl shadow-red-500/20"
 							>
 								<div
-									class="w-full h-full rounded-full overflow-hidden border-2 border-white dark:border-zinc-900 bg-gray-100 dark:bg-zinc-800"
+									class="w-full h-full rounded-full overflow-hidden border-2 border-white dark:border-zinc-900 bg-black/5 dark:bg-white/10"
 								>
 									{#if topMember.imageUrl}
 										<OptimizedImage
@@ -841,7 +841,7 @@
 											</div>
 										{:else}
 											<div
-												class="w-10 h-10 sm:w-14 sm:h-14 rounded-full overflow-hidden bg-gray-100 dark:bg-zinc-800 ring-2 ring-white dark:ring-zinc-800 shadow-sm flex-shrink-0"
+												class="w-10 h-10 sm:w-14 sm:h-14 rounded-full overflow-hidden bg-black/5 dark:bg-white/10 ring-2 ring-white dark:ring-zinc-800 shadow-sm flex-shrink-0"
 											>
 												{#if member.imageUrl}
 													<OptimizedImage

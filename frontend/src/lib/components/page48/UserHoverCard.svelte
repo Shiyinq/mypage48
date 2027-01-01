@@ -164,7 +164,7 @@
 	>
 		{#if profile}
 			<div class="flex items-start gap-3">
-				<div class="h-11 w-11 shrink-0 overflow-hidden rounded-full bg-gray-100 dark:bg-zinc-800">
+				<div class="h-11 w-11 shrink-0 overflow-hidden rounded-full bg-black/5 dark:bg-white/10">
 					<img src={avatarUrl(profile)} alt="" class="h-full w-full object-cover" />
 				</div>
 				<a {href} class="min-w-0 flex-1">

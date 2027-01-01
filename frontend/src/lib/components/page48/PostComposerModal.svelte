@@ -176,7 +176,7 @@
 						: t('page48.composer.newPost')}
 			</h2>
 			<button
-				class="-mr-2 p-2 rounded-full text-gray-400 hover:bg-gray-100 dark:hover:bg-zinc-800 cursor-pointer"
+				class="-mr-2 p-2 rounded-full text-gray-400 hover:bg-black/5 dark:hover:bg-white/10 cursor-pointer"
 				onclick={requestClose}
 				aria-label={t('page48.aria.close')}
 			>

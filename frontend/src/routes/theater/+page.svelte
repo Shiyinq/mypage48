@@ -113,10 +113,10 @@
 	<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
 		{#each Array(6)}
 			<div
-				class="relative flex flex-row sm:block h-[8.5rem] sm:h-auto sm:aspect-[2/3] bg-white dark:bg-zinc-900 shadow-sm rounded-[20px] sm:rounded-2xl overflow-hidden border border-gray-100 dark:border-zinc-800 animate-pulse"
+				class="relative flex flex-row sm:block h-[8.5rem] sm:h-auto sm:aspect-[2/3] ios-liquid-glass shadow-sm rounded-[20px] sm:rounded-2xl overflow-hidden border border-gray-100 dark:border-zinc-800 animate-pulse"
 			>
 				<!-- Image Skeleton -->
-				<div class="w-[38%] sm:w-full sm:h-full bg-gray-100 dark:bg-zinc-800 shrink-0"></div>
+				<div class="w-[38%] sm:w-full sm:h-full bg-black/5 dark:bg-white/10 shrink-0"></div>
 
 				<!-- Content Area -->
 				<div

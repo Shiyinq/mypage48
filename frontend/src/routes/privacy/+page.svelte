@@ -43,7 +43,7 @@
 
 		<!-- Content -->
 		<div
-			class="bg-white dark:bg-zinc-900 rounded-[2.5rem] p-8 md:p-12 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.08)] dark:shadow-none border border-slate-100 dark:border-zinc-800 space-y-8"
+			class="ios-liquid-glass rounded-[2.5rem] p-8 md:p-12 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.08)] dark:shadow-none border border-slate-100 dark:border-zinc-800 space-y-8"
 		>
 			<p class="text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
 				{t('privacy.intro')}

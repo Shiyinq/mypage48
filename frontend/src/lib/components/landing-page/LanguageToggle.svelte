@@ -59,7 +59,7 @@
 			out:fade={{ duration: 100 }}
 			class="absolute {align === 'right'
 				? 'right-0'
-				: 'left-0'} top-full mt-2 w-40 bg-white dark:bg-zinc-900 border border-gray-100 dark:border-zinc-800 rounded-2xl shadow-xl backdrop-blur-xl z-50 overflow-hidden"
+				: 'left-0'} top-full mt-2 w-40 ios-liquid-glass border border-gray-100 dark:border-zinc-800 rounded-2xl shadow-xl backdrop-blur-xl z-50 overflow-hidden"
 		>
 			<div class="p-1">
 				{#each locales as l}

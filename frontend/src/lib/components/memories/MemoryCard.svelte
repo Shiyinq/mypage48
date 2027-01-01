@@ -31,7 +31,7 @@
 
 	<!-- Polaroid Card -->
 	<div
-		class="bg-white dark:bg-zinc-900 p-2 sm:p-3 pb-8 sm:pb-12 shadow-xl shadow-gray-200/50 dark:shadow-black/30 border border-gray-100 dark:border-zinc-700 rounded-sm transition-shadow duration-300 group-hover:shadow-2xl relative overflow-hidden"
+		class="ios-liquid-glass p-2 sm:p-3 pb-8 sm:pb-12 shadow-xl shadow-gray-200/50 dark:shadow-black/30 border border-gray-100 dark:border-zinc-700 rounded-sm transition-shadow duration-300 group-hover:shadow-2xl relative overflow-hidden"
 	>
 		<!-- Image Area -->
 		<div

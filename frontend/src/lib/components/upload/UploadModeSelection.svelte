@@ -114,7 +114,7 @@
 
 	<button
 		onclick={onCancel}
-		class="mt-10 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 font-medium text-sm flex items-center gap-2 px-4 py-2 rounded-full hover:bg-gray-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+		class="mt-10 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 font-medium text-sm flex items-center gap-2 px-4 py-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
 	>
 		<X class="w-4 h-4" />
 		{t('common.cancel')}
@@ -133,7 +133,7 @@
 		></button>
 
 		<div
-			class="relative bg-white dark:bg-zinc-900 rounded-3xl max-w-2xl w-full max-h-[82vh] overflow-hidden shadow-2xl border border-gray-100 dark:border-zinc-800 flex flex-col transition-transform duration-300 scale-100"
+			class="relative ios-liquid-glass rounded-3xl max-w-2xl w-full max-h-[82vh] overflow-hidden shadow-2xl border border-gray-100 dark:border-zinc-800 flex flex-col transition-transform duration-300 scale-100"
 			onclick={(e) => e.stopPropagation()}
 			role="presentation"
 		>
@@ -157,7 +157,7 @@
 
 				<!-- Multi / Single Mode Switcher (Multi-Ticket prioritized first) -->
 				<div
-					class="grid grid-cols-2 sm:inline-flex items-center p-1 rounded-full bg-gray-100 dark:bg-zinc-800 border border-gray-200/80 dark:border-zinc-700 w-full sm:w-auto shrink-0"
+					class="grid grid-cols-2 sm:inline-flex items-center p-1 rounded-full bg-black/5 dark:bg-white/10 border border-gray-200/80 dark:border-zinc-700 w-full sm:w-auto shrink-0"
 				>
 					<button
 						type="button"

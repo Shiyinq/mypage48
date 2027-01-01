@@ -99,7 +99,7 @@
 			</div>
 		{:else}
 			<div
-				class="bg-gray-50 dark:bg-zinc-800/50 rounded-2xl p-4 border border-gray-100 dark:border-zinc-700 mb-4 animate-pulse"
+				class="bg-black/5 dark:bg-white/10 rounded-2xl p-4 border border-gray-100 dark:border-zinc-700 mb-4 animate-pulse"
 			>
 				<div class="flex items-center justify-between">
 					<div>
@@ -112,7 +112,7 @@
 		{/if}
 	{:else}
 		<div
-			class="bg-gray-50 dark:bg-zinc-800/50 rounded-2xl p-4 border border-gray-100 dark:border-zinc-700 mb-4"
+			class="bg-black/5 dark:bg-white/10 rounded-2xl p-4 border border-gray-100 dark:border-zinc-700 mb-4"
 		>
 			<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
 				<div class="flex-1">
@@ -131,7 +131,7 @@
 							value={selectedPublicYearStr}
 							onchange={handleYearChange}
 							disabled={updatingStatus}
-							class="p-2 text-xs font-bold bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-700 rounded-xl text-gray-700 dark:text-gray-300 focus:ring-2 focus:ring-purple-500 outline-none cursor-pointer flex-1 sm:flex-none"
+							class="p-2 text-xs font-bold ios-liquid-glass border border-black/5 dark:border-white/10 rounded-xl text-gray-700 dark:text-gray-300 focus:ring-2 focus:ring-purple-500 outline-none cursor-pointer flex-1 sm:flex-none"
 							aria-label={t('settings.publicProfile.allYears')}
 						>
 							<option value="-1">{t('settings.publicProfile.thisYear')}</option>
@@ -171,7 +171,7 @@
 					</p>
 					<div class="flex items-center gap-2">
 						<div
-							class="flex-1 bg-white dark:bg-zinc-900 py-2.5 px-3 rounded-xl border border-gray-200 dark:border-zinc-700 min-w-0"
+							class="flex-1 ios-liquid-glass py-2.5 px-3 rounded-xl border border-black/5 dark:border-white/10 min-w-0"
 						>
 							<code class="text-xs font-mono text-purple-600 dark:text-purple-400 block truncate">
 								{typeof window !== 'undefined' ? window.location.origin : ''}/u/{userProfile.data
@@ -190,7 +190,7 @@
 							</a>
 							<button
 								onclick={copyPublicLink}
-								class="p-2.5 bg-gray-100 dark:bg-zinc-800 text-gray-600 dark:text-gray-300 rounded-xl hover:bg-gray-200 transition-colors cursor-pointer border border-gray-200/50 dark:border-zinc-700"
+								class="p-2.5 bg-black/5 dark:bg-white/10 text-gray-600 dark:text-gray-300 rounded-xl hover:bg-gray-200 transition-colors cursor-pointer border border-gray-200/50 dark:border-zinc-700"
 								title="Copy Link"
 							>
 								<Copy class="w-4 h-4" />

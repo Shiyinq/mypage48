@@ -22,7 +22,7 @@
 	</h3>
 
 	<div
-		class="relative pl-6 space-y-8 border-l-2 border-dashed border-gray-200 dark:border-zinc-700 ml-2"
+		class="relative pl-6 space-y-8 border-l-2 border-dashed border-black/5 dark:border-white/10 ml-2"
 	>
 		<!-- First -->
 		<div class="relative">

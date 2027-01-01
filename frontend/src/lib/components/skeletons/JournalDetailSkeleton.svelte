@@ -20,7 +20,7 @@
 		<div
 			class="h-full overflow-hidden border-r border-gray-100 dark:border-white/5 shrink-0
 				   {isWide ? 'md:w-[320px]' : 'w-full'}
-				   bg-white dark:bg-zinc-900/60 backdrop-blur-md z-30"
+				   ios-liquid-glass/60 backdrop-blur-md z-30"
 		>
 			<div class="w-full h-full flex flex-col overflow-hidden">
 				<!-- Header -->
@@ -61,7 +61,7 @@
 		<!-- Main Content (desktop only) -->
 		{#if isWide}
 			<div class="flex-1 flex flex-col relative overflow-hidden">
-				<div class="h-full flex flex-col relative w-full bg-white dark:bg-zinc-950">
+				<div class="h-full flex flex-col relative w-full ios-liquid-glass">
 					<div
 						class="px-4 md:px-8 py-4 shrink-0 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-md sticky top-0 z-20"
 					>

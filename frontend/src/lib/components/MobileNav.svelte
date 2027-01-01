@@ -213,7 +213,7 @@
 			>
 				<div class="flex items-center gap-3">
 					<div
-						class={`w-10 h-10 rounded-2xl flex items-center justify-center transition-transform ${$page.url.pathname.startsWith('/page48') ? 'bg-white dark:bg-zinc-800 shadow-xs text-red-500' : 'bg-black/[0.04] dark:bg-white/[0.07] text-red-500'} group-hover:scale-105`}
+						class={`w-10 h-10 rounded-2xl flex items-center justify-center transition-transform ${$page.url.pathname.startsWith('/page48') ? 'ios-liquid-glass shadow-xs text-red-500' : 'bg-black/[0.04] dark:bg-white/[0.07] text-red-500'} group-hover:scale-105`}
 					>
 						<span class="font-black text-[15px] italic leading-none">48</span>
 					</div>
@@ -233,7 +233,7 @@
 			>
 				<div class="flex items-center gap-3">
 					<div
-						class={`w-10 h-10 rounded-2xl flex items-center justify-center transition-transform ${$page.url.pathname.startsWith('/sorter') ? 'bg-white dark:bg-zinc-800 shadow-xs text-rose-500' : 'bg-black/[0.04] dark:bg-white/[0.07] text-rose-500'} group-hover:scale-105`}
+						class={`w-10 h-10 rounded-2xl flex items-center justify-center transition-transform ${$page.url.pathname.startsWith('/sorter') ? 'ios-liquid-glass shadow-xs text-rose-500' : 'bg-black/[0.04] dark:bg-white/[0.07] text-rose-500'} group-hover:scale-105`}
 					>
 						<ArrowUpDown class="w-5 h-5" />
 					</div>
@@ -253,7 +253,7 @@
 			>
 				<div class="flex items-center gap-3">
 					<div
-						class={`w-10 h-10 rounded-2xl flex items-center justify-center transition-transform ${$page.url.pathname.startsWith('/live') ? 'bg-white dark:bg-zinc-800 shadow-xs text-red-500' : 'bg-black/[0.04] dark:bg-white/[0.07] text-red-500'} group-hover:scale-105`}
+						class={`w-10 h-10 rounded-2xl flex items-center justify-center transition-transform ${$page.url.pathname.startsWith('/live') ? 'ios-liquid-glass shadow-xs text-red-500' : 'bg-black/[0.04] dark:bg-white/[0.07] text-red-500'} group-hover:scale-105`}
 					>
 						<Tv class="w-5 h-5" />
 					</div>
@@ -309,7 +309,7 @@
 				>
 					<div class="flex items-center gap-3">
 						<div
-							class={`w-10 h-10 rounded-2xl flex items-center justify-center transition-transform ${isActive ? 'bg-white dark:bg-zinc-800 shadow-xs ' + link.color : 'bg-black/[0.04] dark:bg-white/[0.07] ' + link.color} group-hover:scale-105`}
+							class={`w-10 h-10 rounded-2xl flex items-center justify-center transition-transform ${isActive ? 'ios-liquid-glass shadow-xs ' + link.color : 'bg-black/[0.04] dark:bg-white/[0.07] ' + link.color} group-hover:scale-105`}
 						>
 							<link.icon class="w-5 h-5" />
 						</div>
@@ -366,7 +366,7 @@
 				>
 					<div class="flex items-center gap-3">
 						<div
-							class={`w-10 h-10 rounded-2xl flex items-center justify-center transition-transform ${isActive ? 'bg-white dark:bg-zinc-800 shadow-xs ' + link.color : 'bg-black/[0.04] dark:bg-white/[0.07] ' + link.color} group-hover:scale-105`}
+							class={`w-10 h-10 rounded-2xl flex items-center justify-center transition-transform ${isActive ? 'ios-liquid-glass shadow-xs ' + link.color : 'bg-black/[0.04] dark:bg-white/[0.07] ' + link.color} group-hover:scale-105`}
 						>
 							<link.icon class="w-5 h-5" />
 						</div>
@@ -425,7 +425,7 @@
 				>
 					<div class="flex items-center gap-3">
 						<div
-							class={`w-10 h-10 rounded-2xl flex items-center justify-center transition-transform ${isActive ? 'bg-white dark:bg-zinc-800 shadow-xs ' + link.color : 'bg-black/[0.04] dark:bg-white/[0.07] ' + link.color} group-hover:scale-105`}
+							class={`w-10 h-10 rounded-2xl flex items-center justify-center transition-transform ${isActive ? 'ios-liquid-glass shadow-xs ' + link.color : 'bg-black/[0.04] dark:bg-white/[0.07] ' + link.color} group-hover:scale-105`}
 						>
 							<link.icon class="w-5 h-5" />
 						</div>

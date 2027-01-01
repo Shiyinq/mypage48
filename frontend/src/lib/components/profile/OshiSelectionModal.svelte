@@ -176,7 +176,7 @@
 						</div>
 						<button
 							onclick={onClose}
-							class="p-1.5 md:p-2 rounded-full hover:bg-gray-100 dark:hover:bg-zinc-800 text-gray-500 dark:text-gray-400 transition-colors cursor-pointer"
+							class="p-1.5 md:p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 text-gray-500 dark:text-gray-400 transition-colors cursor-pointer"
 						>
 							<X class="w-4 h-4 md:w-5 md:h-5" />
 						</button>
@@ -195,7 +195,7 @@
 						bind:value={searchQuery}
 						oninput={handleSearch}
 						placeholder={t('profile.oshiModal.searchPlaceholder')}
-						class="w-full pl-10 pr-4 py-2 rounded-xl border border-gray-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-gray-900 dark:text-white focus:outline-none focus:border-red-300 focus:ring-4 focus:ring-red-50 dark:focus:ring-red-900/30 transition-all font-medium text-sm"
+						class="w-full pl-10 pr-4 py-2 rounded-xl border border-black/5 dark:border-white/10 ios-liquid-glass text-gray-900 dark:text-white focus:outline-none focus:border-red-300 focus:ring-4 focus:ring-red-50 dark:focus:ring-red-900/30 transition-all font-medium text-sm"
 					/>
 				</div>
 			</div>
@@ -276,7 +276,7 @@
 								<div class="flex items-center gap-1 flex-wrap justify-center">
 									{#if member.generation && member.generation !== '-'}
 										<span
-											class="text-[9px] md:text-[10px] font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wide bg-gray-100 dark:bg-zinc-800 px-1.5 md:px-2 py-0.5 rounded-full group-hover:bg-white dark:group-hover:bg-zinc-700 transition-colors"
+											class="text-[9px] md:text-[10px] font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wide bg-black/5 dark:bg-white/10 px-1.5 md:px-2 py-0.5 rounded-full group-hover:bg-white dark:group-hover:bg-zinc-700 transition-colors"
 										>
 											{t('profile.oshiModal.generation', { gen: member.generation })}
 										</span>

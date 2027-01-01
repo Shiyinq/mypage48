@@ -19,7 +19,7 @@
 	{#each Array(count)}
 		<div class="shadow-sm transition-all duration-300 w-full group transform-gpu rounded-2xl">
 			<div
-				class="ticket-mask bg-white dark:bg-zinc-900 rounded-2xl overflow-hidden border border-gray-100 dark:border-zinc-700 flex flex-row h-full min-h-[180px] animate-pulse w-full"
+				class="ticket-mask ios-liquid-glass rounded-2xl overflow-hidden border border-gray-100 dark:border-zinc-700 flex flex-row h-full min-h-[180px] animate-pulse w-full"
 			>
 				<!-- Image Section (Left) -->
 				<div
@@ -65,7 +65,7 @@
 
 					<!-- Notes Area -->
 					<div class="px-3 flex-1 min-h-0 flex flex-col">
-						<div class="flex-1 bg-gray-50 dark:bg-zinc-800/50 rounded-lg p-2">
+						<div class="flex-1 bg-black/5 dark:bg-white/10 rounded-lg p-2">
 							<div class="h-full w-full bg-gray-200 dark:bg-zinc-800/50 rounded"></div>
 						</div>
 					</div>

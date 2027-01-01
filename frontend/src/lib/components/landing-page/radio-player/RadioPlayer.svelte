@@ -49,7 +49,7 @@
 			>
 		</div>
 		<div
-			class="px-2 py-0.5 rounded-full bg-gray-100 dark:bg-zinc-800 text-[9px] font-bold text-gray-500 dark:text-zinc-400 border border-gray-200 dark:border-zinc-700"
+			class="px-2 py-0.5 rounded-full bg-black/5 dark:bg-white/10 text-[9px] font-bold text-gray-500 dark:text-zinc-400 border border-black/5 dark:border-white/10"
 		>
 			{radioStore.isPlaying ? t('landing.radio.nowPlaying') : t('landing.radio.paused')}
 		</div>
@@ -85,7 +85,7 @@
 				<!-- Inner Hole -->
 				<div class="absolute inset-0 flex items-center justify-center">
 					<div
-						class="w-24 h-24 rounded-full bg-white dark:bg-zinc-900 shadow-inner border-8 border-black/10 dark:border-white/10 overflow-hidden relative"
+						class="w-24 h-24 rounded-full ios-liquid-glass shadow-inner border-8 border-black/10 dark:border-white/10 overflow-hidden relative"
 					>
 						{#if radioStore.currentThumbnail}
 							<OptimizedImage
@@ -159,7 +159,7 @@
 		</div>
 
 		<div
-			class="flex items-center gap-2 px-3 py-1 bg-gray-50 dark:bg-zinc-800/50 rounded-full border border-gray-100 dark:border-zinc-800 group/vol"
+			class="flex items-center gap-2 px-3 py-1 bg-black/5 dark:bg-white/10 rounded-full border border-gray-100 dark:border-zinc-800 group/vol"
 		>
 			<button
 				class="text-gray-400 hover:text-gray-900 dark:text-zinc-500 dark:hover:text-white cursor-pointer"
@@ -195,7 +195,7 @@
 					class="w-8 h-8 rounded-full flex items-center justify-center {channel.id ===
 					radioStore.currentChannelId
 						? 'bg-red-500 text-white shadow-lg shadow-red-500/30'
-						: 'bg-gray-100 dark:bg-zinc-800 text-gray-500 dark:text-zinc-400'}"
+						: 'bg-black/5 dark:bg-white/10 text-gray-500 dark:text-zinc-400'}"
 				>
 					<Radio size={14} />
 				</div>

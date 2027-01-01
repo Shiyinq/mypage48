@@ -153,7 +153,7 @@
 
 <div
 	bind:this={wrapperEl}
-	class={`relative w-full ${!immersive && !fill && maxHeight > 0 ? 'mx-auto' : ''} bg-gray-100 dark:bg-zinc-800 ${immersive || fill ? '' : 'rounded-2xl'} overflow-hidden group/vid ${klass}`}
+	class={`relative w-full ${!immersive && !fill && maxHeight > 0 ? 'mx-auto' : ''} bg-black/5 dark:bg-white/10 ${immersive || fill ? '' : 'rounded-2xl'} overflow-hidden group/vid ${klass}`}
 	style={wrapperStyle}
 >
 	{#if immersive}

@@ -332,7 +332,7 @@
 						{teamNames[type] || type}
 					</h2>
 					<span
-						class="px-3 py-1 rounded-full bg-white dark:bg-zinc-900 text-xs font-black text-gray-500 dark:text-gray-400 border border-gray-100 dark:border-zinc-800 shadow-sm"
+						class="px-3 py-1 rounded-full ios-liquid-glass text-xs font-black text-gray-500 dark:text-gray-400 border border-gray-100 dark:border-zinc-800 shadow-sm"
 					>
 						{groupedMembers[type].length}
 					</span>

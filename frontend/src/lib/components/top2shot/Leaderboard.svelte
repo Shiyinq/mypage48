@@ -65,7 +65,7 @@
 
 				<!-- Avatar -->
 				<div
-					class="w-12 h-12 rounded-full bg-gray-100 dark:bg-zinc-700 flex-shrink-0 overflow-hidden border border-gray-100 dark:border-zinc-600"
+					class="w-12 h-12 rounded-full bg-black/5 dark:bg-white/10 flex-shrink-0 overflow-hidden border border-gray-100 dark:border-zinc-600"
 				>
 					{#if member.image}
 						<OptimizedImage
@@ -105,7 +105,7 @@
 					<div class="text-[10px] text-gray-400 text-right font-bold mb-1">
 						{formatCompact(member.spend)}
 					</div>
-					<div class="h-1.5 w-full bg-gray-100 dark:bg-zinc-700 rounded-full overflow-hidden">
+					<div class="h-1.5 w-full bg-black/5 dark:bg-white/10 rounded-full overflow-hidden">
 						<div
 							class="h-full bg-pink-500 rounded-full"
 							style="width: {(member.count / topMemberCount) * 100}%"
