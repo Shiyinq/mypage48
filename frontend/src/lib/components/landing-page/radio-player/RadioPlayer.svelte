@@ -188,7 +188,7 @@
 				class="flex flex-col items-center gap-1.5 p-2 rounded-2xl border transition-all duration-300 cursor-pointer {channel.id ===
 				radioStore.currentChannelId
 					? 'bg-red-50 dark:bg-red-500/10 border-red-200 dark:border-red-500/30 ring-1 ring-red-100 dark:ring-red-500/10'
-					: 'bg-transparent border-transparent hover:bg-gray-50 dark:hover:bg-zinc-800'}"
+					: 'bg-transparent border-transparent hover:bg-black/5 dark:hover:bg-white/10'}"
 				onclick={() => changeChannel(channel.id)}
 			>
 				<div

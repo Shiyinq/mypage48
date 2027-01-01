@@ -779,7 +779,7 @@
 					{#if isMobile}
 						<button
 							onclick={togglePicker}
-							class="p-2 text-slate-500 hover:bg-gray-100 dark:hover:bg-zinc-800 rounded-lg cursor-pointer"
+							class="p-2 text-slate-500 hover:bg-black/5 dark:hover:bg-white/10 rounded-lg cursor-pointer"
 						>
 							<X size={20} />
 						</button>
@@ -814,7 +814,7 @@
 										: addSlot({ type: 'live', data: stream })}
 								class="w-full flex items-center gap-3 p-2 rounded-xl border transition-all text-left group cursor-pointer {isSelected
 									? 'bg-red-50 dark:bg-red-500/10 border-red-200 dark:border-red-500/20 shadow-inner'
-									: 'border-transparent hover:border-red-500/20 hover:bg-slate-50 dark:hover:bg-zinc-800/50'}"
+									: 'border-transparent hover:border-red-500/20 hover:bg-slate-50 dark:hover:bg-white/10/50'}"
 							>
 								<div class="relative shrink-0">
 									<OptimizedImage
@@ -870,7 +870,7 @@
 										: addSlot({ type: 'replay', data: replay })}
 								class="w-full flex items-center gap-3 p-2 rounded-xl border transition-all text-left group cursor-pointer {isSelected
 									? 'bg-red-50 dark:bg-red-500/10 border-red-200 dark:border-red-500/20 shadow-inner'
-									: 'border-transparent hover:border-red-500/20 hover:bg-slate-50 dark:hover:bg-zinc-800/50'}"
+									: 'border-transparent hover:border-red-500/20 hover:bg-slate-50 dark:hover:bg-white/10/50'}"
 							>
 								<div class="relative shrink-0">
 									<OptimizedImage
@@ -1244,7 +1244,7 @@
 							{#if isMobile}
 								<button
 									onclick={toggleChat}
-									class="p-1 text-slate-500 hover:bg-gray-100 dark:hover:bg-zinc-800 rounded-lg cursor-pointer"
+									class="p-1 text-slate-500 hover:bg-black/5 dark:hover:bg-white/10 rounded-lg cursor-pointer"
 								>
 									<X size={20} />
 								</button>

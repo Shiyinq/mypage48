@@ -84,7 +84,7 @@
 					</div>
 				</div>
 				<button
-					class="p-3 hover:bg-slate-50 dark:hover:bg-zinc-800 rounded-full transition-all text-slate-400 hover:text-red-600"
+					class="p-3 hover:bg-slate-50 dark:hover:bg-white/10 rounded-full transition-all text-slate-400 hover:text-red-600"
 					onclick={close}
 				>
 					<X class="w-6 h-6" />
@@ -115,7 +115,7 @@
 										? '_blank'
 										: null
 									: undefined}
-								class="group block relative ios-liquid-glass/50 p-5 rounded-[2rem] border border-gray-100 dark:border-zinc-800 hover:border-red-200 dark:hover:border-red-900/30 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300"
+								class="group block relative ios-liquid-glass p-5 rounded-[2rem] border border-gray-100 dark:border-zinc-800 hover:border-red-200 dark:hover:border-red-900/30 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300"
 							>
 								<div class="flex items-start justify-between gap-4">
 									<div class="space-y-3 flex-1">

@@ -283,7 +283,7 @@
 					{#each top.tags as tag (tag.tag)}
 						<a
 							href={tagUrl(tag.tag)}
-							class="flex items-center justify-between px-5 py-2.5 transition-colors hover:bg-gray-50 sm:px-6 dark:hover:bg-white/5"
+							class="flex items-center justify-between px-5 py-2.5 transition-colors hover:bg-black/5 sm:px-6 dark:hover:bg-white/5"
 						>
 							<span
 								class="flex min-w-0 items-center gap-2 text-[14px] font-medium text-gray-900 dark:text-gray-100"
@@ -352,7 +352,7 @@
 				<li>
 					<a
 						href={tagUrl(tag.tag)}
-						class="flex items-center justify-between px-5 py-3 transition-colors hover:bg-gray-50 sm:px-6 dark:hover:bg-white/5"
+						class="flex items-center justify-between px-5 py-3 transition-colors hover:bg-black/5 sm:px-6 dark:hover:bg-white/5"
 					>
 						<span
 							class="flex min-w-0 items-center gap-2 text-[14px] font-medium text-gray-900 dark:text-gray-100"

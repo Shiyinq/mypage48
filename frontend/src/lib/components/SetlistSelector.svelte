@@ -194,7 +194,7 @@
 								class="group relative flex flex-col items-center text-center p-2 md:p-3 rounded-2xl transition-all duration-200 border-2 cursor-pointer
 								{selectedOption?.setlistId === option.setlistId
 									? 'border-red-500 bg-red-50/50 dark:bg-red-900/20'
-									: 'border-transparent hover:bg-gray-50 dark:hover:bg-zinc-800 hover:border-gray-100 dark:hover:border-zinc-700'}"
+									: 'border-transparent hover:bg-black/5 dark:hover:bg-white/10 hover:border-gray-100 dark:hover:border-zinc-700'}"
 								onclick={() => selectOption(option)}
 							>
 								<div class="relative w-full aspect-[3/4] mb-2 md:mb-3 rounded-xl overflow-hidden">

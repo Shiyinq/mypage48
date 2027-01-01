@@ -46,7 +46,7 @@
 	<div class="divide-y divide-gray-50 dark:divide-zinc-700">
 		{#each ranking as member, index}
 			<div
-				class="p-4 flex items-center gap-4 hover:bg-gray-50 dark:hover:bg-zinc-700/50 transition-colors group"
+				class="p-4 flex items-center gap-4 hover:bg-black/5 dark:hover:bg-white/10/50 transition-colors group"
 			>
 				<!-- Rank Number -->
 				<div

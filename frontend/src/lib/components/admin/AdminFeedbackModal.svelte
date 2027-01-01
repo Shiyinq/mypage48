@@ -166,7 +166,7 @@
 						<button
 							type="button"
 							onclick={handleClose}
-							class="flex-1 px-3 sm:px-4 py-3 rounded-xl text-sm sm:text-base font-bold text-gray-600 dark:text-gray-300 bg-black/5 dark:bg-white/10 hover:bg-gray-200 dark:hover:bg-zinc-700 transition-colors cursor-pointer"
+							class="flex-1 px-3 sm:px-4 py-3 rounded-xl text-sm sm:text-base font-bold text-gray-600 dark:text-gray-300 bg-black/5 dark:bg-white/10 hover:bg-gray-200 dark:hover:bg-white/10 transition-colors cursor-pointer"
 						>
 							{t('common.cancel')}
 						</button>

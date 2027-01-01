@@ -188,7 +188,7 @@
 					{@const Icon = NOTIFICATION_TAB_ICONS[section.tab]}
 					<a
 						href={tabHref(section.tab)}
-						class="flex items-center gap-3 px-5 py-4 transition-colors hover:bg-gray-50 dark:hover:bg-white/5 sm:px-6"
+						class="flex items-center gap-3 px-5 py-4 transition-colors hover:bg-black/5 dark:hover:bg-white/5 sm:px-6"
 					>
 						<span
 							class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-red-50 text-red-600 dark:bg-red-950/30 dark:text-red-400"

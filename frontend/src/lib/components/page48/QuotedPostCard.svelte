@@ -98,7 +98,7 @@
 	{#if removable}
 		<button
 			type="button"
-			class="absolute right-1.5 top-1.5 z-[2] p-1.5 rounded-full text-gray-400 hover:text-gray-900 hover:bg-gray-100 dark:hover:text-gray-100 dark:hover:bg-zinc-800 cursor-pointer"
+			class="absolute right-1.5 top-1.5 z-[2] p-1.5 rounded-full text-gray-400 hover:text-gray-900 hover:bg-black/5 dark:hover:text-gray-100 dark:hover:bg-white/10 cursor-pointer"
 			onclick={(e) => {
 				e.stopPropagation();
 				onRemove?.();

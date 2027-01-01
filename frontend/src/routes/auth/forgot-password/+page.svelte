@@ -130,7 +130,7 @@
 		<div class="space-y-4">
 			<button
 				onclick={() => (isSent = false)}
-				class="w-full py-4 rounded-2xl font-bold text-lg text-gray-700 dark:text-gray-200 bg-black/5 dark:bg-white/10 hover:bg-gray-200 dark:hover:bg-zinc-700 transition-all cursor-pointer"
+				class="w-full py-4 rounded-2xl font-bold text-lg text-gray-700 dark:text-gray-200 bg-black/5 dark:bg-white/10 hover:bg-gray-200 dark:hover:bg-white/10 transition-all cursor-pointer"
 			>
 				{t('auth.forgotPassword.tryAnother')}
 			</button>

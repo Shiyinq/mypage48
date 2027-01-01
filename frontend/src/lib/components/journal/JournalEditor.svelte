@@ -226,7 +226,7 @@
 				{#if isEditing}
 					<button
 						onclick={toggleMode}
-						class="px-3 py-1.5 text-xs font-semibold text-gray-600 dark:text-gray-400 bg-gray-100 hover:bg-gray-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 rounded-lg flex items-center gap-1.5 transition-colors cursor-pointer"
+						class="px-3 py-1.5 text-xs font-semibold text-gray-600 dark:text-gray-400 bg-gray-100 hover:bg-gray-200 dark:bg-zinc-800 dark:hover:bg-white/10 rounded-lg flex items-center gap-1.5 transition-colors cursor-pointer"
 					>
 						<Eye class="w-3.5 h-3.5" />
 						<span class="hidden sm:inline">{t('journal.previewToggle')}</span>
@@ -241,7 +241,7 @@
 				{:else}
 					<button
 						onclick={toggleMode}
-						class="px-3 py-1.5 text-xs font-semibold text-gray-600 dark:text-gray-400 bg-gray-100 hover:bg-gray-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 rounded-lg flex items-center gap-1.5 transition-colors cursor-pointer"
+						class="px-3 py-1.5 text-xs font-semibold text-gray-600 dark:text-gray-400 bg-gray-100 hover:bg-gray-200 dark:bg-zinc-800 dark:hover:bg-white/10 rounded-lg flex items-center gap-1.5 transition-colors cursor-pointer"
 					>
 						<PenLine class="w-3.5 h-3.5" />
 						<span class="hidden sm:inline">{t('journal.writeToggle')}</span>

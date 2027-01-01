@@ -111,7 +111,7 @@
 		>
 			{#each accounts as account (account.memberId)}
 				{@const tag = memberTag(account)}
-				<li class="flex items-center hover:bg-gray-50 dark:hover:bg-white/5 transition-colors">
+				<li class="flex items-center hover:bg-black/5 dark:hover:bg-white/5 transition-colors">
 					<a
 						href={tagHref(tag)}
 						class={`flex-1 min-w-0 flex items-center gap-2 cursor-pointer ${rowPadX} ${rowPadY}`}

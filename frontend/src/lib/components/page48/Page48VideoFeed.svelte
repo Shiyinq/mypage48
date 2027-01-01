@@ -333,7 +333,7 @@
 	{#if !loading && !error && items.length > 0}
 		<div class="hidden md:flex absolute right-4 top-1/2 -translate-y-1/2 z-[5] flex-col gap-3">
 			<button
-				class="w-11 h-11 rounded-full border border-black/5 dark:border-white/10 bg-white/90 dark:bg-zinc-900/90 backdrop-blur shadow-sm flex items-center justify-center text-gray-700 dark:text-gray-200 hover:bg-white dark:hover:bg-zinc-800 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
+				class="w-11 h-11 rounded-full border border-black/5 dark:border-white/10 bg-white/90 dark:bg-zinc-900/90 backdrop-blur shadow-sm flex items-center justify-center text-gray-700 dark:text-gray-200 hover:bg-white dark:hover:bg-white/10 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
 				onclick={() => goTo(currentIndex - 1)}
 				disabled={currentIndex <= 0}
 				aria-label={t('page48.video.prev')}
@@ -341,7 +341,7 @@
 				<ChevronUp size={20} />
 			</button>
 			<button
-				class="w-11 h-11 rounded-full border border-black/5 dark:border-white/10 bg-white/90 dark:bg-zinc-900/90 backdrop-blur shadow-sm flex items-center justify-center text-gray-700 dark:text-gray-200 hover:bg-white dark:hover:bg-zinc-800 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
+				class="w-11 h-11 rounded-full border border-black/5 dark:border-white/10 bg-white/90 dark:bg-zinc-900/90 backdrop-blur shadow-sm flex items-center justify-center text-gray-700 dark:text-gray-200 hover:bg-white dark:hover:bg-white/10 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
 				onclick={() => goTo(currentIndex + 1)}
 				disabled={currentIndex >= items.length - 1 && !hasMore}
 				aria-label={t('page48.video.next')}

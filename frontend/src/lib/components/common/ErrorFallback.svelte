@@ -33,7 +33,7 @@
 
 		<button
 			onclick={onRetry}
-			class="inline-flex items-center gap-2 px-6 py-3 bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-xl font-bold hover:bg-black dark:hover:bg-gray-100 transition-colors cursor-pointer"
+			class="inline-flex items-center gap-2 px-6 py-3 bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-xl font-bold hover:bg-black dark:hover:bg-black/5 transition-colors cursor-pointer"
 		>
 			<RotateCcw class="w-4 h-4" />
 			Reload Application

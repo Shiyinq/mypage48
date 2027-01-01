@@ -56,7 +56,7 @@
 
 	<div class="w-full max-w-md px-1">
 		<div
-			class="glass-panel p-5 sm:p-7 rounded-[2rem] shadow-sm border border-gray-200/50 dark:border-zinc-800/80 backdrop-blur-xl transition-all text-center"
+			class="ios-liquid-glass p-5 sm:p-7 rounded-[2rem] border border-gray-200/50 dark:border-zinc-800/80 backdrop-blur-xl transition-all text-center"
 		>
 			<div class="flex justify-center mb-6">
 				{#if status === 'loading'}

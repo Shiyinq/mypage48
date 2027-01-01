@@ -29,7 +29,7 @@
 
 <button
 	onclick={toggleTheme}
-	class="relative w-10 h-10 rounded-full flex items-center justify-center bg-white/50 dark:bg-zinc-800/50 backdrop-blur-md border border-gray-200/50 dark:border-zinc-700/50 shadow-sm hover:bg-white dark:hover:bg-zinc-700 transition-all active:scale-95 group cursor-pointer"
+	class="relative w-10 h-10 rounded-full flex items-center justify-center bg-white/50 dark:bg-zinc-800/50 backdrop-blur-md border border-gray-200/50 dark:border-zinc-700/50 shadow-sm hover:bg-white dark:hover:bg-white/10 transition-all active:scale-95 group cursor-pointer"
 	aria-label="Toggle theme"
 >
 	{#if effectiveTheme === 'dark'}

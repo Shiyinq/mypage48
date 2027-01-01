@@ -138,7 +138,7 @@
 							type="button"
 							class="px-4 py-3 rounded-2xl text-sm font-bold transition-all border {type === 'issue'
 								? 'bg-red-50 text-red-600 border-red-200 dark:bg-red-900/20 dark:text-red-400 dark:border-red-900/50'
-								: 'bg-slate-50 text-slate-600 border-transparent hover:bg-slate-100 dark:bg-zinc-800/50 dark:text-slate-400 dark:hover:bg-zinc-800'}"
+								: 'bg-slate-50 text-slate-600 border-transparent hover:bg-slate-100 dark:bg-zinc-800/50 dark:text-slate-400 dark:hover:bg-white/10'}"
 							onclick={() => (type = 'issue')}
 							style="cursor: pointer;"
 						>
@@ -149,7 +149,7 @@
 							class="px-4 py-3 rounded-2xl text-sm font-bold transition-all border {type ===
 							'suggestion'
 								? 'bg-blue-50 text-blue-600 border-blue-200 dark:bg-blue-900/20 dark:text-blue-400 dark:border-blue-900/50'
-								: 'bg-slate-50 text-slate-600 border-transparent hover:bg-slate-100 dark:bg-zinc-800/50 dark:text-slate-400 dark:hover:bg-zinc-800'}"
+								: 'bg-slate-50 text-slate-600 border-transparent hover:bg-slate-100 dark:bg-zinc-800/50 dark:text-slate-400 dark:hover:bg-white/10'}"
 							onclick={() => (type = 'suggestion')}
 							style="cursor: pointer;"
 						>
@@ -159,7 +159,7 @@
 							type="button"
 							class="px-4 py-3 rounded-2xl text-sm font-bold transition-all border {type === 'other'
 								? 'bg-amber-50 text-amber-600 border-amber-200 dark:bg-amber-900/20 dark:text-amber-400 dark:border-amber-900/50'
-								: 'bg-slate-50 text-slate-600 border-transparent hover:bg-slate-100 dark:bg-zinc-800/50 dark:text-slate-400 dark:hover:bg-zinc-800'}"
+								: 'bg-slate-50 text-slate-600 border-transparent hover:bg-slate-100 dark:bg-zinc-800/50 dark:text-slate-400 dark:hover:bg-white/10'}"
 							onclick={() => (type = 'other')}
 							style="cursor: pointer;"
 						>

@@ -178,7 +178,7 @@
 						<!-- Year Selector -->
 						<div class="flex items-center justify-between mb-4 px-2">
 							<button
-								class="p-1 hover:bg-gray-100 dark:hover:bg-zinc-700 rounded-full cursor-pointer"
+								class="p-1 hover:bg-black/5 dark:hover:bg-white/10 rounded-full cursor-pointer"
 								onclick={(e) => {
 									e.stopPropagation();
 									pickerYear--;
@@ -188,7 +188,7 @@
 							</button>
 							<span class="font-bold text-lg">{pickerYear}</span>
 							<button
-								class="p-1 hover:bg-gray-100 dark:hover:bg-zinc-700 rounded-full cursor-pointer"
+								class="p-1 hover:bg-black/5 dark:hover:bg-white/10 rounded-full cursor-pointer"
 								onclick={(e) => {
 									e.stopPropagation();
 									pickerYear++;
@@ -205,7 +205,7 @@
 									class="px-2 py-2 text-sm rounded-lg transition-colors cursor-pointer
 									{monthIndex === month - 1 && pickerYear === year
 										? 'bg-blue-600 text-white font-medium'
-										: 'hover:bg-gray-100 dark:hover:bg-zinc-700 text-gray-700 dark:text-gray-300'}"
+										: 'hover:bg-black/5 dark:hover:bg-white/10 text-gray-700 dark:text-gray-300'}"
 									onclick={(e) => {
 										e.stopPropagation();
 										goto(`?year=${pickerYear}&month=${monthIndex + 1}`);

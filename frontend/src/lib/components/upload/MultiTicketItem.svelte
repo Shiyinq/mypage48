@@ -204,7 +204,7 @@
 				type="button"
 				onclick={onToggleExpand}
 				{disabled}
-				class="p-2 rounded-xl text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-zinc-700 transition-colors cursor-pointer disabled:opacity-50"
+				class="p-2 rounded-xl text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer disabled:opacity-50"
 				aria-label={expanded ? t('upload.multi.collapse') : t('upload.multi.expand')}
 				title={expanded ? t('upload.multi.collapse') : t('upload.multi.expand')}
 			>

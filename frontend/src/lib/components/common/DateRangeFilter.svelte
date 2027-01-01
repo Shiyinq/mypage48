@@ -72,7 +72,7 @@
 	>
 		<button
 			onclick={handleClear}
-			class="flex items-center justify-center gap-2 w-full py-2.5 md:py-2 px-4 rounded-2xl md:rounded-lg text-sm font-semibold text-gray-700 dark:text-gray-200 bg-black/[0.04] hover:bg-black/[0.08] dark:bg-white/[0.07] dark:hover:bg-white/[0.12] md:bg-gray-50 md:hover:bg-gray-100 md:dark:bg-zinc-800/50 md:dark:hover:bg-zinc-800 transition-colors border border-black/[0.06] dark:border-white/[0.08] md:border-gray-200 md:dark:border-zinc-700 cursor-pointer"
+			class="flex items-center justify-center gap-2 w-full py-2.5 md:py-2 px-4 rounded-2xl md:rounded-lg text-sm font-semibold text-gray-700 dark:text-gray-200 bg-black/[0.04] hover:bg-black/[0.08] dark:bg-white/[0.07] dark:hover:bg-white/[0.12] md:bg-gray-50 md:hover:bg-black/5 md:dark:bg-zinc-800/50 md:dark:hover:bg-white/10 transition-colors border border-black/[0.06] dark:border-white/[0.08] md:border-gray-200 md:dark:border-zinc-700 cursor-pointer"
 		>
 			<RotateCcw class="w-4 h-4" />
 			{t('common.clearFilters') || 'Hapus Filter'}

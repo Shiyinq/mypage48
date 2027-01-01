@@ -514,7 +514,7 @@
 	{#if oshis.length > 0 && oshis.length < 5}
 		<button
 			onclick={onOpenOshiModal}
-			class="absolute top-3 right-3 z-10 bg-white/80 dark:bg-zinc-800/80 hover:bg-white dark:hover:bg-zinc-800 text-red-500 hover:text-red-600 backdrop-blur-sm rounded-full p-1.5 shadow-lg transition-all duration-200 cursor-pointer {!isHovering
+			class="absolute top-3 right-3 z-10 bg-white/80 dark:bg-zinc-800/80 hover:bg-white dark:hover:bg-white/10 text-red-500 hover:text-red-600 backdrop-blur-sm rounded-full p-1.5 shadow-lg transition-all duration-200 cursor-pointer {!isHovering
 				? 'opacity-0'
 				: 'opacity-100'}"
 			title={t('profile.oshi.addOshi')}

@@ -78,7 +78,7 @@
 						{/if}
 					</div>
 					<div
-						class="flex-1 bg-white/60 dark:bg-white/5 p-3 rounded-xl border border-white/60 dark:border-white/10 hover:bg-white dark:hover:bg-zinc-800 transition-colors"
+						class="flex-1 bg-white/60 dark:bg-white/5 p-3 rounded-xl border border-white/60 dark:border-white/10 hover:bg-white dark:hover:bg-white/10 transition-colors"
 					>
 						<div class="flex justify-between items-start">
 							<p class="text-sm font-bold text-gray-800 dark:text-gray-200">

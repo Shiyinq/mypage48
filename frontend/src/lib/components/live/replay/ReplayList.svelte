@@ -265,7 +265,7 @@
 										search = '';
 										searchInput?.focus();
 									}}
-									class="p-0.5 rounded-full hover:bg-slate-200 dark:hover:bg-zinc-700 text-slate-400 hover:text-slate-600 dark:text-zinc-500 dark:hover:text-zinc-300 transition-colors"
+									class="p-0.5 rounded-full hover:bg-slate-200 dark:hover:bg-white/10 text-slate-400 hover:text-slate-600 dark:text-zinc-500 dark:hover:text-zinc-300 transition-colors"
 									aria-label="Clear search"
 								>
 									<X size={14} />
@@ -619,7 +619,7 @@
 							class="flex items-center justify-center h-9 px-2.5 sm:px-3.5 rounded-xl text-xs font-bold transition-all cursor-pointer shrink-0 {page ===
 							1
 								? 'text-slate-400 dark:text-zinc-600 cursor-not-allowed'
-								: 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-zinc-800'}"
+								: 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/10'}"
 							disabled={page === 1}
 							onclick={() => goToPage(page - 1)}
 						>
@@ -638,7 +638,7 @@
 									class="w-9 h-9 flex items-center justify-center rounded-xl text-xs font-bold transition-all cursor-pointer shrink-0 {page ===
 									p
 										? 'bg-red-600 text-white shadow-md shadow-red-600/20'
-										: 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-zinc-800'}"
+										: 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-white/10'}"
 									onclick={() => goToPage(p as number)}
 								>
 									{p}
@@ -650,7 +650,7 @@
 							class="flex items-center justify-center h-9 px-2.5 sm:px-3.5 rounded-xl text-xs font-bold transition-all cursor-pointer shrink-0 {page ===
 							totalPages
 								? 'text-slate-400 dark:text-zinc-600 cursor-not-allowed'
-								: 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-zinc-800'}"
+								: 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/10'}"
 							disabled={page === totalPages}
 							onclick={() => goToPage(page + 1)}
 						>

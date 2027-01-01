@@ -93,7 +93,7 @@
 				<li>
 					<a
 						href={`/page48/tag/${item.tag}`}
-						class="flex items-center gap-3 px-5 sm:px-6 py-3 hover:bg-gray-50 dark:hover:bg-white/5 transition-colors cursor-pointer"
+						class="flex items-center gap-3 px-5 sm:px-6 py-3 hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer"
 					>
 						<span
 							class="text-[13px] font-bold text-gray-300 dark:text-zinc-600 w-5 shrink-0 tabular-nums"

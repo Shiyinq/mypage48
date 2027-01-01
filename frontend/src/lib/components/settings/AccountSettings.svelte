@@ -593,7 +593,7 @@
 				<div class="pt-2 grid grid-cols-2 gap-3" transition:slide>
 					<button
 						onclick={toggleEdit}
-						class="py-3 px-4 bg-black/5 dark:bg-white/10 text-gray-700 dark:text-gray-300 font-bold rounded-2xl hover:bg-gray-200 dark:hover:bg-zinc-700 transition-all active:scale-[0.98] cursor-pointer"
+						class="py-3 px-4 bg-black/5 dark:bg-white/10 text-gray-700 dark:text-gray-300 font-bold rounded-2xl hover:bg-gray-200 dark:hover:bg-white/10 transition-all active:scale-[0.98] cursor-pointer"
 					>
 						{t('common.cancel')}
 					</button>

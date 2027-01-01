@@ -55,7 +55,7 @@
 					type="button"
 					onmousedown={(event) => event.preventDefault()}
 					onclick={run}
-					class="flex w-full items-center gap-2 px-3 py-2.5 text-left text-[13px] font-medium text-gray-700 transition-colors hover:bg-gray-50 dark:text-gray-200 dark:hover:bg-white/5"
+					class="flex w-full items-center gap-2 px-3 py-2.5 text-left text-[13px] font-medium text-gray-700 transition-colors hover:bg-black/5 dark:text-gray-200 dark:hover:bg-white/5"
 				>
 					<Search size={15} class="shrink-0 text-gray-400" />
 					<span class="min-w-0 flex-1 truncate">

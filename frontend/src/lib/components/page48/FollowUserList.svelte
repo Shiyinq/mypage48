@@ -102,7 +102,7 @@
 >
 	<div class="flex items-center gap-3 px-5 pb-1 pt-5 sm:px-6">
 		<button
-			class="-ml-1.5 cursor-pointer rounded-full p-1.5 text-gray-600 transition-colors hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-zinc-800"
+			class="-ml-1.5 cursor-pointer rounded-full p-1.5 text-gray-600 transition-colors hover:bg-black/5 dark:text-gray-300 dark:hover:bg-white/10"
 			onclick={goBack}
 			aria-label={t('page48.userPage.back')}
 			title={t('page48.userPage.back')}

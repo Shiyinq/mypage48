@@ -20,7 +20,7 @@
 		<div
 			class="h-full overflow-hidden border-r border-gray-100 dark:border-white/5 shrink-0
 				   {isWide ? 'md:w-[320px]' : 'w-full'}
-				   ios-liquid-glass/60 backdrop-blur-md z-30"
+				   bg-white/85 dark:bg-zinc-900/85 backdrop-blur-xl z-30"
 		>
 			<div class="w-full h-full flex flex-col overflow-hidden">
 				<!-- Header -->

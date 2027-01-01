@@ -266,7 +266,7 @@
 							open={i === 0}
 						>
 							<summary
-								class="p-4 sm:p-5 flex items-center justify-between cursor-pointer list-none select-none hover:bg-slate-100 dark:hover:bg-zinc-700/50 transition-colors [&::-webkit-details-marker]:hidden"
+								class="p-4 sm:p-5 flex items-center justify-between cursor-pointer list-none select-none hover:bg-slate-100 dark:hover:bg-white/10/50 transition-colors [&::-webkit-details-marker]:hidden"
 							>
 								<div>
 									<h4 class="font-bold text-slate-900 dark:text-white">
@@ -287,7 +287,7 @@
 							</summary>
 
 							<div
-								class="p-4 sm:p-5 border-t border-slate-100 dark:border-zinc-700/50 ios-liquid-glass/30"
+								class="p-4 sm:p-5 border-t border-slate-100 dark:border-zinc-700/50 ios-liquid-glass"
 							>
 								<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
 									{#if session.session_detail && session.session_detail.length > 0}
@@ -390,7 +390,7 @@
 							</div>
 
 							<div
-								class="ios-liquid-glass/50 rounded-xl p-3 text-sm flex items-start gap-3 mb-4 shadow-sm border border-slate-100 dark:border-zinc-700/50"
+								class="ios-liquid-glass rounded-xl p-3 text-sm flex items-start gap-3 mb-4 shadow-sm border border-slate-100 dark:border-zinc-700/50"
 							>
 								<Calendar class="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
 								<div class="flex flex-col gap-0.5 text-xs text-slate-600 dark:text-slate-300">

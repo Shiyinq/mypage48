@@ -100,7 +100,7 @@
 		</div>
 
 		<!-- Error Card -->
-		<div class="error-card glass-panel">
+		<div class="error-card ios-liquid-glass">
 			<!-- Error Icon -->
 			<div class="icon-wrapper {errorInfo.bgColor} {errorInfo.borderColor}">
 				<div class="icon-bg bg-gradient-to-br {errorInfo.color}">

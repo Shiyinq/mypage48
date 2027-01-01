@@ -108,7 +108,7 @@
 							${
 								isSelected
 									? 'bg-red-50 dark:bg-red-900/20 border-red-200 dark:border-red-900/30 relative after:absolute after:left-0 after:top-1.5 after:bottom-1.5 after:w-1 after:bg-red-500 after:rounded-r'
-									: 'ios-liquid-glass/80 border-transparent hover:border-gray-200 dark:hover:border-zinc-800 hover:bg-white dark:hover:bg-zinc-800'
+									: 'ios-liquid-glass border-transparent hover:border-gray-200 dark:hover:border-zinc-800 hover:bg-white dark:hover:bg-white/10'
 							}`}
 					>
 						<div class="flex items-center justify-between mb-1">

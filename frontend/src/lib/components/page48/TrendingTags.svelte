@@ -52,7 +52,7 @@
 				<li>
 					<a
 						href={tagUrl(item.tag, activeMedia)}
-						class="flex items-center justify-between px-4 py-2.5 hover:bg-gray-50 dark:hover:bg-white/5 transition-colors cursor-pointer"
+						class="flex items-center justify-between px-4 py-2.5 hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer"
 					>
 						<span class="font-semibold text-[14px] text-red-500 truncate">#{item.tag}</span>
 						<span class="text-[12px] text-gray-400 dark:text-gray-500 shrink-0 tabular-nums">

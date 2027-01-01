@@ -109,7 +109,7 @@
 			{@const Icon = REPLY_AUDIENCE_ICONS[setting]}
 			<button
 				type="button"
-				class="flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-3 text-left transition-colors hover:bg-gray-100 dark:hover:bg-white/10"
+				class="flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-3 text-left transition-colors hover:bg-black/5 dark:hover:bg-white/10"
 				onclick={() => choose(setting)}
 				aria-pressed={value === setting}
 			>

@@ -95,14 +95,14 @@
 			role="presentation"
 		>
 			<button
-				class="w-full flex items-center gap-2.5 px-4 py-2.5 text-[14px] font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-white/5 transition-colors cursor-pointer"
+				class="w-full flex items-center gap-2.5 px-4 py-2.5 text-[14px] font-medium text-gray-700 dark:text-gray-200 hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer"
 				onclick={() => run(onRepost)}
 			>
 				<Repeat2 size={15} class={isReposted ? 'text-green-500' : ''} />
 				{isReposted ? t('page48.repostMenu.undo') : t('page48.repostMenu.repost')}
 			</button>
 			<button
-				class="w-full flex items-center gap-2.5 px-4 py-2.5 text-[14px] font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-white/5 transition-colors cursor-pointer"
+				class="w-full flex items-center gap-2.5 px-4 py-2.5 text-[14px] font-medium text-gray-700 dark:text-gray-200 hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer"
 				onclick={() => run(onQuote)}
 			>
 				<Quote size={15} />

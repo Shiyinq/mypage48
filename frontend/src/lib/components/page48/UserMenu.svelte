@@ -91,7 +91,7 @@
 			role="presentation"
 		>
 			<button
-				class="w-full flex items-center gap-2.5 px-4 py-2.5 text-[14px] font-medium whitespace-nowrap text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-white/5 transition-colors cursor-pointer"
+				class="w-full flex items-center gap-2.5 px-4 py-2.5 text-[14px] font-medium whitespace-nowrap text-gray-700 dark:text-gray-200 hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer"
 				onclick={() => run(onToggleBlock)}
 			>
 				<Ban size={15} class="text-red-500" />
@@ -101,7 +101,7 @@
 			</button>
 
 			<button
-				class="w-full flex items-center gap-2.5 px-4 py-2.5 text-[14px] font-medium whitespace-nowrap text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-white/5 transition-colors cursor-pointer"
+				class="w-full flex items-center gap-2.5 px-4 py-2.5 text-[14px] font-medium whitespace-nowrap text-gray-700 dark:text-gray-200 hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer"
 				onclick={() => run(onToggleMute)}
 			>
 				<VolumeX size={15} />
@@ -109,7 +109,7 @@
 			</button>
 
 			<button
-				class="w-full flex items-center gap-2.5 px-4 py-2.5 text-[14px] font-medium whitespace-nowrap text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-white/5 transition-colors cursor-pointer"
+				class="w-full flex items-center gap-2.5 px-4 py-2.5 text-[14px] font-medium whitespace-nowrap text-gray-700 dark:text-gray-200 hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer"
 				onclick={() => run(onReport)}
 			>
 				<Flag size={15} />

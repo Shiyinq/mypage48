@@ -54,7 +54,7 @@
 		{:else}
 			<button
 				type="button"
-				class="group/ig flex min-h-[150px] w-full cursor-pointer items-center justify-center gap-3 px-4 py-6 transition-colors hover:bg-gray-50 dark:hover:bg-zinc-800/60"
+				class="group/ig flex min-h-[150px] w-full cursor-pointer items-center justify-center gap-3 px-4 py-6 transition-colors hover:bg-black/5 dark:hover:bg-white/10/60"
 				onclick={play}
 				aria-label={t('page48.embed.viewOnInstagram')}
 			>

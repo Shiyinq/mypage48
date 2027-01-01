@@ -125,7 +125,7 @@
 						href="https://www.idn.app/info/terms-of-services"
 						target="_blank"
 						rel="noopener noreferrer"
-						class="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-bold rounded-xl border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-zinc-700 transition-all shadow-sm"
+						class="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-bold rounded-xl border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/10 transition-all shadow-sm"
 					>
 						<ExternalLink size={14} />
 						{t('liveDisabled.readTos')}

@@ -127,7 +127,7 @@
 								option
 							)
 								? 'bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 font-bold'
-								: 'text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-zinc-800 font-medium'}"
+								: 'text-gray-700 dark:text-gray-300 hover:bg-black/5 dark:hover:bg-white/10 font-medium'}"
 							onclick={() => toggleLabel(option)}
 						>
 							<span>{t(`theater.events.labels.${option.toLowerCase()}`) || option}</span>

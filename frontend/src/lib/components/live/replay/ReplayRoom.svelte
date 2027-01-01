@@ -241,7 +241,7 @@
 				title={t('theater.live.back')}
 			>
 				<div
-					class="flex items-center justify-center w-8 h-8 text-slate-500 dark:text-slate-400 hover:text-red-600 transition-colors rounded-full hover:bg-slate-100 dark:hover:bg-zinc-800"
+					class="flex items-center justify-center w-8 h-8 text-slate-500 dark:text-slate-400 hover:text-red-600 transition-colors rounded-full hover:bg-slate-100 dark:hover:bg-white/10"
 				>
 					<ArrowLeft size={20} />
 				</div>
@@ -286,7 +286,7 @@
 					</a>
 					<div class="w-px h-4 bg-slate-200 dark:bg-zinc-800"></div>
 					<button
-						class="w-8 h-8 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-red-600 transition-colors rounded-full hover:bg-slate-100 dark:hover:bg-zinc-800 cursor-pointer"
+						class="w-8 h-8 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-red-600 transition-colors rounded-full hover:bg-slate-100 dark:hover:bg-white/10 cursor-pointer"
 						onclick={() => (chatVisible = !chatVisible)}
 						title={chatVisible ? t('replay.room.hideChat') : t('replay.room.showChat')}
 					>
@@ -298,7 +298,7 @@
 					</button>
 				</div>
 				<button
-					class="sm:hidden w-8 h-8 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-red-600 transition-colors rounded-full hover:bg-slate-100 dark:hover:bg-zinc-800 cursor-pointer"
+					class="sm:hidden w-8 h-8 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-red-600 transition-colors rounded-full hover:bg-slate-100 dark:hover:bg-white/10 cursor-pointer"
 					onclick={() => (chatVisible = !chatVisible)}
 					title={chatVisible ? t('replay.room.hideChat') : t('replay.room.showChat')}
 				>

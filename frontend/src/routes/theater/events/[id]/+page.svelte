@@ -190,7 +190,7 @@
 								href={`/theater/events/${e.id}`}
 								class="w-full cursor-pointer group flex items-start p-2.5 rounded-xl transition-all duration-200 border {isActive
 									? 'bg-red-50 dark:bg-red-500/10 border-red-200 dark:border-red-500/30'
-									: 'border-transparent hover:bg-slate-100 dark:hover:bg-zinc-800/50'}"
+									: 'border-transparent hover:bg-slate-100 dark:hover:bg-white/10/50'}"
 								onclick={() => {
 									if (innerWidth < 768) isSidebarVisible = false;
 								}}
@@ -624,7 +624,7 @@
 													open={i === 0}
 												>
 													<summary
-														class="p-4 sm:p-5 flex items-center justify-between cursor-pointer list-none select-none hover:bg-gray-100 dark:hover:bg-zinc-700/50 transition-colors [&::-webkit-details-marker]:hidden"
+														class="p-4 sm:p-5 flex items-center justify-between cursor-pointer list-none select-none hover:bg-black/5 dark:hover:bg-white/10/50 transition-colors [&::-webkit-details-marker]:hidden"
 													>
 														<div>
 															<h4 class="font-bold text-gray-900 dark:text-white">

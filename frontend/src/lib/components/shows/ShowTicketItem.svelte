@@ -15,7 +15,7 @@
 </script>
 
 <div
-	class="ios-liquid-glass p-4 rounded-2xl flex gap-4 transition-all hover:bg-white/80 dark:hover:bg-zinc-800/80"
+	class="ios-liquid-glass p-4 rounded-2xl flex gap-4 transition-all hover:bg-white/80 dark:hover:bg-white/10/80"
 >
 	<div class="w-20 h-20 rounded-xl bg-black/5 dark:bg-white/10 flex-shrink-0 overflow-hidden">
 		{#if ticket.imageUrl}

@@ -203,7 +203,7 @@
 				href={liveHistoryUrl}
 				target="_blank"
 				rel="noopener noreferrer"
-				class="w-full flex flex-col sm:flex-row items-center justify-center gap-2 bg-slate-50 hover:bg-slate-100 dark:bg-zinc-900/80 dark:hover:bg-zinc-800 text-slate-700 dark:text-zinc-300 transition-colors rounded-xl py-3 px-4 border border-slate-200 dark:border-zinc-800 shadow-sm"
+				class="w-full flex flex-col sm:flex-row items-center justify-center gap-2 bg-slate-50 hover:bg-slate-100 dark:bg-zinc-900/80 dark:hover:bg-white/10 text-slate-700 dark:text-zinc-300 transition-colors rounded-xl py-3 px-4 border border-slate-200 dark:border-zinc-800 shadow-sm"
 			>
 				<p class="text-xs font-black uppercase tracking-widest">
 					{t('common.viewDetails') || 'Detail Info'}

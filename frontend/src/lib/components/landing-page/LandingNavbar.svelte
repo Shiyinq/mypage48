@@ -184,7 +184,7 @@
 						onclick={closeMenu}
 						class="flex items-center justify-between p-4 rounded-2xl transition-all {isActive
 							? 'bg-red-600 text-white shadow-xl shadow-red-500/20'
-							: 'text-slate-600 dark:text-slate-400 hover:bg-gray-50 dark:hover:bg-zinc-900'}"
+							: 'text-slate-600 dark:text-slate-400 hover:bg-black/5 dark:hover:bg-zinc-900'}"
 						transition:fly={{ y: 10, delay: i * 50, duration: 300 }}
 					>
 						<div class="flex items-center gap-3">

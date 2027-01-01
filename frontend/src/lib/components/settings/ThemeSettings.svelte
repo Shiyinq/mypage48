@@ -59,7 +59,7 @@
 				class="p-4 rounded-2xl border-2 transition-all flex md:flex-col items-center justify-between md:justify-center gap-3 cursor-pointer {theme.value ===
 				option.value
 					? 'border-red-500 bg-red-50/50 dark:bg-red-900/20 shadow-sm'
-					: 'border-gray-100 dark:border-zinc-700 ios-liquid-glass hover:border-gray-200 dark:hover:border-zinc-600 hover:bg-gray-50 dark:hover:bg-zinc-800'}"
+					: 'border-gray-100 dark:border-zinc-700 ios-liquid-glass hover:border-gray-200 dark:hover:border-zinc-600 hover:bg-black/5 dark:hover:bg-white/10'}"
 			>
 				<div class="flex items-center md:flex-col gap-3 md:gap-2">
 					<div

@@ -699,7 +699,7 @@
 				title={t('theater.live.back')}
 			>
 				<div
-					class="flex items-center justify-center w-8 h-8 text-slate-500 dark:text-slate-400 hover:text-red-600 transition-colors rounded-full hover:bg-slate-100 dark:hover:bg-zinc-800"
+					class="flex items-center justify-center w-8 h-8 text-slate-500 dark:text-slate-400 hover:text-red-600 transition-colors rounded-full hover:bg-slate-100 dark:hover:bg-white/10"
 				>
 					<ArrowLeft size={20} />
 				</div>

@@ -814,7 +814,7 @@
 											? 'rounded-[3px] border-[var(--rcpt-border-strong)] bg-[var(--rcpt-paper-alt)] text-[var(--rcpt-ink)] focus:ring-2 focus:ring-[var(--rcpt-accent)]'
 											: isIdol
 												? 'rounded-xl border-[var(--idol-gold-border)] bg-[var(--idol-surface-alt)] text-[var(--idol-ink)] focus:ring-2 focus:ring-[var(--idol-accent)]'
-												: 'border-black/5 dark:border-white/10 ios-liquid-glass/70 text-gray-900 dark:text-white focus:ring-2 focus:ring-red-500 focus:border-transparent'}"
+												: 'border-black/5 dark:border-white/10 ios-liquid-glass text-gray-900 dark:text-white focus:ring-2 focus:ring-red-500 focus:border-transparent'}"
 								placeholder={t('settings.publicProfile.bioPlaceholder')}
 								rows="3"
 								maxlength="300"
@@ -843,7 +843,7 @@
 							</button>
 							<button
 								type="button"
-								class="flex items-center gap-1.5 px-4 py-1.5 bg-black/5 dark:bg-white/10 hover:bg-gray-200 dark:hover:bg-zinc-700 text-gray-600 dark:text-gray-400 rounded-xl text-xs font-bold transition-all duration-300 cursor-pointer"
+								class="flex items-center gap-1.5 px-4 py-1.5 bg-black/5 dark:bg-white/10 hover:bg-gray-200 dark:hover:bg-white/10 text-gray-600 dark:text-gray-400 rounded-xl text-xs font-bold transition-all duration-300 cursor-pointer"
 								onclick={cancelEdit}
 								disabled={isSavingBio}
 							>

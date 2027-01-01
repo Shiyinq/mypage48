@@ -232,7 +232,7 @@
 			{#each tabs as tab (tab.id)}
 				<button
 					type="button"
-					class={`flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-[18px] leading-none text-gray-500 transition-colors hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-white/10 ${
+					class={`flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-[18px] leading-none text-gray-500 transition-colors hover:bg-black/5 dark:text-gray-300 dark:hover:bg-white/10 ${
 						activeTab === tab.id ? 'bg-gray-100 dark:bg-white/10' : ''
 					}`}
 					onclick={() => selectTab(tab.id)}
@@ -254,7 +254,7 @@
 {#snippet emojiButton(emoji: Emoji)}
 	<button
 		type="button"
-		class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-[22px] leading-none transition-colors hover:bg-gray-100 dark:hover:bg-white/10"
+		class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-[22px] leading-none transition-colors hover:bg-black/5 dark:hover:bg-white/10"
 		onclick={() => pick(emoji)}
 		title={emoji.label}
 		aria-label={emoji.label}

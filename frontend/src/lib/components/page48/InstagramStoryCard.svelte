@@ -19,7 +19,7 @@
 	href={url}
 	target="_blank"
 	rel="noopener noreferrer nofollow"
-	class={`group/story flex items-center gap-3 rounded-2xl border border-gray-200 bg-white px-4 py-3 transition-colors hover:bg-gray-50 dark:border-zinc-700 dark:bg-zinc-900 dark:hover:bg-zinc-800/60 ${klass}`}
+	class={`group/story flex items-center gap-3 rounded-2xl border border-gray-200 bg-white px-4 py-3 transition-colors hover:bg-black/5 dark:border-zinc-700 dark:bg-zinc-900 dark:hover:bg-white/10/60 ${klass}`}
 >
 	<span
 		class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-tr from-yellow-400 via-pink-500 to-purple-600 text-white"

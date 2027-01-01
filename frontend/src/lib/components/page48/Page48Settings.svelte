@@ -258,7 +258,7 @@
 			<button
 				type="button"
 				onclick={() => (openList = 'block')}
-				class="shrink-0 rounded-full ios-liquid-glass px-4 py-1.5 text-[13px] font-semibold text-gray-700 transition-colors hover:bg-gray-50 dark:border-zinc-700 dark:text-gray-200 dark:hover:bg-zinc-800 cursor-pointer"
+				class="shrink-0 rounded-full ios-liquid-glass px-4 py-1.5 text-[13px] font-semibold text-gray-700 transition-colors hover:bg-black/5 dark:border-zinc-700 dark:text-gray-200 dark:hover:bg-white/10 cursor-pointer"
 			>
 				{t('page48.settings.viewList')}
 			</button>
@@ -278,7 +278,7 @@
 			<button
 				type="button"
 				onclick={() => (openList = 'mute')}
-				class="shrink-0 rounded-full ios-liquid-glass px-4 py-1.5 text-[13px] font-semibold text-gray-700 transition-colors hover:bg-gray-50 dark:border-zinc-700 dark:text-gray-200 dark:hover:bg-zinc-800 cursor-pointer"
+				class="shrink-0 rounded-full ios-liquid-glass px-4 py-1.5 text-[13px] font-semibold text-gray-700 transition-colors hover:bg-black/5 dark:border-zinc-700 dark:text-gray-200 dark:hover:bg-white/10 cursor-pointer"
 			>
 				{t('page48.settings.viewList')}
 			</button>
@@ -315,7 +315,7 @@
 					type="button"
 					onclick={() => (openList = null)}
 					aria-label={t('common.close')}
-					class="rounded-full p-1.5 text-gray-500 transition-colors hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-zinc-800 cursor-pointer"
+					class="rounded-full p-1.5 text-gray-500 transition-colors hover:bg-black/5 dark:text-gray-400 dark:hover:bg-white/10 cursor-pointer"
 				>
 					<X size={18} />
 				</button>
@@ -358,7 +358,7 @@
 									type="button"
 									onclick={() => release(relation, user)}
 									disabled={busyId === user.userId}
-									class="shrink-0 rounded-full ios-liquid-glass px-3.5 py-1.5 text-[13px] font-semibold text-gray-700 transition-colors hover:bg-gray-50 disabled:opacity-50 dark:border-zinc-700 dark:text-gray-200 dark:hover:bg-zinc-800 cursor-pointer"
+									class="shrink-0 rounded-full ios-liquid-glass px-3.5 py-1.5 text-[13px] font-semibold text-gray-700 transition-colors hover:bg-black/5 disabled:opacity-50 dark:border-zinc-700 dark:text-gray-200 dark:hover:bg-white/10 cursor-pointer"
 								>
 									{listAction(relation)}
 								</button>
@@ -371,7 +371,7 @@
 									type="button"
 									onclick={() => loadMore(relation)}
 									disabled={state.loadingMore}
-									class="rounded-full ios-liquid-glass px-4 py-2 text-[13px] font-semibold text-gray-700 transition-colors hover:bg-gray-50 disabled:opacity-50 dark:border-zinc-700 dark:text-gray-200 dark:hover:bg-zinc-800 cursor-pointer"
+									class="rounded-full ios-liquid-glass px-4 py-2 text-[13px] font-semibold text-gray-700 transition-colors hover:bg-black/5 disabled:opacity-50 dark:border-zinc-700 dark:text-gray-200 dark:hover:bg-white/10 cursor-pointer"
 								>
 									{t('page48.userPage.loadMore')}
 								</button>

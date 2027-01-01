@@ -171,7 +171,7 @@
 					>
 						<div class="flex items-center justify-between mb-6">
 							<button
-								class="p-2 hover:bg-gray-50 dark:hover:bg-zinc-700 rounded-full transition-colors cursor-pointer"
+								class="p-2 hover:bg-black/5 dark:hover:bg-white/10 rounded-full transition-colors cursor-pointer"
 								onclick={(e) => {
 									e.stopPropagation();
 									pickerYear--;
@@ -181,7 +181,7 @@
 							</button>
 							<span class="font-black text-xl text-themed">{pickerYear}</span>
 							<button
-								class="p-2 hover:bg-gray-50 dark:hover:bg-zinc-700 rounded-full transition-colors cursor-pointer"
+								class="p-2 hover:bg-black/5 dark:hover:bg-white/10 rounded-full transition-colors cursor-pointer"
 								onclick={(e) => {
 									e.stopPropagation();
 									pickerYear++;
@@ -196,7 +196,7 @@
 									class="px-3 py-3 text-sm font-bold rounded-2xl transition-all cursor-pointer {monthIndex ===
 										month - 1 && pickerYear === year
 										? 'bg-red-600 text-white shadow-lg shadow-red-500/30'
-										: 'hover:bg-gray-50 dark:hover:bg-zinc-700 text-slate-600'}"
+										: 'hover:bg-black/5 dark:hover:bg-white/10 text-slate-600'}"
 									onclick={(e) => {
 										e.stopPropagation();
 										goto(`${basePath}?year=${pickerYear}&month=${monthIndex + 1}`);
@@ -349,7 +349,7 @@
 							onkeydown={(e) =>
 								(e.key === 'Enter' || e.key === ' ') && openDayModal(date, dayEvents)}
 							class="border-b border-r border-gray-50 dark:border-zinc-800 p-1 flex flex-col items-center group relative cursor-pointer min-w-0 overflow-hidden transition-all duration-300 {isCurrentMonth
-								? 'ios-liquid-glass hover:bg-slate-50/50 dark:hover:bg-zinc-800/50'
+								? 'ios-liquid-glass hover:bg-slate-50/50 dark:hover:bg-white/10/50'
 								: 'bg-slate-50/30 dark:bg-zinc-950/30'} {isTodayDate && isCurrentMonth
 								? 'ring-2 ring-inset ring-red-600/30 z-10'
 								: ''}"

@@ -83,7 +83,7 @@
 	{:else}
 		<button
 			type="button"
-			class="group/tg flex min-h-[140px] w-full cursor-pointer items-center justify-center gap-3 rounded-2xl border border-gray-200 bg-white px-4 py-6 transition-colors hover:bg-gray-50 dark:border-zinc-700 dark:bg-zinc-900 dark:hover:bg-zinc-800/60"
+			class="group/tg flex min-h-[140px] w-full cursor-pointer items-center justify-center gap-3 rounded-2xl border border-gray-200 bg-white px-4 py-6 transition-colors hover:bg-black/5 dark:border-zinc-700 dark:bg-zinc-900 dark:hover:bg-white/10/60"
 			onclick={play}
 			aria-label={t('page48.embed.viewOnTelegram')}
 		>

@@ -900,7 +900,7 @@
 											<button
 												onclick={loadMoreEvents}
 												disabled={loadingMoreEvents}
-												class="px-6 py-2.5 bg-gray-50 hover:bg-black/5 dark:bg-white/10/30 dark:hover:bg-zinc-700/40 text-gray-600 dark:text-gray-400 rounded-xl font-bold text-sm transition-all active:scale-95 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 border border-gray-100 dark:border-zinc-800"
+												class="px-6 py-2.5 bg-gray-50 hover:bg-black/5 dark:bg-white/10/30 dark:hover:bg-white/10/40 text-gray-600 dark:text-gray-400 rounded-xl font-bold text-sm transition-all active:scale-95 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 border border-gray-100 dark:border-zinc-800"
 											>
 												{#if loadingMoreEvents}
 													<LoaderCircle class="w-4 h-4 animate-spin inline" />
@@ -1015,7 +1015,7 @@
 											<button
 												onclick={loadMoreLive}
 												disabled={loadingMoreLive}
-												class="px-6 py-2.5 bg-gray-50 hover:bg-black/5 dark:bg-white/10/30 dark:hover:bg-zinc-700/40 text-gray-600 dark:text-gray-400 rounded-xl font-bold text-sm transition-all active:scale-95 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 border border-gray-100 dark:border-zinc-800"
+												class="px-6 py-2.5 bg-gray-50 hover:bg-black/5 dark:bg-white/10/30 dark:hover:bg-white/10/40 text-gray-600 dark:text-gray-400 rounded-xl font-bold text-sm transition-all active:scale-95 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 border border-gray-100 dark:border-zinc-800"
 											>
 												{#if loadingMoreLive}
 													<LoaderCircle class="w-4 h-4 animate-spin inline" />

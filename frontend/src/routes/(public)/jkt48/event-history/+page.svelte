@@ -121,7 +121,7 @@
 					<tbody class="divide-y divide-gray-50 dark:divide-zinc-800">
 						{#each eventsList as event}
 							<tr
-								class="group hover:bg-slate-50/50 dark:hover:bg-zinc-800/30 transition-all duration-300"
+								class="group hover:bg-slate-50/50 dark:hover:bg-white/10/30 transition-all duration-300"
 							>
 								<td class="p-6 whitespace-nowrap">
 									<div class="flex flex-col">

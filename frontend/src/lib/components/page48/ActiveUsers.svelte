@@ -52,7 +52,7 @@
 		<ul class="divide-y divide-gray-100 dark:divide-white/5">
 			{#each users as user (user.userId)}
 				<li
-					class="flex items-center gap-3 px-4 py-2.5 transition-colors hover:bg-gray-50 dark:hover:bg-white/5"
+					class="flex items-center gap-3 px-4 py-2.5 transition-colors hover:bg-black/5 dark:hover:bg-white/5"
 				>
 					<UserHoverCard
 						username={user.username}

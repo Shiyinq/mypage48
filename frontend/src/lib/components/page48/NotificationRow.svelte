@@ -71,7 +71,7 @@
 <!-- Only the pieces that must be links are raised above the row link; everything
      else falls through to it, so no anchor ends up nested inside another. -->
 <div
-	class={`relative isolate flex gap-3 px-5 py-3.5 transition-colors hover:bg-gray-50 dark:hover:bg-white/5 sm:px-6 ${
+	class={`relative isolate flex gap-3 px-5 py-3.5 transition-colors hover:bg-black/5 dark:hover:bg-white/5 sm:px-6 ${
 		notification.isUnread ? 'bg-red-50/40 dark:bg-red-950/10' : ''
 	}`}
 >
@@ -148,7 +148,7 @@
 					type="button"
 					onclick={() => respond(false)}
 					disabled={busy}
-					class="rounded-full border border-gray-200 px-4 py-1.5 text-[13px] font-semibold text-gray-700 transition-colors hover:bg-gray-50 disabled:opacity-50 dark:border-zinc-700 dark:text-gray-200 dark:hover:bg-zinc-800 cursor-pointer"
+					class="rounded-full border border-gray-200 px-4 py-1.5 text-[13px] font-semibold text-gray-700 transition-colors hover:bg-black/5 disabled:opacity-50 dark:border-zinc-700 dark:text-gray-200 dark:hover:bg-white/10 cursor-pointer"
 				>
 					{t('page48.follow.decline')}
 				</button>

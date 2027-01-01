@@ -145,7 +145,7 @@
 			<!-- Sidebar Drawer -->
 			<div
 				class="h-full overflow-hidden border-r border-gray-100 dark:border-white/5 shrink-0
-					   absolute inset-y-0 left-0 z-30 md:z-[40] ios-liquid-glass/60 backdrop-blur-md
+					   absolute inset-y-0 left-0 z-30 md:z-[40] bg-white/85 dark:bg-zinc-900/85 backdrop-blur-xl
 					   transition-transform duration-300 ease-in-out w-full md:w-[320px] md:shadow-none
 					   {isSidebarVisible ? 'translate-x-0' : '-translate-x-full'}"
 			>
@@ -190,7 +190,7 @@
 							class="flex-1 flex flex-col items-center justify-center p-12 text-center relative pb-32"
 						>
 							<div
-								class="w-24 h-24 bg-gray-50 dark:bg-zinc-900/50 rounded-full flex items-center justify-center mb-6"
+								class="w-24 h-24 bg-black/5 dark:bg-white/10 rounded-full flex items-center justify-center mb-6"
 							>
 								<PenLine class="w-10 h-10 text-gray-300 dark:text-gray-700" />
 							</div>
