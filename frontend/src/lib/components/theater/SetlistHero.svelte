@@ -47,7 +47,7 @@
 							</span>
 						{/if}
 						<span
-							class="px-2.5 py-1 bg-black/5 dark:bg-white/10 border border-black/5 dark:border-white/10 text-gray-800 dark:text-gray-200 text-[10px] md:text-xs font-medium rounded-full"
+							class="px-2.5 py-1 ios-liquid-glass text-gray-800 dark:text-gray-200 text-[10px] md:text-xs font-medium rounded-full"
 						>
 							{detail.type === 'setlist'
 								? t('theater.setlists.section')

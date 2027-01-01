@@ -218,7 +218,7 @@
 				>
 					{#if setlistsCount > 0}
 						<div
-							class="flex items-center gap-1 bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 px-2 py-1 rounded-full border border-blue-100 dark:border-blue-900/30 text-[9px] md:text-[10px] font-black uppercase tracking-wider shrink-0"
+							class="flex items-center gap-1 ios-liquid-glass text-blue-600 dark:text-blue-400 px-2 py-1 rounded-full text-[9px] md:text-[10px] font-black uppercase tracking-wider shrink-0"
 						>
 							<div class="w-1 h-1 md:w-1.5 md:h-1.5 rounded-full bg-blue-500 animate-pulse"></div>
 							{setlistsCount} <span class="hidden sm:inline">{t('theater.events.setlist')}</span>
@@ -226,7 +226,7 @@
 					{/if}
 					{#if birthdaysCount > 0}
 						<div
-							class="flex items-center gap-1 ios-liquid-glass text-pink-600 dark:text-pink-400 px-2 py-1 rounded-full dark:border-pink-900/30 text-[9px] md:text-[10px] font-black uppercase tracking-wider shrink-0"
+							class="flex items-center gap-1 ios-liquid-glass text-pink-600 dark:text-pink-400 px-2 py-1 rounded-full text-[9px] md:text-[10px] font-black uppercase tracking-wider shrink-0"
 						>
 							<div class="w-1 h-1 md:w-1.5 md:h-1.5 rounded-full bg-pink-500 animate-pulse"></div>
 							{birthdaysCount} <span class="hidden sm:inline">{t('theater.events.birthday')}</span>
@@ -234,7 +234,7 @@
 					{/if}
 					{#if othersCount > 0}
 						<div
-							class="flex items-center gap-1 bg-purple-50 dark:bg-purple-900/20 text-purple-600 dark:text-purple-400 px-2 py-1 rounded-full border border-purple-100 dark:border-purple-900/30 text-[9px] md:text-[10px] font-black uppercase tracking-wider shrink-0"
+							class="flex items-center gap-1 ios-liquid-glass text-purple-600 dark:text-purple-400 px-2 py-1 rounded-full text-[9px] md:text-[10px] font-black uppercase tracking-wider shrink-0"
 						>
 							<div class="w-1 h-1 md:w-1.5 md:h-1.5 rounded-full bg-purple-500 animate-pulse"></div>
 							{othersCount} <span class="hidden sm:inline">{t('theater.events.eventType')}</span>
