@@ -250,7 +250,7 @@
 						const now = new Date();
 						goto(`${basePath}?year=${now.getFullYear()}&month=${now.getMonth() + 1}`);
 					}}
-					class="hidden md:block px-6 py-2 text-xs font-black uppercase tracking-widest border-2 border-slate-100 dark:border-zinc-800 rounded-full hover:border-red-600 hover:text-red-600 transition-all text-slate-500 cursor-pointer active:scale-95 shadow-sm"
+					class="hidden md:block cursor-pointer px-4 py-1.5 text-sm font-medium rounded-full transition-colors text-gray-700 dark:text-gray-300 ios-liquid-glass"
 				>
 					{t('theater.events.today')}
 				</button>
@@ -259,13 +259,13 @@
 						const now = new Date();
 						goto(`${basePath}?year=${now.getFullYear()}&month=${now.getMonth() + 1}`);
 					}}
-					class="md:hidden cursor-pointer px-2 py-1 text-[9px] font-black uppercase tracking-widest border-2 border-slate-100 dark:border-zinc-800 rounded-full hover:border-red-600 hover:text-red-600 transition-all text-slate-500 active:scale-95 shadow-sm shrink-0"
+					class="md:hidden cursor-pointer px-3 py-1.5 text-sm font-medium rounded-full transition-colors text-gray-700 dark:text-gray-300 ios-liquid-glass"
 				>
 					{t('theater.events.today')}
 				</button>
 
 				<div
-					class="flex items-center bg-slate-100/50 dark:bg-zinc-800 rounded-full p-0.5 md:p-1 border border-slate-100 dark:border-zinc-700/50 scale-90 md:scale-100"
+					class="flex items-center ios-liquid-glass rounded-full p-0.5 md:p-1 scale-90 md:scale-100"
 				>
 					<button
 						onclick={() => changeMonth(-1)}
