@@ -96,7 +96,7 @@
 			<div class="w-full sm:w-auto z-10 shrink-0 mt-1 sm:mt-0 flex sm:items-center">
 				<a
 					{href}
-					class="w-full sm:w-auto py-2 px-5 bg-red-600 hover:bg-red-700 active:scale-95 text-white font-black uppercase tracking-widest text-[9px] rounded-2xl transition-all shadow-md shadow-red-500/20 cursor-pointer text-center"
+					class="ios-liquid-btn-accent text-white w-full sm:w-auto py-2 px-5 active:scale-95 font-black uppercase tracking-widest text-[9px] rounded-full transition-all cursor-pointer text-center hover:brightness-105"
 				>
 					{actionText}
 				</a>

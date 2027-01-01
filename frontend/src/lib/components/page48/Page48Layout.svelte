@@ -188,7 +188,7 @@
 <div
 	class="flex flex-col min-h-screen w-full relative {isVideoMode
 		? 'ios-liquid-glass'
-		: 'ios-liquid-glass sm:bg-transparent sm:dark:bg-transparent'} transition-colors"
+		: ''} transition-colors"
 >
 	{#if !isVideoMode}
 		<div class="hidden sm:block">

@@ -120,9 +120,7 @@
 					</thead>
 					<tbody class="divide-y divide-gray-50 dark:divide-zinc-800">
 						{#each eventsList as event}
-							<tr
-								class="group hover:bg-slate-50/50 dark:hover:bg-white/10/30 transition-all duration-300"
-							>
+							<tr class="group hover:bg-orange-50/30 dark:hover:bg-orange-900/10 transition-colors">
 								<td class="p-6 whitespace-nowrap">
 									<div class="flex flex-col">
 										<span class="font-black text-slate-900 dark:text-white text-sm">
