@@ -1000,7 +1000,7 @@
 														{live.platform}
 													</span>
 													<span
-														class="px-2 py-0.5 rounded-full bg-black/5 dark:bg-white/10/50 text-[9px] font-bold text-gray-500 dark:text-zinc-400"
+														class="px-2 py-0.5 rounded-full bg-black/5 dark:bg-white/10 text-[9px] font-bold text-gray-500 dark:text-zinc-400"
 													>
 														{live.view_num}
 														{t('member.viewers')}

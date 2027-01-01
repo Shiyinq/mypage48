@@ -814,7 +814,7 @@
 										: addSlot({ type: 'live', data: stream })}
 								class="w-full flex items-center gap-3 p-2 rounded-xl border transition-all text-left group cursor-pointer {isSelected
 									? 'bg-red-50 dark:bg-red-500/10 border-red-200 dark:border-red-500/20 shadow-inner'
-									: 'border-transparent hover:border-red-500/20 hover:bg-slate-50 dark:hover:bg-white/10/50'}"
+									: 'border-transparent hover:border-red-500/20 hover:bg-slate-50 dark:hover:bg-white/10'}"
 							>
 								<div class="relative shrink-0">
 									<OptimizedImage
@@ -870,7 +870,7 @@
 										: addSlot({ type: 'replay', data: replay })}
 								class="w-full flex items-center gap-3 p-2 rounded-xl border transition-all text-left group cursor-pointer {isSelected
 									? 'bg-red-50 dark:bg-red-500/10 border-red-200 dark:border-red-500/20 shadow-inner'
-									: 'border-transparent hover:border-red-500/20 hover:bg-slate-50 dark:hover:bg-white/10/50'}"
+									: 'border-transparent hover:border-red-500/20 hover:bg-slate-50 dark:hover:bg-white/10'}"
 							>
 								<div class="relative shrink-0">
 									<OptimizedImage

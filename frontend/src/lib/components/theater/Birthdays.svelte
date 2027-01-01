@@ -55,7 +55,7 @@
 		</div>
 	{:else if birthdays.length === 0}
 		<div
-			class="p-6 rounded-xl bg-black/5 dark:bg-white/10/50 border border-dashed border-gray-300 dark:border-zinc-700 text-center text-gray-500"
+			class="p-6 rounded-xl bg-black/5 dark:bg-white/10 border border-dashed border-gray-300 dark:border-zinc-700 text-center text-gray-500"
 		>
 			{t('theater.birthdays.empty') || 'No upcoming birthdays in the next 30 days.'}
 		</div>

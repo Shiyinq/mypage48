@@ -12,8 +12,8 @@
 			<div class="h-8 w-48 bg-gray-200 dark:bg-zinc-700 rounded mb-4 animate-pulse"></div>
 			<div class="h-6 w-24 bg-gray-200 dark:bg-zinc-700 rounded mb-8 animate-pulse"></div>
 			<div class="grid grid-cols-2 gap-4 w-full">
-				<div class="h-20 bg-black/5 dark:bg-white/10/50 rounded-2xl animate-pulse"></div>
-				<div class="h-20 bg-black/5 dark:bg-white/10/50 rounded-2xl animate-pulse"></div>
+				<div class="h-20 bg-black/5 dark:bg-white/10 rounded-2xl animate-pulse"></div>
+				<div class="h-20 bg-black/5 dark:bg-white/10 rounded-2xl animate-pulse"></div>
 			</div>
 		</div>
 	</div>

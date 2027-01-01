@@ -266,7 +266,7 @@
 							open={i === 0}
 						>
 							<summary
-								class="p-4 sm:p-5 flex items-center justify-between cursor-pointer list-none select-none hover:bg-slate-100 dark:hover:bg-white/10/50 transition-colors [&::-webkit-details-marker]:hidden"
+								class="p-4 sm:p-5 flex items-center justify-between cursor-pointer list-none select-none hover:bg-slate-100 dark:hover:bg-white/10 transition-colors [&::-webkit-details-marker]:hidden"
 							>
 								<div>
 									<h4 class="font-bold text-slate-900 dark:text-white">

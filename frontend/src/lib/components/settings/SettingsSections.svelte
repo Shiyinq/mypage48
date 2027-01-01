@@ -126,7 +126,7 @@
 		<!-- FEEDBACK -->
 		<a
 			href="/feedback"
-			class="ios-liquid-glass p-6 rounded-3xl block hover:bg-slate-50 dark:hover:bg-white/10/50 transition-colors cursor-pointer group"
+			class="ios-liquid-glass p-6 rounded-3xl block hover:bg-slate-50 dark:hover:bg-white/10 transition-colors cursor-pointer group"
 		>
 			<div class="flex items-center justify-between">
 				<div class="flex items-center gap-3">

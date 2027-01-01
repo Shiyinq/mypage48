@@ -347,7 +347,7 @@
 							onkeydown={(e) =>
 								(e.key === 'Enter' || e.key === ' ') && openDayModal(date, dayEvents)}
 							class="border-b border-r border-gray-50 dark:border-zinc-800 p-1 flex flex-col items-center group relative cursor-pointer min-w-0 overflow-hidden transition-all duration-300 {isCurrentMonth
-								? 'ios-liquid-glass hover:bg-slate-50/50 dark:hover:bg-white/10/50'
+								? 'ios-liquid-glass hover:bg-slate-50/50 dark:hover:bg-white/10'
 								: 'bg-slate-50/30 dark:bg-zinc-950/30'} {isTodayDate && isCurrentMonth
 								? 'ring-2 ring-inset ring-red-600/30 z-10'
 								: ''}"
