@@ -217,7 +217,7 @@
 />
 
 <div
-	class="-mt-[calc(4.25rem+env(safe-area-inset-top))] md:mt-0 md:pt-0 h-[100dvh] md:h-[calc(100dvh-4.5rem)] flex flex-col ios-liquid-glass md:border-t md:border-black/[0.05] md:dark:border-white/[0.06] overflow-hidden relative"
+	class="-mt-[calc(4.25rem+env(safe-area-inset-top))] md:mt-0 md:pt-0 h-[100dvh] md:h-[calc(100dvh-4.5rem)] flex flex-col overflow-hidden relative"
 >
 	<div class="flex-1 flex flex-col md:flex-row overflow-hidden relative">
 		<!-- Mobile Sidebar Backdrop -->
@@ -242,7 +242,7 @@
 
 		<!-- Sidebar Container -->
 		<aside
-			class="fixed md:absolute top-0 bottom-0 left-0 z-[60] md:z-40 ios-liquid-glass shadow-2xl md:shadow-none w-full md:w-64 transition-transform duration-300 ease-in-out flex flex-col"
+			class="fixed md:absolute top-0 bottom-0 left-0 z-[60] md:z-40 ios-liquid-drawer shadow-2xl md:shadow-none w-full md:w-64 transition-transform duration-300 ease-in-out flex flex-col"
 			class:-translate-x-full={!isSidebarVisible}
 			class:translate-x-0={isSidebarVisible}
 		>
@@ -380,7 +380,7 @@
 		<!-- Main Content Area -->
 		<main
 			bind:this={mainContentEl}
-			class="flex-1 overflow-y-auto relative h-full custom-scrollbar ios-liquid-glass"
+			class="flex-1 overflow-y-auto relative h-full custom-scrollbar"
 			style="overscroll-behavior: contain;"
 		>
 			<div class="pb-28 md:pb-12 max-w-none w-full mx-auto">

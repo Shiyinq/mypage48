@@ -182,6 +182,13 @@
 		border: 1px solid var(--ios-glass-border);
 		box-shadow: var(--ios-glass-shadow);
 	}
+	/* Drawer glass TANPA border (sidebar full-height, panel) */
+	.ios-liquid-drawer {
+		background: var(--ios-glass-bg);
+		backdrop-filter: var(--ios-glass-blur);
+		-webkit-backdrop-filter: var(--ios-glass-blur);
+		box-shadow: var(--ios-glass-shadow);
+	}
 
 	@media (max-width: 639px) {
 		.ios-liquid-glass-mobile-sm {
