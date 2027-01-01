@@ -31,7 +31,7 @@
 </script>
 
 <div
-	class="flex flex-col h-full ios-liquid-glass shrink-0 p-6 overflow-hidden"
+	class="flex flex-col h-full bg-white dark:bg-zinc-950 shrink-0 p-6 overflow-hidden"
 	style="width: {typeof width === 'number' ? width + 'px' : width}"
 >
 	<div class="flex items-center justify-between mb-6">

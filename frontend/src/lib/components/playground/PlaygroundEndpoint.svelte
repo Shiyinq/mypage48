@@ -172,7 +172,7 @@
 	};
 </script>
 
-<div class="flex-1 flex flex-col h-full overflow-hidden ios-liquid-glass p-6">
+<div class="flex-1 flex flex-col h-full overflow-hidden bg-white dark:bg-zinc-950 p-6">
 	{#if endpoint}
 		<div in:fade={{ duration: 200 }} class="space-y-8 flex-1 overflow-y-auto pr-4 custom-scrollbar">
 			<!-- Header -->

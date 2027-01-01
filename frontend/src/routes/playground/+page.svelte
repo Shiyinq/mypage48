@@ -84,7 +84,7 @@
 <SEO title={t('playground.title')} description={t('playground.description')} />
 
 <div
-	class="h-[calc(100vh-4.5rem)] flex flex-col ios-liquid-glass border-t border-black/[0.05] dark:border-white/[0.06] overflow-hidden relative"
+	class="h-[calc(100vh-4.5rem)] flex flex-col bg-white dark:bg-zinc-950 border-t border-black/[0.05] dark:border-white/[0.06] overflow-hidden relative"
 >
 	{#if loading}
 		<div class="flex-1 flex flex-col items-center justify-center space-y-4" in:fade>
@@ -136,7 +136,7 @@
 			<!-- Sidebar Drawer: Consistent translateX animation for all devices -->
 			<div
 				class="h-full overflow-hidden border-r border-gray-100 dark:border-white/5 shrink-0
-					   absolute inset-y-0 left-0 z-[40] ios-liquid-glass
+					   absolute inset-y-0 left-0 z-[40] bg-white dark:bg-zinc-950
 					   transition-transform duration-300 ease-in-out w-full md:w-80 shadow-2xl md:shadow-none
 					   {playgroundStore.isSidebarVisible ? 'translate-x-0' : '-translate-x-full'}"
 			>
@@ -162,7 +162,7 @@
 					<div class="absolute top-3 left-0 z-[20] md:z-0" transition:fade={{ duration: 200 }}>
 						<button
 							onclick={() => playgroundStore.toggleSidebar()}
-							class="flex items-center justify-center w-8 h-10 ios-liquid-glass border-y border-r border-gray-200 dark:border-white/10 rounded-r-xl shadow-lg text-gray-400 hover:text-red-500 transition-all hover:w-10 active:scale-95 cursor-pointer group"
+							class="flex items-center justify-center w-8 h-10 bg-white dark:bg-zinc-900 border-y border-r border-gray-200 dark:border-white/10 rounded-r-xl shadow-lg text-gray-400 hover:text-red-500 transition-all hover:w-10 active:scale-95 cursor-pointer group"
 							title={t('playground.showSidebar')}
 						>
 							<PanelLeft class="w-4 h-4 ml-1" />

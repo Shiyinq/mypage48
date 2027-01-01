@@ -55,7 +55,7 @@
 </script>
 
 <div
-	class="flex flex-col h-full ios-liquid-glass border-r border-gray-100 dark:border-white/5 w-full shrink-0"
+	class="flex flex-col h-full bg-white dark:bg-zinc-950 border-r border-gray-100 dark:border-white/5 w-full shrink-0"
 >
 	<div
 		class="border-b border-gray-100 dark:border-white/5 bg-black/[0.03] dark:bg-white/[0.04]inc-800/30 shrink-0"
@@ -170,7 +170,7 @@
 							oninput={(e) => {
 								playgroundStore.setApiKey(e.currentTarget.value);
 							}}
-							class="w-full pl-3 pr-16 py-2 ios-liquid-glass border border-gray-200 dark:border-white/5 rounded-xl text-xs focus:ring-1 focus:ring-red-500 transition-all font-mono"
+							class="w-full pl-3 pr-16 py-2 bg-gray-50 dark:bg-zinc-900 border border-gray-200 dark:border-white/5 rounded-xl text-xs focus:ring-1 focus:ring-red-500 transition-all font-mono"
 							autocomplete="off"
 							disabled={$playgroundStore.useSession}
 						/>
