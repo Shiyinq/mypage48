@@ -256,7 +256,7 @@
 									autocomplete="off"
 									bind:value={formData.name}
 									placeholder="e.g. Feni Fitriyanti"
-									class="w-full px-4 py-3 bg-gray-50 dark:bg-zinc-800/50 border border-gray-200 dark:border-zinc-700 rounded-xl focus:ring-2 focus:ring-red-500 focus:border-transparent outline-none transition-all"
+									class="w-full px-4 py-3 bg-white/70 dark:bg-zinc-900/70 backdrop-blur-md border border-black/5 dark:border-white/10 rounded-xl focus:ring-2 focus:ring-red-500 focus:border-transparent outline-none transition-all"
 								/>
 								{#if !isNameValid && formData.name.length > 0}
 									<p class="text-xs text-red-500 ml-1">{t('admin.members.modal.nameRequired')}</p>
@@ -276,7 +276,7 @@
 									autocomplete="off"
 									bind:value={formData.nickname}
 									placeholder="e.g. Feni"
-									class="w-full px-4 py-3 bg-gray-50 dark:bg-zinc-800/50 border border-gray-200 dark:border-zinc-700 rounded-xl focus:ring-2 focus:ring-red-500 focus:border-transparent outline-none transition-all"
+									class="w-full px-4 py-3 bg-white/70 dark:bg-zinc-900/70 backdrop-blur-md border border-black/5 dark:border-white/10 rounded-xl focus:ring-2 focus:ring-red-500 focus:border-transparent outline-none transition-all"
 								/>
 							</div>
 
@@ -291,7 +291,7 @@
 										id="member-gen"
 										name="generation"
 										bind:value={formData.generation}
-										class="w-full px-4 pr-10 py-3 bg-gray-50 dark:bg-zinc-800/50 border border-gray-200 dark:border-zinc-700 rounded-xl focus:ring-2 focus:ring-red-500 focus:border-transparent outline-none transition-all cursor-pointer appearance-none"
+										class="w-full px-4 pr-10 py-3 bg-white/70 dark:bg-zinc-900/70 backdrop-blur-md border border-black/5 dark:border-white/10 rounded-xl focus:ring-2 focus:ring-red-500 focus:border-transparent outline-none transition-all cursor-pointer appearance-none"
 									>
 										<option value="">{t('admin.members.modal.selectPlaceholder')}</option>
 										{#each Array.from({ length: 20 }, (_, i) => i + 1) as gen}
@@ -315,7 +315,7 @@
 										id="member-type"
 										name="member_type"
 										bind:value={formData.member_type}
-										class="w-full px-4 pr-10 py-3 bg-gray-50 dark:bg-zinc-800/50 border border-gray-200 dark:border-zinc-700 rounded-xl focus:ring-2 focus:ring-red-500 focus:border-transparent outline-none transition-all cursor-pointer appearance-none"
+										class="w-full px-4 pr-10 py-3 bg-white/70 dark:bg-zinc-900/70 backdrop-blur-md border border-black/5 dark:border-white/10 rounded-xl focus:ring-2 focus:ring-red-500 focus:border-transparent outline-none transition-all cursor-pointer appearance-none"
 									>
 										<option value="DREAM">DREAM</option>
 										<option value="PASSION">PASSION</option>
@@ -352,7 +352,7 @@
 								name="birthdate"
 								type="date"
 								bind:value={formData.birthdate}
-								class="w-full px-4 py-2 bg-gray-50 dark:bg-zinc-800/50 border border-gray-200 dark:border-zinc-700 rounded-xl focus:ring-2 focus:ring-red-500 outline-none transition-all text-sm cursor-pointer"
+								class="w-full px-4 py-2 bg-white/70 dark:bg-zinc-900/70 backdrop-blur-md border border-black/5 dark:border-white/10 rounded-xl focus:ring-2 focus:ring-red-500 outline-none transition-all text-sm cursor-pointer"
 							/>
 						</div>
 						<div class="space-y-2">
@@ -366,7 +366,7 @@
 									id="member-blood"
 									name="bloodType"
 									bind:value={formData.bloodType}
-									class="w-full px-4 pr-10 py-2 bg-gray-50 dark:bg-zinc-800/50 border border-gray-200 dark:border-zinc-700 rounded-xl focus:ring-2 focus:ring-red-500 outline-none transition-all text-sm cursor-pointer appearance-none"
+									class="w-full px-4 pr-10 py-2 bg-white/70 dark:bg-zinc-900/70 backdrop-blur-md border border-black/5 dark:border-white/10 rounded-xl focus:ring-2 focus:ring-red-500 outline-none transition-all text-sm cursor-pointer appearance-none"
 								>
 									<option value="">{t('admin.members.modal.selectPlaceholder')}</option>
 									<option value="A">A</option>
@@ -393,7 +393,7 @@
 									min="0"
 									bind:value={formData.height}
 									placeholder="e.g. 162"
-									class="w-full px-4 py-2 bg-gray-50 dark:bg-zinc-800/50 border border-gray-200 dark:border-zinc-700 rounded-xl focus:ring-2 focus:ring-red-500 outline-none transition-all text-sm"
+									class="w-full px-4 py-2 bg-white/70 dark:bg-zinc-900/70 backdrop-blur-md border border-black/5 dark:border-white/10 rounded-xl focus:ring-2 focus:ring-red-500 outline-none transition-all text-sm"
 								/>
 								<span
 									class="absolute right-4 top-1/2 -translate-y-1/2 text-sm text-gray-400 pointer-events-none"
@@ -412,7 +412,7 @@
 									id="member-horoscope"
 									name="horoscope"
 									bind:value={formData.horoscope}
-									class="w-full px-4 pr-10 py-2 bg-gray-50 dark:bg-zinc-800/50 border border-gray-200 dark:border-zinc-700 rounded-xl focus:ring-2 focus:ring-red-500 outline-none transition-all text-sm cursor-pointer appearance-none"
+									class="w-full px-4 pr-10 py-2 bg-white/70 dark:bg-zinc-900/70 backdrop-blur-md border border-black/5 dark:border-white/10 rounded-xl focus:ring-2 focus:ring-red-500 outline-none transition-all text-sm cursor-pointer appearance-none"
 								>
 									<option value="">{t('admin.members.modal.selectPlaceholder')}</option>
 									<option value="Aries">Aries</option>
@@ -470,7 +470,7 @@
 									type="text"
 									bind:value={formData.socials.twitter}
 									placeholder="URL"
-									class="w-full px-3 py-2 bg-gray-50 dark:bg-zinc-800/50 border border-gray-200 dark:border-zinc-700 rounded-lg text-sm focus:ring-2 focus:ring-blue-400 outline-none"
+									class="w-full px-3 py-2 bg-white/70 dark:bg-zinc-900/70 backdrop-blur-md border border-black/5 dark:border-white/10 rounded-lg text-sm focus:ring-2 focus:ring-blue-400 outline-none"
 								/>
 							</div>
 							<div class="space-y-1">
@@ -483,7 +483,7 @@
 									type="text"
 									bind:value={formData.socials.instagram}
 									placeholder="URL"
-									class="w-full px-3 py-2 bg-gray-50 dark:bg-zinc-800/50 border border-gray-200 dark:border-zinc-700 rounded-lg text-sm focus:ring-2 focus:ring-pink-500 outline-none"
+									class="w-full px-3 py-2 bg-white/70 dark:bg-zinc-900/70 backdrop-blur-md border border-black/5 dark:border-white/10 rounded-lg text-sm focus:ring-2 focus:ring-pink-500 outline-none"
 								/>
 							</div>
 							<div class="space-y-1">
@@ -496,7 +496,7 @@
 									type="text"
 									bind:value={formData.socials.tiktok}
 									placeholder="URL"
-									class="w-full px-3 py-2 bg-gray-50 dark:bg-zinc-800/50 border border-gray-200 dark:border-zinc-700 rounded-lg text-sm focus:ring-2 focus:ring-black dark:focus:ring-white outline-none"
+									class="w-full px-3 py-2 bg-white/70 dark:bg-zinc-900/70 backdrop-blur-md border border-black/5 dark:border-white/10 rounded-lg text-sm focus:ring-2 focus:ring-black dark:focus:ring-white outline-none"
 								/>
 							</div>
 							<div class="space-y-1">
@@ -509,7 +509,7 @@
 									type="text"
 									bind:value={formData.socials.threads}
 									placeholder="URL"
-									class="w-full px-3 py-2 bg-gray-50 dark:bg-zinc-800/50 border border-gray-200 dark:border-zinc-700 rounded-lg text-sm focus:ring-2 focus:ring-black dark:focus:ring-white outline-none"
+									class="w-full px-3 py-2 bg-white/70 dark:bg-zinc-900/70 backdrop-blur-md border border-black/5 dark:border-white/10 rounded-lg text-sm focus:ring-2 focus:ring-black dark:focus:ring-white outline-none"
 								/>
 							</div>
 							<div class="space-y-1">
@@ -522,7 +522,7 @@
 									type="text"
 									bind:value={formData.socials.showroom}
 									placeholder="URL"
-									class="w-full px-3 py-2 bg-gray-50 dark:bg-zinc-800/50 border border-gray-200 dark:border-zinc-700 rounded-lg text-sm focus:ring-2 focus:ring-blue-400 outline-none"
+									class="w-full px-3 py-2 bg-white/70 dark:bg-zinc-900/70 backdrop-blur-md border border-black/5 dark:border-white/10 rounded-lg text-sm focus:ring-2 focus:ring-blue-400 outline-none"
 								/>
 							</div>
 							<div class="space-y-1">
@@ -535,7 +535,7 @@
 									type="text"
 									bind:value={formData.socials.idn_app}
 									placeholder="URL"
-									class="w-full px-3 py-2 bg-gray-50 dark:bg-zinc-800/50 border border-gray-200 dark:border-zinc-700 rounded-lg text-sm focus:ring-2 focus:ring-red-500 outline-none"
+									class="w-full px-3 py-2 bg-white/70 dark:bg-zinc-900/70 backdrop-blur-md border border-black/5 dark:border-white/10 rounded-lg text-sm focus:ring-2 focus:ring-red-500 outline-none"
 								/>
 							</div>
 						</div>

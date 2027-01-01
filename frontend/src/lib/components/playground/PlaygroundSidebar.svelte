@@ -55,10 +55,10 @@
 </script>
 
 <div
-	class="flex flex-col h-full bg-white dark:bg-zinc-900 border-r border-gray-100 dark:border-white/5 w-full shrink-0"
+	class="flex flex-col h-full ios-liquid-glass border-r border-gray-100 dark:border-white/5 w-full shrink-0"
 >
 	<div
-		class="border-b border-gray-100 dark:border-white/5 bg-gray-50/50 dark:bg-zinc-800/30 shrink-0"
+		class="border-b border-gray-100 dark:border-white/5 bg-black/[0.03] dark:bg-white/[0.04]inc-800/30 shrink-0"
 	>
 		<!-- Header Row: Aligned with Navbar -->
 		<div class="h-16 flex items-center">
@@ -108,7 +108,7 @@
 			>
 				<!-- Session Toggle -->
 				<div
-					class="flex items-center justify-between p-2.5 bg-gray-50/50 dark:bg-zinc-800/30 rounded-xl border border-gray-100 dark:border-white/5 group/session transition-all hover:bg-gray-50 dark:hover:bg-zinc-800/50"
+					class="flex items-center justify-between p-2.5 bg-black/[0.03] dark:bg-white/[0.04]inc-800/30 rounded-xl border border-gray-100 dark:border-white/5 group/session transition-all hover:bg-gray-50 dark:hover:bg-zinc-800/50"
 				>
 					<div class="flex flex-col">
 						<div class="flex items-center gap-2">
@@ -170,7 +170,7 @@
 							oninput={(e) => {
 								playgroundStore.setApiKey(e.currentTarget.value);
 							}}
-							class="w-full pl-3 pr-16 py-2 bg-white dark:bg-zinc-900 border border-gray-200 dark:border-white/5 rounded-xl text-xs focus:ring-1 focus:ring-red-500 transition-all font-mono"
+							class="w-full pl-3 pr-16 py-2 ios-liquid-glass border border-gray-200 dark:border-white/5 rounded-xl text-xs focus:ring-1 focus:ring-red-500 transition-all font-mono"
 							autocomplete="off"
 							disabled={$playgroundStore.useSession}
 						/>
@@ -180,14 +180,14 @@
 							{#if $playgroundStore.apiKey && !$playgroundStore.useSession}
 								<button
 									onclick={() => playgroundStore.setApiKey(null)}
-									class="p-1 hover:bg-gray-100 dark:hover:bg-white/10 rounded-md transition-colors text-gray-400 hover:text-red-500"
+									class="p-1 hover:bg-black/5 dark:hover:bg-white/10 rounded-md transition-colors text-gray-400 hover:text-red-500"
 								>
 									<X class="w-3.5 h-3.5" />
 								</button>
 							{/if}
 							<button
 								onclick={() => (showApiKey = !showApiKey)}
-								class="p-1 hover:bg-gray-100 dark:hover:bg-white/10 rounded-md transition-colors text-gray-400"
+								class="p-1 hover:bg-black/5 dark:hover:bg-white/10 rounded-md transition-colors text-gray-400"
 							>
 								{#if showApiKey}
 									<EyeOff class="w-3.5 h-3.5" />
@@ -209,7 +209,7 @@
 				type="text"
 				placeholder={t('playground.searchPlaceholder')}
 				bind:value={searchQuery}
-				class="w-full pl-10 pr-4 py-2 bg-gray-50 dark:bg-zinc-800 border-none rounded-xl text-sm focus:ring-1 focus:ring-red-500 transition-all"
+				class="w-full pl-10 pr-4 py-2 bg-black/5 dark:bg-white/10 border-none rounded-xl text-sm focus:ring-1 focus:ring-red-500 transition-all"
 				autocomplete="off"
 			/>
 		</div>
@@ -220,7 +220,7 @@
 			<div class="mb-2">
 				<button
 					onclick={() => toggleTag(tag)}
-					class="w-full flex items-center justify-between px-3 py-2 rounded-lg hover:bg-gray-50 dark:hover:bg-white/5 transition-colors group cursor-pointer"
+					class="w-full flex items-center justify-between px-3 py-2 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 transition-colors group cursor-pointer"
 				>
 					<div class="flex items-center gap-2">
 						<Hash class="w-4 h-4 text-gray-400 group-hover:text-red-500 transition-colors" />
@@ -240,12 +240,12 @@
 								class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-left transition-all cursor-pointer {selectedId ===
 								endpoint.id
 									? 'bg-red-500/10 text-red-600'
-									: 'hover:bg-gray-50 dark:hover:bg-white/5'}"
+									: 'hover:bg-black/5 dark:hover:bg-white/5'}"
 							>
 								<span
 									class="text-[10px] font-black uppercase px-1.5 py-0.5 rounded {methodColors[
 										endpoint.method.toLowerCase()
-									] || 'bg-gray-100'}"
+									] || 'bg-black/5 dark:bg-white/10'}"
 								>
 									{endpoint.method}
 								</span>

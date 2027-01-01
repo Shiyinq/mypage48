@@ -58,7 +58,7 @@
 
 <a
 	{href}
-	class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl p-4 flex flex-col gap-3 hover:border-red-500/50 hover:shadow-lg transition-all text-left w-full group relative overflow-hidden block"
+	class="ios-liquid-glass rounded-xl p-4 flex flex-col gap-3 hover:border-red-500/50 hover:shadow-lg transition-all text-left w-full group relative overflow-hidden block"
 >
 	{#if mode === 'global'}
 		<!-- Subtle background logo for aesthetic -->

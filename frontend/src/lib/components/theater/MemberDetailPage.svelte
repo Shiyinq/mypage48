@@ -283,7 +283,7 @@
 		{#if members.length > 0}
 			<div
 				class="h-full overflow-hidden border-r border-gray-100 dark:border-white/5 shrink-0
-					   fixed md:absolute inset-0 md:inset-y-0 md:left-0 z-[60] md:z-[40] bg-white md:bg-white/80 dark:bg-zinc-900 md:dark:bg-zinc-900/80 backdrop-blur-md
+					   fixed md:absolute inset-0 md:inset-y-0 md:left-0 z-[60] md:z-[40] bg-white/85 dark:bg-zinc-900/85 backdrop-blur-xl
 					   transition-transform duration-300 ease-in-out w-full md:w-64 shadow-2xl md:shadow-none
 					   {isSidebarVisible ? 'translate-x-0' : '-translate-x-full'}"
 			>
@@ -330,7 +330,7 @@
 										m.id
 									) === memberId
 										? 'bg-red-500 text-white shadow-lg shadow-red-500/20'
-										: 'hover:bg-gray-100 dark:hover:bg-zinc-800/50 text-themed opacity-70 hover:opacity-100'}"
+										: 'hover:bg-black/5 dark:hover:bg-white/10 text-themed opacity-70 hover:opacity-100'}"
 									onclick={() => {
 										goto(`${basePath}/${m.id}`);
 										if (innerWidth < 768) toggleSidebar();
@@ -360,7 +360,7 @@
 				>
 					<button
 						onclick={toggleSidebar}
-						class="flex items-center justify-center w-8 h-10 bg-white dark:bg-zinc-900 border-y border-r border-gray-200 dark:border-white/10 rounded-r-xl shadow-lg text-gray-400 hover:text-red-500 transition-all hover:w-10 active:scale-95 cursor-pointer"
+						class="flex items-center justify-center w-8 h-10 ios-liquid-glass border-y border-r border-gray-200 dark:border-white/10 rounded-r-xl shadow-lg text-gray-400 hover:text-red-500 transition-all hover:w-10 active:scale-95 cursor-pointer"
 						title={t('member.showSidebar')}
 					>
 						<PanelLeft class="w-4 h-4 ml-1" />
@@ -369,7 +369,7 @@
 			{/if}
 			<div
 				bind:this={mainContentEl}
-				class="flex-1 flex flex-col overflow-y-auto md:overflow-y-auto custom-scrollbar bg-white dark:bg-zinc-900 relative pb-48 md:pb-24"
+				class="flex-1 flex flex-col overflow-y-auto md:overflow-y-auto custom-scrollbar ios-liquid-glass relative pb-48 md:pb-24"
 				style="overscroll-behavior: contain;"
 			>
 				<!-- Floating Toggle Button -->
@@ -538,7 +538,7 @@
 											target="_blank"
 											rel="noopener noreferrer"
 											aria-label={t('member.twitterProfile')}
-											class="p-2.5 bg-gray-50 dark:bg-zinc-800 rounded-2xl text-gray-500 dark:text-zinc-400 hover:bg-black hover:text-white transition-all duration-500 hover:-translate-y-1 shadow-sm"
+											class="p-2.5 bg-black/5 dark:bg-white/10 rounded-2xl text-gray-500 dark:text-zinc-400 hover:bg-black hover:text-white transition-all duration-500 hover:-translate-y-1 shadow-sm"
 										>
 											<svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"
 												><path
@@ -552,7 +552,7 @@
 											href={currentMember.socials.instagram}
 											target="_blank"
 											rel="noopener noreferrer"
-											class="p-2.5 bg-gray-50 dark:bg-zinc-800 rounded-2xl text-gray-500 dark:text-zinc-400 hover:bg-pink-600 hover:text-white transition-all duration-500 hover:-translate-y-1 shadow-sm"
+											class="p-2.5 bg-black/5 dark:bg-white/10 rounded-2xl text-gray-500 dark:text-zinc-400 hover:bg-pink-600 hover:text-white transition-all duration-500 hover:-translate-y-1 shadow-sm"
 										>
 											<Instagram class="w-4 h-4" />
 										</a>
@@ -563,7 +563,7 @@
 											target="_blank"
 											rel="noopener noreferrer"
 											aria-label={t('member.tiktokProfile')}
-											class="p-2.5 bg-gray-50 dark:bg-zinc-800 rounded-2xl text-gray-500 dark:text-zinc-400 hover:bg-black hover:text-white transition-all duration-500 hover:-translate-y-1 shadow-sm font-bold"
+											class="p-2.5 bg-black/5 dark:bg-white/10 rounded-2xl text-gray-500 dark:text-zinc-400 hover:bg-black hover:text-white transition-all duration-500 hover:-translate-y-1 shadow-sm font-bold"
 										>
 											<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"
 												><path
@@ -577,7 +577,7 @@
 											href={currentMember.socials.idn_app}
 											target="_blank"
 											rel="noopener noreferrer"
-											class="p-2.5 bg-gray-50 dark:bg-zinc-800 rounded-2xl text-gray-500 dark:text-zinc-400 hover:bg-red-600 hover:text-white transition-all duration-500 hover:-translate-y-1 shadow-sm"
+											class="p-2.5 bg-black/5 dark:bg-white/10 rounded-2xl text-gray-500 dark:text-zinc-400 hover:bg-red-600 hover:text-white transition-all duration-500 hover:-translate-y-1 shadow-sm"
 										>
 											<Smartphone class="w-4 h-4" />
 										</a>
@@ -587,7 +587,7 @@
 											href={currentMember.socials.showroom}
 											target="_blank"
 											rel="noopener noreferrer"
-											class="p-2.5 bg-gray-50 dark:bg-zinc-800 rounded-2xl text-gray-500 dark:text-zinc-400 hover:bg-blue-600 hover:text-white transition-all duration-500 hover:-translate-y-1 shadow-sm"
+											class="p-2.5 bg-black/5 dark:bg-white/10 rounded-2xl text-gray-500 dark:text-zinc-400 hover:bg-blue-600 hover:text-white transition-all duration-500 hover:-translate-y-1 shadow-sm"
 										>
 											<Tv class="w-4 h-4" />
 										</a>
@@ -599,7 +599,7 @@
 												: `https://jkt48.com${currentMember.href}`}
 											target="_blank"
 											rel="noopener noreferrer"
-											class="p-2.5 bg-gray-50 dark:bg-zinc-800 rounded-2xl text-gray-500 dark:text-zinc-400 hover:bg-red-700 hover:text-white transition-all duration-500 hover:-translate-y-1 shadow-sm"
+											class="p-2.5 bg-black/5 dark:bg-white/10 rounded-2xl text-gray-500 dark:text-zinc-400 hover:bg-red-700 hover:text-white transition-all duration-500 hover:-translate-y-1 shadow-sm"
 											title={t('member.officialProfile')}><Globe class="w-4 h-4" /></a
 										>
 									{/if}

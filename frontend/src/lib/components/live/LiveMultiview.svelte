@@ -743,7 +743,7 @@
 		<!-- Member Picker Sidebar -->
 		{#if showPicker}
 			<div
-				class="fixed md:relative top-[4.5rem] md:top-0 left-0 w-full md:w-72 h-[calc(100dvh-4.5rem)] md:h-auto border-r border-gray-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 flex flex-col z-[5000]"
+				class="fixed md:relative top-[4.5rem] md:top-0 left-0 w-full md:w-72 h-[calc(100dvh-4.5rem)] md:h-auto ios-liquid-glass flex flex-col z-[5000]"
 				transition:fly={{ x: isMobile ? -500 : -288, duration: 300 }}
 			>
 				<div class="flex items-center gap-4 px-4 pt-4">
@@ -773,7 +773,7 @@
 							type="text"
 							bind:value={searchQuery}
 							placeholder={t('theater.live.multiview.search_placeholder')}
-							class="w-full pl-9 pr-4 py-3 md:py-2 bg-gray-50 dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700 rounded-xl text-sm md:text-xs focus:ring-2 focus:ring-red-500 outline-none"
+							class="w-full pl-9 pr-4 py-3 md:py-2 bg-white/70 dark:bg-zinc-900/70 backdrop-blur-md border border-black/5 dark:border-white/10 dark:border-zinc-700 rounded-xl text-sm md:text-xs focus:ring-2 focus:ring-red-500 outline-none"
 						/>
 					</div>
 					{#if isMobile}
@@ -788,11 +788,11 @@
 				<div class="flex-1 overflow-y-auto p-2 space-y-1 relative">
 					{#if activeTab === 'live' && liveLoading.value && activeStreams.length === 0}
 						{#each Array(6)}
-							<div class="h-12 bg-gray-50 dark:bg-zinc-800/50 rounded-xl animate-pulse"></div>
+							<div class="h-12 bg-black/5 dark:bg-white/10 rounded-xl animate-pulse"></div>
 						{/each}
 					{:else if activeTab === 'replay' && replayStore.loading && activeReplays.length === 0}
 						{#each Array(6)}
-							<div class="h-12 bg-gray-50 dark:bg-zinc-800/50 rounded-xl animate-pulse"></div>
+							<div class="h-12 bg-black/5 dark:bg-white/10 rounded-xl animate-pulse"></div>
 						{/each}
 					{:else if activeTab === 'live'}
 						{#each filteredStreams as stream}
@@ -960,7 +960,7 @@
 						<div
 							class="relative {isEffectiveLandscape
 								? 'aspect-video'
-								: 'aspect-[9/16]'} mx-auto bg-white dark:bg-zinc-900 rounded-2xl overflow-hidden border {focusedSlotIndex ===
+								: 'aspect-[9/16]'} mx-auto ios-liquid-glass rounded-2xl overflow-hidden {focusedSlotIndex ===
 							i
 								? 'border-red-500 ring-2 ring-red-500/50'
 								: 'border-gray-200 dark:border-zinc-800'} {dragOverIndex === i
@@ -1196,7 +1196,7 @@
 				{#if slots.length === 0}
 					<div class="col-span-full py-20 flex flex-col items-center justify-center text-center">
 						<div
-							class="w-20 h-20 rounded-3xl bg-white dark:bg-zinc-900 border border-dashed border-gray-200 dark:border-zinc-800 flex items-center justify-center mb-6 shadow-sm"
+							class="w-20 h-20 rounded-3xl bg-black/5 dark:bg-white/10 border border-dashed border-gray-200 dark:border-zinc-800 flex items-center justify-center mb-6 shadow-sm"
 						>
 							<LayoutGrid size={32} class="text-gray-300" />
 						</div>
@@ -1225,7 +1225,7 @@
 		<!-- Switchable Chat Sidebar -->
 		{#if showChat}
 			<div
-				class="fixed md:relative top-14 md:top-0 right-0 w-full md:w-80 h-[calc(100dvh-56px)] md:h-auto border-l border-gray-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 flex flex-col z-[5000]"
+				class="fixed md:relative top-14 md:top-0 right-0 w-full md:w-80 h-[calc(100dvh-56px)] md:h-auto ios-liquid-glass flex flex-col z-[5000]"
 				transition:fly={{ x: isMobile ? 500 : 320, duration: 300 }}
 			>
 				{#if focusedStream}

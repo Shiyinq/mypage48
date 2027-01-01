@@ -189,7 +189,7 @@
 	}
 </script>
 
-<div class="h-full flex flex-col relative w-full bg-white dark:bg-zinc-950">
+<div class="h-full flex flex-col relative w-full ios-liquid-glass">
 	<!-- Header -->
 	<div
 		class="px-4 md:px-8 py-4 shrink-0 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-md sticky top-0 z-20"
@@ -264,14 +264,14 @@
 				>
 					<div class="flex gap-0.5 md:gap-1 items-center">
 						<button
-							class="p-1.5 md:p-2 text-gray-500 hover:bg-gray-100 dark:hover:bg-zinc-800 rounded transition-colors cursor-pointer"
+							class="p-1.5 md:p-2 text-gray-500 hover:bg-black/5 dark:hover:bg-white/10 rounded transition-colors cursor-pointer"
 							title="Heading 1"
 							onclick={() => insertText('# ')}
 						>
 							<Heading1 class="w-4 h-4" />
 						</button>
 						<button
-							class="p-1.5 md:p-2 text-gray-500 hover:bg-gray-100 dark:hover:bg-zinc-800 rounded transition-colors cursor-pointer"
+							class="p-1.5 md:p-2 text-gray-500 hover:bg-black/5 dark:hover:bg-white/10 rounded transition-colors cursor-pointer"
 							title="Heading 2"
 							onclick={() => insertText('## ')}
 						>
@@ -279,14 +279,14 @@
 						</button>
 						<div class="w-px h-4 bg-gray-200 dark:bg-zinc-700 mx-1"></div>
 						<button
-							class="p-1.5 md:p-2 text-gray-500 hover:bg-gray-100 dark:hover:bg-zinc-800 rounded transition-colors cursor-pointer"
+							class="p-1.5 md:p-2 text-gray-500 hover:bg-black/5 dark:hover:bg-white/10 rounded transition-colors cursor-pointer"
 							title="Bold"
 							onclick={() => insertText('**', '**')}
 						>
 							<Bold class="w-4 h-4" />
 						</button>
 						<button
-							class="p-1.5 md:p-2 text-gray-500 hover:bg-gray-100 dark:hover:bg-zinc-800 rounded transition-colors cursor-pointer"
+							class="p-1.5 md:p-2 text-gray-500 hover:bg-black/5 dark:hover:bg-white/10 rounded transition-colors cursor-pointer"
 							title="Italic"
 							onclick={() => insertText('*', '*')}
 						>
@@ -294,14 +294,14 @@
 						</button>
 						<div class="w-px h-4 bg-gray-200 dark:bg-zinc-700 mx-1"></div>
 						<button
-							class="p-1.5 md:p-2 text-gray-500 hover:bg-gray-100 dark:hover:bg-zinc-800 rounded transition-colors cursor-pointer"
+							class="p-1.5 md:p-2 text-gray-500 hover:bg-black/5 dark:hover:bg-white/10 rounded transition-colors cursor-pointer"
 							title="Quote"
 							onclick={() => insertText('> ')}
 						>
 							<Quote class="w-4 h-4" />
 						</button>
 						<button
-							class="p-1.5 md:p-2 text-gray-500 hover:bg-gray-100 dark:hover:bg-zinc-800 rounded transition-colors cursor-pointer"
+							class="p-1.5 md:p-2 text-gray-500 hover:bg-black/5 dark:hover:bg-white/10 rounded transition-colors cursor-pointer"
 							title="Code"
 							onclick={() => insertText('`', '`')}
 						>
@@ -309,14 +309,14 @@
 						</button>
 						<div class="w-px h-4 bg-gray-200 dark:bg-zinc-700 mx-1"></div>
 						<button
-							class="p-1.5 md:p-2 text-gray-500 hover:bg-gray-100 dark:hover:bg-zinc-800 rounded transition-colors cursor-pointer"
+							class="p-1.5 md:p-2 text-gray-500 hover:bg-black/5 dark:hover:bg-white/10 rounded transition-colors cursor-pointer"
 							title="List"
 							onclick={() => insertText('- ')}
 						>
 							<List class="w-4 h-4" />
 						</button>
 						<button
-							class="p-1.5 md:p-2 text-gray-500 hover:bg-gray-100 dark:hover:bg-zinc-800 rounded transition-colors cursor-pointer"
+							class="p-1.5 md:p-2 text-gray-500 hover:bg-black/5 dark:hover:bg-white/10 rounded transition-colors cursor-pointer"
 							title="Ordered List"
 							onclick={() => insertText('1. ')}
 						>
@@ -324,14 +324,14 @@
 						</button>
 						<div class="w-px h-4 bg-gray-200 dark:bg-zinc-700 mx-1"></div>
 						<button
-							class="p-1.5 md:p-2 text-gray-500 hover:bg-gray-100 dark:hover:bg-zinc-800 rounded transition-colors cursor-pointer"
+							class="p-1.5 md:p-2 text-gray-500 hover:bg-black/5 dark:hover:bg-white/10 rounded transition-colors cursor-pointer"
 							title="Link"
 							onclick={() => insertText('[', '](url)')}
 						>
 							<LinkIcon class="w-4 h-4" />
 						</button>
 						<label
-							class="p-1.5 md:p-2 text-gray-500 hover:bg-gray-100 dark:hover:bg-zinc-800 rounded cursor-pointer transition-colors relative"
+							class="p-1.5 md:p-2 text-gray-500 hover:bg-black/5 dark:hover:bg-white/10 rounded cursor-pointer transition-colors relative"
 							title="Image"
 						>
 							<ImageIcon class="w-4 h-4" />
@@ -354,7 +354,7 @@
 						</label>
 						<div class="w-px h-4 bg-gray-200 dark:bg-zinc-700 mx-1"></div>
 						<button
-							class="p-1.5 md:p-2 text-gray-500 hover:bg-gray-100 dark:hover:bg-zinc-800 rounded transition-colors cursor-pointer"
+							class="p-1.5 md:p-2 text-gray-500 hover:bg-black/5 dark:hover:bg-white/10 rounded transition-colors cursor-pointer"
 							title="Divider"
 							onclick={() => insertText('\n---\n')}
 						>

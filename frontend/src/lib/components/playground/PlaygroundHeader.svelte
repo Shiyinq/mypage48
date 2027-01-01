@@ -20,7 +20,7 @@
 </script>
 
 <header
-	class="sticky top-0 z-50 pt-3 px-4 sm:px-6 pb-3 bg-white dark:bg-zinc-950 pointer-events-none"
+	class="sticky top-0 z-50 pt-3 px-4 sm:px-6 pb-3 bg-white/85 dark:bg-zinc-900/85 backdrop-blur-xl pointer-events-none"
 >
 	<div class="max-w-full mx-auto flex items-center justify-between gap-3">
 		<!-- Left Floating Glass Island: Logo + Version -->

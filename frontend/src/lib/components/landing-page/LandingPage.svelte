@@ -198,7 +198,7 @@
 							<!-- THEATER MOCKUP -->
 							{#if feature.type === 'theater'}
 								<div
-									class="bg-white dark:bg-zinc-900 rounded-[2.5rem] p-8 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.08)] dark:shadow-none border border-slate-100 dark:border-zinc-800 transform transition-transform duration-500 group-hover:-translate-y-2"
+									class="ios-liquid-glass rounded-[2.5rem] p-8 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.08)] dark:shadow-none border border-slate-100 dark:border-zinc-800 transform transition-transform duration-500 group-hover:-translate-y-2"
 								>
 									<!-- Browser Dots -->
 									<div class="flex gap-2 mb-6">
@@ -229,12 +229,12 @@
 							{#if feature.type === 'twoshot'}
 								<div class="relative h-[320px] w-[300px] mx-auto">
 									<div
-										class="absolute inset-0 bg-white dark:bg-zinc-900 p-4 pb-12 shadow-xl dark:shadow-none dark:border dark:border-zinc-800 rounded-lg rotate-[-6deg] translate-y-4 transition-transform group-hover:rotate-[-12deg] group-hover:-translate-x-4"
+										class="absolute inset-0 ios-liquid-glass p-4 pb-12 shadow-xl dark:shadow-none dark:border dark:border-zinc-800 rounded-lg rotate-[-6deg] translate-y-4 transition-transform group-hover:rotate-[-12deg] group-hover:-translate-x-4"
 									>
 										<div class="w-full h-full bg-pink-50 dark:bg-pink-900/10 rounded-sm"></div>
 									</div>
 									<div
-										class="absolute inset-0 bg-white dark:bg-zinc-900 p-4 pb-12 shadow-2xl dark:shadow-none dark:border dark:border-zinc-800 rounded-lg rotate-3 transition-transform group-hover:rotate-6 group-hover:translate-x-4 z-10"
+										class="absolute inset-0 ios-liquid-glass p-4 pb-12 shadow-2xl dark:shadow-none dark:border dark:border-zinc-800 rounded-lg rotate-3 transition-transform group-hover:rotate-6 group-hover:translate-x-4 z-10"
 									>
 										<div
 											class="w-full h-full bg-pink-100 dark:bg-pink-900/20 flex items-center justify-center rounded-sm"
@@ -262,7 +262,7 @@
 										class="aspect-square bg-red-50 dark:bg-red-900/10 rounded-2xl shadow-sm translate-y-8"
 									></div>
 									<div
-										class="aspect-square bg-white dark:bg-zinc-900 border border-slate-100 dark:border-zinc-800 rounded-2xl shadow-lg dark:shadow-none -translate-y-8 flex items-center justify-center"
+										class="aspect-square ios-liquid-glass border border-slate-100 dark:border-zinc-800 rounded-2xl shadow-lg dark:shadow-none -translate-y-8 flex items-center justify-center"
 									>
 										<Ticket class="text-slate-200 dark:text-zinc-700" />
 									</div>
@@ -278,7 +278,7 @@
 									class="relative w-[300px] aspect-square mx-auto flex items-center justify-center"
 								>
 									<div
-										class="relative bg-white dark:bg-zinc-900 rounded-[2rem] p-8 shadow-[0_20px_40px_-10px_rgba(0,0,0,0.1)] dark:shadow-none border border-yellow-100 dark:border-yellow-900/20 text-center group-hover:scale-105 transition-transform"
+										class="relative ios-liquid-glass rounded-[2rem] p-8 shadow-[0_20px_40px_-10px_rgba(0,0,0,0.1)] dark:shadow-none border border-yellow-100 dark:border-yellow-900/20 text-center group-hover:scale-105 transition-transform"
 									>
 										<div
 											class="w-20 h-20 bg-yellow-400 dark:bg-yellow-500 rounded-2xl mx-auto flex items-center justify-center shadow-lg mb-4 text-white"
@@ -305,7 +305,7 @@
 									class="relative w-[320px] mx-auto space-y-3 transform transition-transform duration-500 group-hover:-translate-y-2"
 								>
 									<div
-										class="bg-white dark:bg-zinc-900 rounded-2xl p-5 shadow-[0_20px_40px_-10px_rgba(0,0,0,0.1)] dark:shadow-none border border-slate-100 dark:border-zinc-800"
+										class="ios-liquid-glass rounded-2xl p-5 shadow-[0_20px_40px_-10px_rgba(0,0,0,0.1)] dark:shadow-none border border-slate-100 dark:border-zinc-800"
 									>
 										<div class="flex items-center gap-3">
 											<div
@@ -333,7 +333,7 @@
 										</div>
 									</div>
 									<div
-										class="bg-white dark:bg-zinc-900 rounded-2xl p-5 shadow-lg dark:shadow-none border border-slate-100 dark:border-zinc-800 flex items-center gap-3 scale-95 opacity-70"
+										class="ios-liquid-glass rounded-2xl p-5 shadow-lg dark:shadow-none border border-slate-100 dark:border-zinc-800 flex items-center gap-3 scale-95 opacity-70"
 									>
 										<div
 											class="w-10 h-10 rounded-full bg-red-50 dark:bg-red-900/20 flex-shrink-0"
@@ -352,7 +352,7 @@
 									class="relative w-[300px] mx-auto space-y-4 transform transition-transform group-hover:scale-105"
 								>
 									<div
-										class="bg-white dark:bg-zinc-900 rounded-2xl p-4 shadow-lg dark:shadow-none border border-slate-100 dark:border-zinc-800 flex items-center gap-4"
+										class="ios-liquid-glass rounded-2xl p-4 shadow-lg dark:shadow-none border border-slate-100 dark:border-zinc-800 flex items-center gap-4"
 									>
 										<div
 											class="w-12 h-12 rounded-full bg-rose-100 dark:bg-rose-900/30 flex-shrink-0"
@@ -364,7 +364,7 @@
 										<div class="text-rose-500 font-bold">1</div>
 									</div>
 									<div
-										class="bg-white dark:bg-zinc-900 rounded-2xl p-4 shadow-lg dark:shadow-none border border-slate-100 dark:border-zinc-800 flex items-center gap-4 scale-95 opacity-80"
+										class="ios-liquid-glass rounded-2xl p-4 shadow-lg dark:shadow-none border border-slate-100 dark:border-zinc-800 flex items-center gap-4 scale-95 opacity-80"
 									>
 										<div
 											class="w-12 h-12 rounded-full bg-rose-50 dark:bg-rose-900/20 flex-shrink-0"
@@ -376,7 +376,7 @@
 										<div class="text-rose-400 font-bold">2</div>
 									</div>
 									<div
-										class="bg-white dark:bg-zinc-900 rounded-2xl p-4 shadow-lg dark:shadow-none border border-slate-100 dark:border-zinc-800 flex items-center gap-4 scale-90 opacity-60"
+										class="ios-liquid-glass rounded-2xl p-4 shadow-lg dark:shadow-none border border-slate-100 dark:border-zinc-800 flex items-center gap-4 scale-90 opacity-60"
 									>
 										<div
 											class="w-12 h-12 rounded-full bg-rose-50/50 dark:bg-rose-900/10 flex-shrink-0"
@@ -393,7 +393,7 @@
 							<!-- LIVE MOCKUP -->
 							{#if feature.type === 'live'}
 								<div
-									class="bg-white dark:bg-zinc-900 rounded-[2rem] p-4 shadow-[0_20px_40px_-10px_rgba(0,0,0,0.1)] dark:shadow-none border border-red-100 dark:border-red-900/20 transform transition-transform duration-500 group-hover:scale-105"
+									class="ios-liquid-glass rounded-[2rem] p-4 shadow-[0_20px_40px_-10px_rgba(0,0,0,0.1)] dark:shadow-none border border-red-100 dark:border-red-900/20 transform transition-transform duration-500 group-hover:scale-105"
 								>
 									<div
 										class="aspect-video bg-red-50 dark:bg-red-900/20 rounded-xl relative overflow-hidden mb-4"

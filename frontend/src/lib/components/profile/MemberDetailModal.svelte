@@ -187,7 +187,7 @@
 			<!-- Sidebar (Left) -->
 			{#if members.length > 0}
 				<div
-					class="w-full md:w-64 bg-gray-50/80 dark:bg-zinc-950/40 backdrop-blur-xl border-b md:border-b-0 md:border-r border-gray-100 dark:border-zinc-800/80 flex flex-col h-auto md:h-full overflow-hidden shrink-0"
+					class="w-full md:w-64 bg-white/80 dark:bg-zinc-900/80 backdrop-blur-xl border-b md:border-b-0 md:border-r border-gray-100 dark:border-zinc-800/80 flex flex-col h-auto md:h-full overflow-hidden shrink-0"
 				>
 					<div
 						class="p-4 pb-2 flex items-center justify-around border-b border-gray-100 dark:border-zinc-800/50"
@@ -221,7 +221,7 @@
 									class="text-left px-3 md:px-4 py-1.5 md:py-2 rounded-xl md:rounded-2xl transition-all duration-300 group relative flex items-center justify-between cursor-pointer select-none shrink-0 md:shrink {internalMemberId ===
 									m.id
 										? 'bg-red-500 text-white shadow-lg shadow-red-500/20'
-										: 'bg-white/50 dark:bg-zinc-900/50 md:bg-transparent hover:bg-gray-100 dark:hover:bg-zinc-800/50 text-themed opacity-70 hover:opacity-100 border border-gray-100 dark:border-zinc-800 md:border-none'}"
+										: 'md:bg-transparent hover:bg-gray-100 dark:hover:bg-zinc-800/50 text-themed opacity-70 hover:opacity-100 border border-gray-100 dark:border-zinc-800 md:border-none'}"
 									onclick={() => selectMember(m)}
 								>
 									<div class="flex items-center gap-2 md:gap-3 whitespace-nowrap">
@@ -317,7 +317,7 @@
 
 					<!-- Details Section (Right) -->
 					<div
-						class="flex-none md:flex-1 md:w-1/2 relative bg-white dark:bg-zinc-900 md:border-l border-gray-100 dark:border-zinc-800 shadow-[-10px_0_30px_rgba(0,0,0,0.02)] flex flex-col"
+						class="flex-none md:flex-1 md:w-1/2 relative ios-liquid-glass md:border-l border-gray-100 dark:border-zinc-800 shadow-[-10px_0_30px_rgba(0,0,0,0.02)] flex flex-col"
 					>
 						<!-- Desktop Close Button -->
 						<button
@@ -359,7 +359,7 @@
 
 									<!-- Jikoshoukai -->
 									<div
-										class="bg-gray-50 dark:bg-zinc-800/30 p-6 rounded-[28px] relative border border-gray-100 dark:border-zinc-800/50 group transition-all duration-500"
+										class="bg-black/5 dark:bg-white/10 p-6 rounded-[28px] relative border border-gray-100 dark:border-zinc-800/50 group transition-all duration-500"
 									>
 										<Quote
 											class="w-8 h-8 text-red-500/10 dark:text-red-900/20 absolute -top-3 -left-2 transform -scale-x-100"
@@ -374,7 +374,7 @@
 									<!-- Stats Grid -->
 									<div class="grid grid-cols-2 gap-4">
 										<div
-											class="bg-gray-50/50 dark:bg-zinc-800/20 p-4 rounded-2xl border border-gray-100 dark:border-zinc-800/50 group hover:border-red-200 dark:hover:border-red-900/30 transition-all duration-300"
+											class="bg-black/[0.03] dark:bg-white/[0.04] p-4 rounded-2xl border border-gray-100 dark:border-zinc-800/50 group hover:border-red-200 dark:hover:border-red-900/30 transition-all duration-300"
 										>
 											<p
 												class="text-[9px] font-black text-gray-400 dark:text-zinc-500 uppercase tracking-widest mb-1.5 group-hover:text-red-500 transition-colors"
@@ -392,7 +392,7 @@
 											</p>
 										</div>
 										<div
-											class="bg-gray-50/50 dark:bg-zinc-800/20 p-4 rounded-2xl border border-gray-100 dark:border-zinc-800/50 group hover:border-red-200 dark:hover:border-red-900/30 transition-all duration-300"
+											class="bg-black/[0.03] dark:bg-white/[0.04] p-4 rounded-2xl border border-gray-100 dark:border-zinc-800/50 group hover:border-red-200 dark:hover:border-red-900/30 transition-all duration-300"
 										>
 											<p
 												class="text-[9px] font-black text-gray-400 dark:text-zinc-500 uppercase tracking-widest mb-1.5 group-hover:text-red-500 transition-colors"
@@ -404,7 +404,7 @@
 											</p>
 										</div>
 										<div
-											class="bg-gray-50/50 dark:bg-zinc-800/20 p-4 rounded-2xl border border-gray-100 dark:border-zinc-800/50 group hover:border-red-200 dark:hover:border-red-900/30 transition-all duration-300"
+											class="bg-black/[0.03] dark:bg-white/[0.04] p-4 rounded-2xl border border-gray-100 dark:border-zinc-800/50 group hover:border-red-200 dark:hover:border-red-900/30 transition-all duration-300"
 										>
 											<p
 												class="text-[9px] font-black text-gray-400 dark:text-zinc-500 uppercase tracking-widest mb-1.5 group-hover:text-red-500 transition-colors"
@@ -416,7 +416,7 @@
 											</p>
 										</div>
 										<div
-											class="bg-gray-50/50 dark:bg-zinc-800/20 p-4 rounded-2xl border border-gray-100 dark:border-zinc-800/50 group hover:border-red-200 dark:hover:border-red-900/30 transition-all duration-300"
+											class="bg-black/[0.03] dark:bg-white/[0.04] p-4 rounded-2xl border border-gray-100 dark:border-zinc-800/50 group hover:border-red-200 dark:hover:border-red-900/30 transition-all duration-300"
 										>
 											<p
 												class="text-[9px] font-black text-gray-400 dark:text-zinc-500 uppercase tracking-widest mb-1.5 group-hover:text-red-500 transition-colors"
@@ -443,7 +443,7 @@
 											target="_blank"
 											rel="noopener noreferrer"
 											aria-label="Twitter / X profile"
-											class="p-2.5 bg-gray-50 dark:bg-zinc-800 rounded-2xl text-gray-500 dark:text-zinc-400 hover:bg-black hover:text-white transition-all duration-500 hover:-translate-y-1 shadow-sm"
+											class="p-2.5 bg-black/5 dark:bg-white/10 rounded-2xl text-gray-500 dark:text-zinc-400 hover:bg-black hover:text-white transition-all duration-500 hover:-translate-y-1 shadow-sm"
 											><svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"
 												><path
 													d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
@@ -456,7 +456,7 @@
 											href={currentMember.socials?.instagram}
 											target="_blank"
 											rel="noopener noreferrer"
-											class="p-2.5 bg-gray-50 dark:bg-zinc-800 rounded-2xl text-gray-500 dark:text-zinc-400 hover:bg-pink-600 hover:text-white transition-all duration-500 hover:-translate-y-1 shadow-sm"
+											class="p-2.5 bg-black/5 dark:bg-white/10 rounded-2xl text-gray-500 dark:text-zinc-400 hover:bg-pink-600 hover:text-white transition-all duration-500 hover:-translate-y-1 shadow-sm"
 											><Instagram class="w-4 h-4" /></a
 										>
 									{/if}
@@ -466,7 +466,7 @@
 											target="_blank"
 											rel="noopener noreferrer"
 											aria-label="TikTok profile"
-											class="p-2.5 bg-gray-50 dark:bg-zinc-800 rounded-2xl text-gray-500 dark:text-zinc-400 hover:bg-black hover:text-white transition-all duration-500 hover:-translate-y-1 shadow-sm font-bold"
+											class="p-2.5 bg-black/5 dark:bg-white/10 rounded-2xl text-gray-500 dark:text-zinc-400 hover:bg-black hover:text-white transition-all duration-500 hover:-translate-y-1 shadow-sm font-bold"
 										>
 											<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"
 												><path
@@ -480,7 +480,7 @@
 											href={currentMember.socials?.idn_app}
 											target="_blank"
 											rel="noopener noreferrer"
-											class="p-2.5 bg-gray-50 dark:bg-zinc-800 rounded-2xl text-gray-500 dark:text-zinc-400 hover:bg-red-600 hover:text-white transition-all duration-500 hover:-translate-y-1 shadow-sm"
+											class="p-2.5 bg-black/5 dark:bg-white/10 rounded-2xl text-gray-500 dark:text-zinc-400 hover:bg-red-600 hover:text-white transition-all duration-500 hover:-translate-y-1 shadow-sm"
 											><Smartphone class="w-4 h-4" /></a
 										>
 									{/if}
@@ -489,7 +489,7 @@
 											href={currentMember.socials?.showroom}
 											target="_blank"
 											rel="noopener noreferrer"
-											class="p-2.5 bg-gray-50 dark:bg-zinc-800 rounded-2xl text-gray-500 dark:text-zinc-400 hover:bg-blue-600 hover:text-white transition-all duration-500 hover:-translate-y-1 shadow-sm"
+											class="p-2.5 bg-black/5 dark:bg-white/10 rounded-2xl text-gray-500 dark:text-zinc-400 hover:bg-blue-600 hover:text-white transition-all duration-500 hover:-translate-y-1 shadow-sm"
 											><Tv class="w-4 h-4" /></a
 										>
 									{/if}
@@ -500,7 +500,7 @@
 												: `https://jkt48.com${currentMember.href}`}
 											target="_blank"
 											rel="noopener noreferrer"
-											class="p-2.5 bg-gray-50 dark:bg-zinc-800 rounded-2xl text-gray-500 dark:text-zinc-400 hover:bg-red-700 hover:text-white transition-all duration-500 hover:-translate-y-1 shadow-sm"
+											class="p-2.5 bg-black/5 dark:bg-white/10 rounded-2xl text-gray-500 dark:text-zinc-400 hover:bg-red-700 hover:text-white transition-all duration-500 hover:-translate-y-1 shadow-sm"
 											title="Official Profile"><Globe class="w-4 h-4" /></a
 										>
 									{/if}

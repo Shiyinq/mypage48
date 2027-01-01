@@ -79,7 +79,7 @@
 {#if href}
 	<a
 		{href}
-		class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-5 flex items-center gap-4 transition-all duration-300 min-w-0 hover:shadow-lg hover:-translate-y-1 group {colorClasses[
+		class="ios-liquid-glass rounded-2xl p-5 flex items-center gap-4 transition-all duration-300 min-w-0 hover:shadow-lg hover:-translate-y-1 group {colorClasses[
 			color
 		].hoverBorder} {className}"
 	>
@@ -117,7 +117,7 @@
 	</a>
 {:else}
 	<div
-		class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-5 flex items-center gap-4 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 min-w-0 {className}"
+		class="ios-liquid-glass rounded-2xl p-5 flex items-center gap-4 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 min-w-0 {className}"
 	>
 		<div
 			class="w-11 h-11 {colorClasses[color]

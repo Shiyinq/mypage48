@@ -185,19 +185,19 @@
 				{#each Array(3) as _}
 					<div class="space-y-2">
 						<div class="h-3 w-20 bg-gray-200 dark:bg-zinc-800 rounded"></div>
-						<div class="h-10 w-full bg-gray-100 dark:bg-zinc-900 rounded-2xl"></div>
+						<div class="h-10 w-full bg-black/5 dark:bg-white/10 rounded-2xl"></div>
 					</div>
 				{/each}
 			</div>
 		</div>
 
-		<div class="h-px bg-gray-100 dark:bg-zinc-800/50"></div>
+		<div class="h-px bg-black/5 dark:bg-white/10"></div>
 
 		<div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
 			{#each Array(4) as _}
 				<div class="space-y-2">
 					<div class="h-2 w-16 bg-gray-200 dark:bg-zinc-800 rounded"></div>
-					<div class="h-4 w-24 bg-gray-100 dark:bg-zinc-900 rounded"></div>
+					<div class="h-4 w-24 bg-black/5 dark:bg-white/10 rounded"></div>
 				</div>
 			{/each}
 		</div>
@@ -245,7 +245,7 @@
 				{#if !isEditing}
 					<button
 						onclick={toggleEdit}
-						class="p-2.5 rounded-xl bg-gray-50 dark:bg-zinc-800 text-gray-500 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-all active:scale-95 cursor-pointer"
+						class="p-2.5 rounded-xl bg-black/5 dark:bg-white/10 text-gray-500 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-all active:scale-95 cursor-pointer"
 						title={t('common.edit')}
 					>
 						<Pencil class="w-5 h-5" />
@@ -274,7 +274,7 @@
 					</label>
 					<div class="relative group">
 						<div
-							class="w-full aspect-[3/1] rounded-2xl overflow-hidden bg-gray-100 dark:bg-zinc-800 shadow-inner relative"
+							class="w-full aspect-[3/1] rounded-2xl overflow-hidden bg-black/5 dark:bg-white/10 shadow-inner relative"
 						>
 							{#if userProfile.data?.bannerPicture}
 								<OptimizedImage
@@ -339,7 +339,7 @@
 				<div class="flex-shrink-0 mx-auto sm:mx-0">
 					<div class="relative group">
 						<div
-							class="w-24 h-24 sm:w-32 sm:h-32 rounded-3xl overflow-hidden bg-gray-100 dark:bg-zinc-800 shadow-inner border-4 border-white dark:border-zinc-700 relative"
+							class="w-24 h-24 sm:w-32 sm:h-32 rounded-3xl overflow-hidden bg-black/5 dark:bg-white/10 shadow-inner border-4 border-white dark:border-zinc-700 relative"
 						>
 							{#if userProfile.data?.profilePicture}
 								<OptimizedImage
@@ -417,7 +417,7 @@
 									id="acc-name"
 									type="text"
 									bind:value={name}
-									class="w-full pl-10 pr-4 py-3 bg-white dark:bg-zinc-900 border border-gray-100 dark:border-zinc-700 rounded-2xl text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all dark:text-white"
+									class="w-full pl-10 pr-4 py-3 bg-white/70 dark:bg-zinc-900/70 backdrop-blur-md border border-gray-100 dark:border-zinc-700 rounded-2xl text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all dark:text-white"
 								/>
 							</div>
 						{:else}
@@ -449,7 +449,7 @@
 									id="acc-username"
 									type="text"
 									bind:value={username}
-									class="w-full pl-10 pr-4 py-3 bg-white dark:bg-zinc-900 border border-gray-100 dark:border-zinc-700 rounded-2xl text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all dark:text-white"
+									class="w-full pl-10 pr-4 py-3 bg-white/70 dark:bg-zinc-900/70 backdrop-blur-md border border-gray-100 dark:border-zinc-700 rounded-2xl text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all dark:text-white"
 								/>
 							</div>
 						{:else}
@@ -482,7 +482,7 @@
 										id="acc-email"
 										type="email"
 										bind:value={email}
-										class="w-full pl-10 pr-4 py-3 bg-white dark:bg-zinc-900 border border-gray-100 dark:border-zinc-700 rounded-2xl text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all dark:text-white"
+										class="w-full pl-10 pr-4 py-3 bg-white/70 dark:bg-zinc-900/70 backdrop-blur-md border border-gray-100 dark:border-zinc-700 rounded-2xl text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all dark:text-white"
 									/>
 								</div>
 								{#if email !== userProfile.data.email}
@@ -503,7 +503,7 @@
 									<button
 										type="button"
 										onclick={() => (showEmail = !showEmail)}
-										class="p-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-800 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors cursor-pointer"
+										class="p-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors cursor-pointer"
 										title={showEmail ? t('common.hide') : t('common.show')}
 									>
 										{#if showEmail}
@@ -562,7 +562,7 @@
 								<textarea
 									id="acc-bio"
 									bind:value={bio}
-									class="w-full px-4 py-3 bg-white dark:bg-zinc-900 border border-gray-100 dark:border-zinc-700 rounded-2xl text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all dark:text-white resize-none"
+									class="w-full px-4 py-3 bg-white/70 dark:bg-zinc-900/70 backdrop-blur-md border border-gray-100 dark:border-zinc-700 rounded-2xl text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all dark:text-white resize-none"
 									rows="3"
 									maxlength="300"
 									placeholder={t('settings.publicProfile.bioPlaceholder')}
@@ -593,7 +593,7 @@
 				<div class="pt-2 grid grid-cols-2 gap-3" transition:slide>
 					<button
 						onclick={toggleEdit}
-						class="py-3 px-4 bg-gray-100 dark:bg-zinc-800 text-gray-700 dark:text-gray-300 font-bold rounded-2xl hover:bg-gray-200 dark:hover:bg-zinc-700 transition-all active:scale-[0.98] cursor-pointer"
+						class="py-3 px-4 bg-black/5 dark:bg-white/10 text-gray-700 dark:text-gray-300 font-bold rounded-2xl hover:bg-gray-200 dark:hover:bg-zinc-700 transition-all active:scale-[0.98] cursor-pointer"
 					>
 						{t('common.cancel')}
 					</button>
@@ -612,13 +612,13 @@
 			{/if}
 
 			<!-- DIVIDER -->
-			<div class="h-px bg-gray-100 dark:bg-zinc-800/50 w-full"></div>
+			<div class="h-px bg-black/5 dark:bg-white/10 w-full"></div>
 
 			<!-- SYSTEM INFO -->
 			<div class="space-y-6">
 				<div class="flex items-center gap-3">
 					<div
-						class="w-8 h-8 rounded-lg bg-gray-50 dark:bg-zinc-800 flex items-center justify-center"
+						class="w-8 h-8 rounded-lg bg-black/5 dark:bg-white/10 flex items-center justify-center"
 					>
 						<IdCard class="w-4 h-4 text-gray-400" />
 					</div>

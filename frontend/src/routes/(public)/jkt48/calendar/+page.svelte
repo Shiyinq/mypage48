@@ -135,7 +135,7 @@
 	</div>
 
 	<div
-		class="flex flex-col bg-white dark:bg-zinc-900 rounded-[2.5rem] shadow-2xl border border-gray-100 dark:border-zinc-800 overflow-hidden transition-all duration-500"
+		class="flex flex-col ios-liquid-glass rounded-[2.5rem] shadow-2xl border border-gray-100 dark:border-zinc-800 overflow-hidden transition-all duration-500"
 	>
 		<!-- Header -->
 		<div
@@ -167,7 +167,7 @@
 						role="presentation"
 					></div>
 					<div
-						class="absolute top-full left-0 mt-3 bg-white dark:bg-zinc-800 rounded-3xl shadow-2xl border border-gray-100 dark:border-zinc-700 p-6 z-20 min-w-[320px]"
+						class="absolute top-full left-0 mt-3 ios-liquid-popover rounded-3xl border-gray-100 dark:border-zinc-700 p-6 z-20 min-w-[320px]"
 					>
 						<div class="flex items-center justify-between mb-6">
 							<button
@@ -269,13 +269,13 @@
 				>
 					<button
 						onclick={() => changeMonth(-1)}
-						class="p-1 md:p-2 hover:bg-white dark:hover:bg-zinc-700 rounded-full transition-all text-slate-600 hover:text-red-600 cursor-pointer active:scale-90"
+						class="p-1 md:p-2 hover:bg-black/5 dark:hover:bg-white/10 rounded-full transition-all text-slate-600 hover:text-red-600 cursor-pointer active:scale-90"
 					>
 						<ChevronLeft class="w-4 h-4 md:w-5 md:h-5" />
 					</button>
 					<button
 						onclick={() => changeMonth(1)}
-						class="p-1 md:p-2 hover:bg-white dark:hover:bg-zinc-700 rounded-full transition-all text-slate-600 hover:text-red-600 cursor-pointer active:scale-90"
+						class="p-1 md:p-2 hover:bg-black/5 dark:hover:bg-white/10 rounded-full transition-all text-slate-600 hover:text-red-600 cursor-pointer active:scale-90"
 					>
 						<ChevronRight class="w-4 h-4 md:w-5 md:h-5" />
 					</button>
@@ -292,7 +292,7 @@
 				>
 					{#each Array(7)}
 						<div class="py-4 flex justify-center">
-							<div class="h-3 w-12 bg-gray-100 dark:bg-zinc-800 rounded-full"></div>
+							<div class="h-3 w-12 bg-black/5 dark:bg-white/10 rounded-full"></div>
 						</div>
 					{/each}
 				</div>
@@ -304,10 +304,10 @@
 						<div
 							class="border-b border-r border-gray-50 dark:border-zinc-800 p-2 flex flex-col items-center gap-2"
 						>
-							<div class="w-7 h-7 rounded-full bg-gray-50 dark:bg-zinc-800/50"></div>
+							<div class="w-7 h-7 rounded-full bg-black/5 dark:bg-white/10"></div>
 							<div class="hidden md:flex flex-col w-full gap-1">
-								<div class="h-4 w-full bg-gray-50 dark:bg-zinc-800/30 rounded-lg"></div>
-								<div class="h-4 w-3/4 bg-gray-50 dark:bg-zinc-800/30 rounded-lg"></div>
+								<div class="h-4 w-full bg-black/5 dark:bg-white/10 rounded-lg"></div>
+								<div class="h-4 w-3/4 bg-black/5 dark:bg-white/10 rounded-lg"></div>
 							</div>
 						</div>
 					{/each}
@@ -349,7 +349,7 @@
 							onkeydown={(e) =>
 								(e.key === 'Enter' || e.key === ' ') && openDayModal(date, dayEvents)}
 							class="border-b border-r border-gray-50 dark:border-zinc-800 p-1 flex flex-col items-center group relative cursor-pointer min-w-0 overflow-hidden transition-all duration-300 {isCurrentMonth
-								? 'bg-white dark:bg-zinc-900 hover:bg-slate-50/50 dark:hover:bg-zinc-800/50'
+								? 'ios-liquid-glass hover:bg-slate-50/50 dark:hover:bg-zinc-800/50'
 								: 'bg-slate-50/30 dark:bg-zinc-950/30'} {isTodayDate && isCurrentMonth
 								? 'ring-2 ring-inset ring-red-600/30 z-10'
 								: ''}"

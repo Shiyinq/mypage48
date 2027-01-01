@@ -217,7 +217,7 @@
 />
 
 <div
-	class="-mt-[calc(4.25rem+env(safe-area-inset-top))] md:mt-0 md:pt-0 h-[100dvh] md:h-[calc(100dvh-4.5rem)] flex flex-col bg-white dark:bg-zinc-950 md:border-t md:border-black/[0.05] md:dark:border-white/[0.06] overflow-hidden relative"
+	class="-mt-[calc(4.25rem+env(safe-area-inset-top))] md:mt-0 md:pt-0 h-[100dvh] md:h-[calc(100dvh-4.5rem)] flex flex-col ios-liquid-glass md:border-t md:border-black/[0.05] md:dark:border-white/[0.06] overflow-hidden relative"
 >
 	<div class="flex-1 flex flex-col md:flex-row overflow-hidden relative">
 		<!-- Mobile Sidebar Backdrop -->
@@ -242,7 +242,7 @@
 
 		<!-- Sidebar Container -->
 		<aside
-			class="fixed md:absolute top-0 bottom-0 left-0 z-[60] md:z-40 bg-white md:bg-white/80 dark:bg-zinc-900 md:dark:bg-zinc-900/80 backdrop-blur-md border-r border-gray-100 dark:border-white/5 shadow-2xl md:shadow-none w-full md:w-64 transition-transform duration-300 ease-in-out flex flex-col"
+			class="fixed md:absolute top-0 bottom-0 left-0 z-[60] md:z-40 bg-white/85 dark:bg-zinc-900/85 backdrop-blur-xl border-r border-gray-100 dark:border-white/5 shadow-2xl md:shadow-none w-full md:w-64 transition-transform duration-300 ease-in-out flex flex-col"
 			class:-translate-x-full={!isSidebarVisible}
 			class:translate-x-0={isSidebarVisible}
 		>
@@ -319,7 +319,7 @@
 				{#if setlistsStore.isLoading}
 					<div class="space-y-3">
 						{#each Array(5)}
-							<div class="w-full h-20 rounded-xl bg-gray-100 dark:bg-zinc-800 animate-pulse"></div>
+							<div class="w-full h-20 rounded-xl bg-black/5 dark:bg-white/10 animate-pulse"></div>
 						{/each}
 					</div>
 				{:else}
@@ -347,7 +347,7 @@
 										<div
 											class="flex items-center gap-1 text-[11px] font-bold {isActive
 												? 'text-purple-600 dark:text-purple-400'
-												: 'text-gray-500 dark:text-gray-400'} bg-white dark:bg-zinc-900 px-1.5 py-0.5 rounded-md border border-gray-100 dark:border-zinc-800 shadow-sm"
+												: 'text-gray-500 dark:text-gray-400'} ios-liquid-glass px-1.5 py-0.5 rounded-md border border-gray-100 dark:border-zinc-800 shadow-sm"
 										>
 											<Ticket class="w-3 h-3" />
 											<span>{s.watched.count}x</span>
@@ -380,7 +380,7 @@
 		<!-- Main Content Area -->
 		<main
 			bind:this={mainContentEl}
-			class="flex-1 overflow-y-auto relative h-full custom-scrollbar bg-white dark:bg-zinc-900"
+			class="flex-1 overflow-y-auto relative h-full custom-scrollbar ios-liquid-glass"
 			style="overscroll-behavior: contain;"
 		>
 			<div class="pb-28 md:pb-12 max-w-none w-full mx-auto">
@@ -395,7 +395,7 @@
 						onRetry={fetchDetail}
 					/>
 				{:else if detail}
-					<div class="bg-white dark:bg-zinc-900 overflow-hidden">
+					<div class="ios-liquid-glass overflow-hidden">
 						<!-- Immersive Hero Section -->
 						<SetlistHero {detail} />
 
@@ -422,7 +422,7 @@
 											{t('history.title')}
 										</h2>
 										<span
-											class="text-xs md:text-sm text-gray-500 dark:text-gray-400 font-bold bg-gray-100 dark:bg-zinc-800 px-3 py-1 rounded-full border border-gray-200 dark:border-zinc-700"
+											class="text-xs md:text-sm text-gray-500 dark:text-gray-400 font-bold bg-black/5 dark:bg-white/10 px-3 py-1 rounded-full border border-gray-200 dark:border-zinc-700"
 										>
 											{detail.tickets.length}
 											<span class="hidden sm:inline">{t('dashboard.theater.tickets')}</span>
@@ -434,7 +434,7 @@
 											class="flex flex-col items-center justify-center py-16 px-4 bg-white/60 dark:bg-white/5 rounded-[2rem] border border-dashed border-gray-200 dark:border-zinc-800"
 										>
 											<div
-												class="w-16 h-16 bg-gray-100 dark:bg-zinc-800 rounded-full flex items-center justify-center mb-4"
+												class="w-16 h-16 bg-black/5 dark:bg-white/10 rounded-full flex items-center justify-center mb-4"
 											>
 												<Ticket class="w-6 h-6 text-gray-400" />
 											</div>
@@ -465,7 +465,7 @@
 												{t('memories.twoShots') || '2-Shot'}
 											</h2>
 											<span
-												class="text-xs md:text-sm text-gray-500 dark:text-gray-400 font-bold bg-gray-100 dark:bg-zinc-800 px-3 py-1 rounded-full border border-gray-200 dark:border-zinc-700"
+												class="text-xs md:text-sm text-gray-500 dark:text-gray-400 font-bold bg-black/5 dark:bg-white/10 px-3 py-1 rounded-full border border-gray-200 dark:border-zinc-700"
 											>
 												{detail.stats.total2Shot}
 												<span class="hidden sm:inline">{t('top2shot.total') || 'Total'}</span>
@@ -490,7 +490,7 @@
 														</div>
 													{:else}
 														<div
-															class="w-12 h-12 rounded-xl bg-gray-100 dark:bg-zinc-800 flex items-center justify-center shrink-0"
+															class="w-12 h-12 rounded-xl bg-black/5 dark:bg-white/10 flex items-center justify-center shrink-0"
 														>
 															<span class="text-gray-400 text-sm font-bold"
 																>{item.name.charAt(0)}</span

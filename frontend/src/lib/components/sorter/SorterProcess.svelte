@@ -592,7 +592,7 @@
 				class={`relative w-11 h-11 md:w-14 md:h-14 rounded-full flex items-center justify-center font-black italic text-xs md:text-base tracking-tighter shadow-xl border-[3px] md:border-4 transition-colors duration-300 ${
 					isFinalStretch
 						? 'bg-gradient-to-br from-amber-500 to-red-600 text-white border-amber-200 dark:border-amber-400/80 shadow-amber-500/40'
-						: 'bg-white dark:bg-zinc-900 text-red-600 dark:text-red-500 border-red-600 shadow-red-600/25'
+						: 'ios-liquid-glass text-red-600 dark:text-red-500 border-red-600 shadow-red-600/25'
 				}`}
 			>
 				VS

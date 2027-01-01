@@ -127,7 +127,7 @@
 <svelte:window bind:innerWidth />
 
 <div
-	class="-mt-[calc(4.25rem+env(safe-area-inset-top))] md:mt-0 md:pt-0 h-[100dvh] md:h-[calc(100dvh-4.5rem)] flex flex-col bg-white dark:bg-zinc-950 md:border-t md:border-black/[0.05] md:dark:border-white/[0.06] overflow-hidden relative"
+	class="-mt-[calc(4.25rem+env(safe-area-inset-top))] md:mt-0 md:pt-0 h-[100dvh] md:h-[calc(100dvh-4.5rem)] flex flex-col ios-liquid-glass md:border-t md:border-black/[0.05] md:dark:border-white/[0.06] overflow-hidden relative"
 >
 	<div class="flex-1 flex flex-col md:flex-row overflow-hidden relative">
 		<!-- Mobile Sidebar Backdrop -->
@@ -152,7 +152,7 @@
 
 		<!-- Sidebar (Left) -->
 		<aside
-			class="fixed md:absolute top-0 bottom-0 left-0 z-[60] md:z-10 bg-white md:bg-white/80 dark:bg-zinc-900 md:dark:bg-zinc-900/80 backdrop-blur-md border-r border-gray-100 dark:border-white/5 shadow-2xl md:shadow-none w-full md:w-64 transition-transform duration-300 ease-in-out flex flex-col"
+			class="fixed md:absolute top-0 bottom-0 left-0 z-[60] md:z-10 bg-white/85 dark:bg-zinc-900/85 backdrop-blur-xl border-r border-gray-100 dark:border-white/5 shadow-2xl md:shadow-none w-full md:w-64 transition-transform duration-300 ease-in-out flex flex-col"
 			class:-translate-x-full={!isSidebarVisible}
 			class:translate-x-0={isSidebarVisible}
 		>
@@ -182,7 +182,7 @@
 				{#if newsStore.isLoading && newsList.value.length === 0}
 					<div class="space-y-3">
 						{#each Array(5)}
-							<div class="w-full h-16 rounded-xl bg-gray-100 dark:bg-zinc-800 animate-pulse"></div>
+							<div class="w-full h-16 rounded-xl bg-black/5 dark:bg-white/10 animate-pulse"></div>
 						{/each}
 					</div>
 				{:else}
@@ -193,7 +193,7 @@
 								href={`/theater/news/${recent.link}`}
 								class="w-full cursor-pointer group flex flex-col gap-1.5 p-3 md:p-4 rounded-xl transition-all duration-200 border {isActive
 									? 'bg-red-50 dark:bg-red-500/10 border-red-200 dark:border-red-500/30 shadow-sm'
-									: 'border-transparent hover:bg-gray-50 dark:hover:bg-zinc-800/50 hover:border-gray-200 dark:hover:border-zinc-700/50'}"
+									: 'border-transparent hover:bg-black/5 dark:hover:bg-white/10 hover:border-gray-200 dark:hover:border-zinc-700/50'}"
 								onclick={() => {
 									if (innerWidth < 768) isSidebarVisible = false;
 								}}
@@ -267,12 +267,12 @@
 		<!-- Main Content Area -->
 		<main
 			bind:this={mainContentEl}
-			class="flex-1 overflow-y-auto relative h-full custom-scrollbar bg-white dark:bg-zinc-900"
+			class="flex-1 overflow-y-auto relative h-full custom-scrollbar ios-liquid-glass"
 			style="overscroll-behavior: contain;"
 		>
 			<div class="pb-28 md:pb-12 max-w-none w-full mx-auto">
 				{#if $navigating || !item}
-					<div class="bg-white dark:bg-zinc-900 overflow-hidden animate-pulse">
+					<div class="ios-liquid-glass overflow-hidden animate-pulse">
 						<div
 							class="relative w-full min-h-[280px] sm:min-h-[350px] flex flex-col justify-end bg-gray-200 dark:bg-zinc-800"
 						>
@@ -304,7 +304,7 @@
 						</div>
 					</div>
 				{:else}
-					<div class="bg-white dark:bg-zinc-900 overflow-hidden">
+					<div class="ios-liquid-glass overflow-hidden">
 						{#snippet heroContent({ isDarkText = false }: { isDarkText?: boolean })}
 							<div class="flex flex-wrap gap-2 mb-3">
 								<span
@@ -332,7 +332,7 @@
 							>
 								<div
 									class="inline-flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 rounded-xl border {isDarkText
-										? 'bg-gray-50 dark:bg-zinc-800/80 border-gray-100 dark:border-zinc-700/50'
+										? 'bg-black/5 dark:bg-white/10 border-gray-100 dark:border-zinc-700/50'
 										: 'bg-black/40 backdrop-blur-md border-white/20 shadow-sm'} overflow-hidden"
 								>
 									<Calendar
@@ -360,7 +360,7 @@
 									<button
 										onclick={() =>
 											openLightbox(getExternalMediaUrl(item.background_image), item.title)}
-										class="absolute inset-0 w-full h-full overflow-hidden bg-gray-100 dark:bg-zinc-800 group cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+										class="absolute inset-0 w-full h-full overflow-hidden bg-black/5 dark:bg-white/10 group cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-red-500"
 										aria-label="View full image"
 									>
 										<OptimizedImage
@@ -492,7 +492,7 @@
 											<!-- Copy Link -->
 											<button
 												onclick={copyLink}
-												class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 dark:bg-zinc-800 text-gray-600 dark:text-gray-300 hover:scale-110 transition-transform shadow-sm border border-gray-200 dark:border-zinc-700 cursor-pointer"
+												class="w-10 h-10 flex items-center justify-center rounded-full bg-black/5 dark:bg-white/10 text-gray-600 dark:text-gray-300 hover:scale-110 transition-transform shadow-sm border border-gray-200 dark:border-zinc-700 cursor-pointer"
 												title={t('common.copyLink')}
 											>
 												<Copy class="w-4 h-4" />

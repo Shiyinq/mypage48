@@ -275,9 +275,7 @@
 			same replies, same reply composer — minus the photo on the left.
 		-->
 		{#if showDetailPane}
-			<aside
-				class="flex w-[460px] shrink-0 flex-col border-l border-gray-200 bg-white dark:border-zinc-800 dark:bg-zinc-950 xl:w-[520px]"
-			>
+			<aside class="flex w-[460px] shrink-0 flex-col ios-liquid-glass xl:w-[520px]">
 				<div class="flex-1 overflow-y-auto overscroll-contain">
 					<PostDetailContent
 						postId={post.postId}

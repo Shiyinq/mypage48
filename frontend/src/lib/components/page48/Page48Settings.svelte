@@ -258,7 +258,7 @@
 			<button
 				type="button"
 				onclick={() => (openList = 'block')}
-				class="shrink-0 rounded-full border border-gray-200 px-4 py-1.5 text-[13px] font-semibold text-gray-700 transition-colors hover:bg-gray-50 dark:border-zinc-700 dark:text-gray-200 dark:hover:bg-zinc-800 cursor-pointer"
+				class="shrink-0 rounded-full ios-liquid-glass px-4 py-1.5 text-[13px] font-semibold text-gray-700 transition-colors hover:bg-gray-50 dark:border-zinc-700 dark:text-gray-200 dark:hover:bg-zinc-800 cursor-pointer"
 			>
 				{t('page48.settings.viewList')}
 			</button>
@@ -278,7 +278,7 @@
 			<button
 				type="button"
 				onclick={() => (openList = 'mute')}
-				class="shrink-0 rounded-full border border-gray-200 px-4 py-1.5 text-[13px] font-semibold text-gray-700 transition-colors hover:bg-gray-50 dark:border-zinc-700 dark:text-gray-200 dark:hover:bg-zinc-800 cursor-pointer"
+				class="shrink-0 rounded-full ios-liquid-glass px-4 py-1.5 text-[13px] font-semibold text-gray-700 transition-colors hover:bg-gray-50 dark:border-zinc-700 dark:text-gray-200 dark:hover:bg-zinc-800 cursor-pointer"
 			>
 				{t('page48.settings.viewList')}
 			</button>
@@ -303,7 +303,7 @@
 		></div>
 
 		<div
-			class="relative flex max-h-[80vh] w-full flex-col rounded-t-2xl border border-gray-200 bg-white shadow-2xl sm:max-w-md sm:rounded-2xl dark:border-zinc-800 dark:bg-zinc-900"
+			class="relative flex max-h-[80vh] w-full flex-col rounded-t-2xl ios-liquid-glass shadow-2xl sm:max-w-md sm:rounded-2xl dark:border-zinc-800 dark:bg-zinc-900"
 		>
 			<div
 				class="flex items-center justify-between border-b border-gray-100 px-5 py-4 dark:border-zinc-800"
@@ -338,7 +338,7 @@
 									<img
 										src={avatarUrl(user)}
 										alt={user.username}
-										class="h-10 w-10 rounded-full bg-gray-100 object-cover dark:bg-zinc-800"
+										class="h-10 w-10 rounded-full bg-black/5 object-cover dark:bg-white/10"
 										loading="lazy"
 									/>
 								</a>
@@ -358,7 +358,7 @@
 									type="button"
 									onclick={() => release(relation, user)}
 									disabled={busyId === user.userId}
-									class="shrink-0 rounded-full border border-gray-200 px-3.5 py-1.5 text-[13px] font-semibold text-gray-700 transition-colors hover:bg-gray-50 disabled:opacity-50 dark:border-zinc-700 dark:text-gray-200 dark:hover:bg-zinc-800 cursor-pointer"
+									class="shrink-0 rounded-full ios-liquid-glass px-3.5 py-1.5 text-[13px] font-semibold text-gray-700 transition-colors hover:bg-gray-50 disabled:opacity-50 dark:border-zinc-700 dark:text-gray-200 dark:hover:bg-zinc-800 cursor-pointer"
 								>
 									{listAction(relation)}
 								</button>
@@ -371,7 +371,7 @@
 									type="button"
 									onclick={() => loadMore(relation)}
 									disabled={state.loadingMore}
-									class="rounded-full border border-gray-200 px-4 py-2 text-[13px] font-semibold text-gray-700 transition-colors hover:bg-gray-50 disabled:opacity-50 dark:border-zinc-700 dark:text-gray-200 dark:hover:bg-zinc-800 cursor-pointer"
+									class="rounded-full ios-liquid-glass px-4 py-2 text-[13px] font-semibold text-gray-700 transition-colors hover:bg-gray-50 disabled:opacity-50 dark:border-zinc-700 dark:text-gray-200 dark:hover:bg-zinc-800 cursor-pointer"
 								>
 									{t('page48.userPage.loadMore')}
 								</button>

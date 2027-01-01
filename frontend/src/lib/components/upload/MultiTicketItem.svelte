@@ -101,7 +101,7 @@
 <div
 	class="rounded-2xl border transition-all bg-white/90 dark:bg-zinc-800/90 backdrop-blur-xl shadow-sm overflow-hidden
 	{isValid
-		? 'border-gray-200 dark:border-zinc-700'
+		? 'border-black/5 dark:border-white/10'
 		: 'border-amber-300 dark:border-amber-700/80 ring-1 ring-amber-200/70 dark:ring-amber-900/40'}"
 >
 	<!-- Compact Summary Header -->
@@ -110,7 +110,7 @@
 		<button
 			type="button"
 			onclick={onToggleExpand}
-			class="relative shrink-0 w-12 h-14 sm:w-14 sm:h-16 rounded-xl overflow-hidden border border-gray-200 dark:border-zinc-700 bg-gray-50 dark:bg-zinc-900 flex items-center justify-center cursor-pointer group"
+			class="relative shrink-0 w-12 h-14 sm:w-14 sm:h-16 rounded-xl overflow-hidden border border-black/5 dark:border-white/10 bg-white/70 dark:bg-zinc-900/70 backdrop-blur-md flex items-center justify-center cursor-pointer group"
 			aria-label={t('upload.multi.toggleEdit')}
 		>
 			{#if includePhotos && draft.image}
@@ -234,10 +234,10 @@
 			<!-- Photo Controls -->
 			{#if includePhotos}
 				<div
-					class="p-3 sm:p-4 rounded-2xl bg-gray-50/80 dark:bg-zinc-900/60 border border-gray-200/80 dark:border-zinc-700/80 flex flex-col sm:flex-row items-start sm:items-center gap-4"
+					class="p-3 sm:p-4 rounded-2xl ios-liquid-glass border border-gray-200/80 dark:border-zinc-700/80 flex flex-col sm:flex-row items-start sm:items-center gap-4"
 				>
 					<div
-						class="w-24 h-28 shrink-0 rounded-xl overflow-hidden border border-gray-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 flex items-center justify-center"
+						class="w-24 h-28 shrink-0 rounded-xl overflow-hidden border border-black/5 dark:border-white/10 bg-white dark:bg-zinc-800 flex items-center justify-center"
 					>
 						{#if draft.image}
 							<img
@@ -275,7 +275,7 @@
 									type="button"
 									onclick={onRecropFromOriginal}
 									{disabled}
-									class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-zinc-800 text-gray-700 dark:text-gray-200 border border-gray-200 dark:border-zinc-700 hover:border-red-400 hover:text-red-600 dark:hover:text-red-400 transition-colors cursor-pointer disabled:opacity-50"
+									class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-zinc-800 text-gray-700 dark:text-gray-200 border border-black/5 dark:border-white/10 hover:border-red-400 hover:text-red-600 dark:hover:text-red-400 transition-colors cursor-pointer disabled:opacity-50"
 								>
 									<Crop class="w-3.5 h-3.5" />
 									{t('upload.multi.cropFromOriginal')}
@@ -286,7 +286,7 @@
 								type="button"
 								onclick={onReplacePhoto}
 								{disabled}
-								class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-zinc-800 text-gray-700 dark:text-gray-200 border border-gray-200 dark:border-zinc-700 hover:border-gray-400 transition-colors cursor-pointer disabled:opacity-50"
+								class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-zinc-800 text-gray-700 dark:text-gray-200 border border-black/5 dark:border-white/10 hover:border-gray-400 transition-colors cursor-pointer disabled:opacity-50"
 							>
 								<ImagePlus class="w-3.5 h-3.5" />
 								{draft.image ? t('forms.changePhoto') : t('forms.uploadPhoto')}
@@ -336,7 +336,7 @@
 								id={`event-date-${draft.uid}`}
 								type="date"
 								bind:value={draft.formData.event.date}
-								class="w-full pl-9 pr-3 py-2.5 bg-gray-50 dark:bg-zinc-900 border border-gray-200 dark:border-zinc-700 rounded-xl focus:ring-red-500 outline-none text-sm font-medium text-gray-900 dark:text-gray-100"
+								class="w-full pl-9 pr-3 py-2.5 bg-white/70 dark:bg-zinc-900/70 backdrop-blur-md border border-black/5 dark:border-white/10 rounded-xl focus:ring-red-500 outline-none text-sm font-medium text-gray-900 dark:text-gray-100"
 							/>
 						</div>
 					</div>
@@ -353,7 +353,7 @@
 								id={`event-time-${draft.uid}`}
 								type="time"
 								bind:value={draft.formData.event.time}
-								class="w-full pl-9 pr-3 py-2.5 bg-gray-50 dark:bg-zinc-900 border border-gray-200 dark:border-zinc-700 rounded-xl focus:ring-red-500 outline-none text-sm font-medium text-gray-900 dark:text-gray-100"
+								class="w-full pl-9 pr-3 py-2.5 bg-white/70 dark:bg-zinc-900/70 backdrop-blur-md border border-black/5 dark:border-white/10 rounded-xl focus:ring-red-500 outline-none text-sm font-medium text-gray-900 dark:text-gray-100"
 							/>
 						</div>
 					</div>
@@ -373,7 +373,7 @@
 						<select
 							id={`seat-section-${draft.uid}`}
 							bind:value={draft.formData.seat.section}
-							class="w-full p-2.5 bg-gray-50 dark:bg-zinc-900 border border-gray-200 dark:border-zinc-700 rounded-xl focus:ring-red-500 outline-none text-center font-black text-base text-gray-900 dark:text-gray-100 appearance-none cursor-pointer"
+							class="w-full p-2.5 bg-white/70 dark:bg-zinc-900/70 backdrop-blur-md border border-black/5 dark:border-white/10 rounded-xl focus:ring-red-500 outline-none text-center font-black text-base text-gray-900 dark:text-gray-100 appearance-none cursor-pointer"
 						>
 							<option value="" disabled>-</option>
 							{#each ROW_OPTIONS as r}
@@ -398,7 +398,7 @@
 						bind:value={draft.formData.seat.number}
 						onkeydown={preventNonNumericInput}
 						oninput={() => (draft.formData.seat.number = enforceMin(draft.formData.seat.number, 1))}
-						class="w-full p-2.5 bg-gray-50 dark:bg-zinc-900 border border-gray-200 dark:border-zinc-700 rounded-xl focus:ring-red-500 outline-none text-center font-black text-base text-gray-900 dark:text-gray-100 placeholder-gray-300 dark:placeholder-gray-600"
+						class="w-full p-2.5 bg-white/70 dark:bg-zinc-900/70 backdrop-blur-md border border-black/5 dark:border-white/10 rounded-xl focus:ring-red-500 outline-none text-center font-black text-base text-gray-900 dark:text-gray-100 placeholder-gray-300 dark:placeholder-gray-600"
 						placeholder="1"
 					/>
 				</div>
@@ -419,7 +419,7 @@
 							bind:value={draft.formData.price}
 							onkeydown={preventNonNumericInput}
 							oninput={() => (draft.formData.price = enforceMin(draft.formData.price, 0))}
-							class="w-full pl-8 pr-2.5 py-2.5 bg-gray-50 dark:bg-zinc-900 border border-gray-200 dark:border-zinc-700 rounded-xl focus:ring-red-500 outline-none text-sm font-medium text-gray-900 dark:text-gray-100"
+							class="w-full pl-8 pr-2.5 py-2.5 bg-white/70 dark:bg-zinc-900/70 backdrop-blur-md border border-black/5 dark:border-white/10 rounded-xl focus:ring-red-500 outline-none text-sm font-medium text-gray-900 dark:text-gray-100"
 							placeholder="200000"
 						/>
 					</div>
@@ -438,7 +438,7 @@
 							id={`ticket-id-${draft.uid}`}
 							type="text"
 							bind:value={draft.formData.ticket_id}
-							class="w-full pl-8 pr-2.5 py-2.5 bg-gray-50 dark:bg-zinc-900 border border-gray-200 dark:border-zinc-700 rounded-xl focus:ring-red-500 outline-none text-sm font-medium text-gray-900 dark:text-gray-100"
+							class="w-full pl-8 pr-2.5 py-2.5 bg-white/70 dark:bg-zinc-900/70 backdrop-blur-md border border-black/5 dark:border-white/10 rounded-xl focus:ring-red-500 outline-none text-sm font-medium text-gray-900 dark:text-gray-100"
 							placeholder="T123456"
 						/>
 					</div>

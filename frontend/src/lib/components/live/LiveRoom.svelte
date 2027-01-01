@@ -1356,7 +1356,7 @@
 			transition:fly={{ x: 20, duration: 300 }}
 		>
 			<div
-				class="bg-white dark:bg-zinc-950 rounded-3xl border border-gray-100 dark:border-zinc-800 overflow-hidden flex flex-col shadow-sm {isFocusMode
+				class="ios-liquid-glass rounded-3xl overflow-hidden flex flex-col shadow-sm {isFocusMode
 					? 'flex-1'
 					: 'flex-1 lg:h-full'}"
 			>
@@ -1435,7 +1435,7 @@
 								{#each otherLive.value as member}
 									<a
 										href="{basePath}/{member.platform}/{getMemberId(member)}"
-										class="flex items-center gap-3 p-2.5 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-100 dark:border-zinc-800/50 hover:border-red-500/30 hover:shadow-sm hover:shadow-red-500/5 transition-all group overflow-hidden relative"
+										class="flex items-center gap-3 p-2.5 rounded-2xl ios-liquid-glass-slate-100 dark:border-zinc-800/50 hover:border-red-500/30 hover:shadow-sm hover:shadow-red-500/5 transition-all group overflow-hidden relative"
 									>
 										<div class="relative flex-none">
 											<div

@@ -57,7 +57,7 @@
 
 <a
 	{href}
-	class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl p-4 flex items-center gap-4 hover:border-purple-500/50 hover:shadow-lg transition-all text-left w-full group overflow-hidden relative cursor-pointer"
+	class="ios-liquid-glass rounded-xl p-4 flex items-center gap-4 hover:border-purple-500/50 hover:shadow-lg transition-all text-left w-full group overflow-hidden relative cursor-pointer"
 >
 	<!-- Rank Number -->
 	<div class="flex-shrink-0 w-8 flex items-center justify-center font-black text-xl {rankColor}">

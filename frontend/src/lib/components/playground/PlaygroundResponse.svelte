@@ -31,7 +31,7 @@
 </script>
 
 <div
-	class="flex flex-col h-full bg-gray-50 dark:bg-zinc-900 border-l border-gray-100 dark:border-white/5 shrink-0 p-6 overflow-hidden"
+	class="flex flex-col h-full ios-liquid-glass shrink-0 p-6 overflow-hidden"
 	style="width: {typeof width === 'number' ? width + 'px' : width}"
 >
 	<div class="flex items-center justify-between mb-6">
@@ -41,7 +41,7 @@
 		</div>
 		{#if duration}
 			<div
-				class="flex items-center gap-1.5 px-3 py-1 bg-white dark:bg-zinc-800 rounded-full border border-gray-100 dark:border-white/5 text-[10px] font-bold text-gray-500 dark:text-gray-400"
+				class="flex items-center gap-1.5 px-3 py-1 bg-black/5 dark:bg-white/10 rounded-full border border-gray-100 dark:border-white/5 text-[10px] font-bold text-gray-500 dark:text-gray-400"
 			>
 				<Clock class="w-3 h-3" />
 				{duration}ms
@@ -96,7 +96,7 @@
 	{:else}
 		<div class="flex-1 flex flex-col items-center justify-center text-center space-y-4 opacity-40">
 			<div
-				class="w-16 h-16 rounded-full bg-gray-100 dark:bg-zinc-800 flex items-center justify-center"
+				class="w-16 h-16 rounded-full bg-black/5 dark:bg-white/10 flex items-center justify-center"
 			>
 				<Info class="w-6 h-6 text-gray-400" />
 			</div>

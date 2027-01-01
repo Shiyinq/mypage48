@@ -127,7 +127,7 @@
 							id="event-date"
 							type="date"
 							bind:value={formData.event.date}
-							class="w-full pl-9 pr-3 py-3 bg-gray-50 dark:bg-zinc-900 border border-gray-200 dark:border-zinc-700 rounded-xl focus:ring-red-500 outline-none text-sm font-medium text-gray-900 dark:text-gray-100"
+							class="w-full pl-9 pr-3 py-3 bg-white/70 dark:bg-zinc-900/70 backdrop-blur-md border border-black/5 dark:border-white/10 rounded-xl focus:ring-red-500 outline-none text-sm font-medium text-gray-900 dark:text-gray-100"
 						/>
 					</div>
 				</div>
@@ -144,7 +144,7 @@
 							id="event-time"
 							type="time"
 							bind:value={formData.event.time}
-							class="w-full pl-9 pr-3 py-3 bg-gray-50 dark:bg-zinc-900 border border-gray-200 dark:border-zinc-700 rounded-xl focus:ring-red-500 outline-none text-sm font-medium text-gray-900 dark:text-gray-100"
+							class="w-full pl-9 pr-3 py-3 bg-white/70 dark:bg-zinc-900/70 backdrop-blur-md border border-black/5 dark:border-white/10 rounded-xl focus:ring-red-500 outline-none text-sm font-medium text-gray-900 dark:text-gray-100"
 						/>
 					</div>
 				</div>
@@ -169,7 +169,7 @@
 						<select
 							id="seat-section"
 							bind:value={formData.seat.section}
-							class="w-full p-3 bg-gray-50 dark:bg-zinc-900 border border-gray-200 dark:border-zinc-700 rounded-xl focus:ring-red-500 outline-none text-center font-black text-lg text-gray-900 dark:text-gray-100 appearance-none cursor-pointer"
+							class="w-full p-3 bg-white/70 dark:bg-zinc-900/70 backdrop-blur-md border border-black/5 dark:border-white/10 rounded-xl focus:ring-red-500 outline-none text-center font-black text-lg text-gray-900 dark:text-gray-100 appearance-none cursor-pointer"
 						>
 							<option value="" disabled>-</option>
 							{#each ROW_OPTIONS as r}<option value={r}>{r}</option>{/each}
@@ -191,7 +191,7 @@
 						bind:value={formData.seat.number}
 						onkeydown={preventNonNumericInput}
 						oninput={() => (formData.seat.number = enforceMin(formData.seat.number, 1))}
-						class="w-full p-3 bg-gray-50 dark:bg-zinc-900 border border-gray-200 dark:border-zinc-700 rounded-xl focus:ring-red-500 outline-none text-center font-black text-lg text-gray-900 dark:text-gray-100 placeholder-gray-300 dark:placeholder-gray-600"
+						class="w-full p-3 bg-white/70 dark:bg-zinc-900/70 backdrop-blur-md border border-black/5 dark:border-white/10 rounded-xl focus:ring-red-500 outline-none text-center font-black text-lg text-gray-900 dark:text-gray-100 placeholder-gray-300 dark:placeholder-gray-600"
 						placeholder="1"
 					/>
 				</div>
@@ -213,7 +213,7 @@
 							bind:value={formData.price}
 							onkeydown={preventNonNumericInput}
 							oninput={() => (formData.price = enforceMin(formData.price, 0))}
-							class="w-full pl-9 pr-3 py-3 bg-gray-50 dark:bg-zinc-900 border border-gray-200 dark:border-zinc-700 rounded-xl focus:ring-red-500 outline-none font-medium text-gray-900 dark:text-gray-100"
+							class="w-full pl-9 pr-3 py-3 bg-white/70 dark:bg-zinc-900/70 backdrop-blur-md border border-black/5 dark:border-white/10 rounded-xl focus:ring-red-500 outline-none font-medium text-gray-900 dark:text-gray-100"
 							placeholder="200000"
 						/>
 					</div>
@@ -231,7 +231,7 @@
 							id="ticket-id"
 							type="text"
 							bind:value={formData.ticket_id}
-							class="w-full pl-9 pr-3 py-3 bg-gray-50 dark:bg-zinc-900 border border-gray-200 dark:border-zinc-700 rounded-xl focus:ring-red-500 outline-none text-sm font-medium text-gray-900 dark:text-gray-100"
+							class="w-full pl-9 pr-3 py-3 bg-white/70 dark:bg-zinc-900/70 backdrop-blur-md border border-black/5 dark:border-white/10 rounded-xl focus:ring-red-500 outline-none text-sm font-medium text-gray-900 dark:text-gray-100"
 							placeholder="T123456"
 						/>
 					</div>

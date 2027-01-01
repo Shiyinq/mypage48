@@ -123,7 +123,7 @@
 {/if}
 
 <div
-	class="-mt-[calc(4.25rem+env(safe-area-inset-top))] md:mt-0 md:pt-0 h-[100dvh] md:h-[calc(100dvh-4.5rem)] flex flex-col bg-white dark:bg-zinc-950 md:border-t md:border-black/[0.05] md:dark:border-white/[0.06] overflow-hidden relative"
+	class="-mt-[calc(4.25rem+env(safe-area-inset-top))] md:mt-0 md:pt-0 h-[100dvh] md:h-[calc(100dvh-4.5rem)] flex flex-col ios-liquid-glass md:border-t md:border-black/[0.05] md:dark:border-white/[0.06] overflow-hidden relative"
 >
 	<div class="flex-1 flex flex-col md:flex-row overflow-hidden relative">
 		<!-- Mobile Sidebar Backdrop -->
@@ -148,7 +148,7 @@
 
 		<!-- Sidebar Container -->
 		<aside
-			class="fixed md:absolute top-0 bottom-0 left-0 z-[60] md:z-10 bg-white md:bg-white/80 dark:bg-zinc-900 md:dark:bg-zinc-900/80 backdrop-blur-md border-r border-gray-100 dark:border-white/5 shadow-2xl md:shadow-none w-full md:w-64 transition-transform duration-300 ease-in-out flex flex-col"
+			class="fixed md:absolute top-0 bottom-0 left-0 z-[60] md:z-10 bg-white/85 dark:bg-zinc-900/85 backdrop-blur-xl border-r border-gray-100 dark:border-white/5 shadow-2xl md:shadow-none w-full md:w-64 transition-transform duration-300 ease-in-out flex flex-col"
 			class:-translate-x-full={!isSidebarVisible}
 			class:translate-x-0={isSidebarVisible}
 		>
@@ -179,7 +179,7 @@
 				{#if isUpcomingEventsLoading.value}
 					<div class="space-y-3">
 						{#each Array(5)}
-							<div class="w-full h-20 rounded-xl bg-gray-100 dark:bg-zinc-800 animate-pulse"></div>
+							<div class="w-full h-20 rounded-xl bg-black/5 dark:bg-white/10 animate-pulse"></div>
 						{/each}
 					</div>
 				{:else}
@@ -236,7 +236,7 @@
 		<!-- Main Content Area -->
 		<main
 			bind:this={mainContentEl}
-			class="flex-1 overflow-y-auto relative h-full custom-scrollbar bg-white dark:bg-zinc-900"
+			class="flex-1 overflow-y-auto relative h-full custom-scrollbar ios-liquid-glass"
 			style="overscroll-behavior: contain;"
 		>
 			<!-- Event Detail Content -->
@@ -252,7 +252,7 @@
 					</div>
 				{:else if event}
 					<!-- Unified Card Container -->
-					<div class="bg-white dark:bg-zinc-900 overflow-hidden">
+					<div class="ios-liquid-glass overflow-hidden">
 						{#snippet heroContent({ isDarkText = false }: { isDarkText?: boolean })}
 							<div class="flex flex-wrap gap-2 mb-3">
 								{#if event.label}
@@ -296,7 +296,7 @@
 							>
 								<div
 									class="flex-1 sm:flex-none flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 px-2 sm:px-4 py-2 rounded-xl border {isDarkText
-										? 'bg-gray-50 dark:bg-zinc-800/80 border-gray-100 dark:border-zinc-700/50'
+										? 'bg-black/5 dark:bg-white/10 border-gray-100 dark:border-zinc-700/50'
 										: 'bg-black/40 backdrop-blur-md border-white/20 shadow-sm'} overflow-hidden"
 								>
 									<Calendar
@@ -324,7 +324,7 @@
 								{#if event.raw_data?.detail?.start_time || event.raw_data?.short?.start_time}
 									<div
 										class="flex-1 sm:flex-none flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 px-2 sm:px-4 py-2 rounded-xl border {isDarkText
-											? 'bg-gray-50 dark:bg-zinc-800/80 border-gray-100 dark:border-zinc-700/50'
+											? 'bg-black/5 dark:bg-white/10 border-gray-100 dark:border-zinc-700/50'
 											: 'bg-black/40 backdrop-blur-md border-white/20 shadow-sm'} overflow-hidden"
 									>
 										<Clock
@@ -355,7 +355,7 @@
 									<!-- Clickable Image Background -->
 									<button
 										onclick={() => (isLightboxOpen = true)}
-										class="absolute inset-0 w-full h-full overflow-hidden bg-gray-100 dark:bg-zinc-800 group cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+										class="absolute inset-0 w-full h-full overflow-hidden bg-black/5 dark:bg-white/10 group cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-red-500"
 										aria-label="View full image"
 									>
 										<OptimizedImage
@@ -448,7 +448,7 @@
 												{t('theater.events.performingMembers')}
 											</h2>
 											<div
-												class="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-medium text-gray-500 bg-gray-100 dark:bg-zinc-800 px-3 py-1.5 rounded-full shrink-0 whitespace-nowrap"
+												class="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-medium text-gray-500 bg-black/5 dark:bg-white/10 px-3 py-1.5 rounded-full shrink-0 whitespace-nowrap"
 											>
 												<Users class="w-3.5 h-3.5 sm:w-4 sm:h-4" />
 												{event.members && event.members.length > 0 ? event.members.length : '?'}
@@ -620,7 +620,7 @@
 										<div class="space-y-4">
 											{#each event.raw_data.detail.session as session, i}
 												<details
-													class="group bg-gray-50 dark:bg-zinc-800/50 rounded-2xl border border-gray-100 dark:border-zinc-700/50 overflow-hidden"
+													class="group bg-black/5 dark:bg-white/10 rounded-2xl border border-gray-100 dark:border-zinc-700/50 overflow-hidden"
 													open={i === 0}
 												>
 													<summary
@@ -638,7 +638,7 @@
 															</p>
 														</div>
 														<div
-															class="w-8 h-8 flex items-center justify-center rounded-full bg-white dark:bg-zinc-900 shadow-sm border border-gray-100 dark:border-zinc-700 group-open:-rotate-180 transition-transform duration-300 text-gray-500 shrink-0"
+															class="w-8 h-8 flex items-center justify-center rounded-full ios-liquid-glass shadow-sm border border-gray-100 dark:border-zinc-700 group-open:-rotate-180 transition-transform duration-300 text-gray-500 shrink-0"
 														>
 															<svg
 																xmlns="http://www.w3.org/2000/svg"
@@ -655,12 +655,12 @@
 													</summary>
 
 													<div
-														class="p-4 sm:p-5 border-t border-gray-100 dark:border-zinc-700/50 bg-white dark:bg-zinc-900/30"
+														class="p-4 sm:p-5 border-t border-gray-100 dark:border-zinc-700/50 ios-liquid-glass"
 													>
 														<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
 															{#each session.session_detail as detail}
 																<div
-																	class="flex items-center justify-between p-3 rounded-xl border border-gray-100 dark:border-zinc-800 bg-gray-50/50 dark:bg-zinc-800/20"
+																	class="flex items-center justify-between p-3 rounded-xl border border-gray-100 dark:border-zinc-800 bg-black/[0.03] dark:bg-white/[0.04]"
 																>
 																	<div class="min-w-0 pr-2">
 																		<div
@@ -720,7 +720,7 @@
 										<div class="space-y-4">
 											{#each event.raw_data.detail.sales_period as sale}
 												<div
-													class="bg-gray-50 dark:bg-zinc-800/50 rounded-2xl p-4 border border-gray-100 dark:border-zinc-700/50"
+													class="bg-black/5 dark:bg-white/10 rounded-2xl p-4 border border-gray-100 dark:border-zinc-700/50"
 												>
 													<div class="flex justify-between items-start mb-3">
 														<div>
@@ -813,7 +813,7 @@
 					</div>
 				{:else}
 					<!-- Loading Skeleton exactly mimicking the unified card structure -->
-					<div class="bg-white dark:bg-zinc-900 overflow-hidden animate-pulse">
+					<div class="ios-liquid-glass overflow-hidden animate-pulse">
 						<!-- Hero Skeleton -->
 						<div
 							class="relative w-full min-h-[280px] sm:min-h-[350px] flex flex-col justify-end bg-gray-200 dark:bg-zinc-800"

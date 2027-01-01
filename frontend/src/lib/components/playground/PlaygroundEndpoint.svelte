@@ -172,7 +172,7 @@
 	};
 </script>
 
-<div class="flex-1 flex flex-col h-full overflow-hidden bg-white dark:bg-zinc-900 p-6">
+<div class="flex-1 flex flex-col h-full overflow-hidden ios-liquid-glass p-6">
 	{#if endpoint}
 		<div in:fade={{ duration: 200 }} class="space-y-8 flex-1 overflow-y-auto pr-4 custom-scrollbar">
 			<!-- Header -->
@@ -193,7 +193,7 @@
 					{endpoint.details.description || t('playground.noDescription')}
 				</p>
 				<div
-					class="flex items-center justify-between gap-2 p-3 bg-gray-50 dark:bg-zinc-800 rounded-2xl border border-gray-100 dark:border-white/5 font-mono text-sm group"
+					class="flex items-center justify-between gap-2 p-3 bg-black/5 dark:bg-white/10 rounded-2xl border border-gray-100 dark:border-white/5 font-mono text-sm group"
 				>
 					<div class="flex items-center gap-2 overflow-hidden">
 						<Globe class="w-4 h-4 text-gray-400 shrink-0" />
@@ -229,7 +229,7 @@
 											<span class="text-red-500">*</span>
 										{/if}
 										<span
-											class="px-1.5 py-0.5 rounded-md bg-gray-100 dark:bg-zinc-800 text-[10px] lowercase text-gray-400"
+											class="px-1.5 py-0.5 rounded-md bg-black/5 dark:bg-white/10 text-[10px] lowercase text-gray-400"
 										>
 											{p.in}
 										</span>
@@ -240,7 +240,7 @@
 									type="text"
 									bind:value={parameters[p.name]}
 									placeholder={p.schema?.type || 'value'}
-									class="w-full px-4 py-2.5 bg-gray-50 dark:bg-zinc-800/50 border border-gray-100 dark:border-white/5 rounded-xl text-sm focus:ring-2 focus:ring-red-500/20 focus:border-red-500 transition-all outline-none"
+									class="w-full px-4 py-2.5 bg-black/5 dark:bg-white/10 border border-gray-100 dark:border-white/5 rounded-xl text-sm focus:ring-2 focus:ring-red-500/20 focus:border-red-500 transition-all outline-none"
 								/>
 
 								{#if p.description}
@@ -307,7 +307,7 @@
 	{:else}
 		<div class="h-full flex flex-col items-center justify-center text-center space-y-6 opacity-40">
 			<div
-				class="w-20 h-20 rounded-full bg-gray-100 dark:bg-zinc-800 flex items-center justify-center"
+				class="w-20 h-20 rounded-full bg-black/5 dark:bg-white/10 flex items-center justify-center"
 			>
 				<Terminal class="w-8 h-8 text-gray-400" />
 			</div>

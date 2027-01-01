@@ -4,5 +4,5 @@
  */
 export const FEATURES = {
 	/** Set to true to enable the live streaming feature */
-	OSHI_LIVE_ENABLED: false
+	OSHI_LIVE_ENABLED: true
 } as const;

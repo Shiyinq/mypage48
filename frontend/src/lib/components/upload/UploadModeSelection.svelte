@@ -44,7 +44,7 @@
 	<div class="grid md:grid-cols-2 gap-4 sm:gap-6 w-full px-2 sm:px-0">
 		<button
 			onclick={onScanClick}
-			class="group relative overflow-hidden bg-white dark:bg-zinc-800 p-6 sm:p-8 rounded-3xl border-2 border-red-100 dark:border-red-900/30 hover:border-red-500 dark:hover:border-red-500 shadow-lg hover:shadow-xl transition-all duration-300 text-left flex flex-col h-52 sm:h-64 justify-between cursor-pointer"
+			class="group relative overflow-hidden ios-liquid-glass p-6 sm:p-8 rounded-3xl border-2 border-red-100 dark:border-red-900/30 hover:border-red-500 dark:hover:border-red-500 shadow-lg hover:shadow-xl transition-all duration-300 text-left flex flex-col h-52 sm:h-64 justify-between cursor-pointer"
 		>
 			<div
 				class="absolute top-0 right-0 w-32 h-32 bg-red-50 dark:bg-red-900/10 rounded-bl-full -mr-10 -mt-10 transition-transform group-hover:scale-110"
@@ -69,13 +69,13 @@
 		</button>
 		<button
 			onclick={onManualClick}
-			class="group relative overflow-hidden bg-white dark:bg-zinc-800 p-6 sm:p-8 rounded-3xl border-2 border-gray-100 dark:border-zinc-700 hover:border-gray-400 dark:hover:border-zinc-500 shadow-lg hover:shadow-xl transition-all duration-300 text-left flex flex-col h-52 sm:h-64 justify-between cursor-pointer"
+			class="group relative overflow-hidden ios-liquid-glass p-6 sm:p-8 rounded-3xl border-2 border-gray-100 dark:border-zinc-700 hover:border-gray-400 dark:hover:border-zinc-500 shadow-lg hover:shadow-xl transition-all duration-300 text-left flex flex-col h-52 sm:h-64 justify-between cursor-pointer"
 		>
 			<div
 				class="absolute top-0 right-0 w-32 h-32 bg-gray-50 dark:bg-zinc-700/50 rounded-bl-full -mr-10 -mt-10 transition-transform group-hover:scale-110"
 			></div>
 			<div
-				class="p-3 sm:p-4 bg-gray-100 dark:bg-zinc-700 text-gray-600 dark:text-gray-300 rounded-2xl w-fit z-10"
+				class="p-3 sm:p-4 bg-black/5 dark:bg-white/10 text-gray-600 dark:text-gray-300 rounded-2xl w-fit z-10"
 			>
 				<Keyboard class="w-6 h-6 sm:w-8 sm:h-8" />
 			</div>
