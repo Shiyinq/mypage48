@@ -256,7 +256,7 @@
 />
 
 <div
-	class="-mt-[calc(4.25rem+env(safe-area-inset-top))] md:mt-0 md:pt-0 h-[100dvh] md:h-[calc(100dvh-4.5rem)] flex flex-col ios-liquid-glass md:border-t md:border-black/[0.05] md:dark:border-white/[0.06] overflow-hidden relative"
+	class="-mt-[calc(4.25rem+env(safe-area-inset-top))] md:mt-0 md:pt-0 h-[100dvh] md:h-[calc(100dvh-4.5rem)] flex flex-col overflow-hidden relative"
 >
 	<div class="flex-1 flex flex-col md:flex-row overflow-hidden relative">
 		<!-- Mobile Sidebar Backdrop -->
@@ -369,7 +369,7 @@
 			{/if}
 			<div
 				bind:this={mainContentEl}
-				class="flex-1 flex flex-col overflow-y-auto md:overflow-y-auto custom-scrollbar ios-liquid-glass relative pb-48 md:pb-24"
+				class="flex-1 flex flex-col overflow-y-auto md:overflow-y-auto custom-scrollbar relative pb-48 md:pb-24"
 				style="overscroll-behavior: contain;"
 			>
 				<!-- Floating Toggle Button -->

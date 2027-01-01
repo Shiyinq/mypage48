@@ -13,7 +13,7 @@
 	const { t } = useTranslation();
 </script>
 
-<div class="relative w-full flex flex-col ios-liquid-glass">
+<div class="relative w-full flex flex-col">
 	<div class="relative w-full min-h-[280px] sm:min-h-[350px] flex flex-col justify-end">
 		<!-- Background Image -->
 		<div class="absolute inset-0 w-full h-full overflow-hidden bg-black/5 dark:bg-white/10">
@@ -82,7 +82,7 @@
 
 				<!-- Hero Stats (Attendance) -->
 				<div
-					class="hidden md:flex flex-col items-center min-w-[140px] px-6 py-4 ios-liquid-glass rounded-2xl animate-slide-up"
+					class="hidden md:flex flex-col items-center min-w-[140px] px-6 py-4 rounded-2xl animate-slide-up"
 					style="animation-delay: 400ms;"
 				>
 					<span class="text-5xl font-black text-gray-900 dark:text-white tracking-tighter mb-1">
