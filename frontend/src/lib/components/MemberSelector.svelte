@@ -147,7 +147,7 @@
 				if (memberList.length === 0) loadMembers(true);
 			}
 		}}
-		class="w-full pl-9 pr-10 py-3 ios-liquid-glass border border-black/5 dark:border-white/10 rounded-xl focus:ring-red-500 outline-none text-sm font-medium text-gray-900 dark:text-gray-100 cursor-pointer"
+		class="w-full pl-9 pr-10 py-3 bg-gray-50 dark:bg-zinc-900 border border-black/5 dark:border-white/10 rounded-xl focus:ring-red-500 outline-none text-sm font-medium text-gray-900 dark:text-gray-100 cursor-pointer"
 		{placeholder}
 	/>
 	<div class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none">
@@ -200,7 +200,7 @@
 						bind:value={searchQuery}
 						oninput={handleSearch}
 						placeholder={t('profile.oshiModal.searchPlaceholder')}
-						class="w-full pl-10 pr-4 py-2 rounded-xl border border-black/5 dark:border-white/10 ios-liquid-glass text-gray-900 dark:text-white focus:outline-none focus:border-red-300 focus:ring-4 focus:ring-red-50 dark:focus:ring-red-900/30 transition-all font-medium text-sm"
+						class="w-full pl-10 pr-4 py-2 rounded-xl border border-black/5 dark:border-white/10 bg-gray-50 dark:bg-zinc-900 text-gray-900 dark:text-white focus:outline-none focus:border-red-300 focus:ring-4 focus:ring-red-50 dark:focus:ring-red-900/30 transition-all font-medium text-sm"
 					/>
 				</div>
 			</div>

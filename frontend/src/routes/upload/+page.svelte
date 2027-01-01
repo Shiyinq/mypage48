@@ -758,7 +758,7 @@
 			</div>
 			<button
 				onclick={onCancel}
-				class="text-[10px] sm:text-sm font-bold text-gray-500 dark:text-gray-400 hover:text-red-600 ios-liquid-glass px-3 sm:px-4 py-1.5 sm:py-2 rounded-full shadow-sm border border-black/5 dark:border-white/10 cursor-pointer whitespace-nowrap"
+				class="text-[10px] sm:text-sm font-bold text-gray-500 dark:text-gray-400 hover:text-red-600 bg-white dark:bg-zinc-800 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full shadow-sm border border-gray-200 dark:border-zinc-700 cursor-pointer whitespace-nowrap"
 			>
 				{t('forms.cancel')}
 			</button>
