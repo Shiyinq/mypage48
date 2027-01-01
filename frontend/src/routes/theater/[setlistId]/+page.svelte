@@ -395,7 +395,7 @@
 						onRetry={fetchDetail}
 					/>
 				{:else if detail}
-					<div class="ios-liquid-glass overflow-hidden">
+					<div class="overflow-hidden">
 						<!-- Immersive Hero Section -->
 						<SetlistHero {detail} />
 

@@ -304,7 +304,7 @@
 						</div>
 					</div>
 				{:else}
-					<div class="ios-liquid-glass overflow-hidden">
+					<div class="overflow-hidden">
 						{#snippet heroContent({ isDarkText = false }: { isDarkText?: boolean })}
 							<div class="flex flex-wrap gap-2 mb-3">
 								<span
