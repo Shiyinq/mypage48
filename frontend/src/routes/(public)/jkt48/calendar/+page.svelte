@@ -226,7 +226,7 @@
 					{/if}
 					{#if birthdaysCount > 0}
 						<div
-							class="flex items-center gap-1 bg-pink-50 dark:bg-pink-900/20 text-pink-600 dark:text-pink-400 px-2 py-1 rounded-full border border-pink-100 dark:border-pink-900/30 text-[9px] md:text-[10px] font-black uppercase tracking-wider shrink-0"
+							class="flex items-center gap-1 ios-liquid-glass text-pink-600 dark:text-pink-400 px-2 py-1 rounded-full dark:border-pink-900/30 text-[9px] md:text-[10px] font-black uppercase tracking-wider shrink-0"
 						>
 							<div class="w-1 h-1 md:w-1.5 md:h-1.5 rounded-full bg-pink-500 animate-pulse"></div>
 							{birthdaysCount} <span class="hidden sm:inline">{t('theater.events.birthday')}</span>
@@ -250,7 +250,7 @@
 						const now = new Date();
 						goto(`${basePath}?year=${now.getFullYear()}&month=${now.getMonth() + 1}`);
 					}}
-					class="hidden md:block cursor-pointer px-4 py-1.5 text-sm font-medium rounded-full transition-colors text-gray-700 dark:text-gray-300 ios-liquid-glass"
+					class="hidden md:block cursor-pointer px-3.5 py-1 text-xs font-bold rounded-full transition-colors text-gray-700 dark:text-gray-300 ios-liquid-glass"
 				>
 					{t('theater.events.today')}
 				</button>
@@ -264,18 +264,16 @@
 					{t('theater.events.today')}
 				</button>
 
-				<div
-					class="flex items-center ios-liquid-glass rounded-full p-0.5 md:p-1 scale-90 md:scale-100"
-				>
+				<div class="flex items-center ios-liquid-glass rounded-full p-0.5 scale-90 md:scale-100">
 					<button
 						onclick={() => changeMonth(-1)}
-						class="p-1 md:p-2 hover:bg-black/5 dark:hover:bg-white/10 rounded-full transition-all text-slate-600 hover:text-red-600 cursor-pointer active:scale-90"
+						class="p-1.5 hover:bg-black/5 dark:hover:bg-white/10 rounded-full transition-all text-slate-600 hover:text-red-600 cursor-pointer active:scale-90"
 					>
 						<ChevronLeft class="w-4 h-4 md:w-5 md:h-5" />
 					</button>
 					<button
 						onclick={() => changeMonth(1)}
-						class="p-1 md:p-2 hover:bg-black/5 dark:hover:bg-white/10 rounded-full transition-all text-slate-600 hover:text-red-600 cursor-pointer active:scale-90"
+						class="p-1.5 hover:bg-black/5 dark:hover:bg-white/10 rounded-full transition-all text-slate-600 hover:text-red-600 cursor-pointer active:scale-90"
 					>
 						<ChevronRight class="w-4 h-4 md:w-5 md:h-5" />
 					</button>
