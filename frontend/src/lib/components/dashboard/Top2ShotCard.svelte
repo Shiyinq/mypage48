@@ -30,12 +30,16 @@
 </script>
 
 <div
-	class="glass-card rounded-3xl relative overflow-hidden group hover:shadow-lg transition-all duration-300 flex flex-col h-full bg-pink-50/50 dark:bg-transparent border-pink-100 dark:border-pink-500/20"
+	class="rounded-3xl relative overflow-hidden group hover:shadow-lg transition-all duration-300 flex flex-col h-full border backdrop-blur-xl bg-gradient-to-br from-pink-100/80 via-pink-50/50 to-pink-100/40 dark:from-pink-500/15 dark:via-pink-500/5 dark:to-pink-600/10 border-pink-200/70 dark:border-pink-400/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_10px_25px_-12px_rgba(236,72,153,0.35)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_10px_25px_-12px_rgba(236,72,153,0.4)]"
 >
 	<div class="p-5 pb-0 flex justify-between items-start">
 		<div class="flex items-center gap-2 text-pink-500">
-			<div class="flex items-center gap-2 mb-3">
-				<Heart class="w-4 h-4 text-pink-500 fill-pink-500" />
+			<div class="flex items-center gap-2">
+				<div
+					class="p-1.5 bg-gradient-to-br from-pink-400 to-pink-600 rounded-lg border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(236,72,153,0.45)]"
+				>
+					<Heart class="w-4 h-4 text-white fill-white" />
+				</div>
 				<span class="text-[10px] font-black tracking-widest text-pink-500 uppercase"
 					>{t('dashboard.twoShot.topTwoShot')}</span
 				>
@@ -59,7 +63,7 @@
 				class="w-14 h-14 rounded-full p-0.5 bg-gradient-to-tr from-pink-400 via-rose-500 to-red-500 flex-shrink-0"
 			>
 				<div
-					class="w-full h-full rounded-full border-2 border-white dark:border-gray-800 overflow-hidden bg-white dark:bg-gray-800 flex items-center justify-center"
+					class={`w-full h-full rounded-full border-2 overflow-hidden flex items-center justify-center ${image ? 'border-white dark:border-gray-800 bg-white dark:bg-gray-800' : 'border-white/40 bg-gradient-to-br from-pink-400 to-pink-600 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5)]'}`}
 				>
 					{#if image}
 						<OptimizedImage
@@ -72,7 +76,7 @@
 							sizes="56px"
 						/>
 					{:else}
-						<User class="w-6 h-6 text-pink-500 fill-pink-100" />
+						<User class="w-6 h-6 text-white" />
 					{/if}
 				</div>
 			</div>

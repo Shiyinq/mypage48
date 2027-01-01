@@ -16,7 +16,7 @@
 </script>
 
 <div class="flex flex-col gap-6">
-	<div class="glass-panel p-5 rounded-3xl">
+	<div class="ios-liquid-glass p-5 rounded-3xl">
 		<h4 class="font-bold text-gray-800 dark:text-gray-200 mb-4 flex items-center gap-2">
 			<Calendar class="w-4 h-4 text-blue-500" />
 			{t('profile.oshi.upcomingSchedule')}
@@ -45,7 +45,7 @@
 						class="group flex items-center gap-3 p-3 rounded-xl bg-blue-50/30 dark:bg-blue-900/10 border border-blue-100/50 dark:border-blue-500/10 hover:border-blue-200 dark:hover:border-blue-500/20 transition-all"
 					>
 						<div
-							class="w-10 h-10 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-600 dark:text-blue-400"
+							class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-400 to-blue-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(59,130,246,0.45)] flex items-center justify-center text-white"
 						>
 							<Music class="w-5 h-5" />
 						</div>
@@ -74,9 +74,9 @@
 	</div>
 
 	<!-- Past Schedule -->
-	<div class="glass-panel p-5 rounded-3xl">
+	<div class="ios-liquid-glass p-5 rounded-3xl">
 		<h4 class="font-bold text-gray-800 dark:text-gray-200 mb-4 flex items-center gap-2">
-			<History class="w-4 h-4 text-purple-500" />
+			<History class="w-4 h-4 text-blue-500" />
 			{t('profile.oshi.pastSchedule')}
 		</h4>
 
@@ -100,10 +100,10 @@
 			{:else}
 				{#each pastSchedule as show}
 					<div
-						class="flex items-center gap-3 p-3 rounded-xl bg-purple-50/30 dark:bg-purple-900/10 border border-purple-100/50 dark:border-purple-500/10 hover:border-purple-200 dark:hover:border-purple-500/20 transition-all"
+						class="flex items-center gap-3 p-3 rounded-xl bg-blue-50/30 dark:bg-blue-900/10 border border-blue-100/50 dark:border-blue-500/10 hover:border-blue-200 dark:hover:border-blue-500/20 transition-all"
 					>
 						<div
-							class="w-10 h-10 rounded-xl bg-purple-500/10 flex items-center justify-center text-purple-600 dark:text-purple-400"
+							class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-400 to-blue-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(59,130,246,0.45)] flex items-center justify-center text-white"
 						>
 							<Music class="w-5 h-5" />
 						</div>
@@ -120,7 +120,7 @@
 								href={show.url}
 								target="_blank"
 								rel="noopener noreferrer"
-								class="p-2 text-gray-400 hover:text-purple-500 transition-colors"
+								class="p-2 text-gray-400 hover:text-blue-500 transition-colors"
 							>
 								<ExternalLink class="w-4 h-4" />
 							</a>

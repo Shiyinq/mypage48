@@ -29,45 +29,44 @@
 		detail = undefined
 	}: Props = $props();
 
-	// Map themes to classes
+	// Map themes to liquid glass classes
 	const themes = {
 		red: {
-			card: 'bg-red-50/20 dark:bg-transparent border-red-100 dark:border-red-500/20',
-			icon: 'bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400',
-			text: 'text-red-500' // Darker red for title
+			card: 'bg-gradient-to-br from-red-100/80 via-red-50/50 to-red-100/40 dark:from-red-500/15 dark:via-red-500/5 dark:to-red-600/10 border-red-200/70 dark:border-red-400/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_10px_25px_-12px_rgba(239,68,68,0.35)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_10px_25px_-12px_rgba(239,68,68,0.4)]',
+			icon: 'bg-gradient-to-br from-red-400 to-red-600 text-white border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(239,68,68,0.45)]',
+			text: 'text-red-500'
 		},
 		emerald: {
-			card: 'bg-emerald-50/20 dark:bg-transparent border-emerald-100 dark:border-emerald-500/20',
-			icon: 'bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400',
+			card: 'bg-gradient-to-br from-emerald-100/80 via-emerald-50/50 to-emerald-100/40 dark:from-emerald-500/15 dark:via-emerald-500/5 dark:to-emerald-600/10 border-emerald-200/70 dark:border-emerald-400/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_10px_25px_-12px_rgba(16,185,129,0.35)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_10px_25px_-12px_rgba(16,185,129,0.4)]',
+			icon: 'bg-gradient-to-br from-emerald-400 to-emerald-600 text-white border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(16,185,129,0.45)]',
 			text: 'text-emerald-500'
 		},
 		amber: {
-			card: 'bg-amber-50/20 dark:bg-transparent border-amber-100 dark:border-amber-500/20',
-			icon: 'bg-amber-100 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400',
+			card: 'bg-gradient-to-br from-amber-100/80 via-amber-50/50 to-amber-100/40 dark:from-amber-500/15 dark:via-amber-500/5 dark:to-amber-600/10 border-amber-200/70 dark:border-amber-400/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_10px_25px_-12px_rgba(217,119,6,0.35)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_10px_25px_-12px_rgba(217,119,6,0.4)]',
+			icon: 'bg-gradient-to-br from-amber-400 to-amber-600 text-white border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(217,119,6,0.45)]',
 			text: 'text-amber-500'
 		},
 		purple: {
-			card: 'bg-purple-50/20 dark:bg-transparent border-purple-100 dark:border-purple-500/20',
-			icon: 'bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400',
+			card: 'bg-gradient-to-br from-purple-100/80 via-purple-50/50 to-purple-100/40 dark:from-purple-500/15 dark:via-purple-500/5 dark:to-purple-600/10 border-purple-200/70 dark:border-purple-400/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_10px_25px_-12px_rgba(168,85,247,0.35)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_10px_25px_-12px_rgba(168,85,247,0.4)]',
+			icon: 'bg-gradient-to-br from-purple-400 to-purple-600 text-white border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(168,85,247,0.45)]',
 			text: 'text-purple-500'
 		},
 		pink: {
-			card: 'bg-pink-50/20 dark:bg-transparent border-pink-100 dark:border-pink-500/20',
-			icon: 'bg-pink-100 dark:bg-pink-900/30 text-pink-600 dark:text-pink-400',
+			card: 'bg-gradient-to-br from-pink-100/80 via-pink-50/50 to-pink-100/40 dark:from-pink-500/15 dark:via-pink-500/5 dark:to-pink-600/10 border-pink-200/70 dark:border-pink-400/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_10px_25px_-12px_rgba(236,72,153,0.35)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_10px_25px_-12px_rgba(236,72,153,0.4)]',
+			icon: 'bg-gradient-to-br from-pink-400 to-pink-600 text-white border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(236,72,153,0.45)]',
 			text: 'text-pink-500'
 		},
 		blue: {
-			card: 'bg-blue-50/20 dark:bg-transparent border-blue-100 dark:border-blue-500/20',
-			icon: 'bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400',
+			card: 'bg-gradient-to-br from-blue-100/80 via-blue-50/50 to-blue-100/40 dark:from-blue-500/15 dark:via-blue-500/5 dark:to-blue-600/10 border-blue-200/70 dark:border-blue-400/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_10px_25px_-12px_rgba(59,130,246,0.35)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_10px_25px_-12px_rgba(59,130,246,0.4)]',
+			icon: 'bg-gradient-to-br from-blue-400 to-blue-600 text-white border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(59,130,246,0.45)]',
 			text: 'text-blue-500'
 		},
 		gray: {
-			card: 'bg-gray-50/20 dark:bg-transparent border-gray-100 dark:border-gray-500/20',
-			icon: 'bg-gray-100 dark:bg-gray-900/30 text-gray-600 dark:text-gray-400',
+			card: 'bg-white/70 dark:bg-zinc-900/50 border-gray-200/60 dark:border-zinc-700/40 shadow-[inset_0_1px_0_rgba(255,255,255,0.6),0_8px_20px_-12px_rgba(0,0,0,0.15)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_8px_20px_-12px_rgba(0,0,0,0.5)]',
+			icon: 'bg-gradient-to-br from-gray-400 to-gray-600 text-white border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(0,0,0,0.3)]',
 			text: 'text-gray-500'
 		}
 	};
-
 	let selectedTheme = $derived(themes[theme] || themes.gray);
 
 	// When hideable is true, start with value hidden
@@ -87,7 +86,7 @@
 </script>
 
 <div
-	class={`glass-card p-6 rounded-3xl relative overflow-hidden group hover:shadow-lg transition-all duration-300 flex flex-col justify-between h-full border ${selectedTheme.card}`}
+	class={`p-6 rounded-3xl relative overflow-hidden group hover:shadow-lg transition-all duration-300 flex flex-col justify-between h-full border backdrop-blur-xl ${selectedTheme.card}`}
 >
 	<div class="relative z-10 flex flex-col h-full">
 		<div class="flex items-center gap-3 mb-3">

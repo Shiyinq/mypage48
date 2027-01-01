@@ -30,7 +30,7 @@
 	});
 </script>
 
-<div class="glass-panel p-6 rounded-3xl">
+<div class="ios-liquid-glass p-6 rounded-3xl">
 	<h4 class="font-bold text-gray-800 dark:text-gray-200 mb-4 flex items-center gap-2">
 		<TrendingUp class="w-4 h-4 text-red-500" />
 		{t('profile.recentActivity.title')}
@@ -47,7 +47,7 @@
 						class="w-10 h-10 rounded-full flex-shrink-0 bg-gray-200 dark:bg-zinc-700 animate-pulse"
 					></div>
 					<div
-						class="flex-1 bg-white/50 dark:bg-zinc-800/50 p-3 rounded-xl border border-gray-50 dark:border-zinc-700"
+						class="flex-1 bg-white/60 dark:bg-white/5 p-3 rounded-xl border border-white/60 dark:border-white/10"
 					>
 						<div class="flex justify-between items-start mb-2">
 							<div class="h-4 bg-gray-200 dark:bg-zinc-700 rounded w-2/3 animate-pulse"></div>
@@ -68,8 +68,8 @@
 				<div class="flex gap-4 relative z-10">
 					<div
 						class="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 border-4 border-white dark:border-zinc-950 shadow-sm {show.hasTwoShot
-							? 'bg-yellow-100 dark:bg-yellow-950 text-yellow-600 dark:text-yellow-400'
-							: 'bg-red-100 dark:bg-red-950 text-red-600 dark:text-red-400'}"
+							? 'bg-gradient-to-br from-amber-400 to-amber-600 text-white'
+							: 'bg-gradient-to-br from-red-400 to-red-600 text-white'}"
 					>
 						{#if show.hasTwoShot}
 							<Zap class="w-4 h-4" />
@@ -78,7 +78,7 @@
 						{/if}
 					</div>
 					<div
-						class="flex-1 bg-white/50 dark:bg-zinc-800/50 p-3 rounded-xl border border-gray-50 dark:border-zinc-700 hover:bg-white dark:hover:bg-zinc-800 transition-colors"
+						class="flex-1 bg-white/60 dark:bg-white/5 p-3 rounded-xl border border-white/60 dark:border-white/10 hover:bg-white dark:hover:bg-zinc-800 transition-colors"
 					>
 						<div class="flex justify-between items-start">
 							<p class="text-sm font-bold text-gray-800 dark:text-gray-200">

@@ -34,31 +34,35 @@
 
 	let { title, type, loading = false, onExpand, first, last }: Props = $props();
 
-	let theme = $derived(type === 'theater' ? 'purple' : 'pink');
+	let theme = $derived(type === 'theater' ? 'accent' : 'pink');
 	let PlaceholderIcon = $derived(type === 'theater' ? Star : Camera);
 
 	let themeClasses = $derived(
-		theme === 'purple'
+		theme === 'accent'
 			? {
-					bg: 'bg-purple-50/20 dark:bg-transparent',
-					border: 'border-purple-100 dark:border-purple-500/20',
-					iconBg: 'bg-purple-100 dark:bg-purple-800/40',
-					text: 'text-purple-500',
-					textLight: 'text-purple-400',
-					hoverText: 'hover:text-purple-600 dark:hover:text-purple-300',
-					hoverBg: 'hover:bg-purple-100 dark:hover:bg-purple-800/30',
-					date: 'text-purple-600 dark:text-purple-400',
-					divider: 'bg-purple-200 dark:bg-purple-800/30',
-					placeholderText: 'text-purple-300',
-					placeholderBg: 'bg-gray-200 dark:bg-gray-800',
-					placeholderEmptyBg: 'bg-gray-50 dark:bg-gray-800/50',
-					placeholderEmptyText: 'text-purple-200 dark:text-purple-800/30',
+					bg: 'bg-gradient-to-br from-red-100/80 via-red-50/50 to-red-100/40 dark:from-red-500/15 dark:via-red-500/5 dark:to-red-600/10',
+					border: 'border-red-200/70 dark:border-red-400/25',
+					glow: 'shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_10px_25px_-12px_rgba(239,68,68,0.35)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_10px_25px_-12px_rgba(239,68,68,0.4)]',
+					iconBg:
+						'bg-gradient-to-br from-red-400 to-red-600 text-white border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(239,68,68,0.45)]',
+					text: 'text-red-500',
+					textLight: 'text-red-400',
+					hoverText: 'hover:text-red-600 dark:hover:text-red-300',
+					hoverBg: 'hover:bg-red-100 dark:hover:bg-red-800/30',
+					date: 'text-red-600 dark:text-red-400',
+					divider: 'bg-red-200 dark:bg-red-800/30',
+					placeholderText: 'text-red-300',
+					placeholderBg: 'bg-white/60 dark:bg-white/5',
+					placeholderEmptyBg: 'bg-white/40 dark:bg-white/5',
+					placeholderEmptyText: 'text-red-200 dark:text-red-800/30',
 					label: 'text-gray-400'
 				}
 			: {
-					bg: 'bg-pink-50/20 dark:bg-transparent',
-					border: 'border-pink-100 dark:border-pink-500/20',
-					iconBg: 'bg-pink-50 dark:bg-pink-800/40',
+					bg: 'bg-gradient-to-br from-pink-100/80 via-pink-50/50 to-pink-100/40 dark:from-pink-500/15 dark:via-pink-500/5 dark:to-pink-600/10',
+					border: 'border-pink-200/70 dark:border-pink-400/25',
+					glow: 'shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_10px_25px_-12px_rgba(236,72,153,0.35)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_10px_25px_-12px_rgba(236,72,153,0.4)]',
+					iconBg:
+						'bg-gradient-to-br from-pink-400 to-pink-600 text-white border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(236,72,153,0.45)]',
 					text: 'text-pink-400', // Note: 2shot uses pink-400 in code
 					textLight: 'text-pink-300',
 					hoverText: 'hover:text-pink-500 dark:hover:text-pink-300',
@@ -66,8 +70,8 @@
 					date: 'text-pink-400',
 					divider: 'bg-pink-200 dark:bg-pink-800/30',
 					placeholderText: 'text-pink-300',
-					placeholderBg: 'bg-gray-200 dark:bg-gray-800',
-					placeholderEmptyBg: 'bg-gray-50 dark:bg-gray-800/50',
+					placeholderBg: 'bg-white/60 dark:bg-white/5',
+					placeholderEmptyBg: 'bg-white/40 dark:bg-white/5',
 					placeholderEmptyText: 'text-pink-200 dark:text-pink-800/30',
 					label: 'text-gray-400'
 				}
@@ -81,7 +85,7 @@
 </script>
 
 <div
-	class={`glass-card rounded-3xl p-5 relative overflow-hidden group hover:shadow-lg transition-all duration-300 sm:col-span-2 ${themeClasses.bg} ${themeClasses.border}`}
+	class={`rounded-3xl p-5 relative overflow-hidden group hover:shadow-lg transition-all duration-300 sm:col-span-2 border backdrop-blur-xl ${themeClasses.bg} ${themeClasses.border} ${themeClasses.glow}`}
 >
 	<div class="flex justify-between items-start mb-4">
 		<div class={`flex items-center gap-2 ${themeClasses.text}`}>
@@ -152,11 +156,7 @@
 						<p class={`text-xs font-bold ${themeClasses.date}`}>
 							{first.date}
 						</p>
-						{#if first.detail}
-							<p class="text-[10px] text-gray-500 mt-0.5">
-								{first.detail}
-							</p>
-						{/if}
+						<p class="text-[10px] text-gray-500 mt-0.5">{first.detail || '-'}</p>
 					</div>
 				{:else}
 					<div
@@ -181,7 +181,7 @@
 				{/if}
 			</div>
 
-			<div class="flex items-start gap-3 relative sm:pl-2">
+			<div class="flex items-start gap-3 relative sm:pl-2 sm:justify-self-end">
 				{#if last}
 					<div
 						class={`w-12 h-16 rounded-lg overflow-hidden flex-shrink-0 shadow-sm border ${themeClasses.border} ${themeClasses.placeholderBg}`}
@@ -216,11 +216,7 @@
 						<p class={`text-xs font-bold ${themeClasses.date}`}>
 							{last.date}
 						</p>
-						{#if last.detail}
-							<p class="text-[10px] text-gray-500 mt-0.5">
-								{last.detail}
-							</p>
-						{/if}
+						<p class="text-[10px] text-gray-500 mt-0.5">{last.detail || '-'}</p>
 					</div>
 				{:else}
 					<div

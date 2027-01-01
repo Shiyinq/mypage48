@@ -235,7 +235,7 @@
 	<!-- THEATER & 2-SHOT STATS (2 COLUMNS) -->
 	<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
 		<!-- THEATER STATS -->
-		<div class="glass-panel p-6 rounded-3xl">
+		<div class="ios-liquid-glass p-6 rounded-[30px] flex flex-col">
 			<div class="mb-6">
 				<h3 class="text-xl font-bold text-themed">
 					{t('dashboard.theater.title')}
@@ -285,7 +285,8 @@
 					blurHash={topShowStats.blurHash}
 					{loading}
 				/>
-
+			</div>
+			<div class="mt-auto pt-4">
 				<!-- First & Last Show Card -->
 				<FirstLastCard
 					title={`${t('dashboard.theater.firstLast')} ${!dashboardFilter.isAllData ? dashboardFilter.selectedYear : ''}`}
@@ -299,7 +300,7 @@
 		</div>
 
 		<!-- 2-SHOT STATS SECTION -->
-		<div class="glass-panel p-6 rounded-3xl">
+		<div class="ios-liquid-glass p-6 rounded-[30px] flex flex-col">
 			<div class="mb-6">
 				<h3 class="text-xl font-bold text-themed">
 					{t('dashboard.twoShot.title')}
@@ -347,7 +348,8 @@
 					blurHash={twoShotStats.mostCollected?.blurHash || undefined}
 					{loading}
 				/>
-
+			</div>
+			<div class="mt-auto pt-4">
 				<!-- First & Last 2-Shot Card -->
 				<FirstLastCard
 					title={`${t('dashboard.twoShot.firstLast')} ${!dashboardFilter.isAllData ? dashboardFilter.selectedYear : ''}`}

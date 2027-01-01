@@ -208,7 +208,7 @@
 					: isIdol
 						? 'idol-card p-6 relative'
 						: 'bg-white/90 dark:bg-zinc-900/90 backdrop-blur-xl border border-white/40 dark:border-white/10 rounded-3xl sm:rounded-[2rem] p-5 sm:p-6 relative overflow-hidden shadow-2xl shadow-red-500/10 dark:shadow-red-950/40 transition-all duration-300 hover:shadow-red-500/15'
-		: 'glass-panel p-4 sm:p-6 rounded-3xl'}"
+		: 'ios-liquid-glass p-4 sm:p-6 rounded-[30px]'}"
 >
 	{#if isDiary}
 		<DiaryFastener variant="pin" tone="crimson" class="-top-2.5 left-1/2 -translate-x-1/2" />

@@ -51,7 +51,7 @@
 	}
 </script>
 
-<div class="glass-panel p-4 sm:p-6 rounded-3xl relative">
+<div class="ios-liquid-glass p-4 sm:p-6 rounded-3xl relative">
 	<div class="flex justify-between items-end gap-2 mb-2">
 		<div class="min-w-0">
 			<div class="flex items-center gap-1.5 mb-0.5">

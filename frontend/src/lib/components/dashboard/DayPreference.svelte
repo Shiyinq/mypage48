@@ -15,7 +15,7 @@
 	let { stats, maxCount, loading = false }: Props = $props();
 </script>
 
-<div class="glass-panel p-6 rounded-3xl flex flex-col">
+<div class="ios-liquid-glass p-6 rounded-[30px] flex flex-col">
 	<div class="mb-6">
 		<h3 class="text-xl font-bold text-themed">
 			{t('dashboard.dayPreference.title')}

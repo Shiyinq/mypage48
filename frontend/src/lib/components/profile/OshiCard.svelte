@@ -153,7 +153,7 @@
 <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 <div
 	bind:this={cardEl}
-	class="glass-panel p-0 rounded-3xl relative"
+	class="ios-liquid-glass p-0 rounded-3xl relative"
 	onmouseenter={() => {
 		isHovering = true;
 		stopAutoRotate();
@@ -421,7 +421,7 @@
 					class="flex flex-col md:flex-row items-center justify-center md:justify-start gap-1 md:gap-3 p-2 rounded-xl hover:bg-gray-50 dark:hover:bg-zinc-800/50 transition-colors"
 				>
 					<div
-						class="p-2 rounded-full bg-red-50 dark:bg-red-900/20 shadow-sm text-red-600 dark:text-red-400"
+						class="p-2 rounded-lg bg-gradient-to-br from-red-400 to-red-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(239,68,68,0.45)] text-white"
 					>
 						<Heart class="w-4 h-4" />
 					</div>
@@ -438,7 +438,7 @@
 					class="flex flex-col md:flex-row items-center justify-center md:justify-start gap-1 md:gap-3 p-2 rounded-xl hover:bg-gray-50 dark:hover:bg-zinc-800/50 transition-colors"
 				>
 					<div
-						class="p-2 rounded-full bg-yellow-50 dark:bg-yellow-900/20 shadow-sm text-yellow-600 dark:text-yellow-400"
+						class="p-2 rounded-lg bg-gradient-to-br from-amber-400 to-amber-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(245,158,11,0.45)] text-white"
 					>
 						<Dices class="w-4 h-4" />
 					</div>
@@ -455,7 +455,7 @@
 					class="flex flex-col md:flex-row items-center justify-center md:justify-start gap-1 md:gap-3 p-2 rounded-xl hover:bg-gray-50 dark:hover:bg-zinc-800/50 transition-colors"
 				>
 					<div
-						class="p-2 rounded-full bg-pink-50 dark:bg-pink-900/20 shadow-sm text-pink-600 dark:text-pink-400"
+						class="p-2 rounded-lg bg-gradient-to-br from-pink-400 to-pink-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(236,72,153,0.45)] text-white"
 					>
 						<Cake class="w-4 h-4" />
 					</div>

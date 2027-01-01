@@ -18,7 +18,7 @@
 	let { stats, maxCount, subtitle, loading = false }: Props = $props();
 </script>
 
-<div class="glass-panel p-6 rounded-3xl lg:col-span-2 flex flex-col">
+<div class="ios-liquid-glass p-6 rounded-[30px] lg:col-span-2 flex flex-col">
 	<div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
 		<div>
 			<h3 class="text-xl font-bold text-themed">

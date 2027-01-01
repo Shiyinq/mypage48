@@ -39,20 +39,20 @@
 	let themeClasses = $derived(
 		theme === 'purple'
 			? {
-					bg: 'bg-purple-50 dark:bg-zinc-900',
-					border: 'border-purple-100 dark:border-purple-500/20',
-					headerBg: 'bg-purple-50/30 dark:bg-transparent',
-					iconBg: 'bg-purple-100 dark:bg-purple-800/40',
-					text: 'text-purple-500',
-					closeBtnBg: 'bg-purple-100 dark:bg-purple-800/40',
-					closeBtnHover: 'hover:bg-purple-200 dark:hover:bg-purple-700/50',
-					closeBtnIcon: 'text-purple-500 dark:text-purple-400',
-					divider: 'bg-purple-200 dark:bg-purple-800/30',
-					labelBg: 'bg-purple-100 dark:bg-purple-800/40',
-					secondaryBg: 'bg-purple-50 dark:bg-purple-900/20',
-					date: 'text-purple-600 dark:text-purple-400',
-					placeholderText: 'text-purple-300',
-					placeholderEmptyText: 'text-purple-200'
+					bg: 'bg-red-50 dark:bg-zinc-900',
+					border: 'border-red-100 dark:border-red-500/20',
+					headerBg: 'bg-red-50/30 dark:bg-transparent',
+					iconBg: 'bg-red-100 dark:bg-red-800/40',
+					text: 'text-red-500',
+					closeBtnBg: 'bg-red-100 dark:bg-red-800/40',
+					closeBtnHover: 'hover:bg-red-200 dark:hover:bg-red-700/50',
+					closeBtnIcon: 'text-red-500 dark:text-red-400',
+					divider: 'bg-red-200 dark:bg-red-800/30',
+					labelBg: 'bg-red-100 dark:bg-red-800/40',
+					secondaryBg: 'bg-red-50 dark:bg-red-900/20',
+					date: 'text-red-600 dark:text-red-400',
+					placeholderText: 'text-red-300',
+					placeholderEmptyText: 'text-red-200'
 				}
 			: {
 					bg: 'bg-pink-50 dark:bg-zinc-900',

@@ -124,7 +124,7 @@
 {#if embedded}
 	{@render seatMapContent()}
 {:else}
-	<div class="glass-panel p-6 rounded-3xl">
+	<div class="ios-liquid-glass p-6 rounded-[30px]">
 		{@render seatMapContent()}
 	</div>
 {/if}
