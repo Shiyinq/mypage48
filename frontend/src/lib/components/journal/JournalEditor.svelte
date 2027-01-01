@@ -192,7 +192,7 @@
 <div class="h-full flex flex-col relative w-full">
 	<!-- Header -->
 	<div
-		class="px-4 md:px-8 py-4 shrink-0 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-md sticky top-0 z-20"
+		class="pl-12 pr-4 md:px-8 py-4 shrink-0 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-md sticky top-0 z-20"
 	>
 		<div class="flex items-start justify-between gap-3 md:gap-4 w-full max-w-3xl mx-auto">
 			<!-- Left Info -->
@@ -254,13 +254,13 @@
 	<!-- Editor & Preview Area -->
 	<div
 		bind:this={scrollContainer}
-		class="flex-1 overflow-y-auto px-6 md:px-10 py-6 custom-scrollbar flex justify-center"
+		class="flex-1 overflow-y-auto overflow-x-hidden px-6 md:px-10 py-6 custom-scrollbar flex justify-center"
 	>
 		<div class="w-full max-w-3xl flex flex-col min-h-full">
 			<!-- Toolbar -->
 			{#if isEditing}
 				<div
-					class="flex items-center border-b border-gray-100 dark:border-zinc-800 pb-2 mb-4 shrink-0 transition-all"
+					class="flex items-center border-b border-gray-100 dark:border-zinc-800 pb-2 mb-4 shrink-0 transition-all overflow-x-auto max-w-full"
 				>
 					<div class="flex gap-0.5 md:gap-1 items-center">
 						<button
