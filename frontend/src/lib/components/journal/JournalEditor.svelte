@@ -189,7 +189,7 @@
 	}
 </script>
 
-<div class="h-full flex flex-col relative w-full ios-liquid-glass">
+<div class="h-full flex flex-col relative w-full">
 	<!-- Header -->
 	<div
 		class="px-4 md:px-8 py-4 shrink-0 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-md sticky top-0 z-20"

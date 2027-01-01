@@ -94,7 +94,7 @@
 <SEO title={t('nav.journal')} description={t('seo.journal')} />
 
 <div
-	class="-mt-[calc(4.25rem+env(safe-area-inset-top))] pt-[calc(4.25rem+env(safe-area-inset-top))] md:mt-0 md:pt-0 h-[100dvh] md:h-[calc(100dvh-4.5rem)] flex flex-col ios-liquid-glass md:border-t md:border-black/[0.05] md:dark:border-white/[0.06] overflow-hidden relative overscroll-none"
+	class="-mt-[calc(4.25rem+env(safe-area-inset-top))] pt-[calc(4.25rem+env(safe-area-inset-top))] md:mt-0 md:pt-0 h-[100dvh] md:h-[calc(100dvh-4.5rem)] flex flex-col bg-white dark:bg-zinc-950 overflow-hidden relative overscroll-none"
 >
 	{#if loading && tickets.length === 0}
 		<JournalDetailSkeleton />
@@ -144,7 +144,7 @@
 
 			<!-- Sidebar Drawer -->
 			<div
-				class="h-full overflow-hidden border-r border-gray-100 dark:border-white/5 shrink-0
+				class="h-full overflow-hidden shrink-0
 					   absolute inset-y-0 left-0 z-30 md:z-[40] bg-white/85 dark:bg-zinc-900/85 backdrop-blur-xl
 					   transition-transform duration-300 ease-in-out w-full md:w-[320px] md:shadow-none
 					   {isSidebarVisible ? 'translate-x-0' : '-translate-x-full'}"
