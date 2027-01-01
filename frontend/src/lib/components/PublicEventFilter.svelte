@@ -44,7 +44,7 @@
 <div class="relative flex-1 sm:flex-none">
 	<button
 		data-filter-toggle="true"
-		class="flex w-full sm:w-auto h-[46px] sm:h-[50px] items-center justify-center gap-2 px-4 sm:px-5 rounded-full bg-white/80 dark:bg-zinc-900/80 backdrop-blur-md border border-gray-100 dark:border-zinc-800 text-slate-700 dark:text-slate-200 font-bold text-[13px] sm:text-sm shadow-sm hover:bg-white dark:hover:bg-zinc-900 hover:border-red-200 hover:text-red-600 transition-all cursor-pointer group"
+		class="flex w-full sm:w-auto h-[46px] sm:h-[50px] items-center justify-center gap-2 px-4 sm:px-5 rounded-full ios-liquid-glass text-slate-700 dark:text-slate-200 font-bold text-[13px] sm:text-sm shadow-sm hover:bg-white dark:hover:bg-zinc-900 hover:border-red-200 hover:text-red-600 transition-all cursor-pointer group"
 		onclick={() => (isFilterOpen = !isFilterOpen)}
 	>
 		<Filter

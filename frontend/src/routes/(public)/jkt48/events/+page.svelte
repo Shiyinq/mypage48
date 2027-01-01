@@ -109,7 +109,7 @@
 					{t('theater.upcomingEvents.title') || 'Upcoming Shows'}
 					{#if mounted && !loading}
 						<span
-							class="px-3 py-1 rounded-full ios-liquid-glass text-xs font-black text-gray-500 dark:text-gray-400 border border-gray-100 dark:border-zinc-800 shadow-sm transition-all"
+							class="px-3 py-1 rounded-full ios-liquid-glass text-xs font-black text-gray-500 dark:text-gray-400 transition-all"
 						>
 							{eventsList.length}
 						</span>
@@ -122,7 +122,7 @@
 
 				<a
 					href="/jkt48/event-history"
-					class="flex w-full sm:w-auto flex-1 sm:flex-none h-[46px] sm:h-[50px] items-center justify-center gap-2 px-4 sm:px-6 rounded-full bg-white/80 dark:bg-zinc-900/80 backdrop-blur-md border border-gray-100 dark:border-zinc-800 text-slate-700 dark:text-slate-200 font-bold text-[13px] sm:text-sm shadow-sm hover:bg-white dark:hover:bg-zinc-900 hover:border-red-200 hover:text-red-600 transition-all cursor-pointer group"
+					class="flex w-full sm:w-auto flex-1 sm:flex-none h-[46px] sm:h-[50px] items-center justify-center gap-2 px-4 sm:px-6 rounded-full ios-liquid-glass text-slate-700 dark:text-slate-200 font-bold text-[13px] sm:text-sm shadow-sm hover:bg-white dark:hover:bg-zinc-900 hover:border-red-200 hover:text-red-600 transition-all cursor-pointer group"
 				>
 					{t('theater.eventHistory.title') || 'Event History'}
 					<ArrowRight size={14} class="group-hover:translate-x-1 transition-transform" />
@@ -309,7 +309,7 @@
 				{t('theater.birthdays.title') || 'Upcoming Birthdays'}
 				{#if mounted && !birthdaysLoading}
 					<span
-						class="px-3 py-1 rounded-full ios-liquid-glass text-xs font-black text-gray-500 dark:text-gray-400 border border-gray-100 dark:border-zinc-800 shadow-sm transition-all"
+						class="px-3 py-1 rounded-full ios-liquid-glass text-xs font-black text-gray-500 dark:text-gray-400 transition-all"
 					>
 						{birthdays.length}
 					</span>
