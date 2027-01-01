@@ -242,7 +242,7 @@
 
 		<!-- Sidebar Container -->
 		<aside
-			class="fixed md:absolute top-0 bottom-0 left-0 z-[60] md:z-40 bg-white/85 dark:bg-zinc-900/85 backdrop-blur-xl border-r border-gray-100 dark:border-white/5 shadow-2xl md:shadow-none w-full md:w-64 transition-transform duration-300 ease-in-out flex flex-col"
+			class="fixed md:absolute top-0 bottom-0 left-0 z-[60] md:z-40 ios-liquid-glass shadow-2xl md:shadow-none w-full md:w-64 transition-transform duration-300 ease-in-out flex flex-col"
 			class:-translate-x-full={!isSidebarVisible}
 			class:translate-x-0={isSidebarVisible}
 		>
