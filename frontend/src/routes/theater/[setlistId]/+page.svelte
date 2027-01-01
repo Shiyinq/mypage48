@@ -422,7 +422,7 @@
 											{t('history.title')}
 										</h2>
 										<span
-											class="text-xs md:text-sm text-gray-500 dark:text-gray-400 font-bold bg-black/5 dark:bg-white/10 px-3 py-1 rounded-full border border-black/5 dark:border-white/10"
+											class="text-xs md:text-sm text-gray-500 dark:text-gray-400 font-bold ios-liquid-glass px-3 py-1 rounded-full"
 										>
 											{detail.tickets.length}
 											<span class="hidden sm:inline">{t('dashboard.theater.tickets')}</span>
@@ -465,7 +465,7 @@
 												{t('memories.twoShots') || '2-Shot'}
 											</h2>
 											<span
-												class="text-xs md:text-sm text-gray-500 dark:text-gray-400 font-bold bg-black/5 dark:bg-white/10 px-3 py-1 rounded-full border border-black/5 dark:border-white/10"
+												class="text-xs md:text-sm text-gray-500 dark:text-gray-400 font-bold ios-liquid-glass px-3 py-1 rounded-full"
 											>
 												{detail.stats.total2Shot}
 												<span class="hidden sm:inline">{t('top2shot.total') || 'Total'}</span>
