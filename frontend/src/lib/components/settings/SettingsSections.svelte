@@ -126,12 +126,12 @@
 		<!-- FEEDBACK -->
 		<a
 			href="/feedback"
-			class="glass-panel p-6 rounded-3xl block hover:bg-slate-50 dark:hover:bg-zinc-800/50 transition-colors cursor-pointer group"
+			class="ios-liquid-glass p-6 rounded-3xl block hover:bg-slate-50 dark:hover:bg-zinc-800/50 transition-colors cursor-pointer group"
 		>
 			<div class="flex items-center justify-between">
 				<div class="flex items-center gap-3">
 					<div
-						class="p-2.5 rounded-xl bg-orange-100 dark:bg-orange-900/20 text-orange-600 dark:text-orange-400 group-hover:scale-110 transition-transform"
+						class="p-2.5 rounded-xl bg-gradient-to-br from-orange-400 to-orange-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(249,115,22,0.45)] text-white group-hover:scale-110 transition-transform"
 					>
 						<MessageSquare class="w-5 h-5" />
 					</div>
@@ -157,13 +157,13 @@
 	</div>
 
 	<!-- LOGOUT SECTION -->
-	<div class="glass-panel p-6 rounded-3xl block border border-red-100 dark:border-red-900/30">
+	<div class="ios-liquid-glass p-6 rounded-3xl block border border-red-100 dark:border-red-900/30">
 		<div
 			class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 sm:gap-0"
 		>
 			<div class="flex items-center gap-3">
 				<div
-					class="p-2.5 rounded-xl bg-red-100 dark:bg-red-500/20 text-red-600 dark:text-red-400 shrink-0"
+					class="p-2.5 rounded-xl bg-gradient-to-br from-red-400 to-red-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(239,68,68,0.45)] text-white shrink-0"
 				>
 					<LogOut class="w-5 h-5" />
 				</div>

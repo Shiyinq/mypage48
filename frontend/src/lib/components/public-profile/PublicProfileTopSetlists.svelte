@@ -60,7 +60,7 @@
 				? 'rcpt-slip p-5 sm:p-6 flex flex-col h-full'
 				: isIdol
 					? 'idol-card p-6 flex flex-col h-full'
-					: 'bg-white/90 dark:bg-zinc-900/90 backdrop-blur-xl border border-white/40 dark:border-white/10 rounded-3xl sm:rounded-[2rem] p-5 sm:p-6 flex flex-col h-full shadow-2xl shadow-red-500/10 dark:shadow-red-950/40 transition-all duration-300 hover:shadow-red-500/15'}
+					: 'ios-liquid-glass rounded-3xl sm:rounded-[2rem] p-5 sm:p-6 flex flex-col h-full transition-all duration-300 hover:shadow-red-500/15'}
 >
 	{#if isDiary}
 		<DiaryFastener variant="clip" tone="bronze" class="-top-3 right-6 -rotate-6" />
@@ -93,7 +93,14 @@
 			</span>
 			<span class="idol-jp-sub">✦ セットリスト</span>
 		{:else}
-			<ListMusic class="w-4 h-4 {isDiary ? 'text-[var(--diary-sage)]' : 'text-red-500'}" />
+			{#if isDiary}
+				<ListMusic class="w-4 h-4 text-[var(--diary-sage)]" />
+			{:else}
+				<span
+					class="flex items-center justify-center w-6 h-6 rounded-lg bg-gradient-to-br from-red-400 to-red-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(239,68,68,0.45)]"
+					><ListMusic class="w-4 h-4 text-white" /></span
+				>
+			{/if}
 			{t('profile.publicActivity.topSetlists')}
 		{/if}
 	</h3>

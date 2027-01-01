@@ -180,7 +180,7 @@
 			{#each eventsList as event (event.id)}
 				<a
 					href={`/theater/events/${event.id}`}
-					class="group relative flex flex-row h-32 sm:h-36 lg:h-40 bg-white dark:bg-zinc-900 shadow-sm hover:shadow-xl rounded-[20px] sm:rounded-2xl transition-all duration-300 overflow-hidden border border-gray-100 dark:border-white/5 {isToday(
+					class="group relative flex flex-row h-32 sm:h-36 lg:h-40 ios-liquid-glass hover:shadow-xl rounded-[20px] sm:rounded-2xl transition-all duration-300 overflow-hidden {isToday(
 						event.date
 					)
 						? 'ring-2 ring-red-500/50'

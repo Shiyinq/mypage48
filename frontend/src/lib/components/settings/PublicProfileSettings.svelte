@@ -70,13 +70,13 @@
 	};
 </script>
 
-<div class="glass-panel p-6 rounded-3xl relative">
+<div class="ios-liquid-glass p-6 rounded-3xl relative">
 	<!-- Header is now inside the card -->
 	<div class="flex items-center gap-3 mb-6">
 		<div
-			class="w-10 h-10 rounded-xl bg-purple-100 dark:bg-purple-900/20 flex items-center justify-center shadow-sm"
+			class="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-400 to-purple-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(168,85,247,0.45)] flex items-center justify-center"
 		>
-			<Share2 class="w-5 h-5 text-purple-600 dark:text-purple-400" />
+			<Share2 class="w-5 h-5 text-white" />
 		</div>
 		<div>
 			<h3 class="text-lg font-bold text-gray-900 dark:text-gray-100">

@@ -115,7 +115,7 @@
 			{#each list as item (item.news_id)}
 				<a
 					href={`${basePath}/${item.link}`}
-					class="group flex flex-row md:flex-col bg-white dark:bg-zinc-900 shadow-sm hover:shadow-2xl hover:-translate-y-1 rounded-[2rem] border border-gray-100 dark:border-white/5 transition-all duration-500 overflow-hidden"
+					class="group flex flex-row md:flex-col ios-liquid-glass hover:shadow-2xl hover:-translate-y-1 rounded-[2rem] transition-all duration-500 overflow-hidden"
 					in:fade={{ duration: 300 }}
 				>
 					<!-- Image / Placeholder -->

@@ -564,7 +564,7 @@
 
 		<!-- Palette Window -->
 		<div
-			class="glass-panel relative w-full max-w-lg rounded-xl shadow-2xl overflow-hidden flex flex-col ring-1 ring-white/10"
+			class="ios-liquid-glass relative w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden flex flex-col ring-1 ring-white/10"
 			transition:scale={{ duration: 150, start: 0.95 }}
 		>
 			<!-- Input Area -->

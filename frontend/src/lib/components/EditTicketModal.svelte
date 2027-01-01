@@ -334,7 +334,7 @@
 			<div class="flex items-center justify-between mb-6">
 				<div class="flex items-center gap-3">
 					<div
-						class="p-3 rounded-2xl bg-red-50 dark:bg-red-900/30 text-red-600 dark:text-red-400 shadow-lg shadow-red-100 dark:shadow-red-900/20 border-2 border-white dark:border-zinc-700 transform -rotate-6"
+						class="p-3 rounded-2xl bg-gradient-to-br from-red-400 to-red-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(239,68,68,0.45)] text-white shadow-lg shadow-red-200 dark:shadow-red-900/20 border-2 border-white/40 transform -rotate-6"
 					>
 						<NotebookPen class="w-6 h-6" />
 					</div>

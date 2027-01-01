@@ -32,7 +32,7 @@
 				? 'rcpt-slip p-5 sm:p-6 relative'
 				: isIdol
 					? 'idol-card p-6 relative'
-					: 'bg-white/90 dark:bg-zinc-900/90 backdrop-blur-xl border border-white/40 dark:border-white/10 rounded-3xl sm:rounded-[2rem] p-5 sm:p-6 relative overflow-hidden shadow-2xl shadow-red-500/10 dark:shadow-red-950/40 transition-all duration-300 hover:shadow-red-500/15'}
+					: 'ios-liquid-glass rounded-3xl sm:rounded-[2rem] p-5 sm:p-6 relative overflow-hidden transition-all duration-300 hover:shadow-red-500/15'}
 >
 	{#if isDiary}
 		<DiaryFastener variant="pin" tone="sage" class="-top-2.5 left-1/2 -translate-x-1/2" />
@@ -61,13 +61,16 @@
 			{#if isMagazine}
 				<span class="mag-issue-index">08</span>
 			{:else if !isReceipt}
-				<MapPin
-					class="w-4 h-4 {isDiary
-						? 'text-[var(--diary-accent)]'
-						: isIdol
-							? 'text-[var(--idol-accent)]'
-							: 'text-red-500'}"
-				/>
+				{#if isDiary}
+					<MapPin class="w-4 h-4 text-[var(--diary-accent)]" />
+				{:else if isIdol}
+					<MapPin class="w-4 h-4 text-[var(--idol-accent)]" />
+				{:else}
+					<span
+						class="flex items-center justify-center w-6 h-6 rounded-lg bg-gradient-to-br from-red-400 to-red-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(239,68,68,0.45)]"
+						><MapPin class="w-4 h-4 text-white" /></span
+					>
+				{/if}
 			{/if}
 			{t('dashboard.seatMap.title')}
 			{#if isIdol}

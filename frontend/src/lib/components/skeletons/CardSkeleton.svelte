@@ -12,7 +12,7 @@
 </script>
 
 <div
-	class="glass-panel rounded-3xl p-5 animate-pulse {className}"
+	class="ios-liquid-glass rounded-3xl p-5 animate-pulse {className}"
 	role="status"
 	aria-label="Loading"
 >

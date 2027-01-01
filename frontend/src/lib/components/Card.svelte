@@ -6,7 +6,7 @@
 	let { children }: Props = $props();
 </script>
 
-<div class="card glass-panel">
+<div class="card ios-liquid-glass rounded-3xl">
 	{@render children?.()}
 </div>
 

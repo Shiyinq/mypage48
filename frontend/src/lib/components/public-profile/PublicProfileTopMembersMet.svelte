@@ -73,7 +73,7 @@
 						? 'rcpt-slip p-5 sm:p-6'
 						: isIdol
 							? 'idol-card p-6'
-							: 'bg-white/90 dark:bg-zinc-900/90 backdrop-blur-xl border border-white/40 dark:border-white/10 rounded-3xl sm:rounded-[2rem] p-5 sm:p-6 shadow-2xl shadow-pink-500/10 dark:shadow-pink-950/40 transition-all duration-300 hover:shadow-pink-500/15'} {oshiCount ===
+							: 'ios-liquid-glass rounded-3xl sm:rounded-[2rem] p-5 sm:p-6 transition-all duration-300 hover:shadow-pink-500/15'} {oshiCount ===
 			1
 				? 'w-full max-w-xl mx-auto'
 				: ''}"
@@ -113,11 +113,14 @@
 					</span>
 					<span class="idol-jp-sub">✦ 推しスポットライト</span>
 				{:else}
-					<Heart
-						class="w-4 h-4 {isDiary
-							? 'text-[var(--diary-rose)] fill-[var(--diary-rose)]'
-							: 'text-pink-500 fill-pink-500'}"
-					/>
+					{#if isDiary}
+						<Heart class="w-4 h-4 text-[var(--diary-rose)] fill-[var(--diary-rose)]" />
+					{:else}
+						<span
+							class="flex items-center justify-center w-6 h-6 rounded-lg bg-gradient-to-br from-pink-400 to-pink-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(236,72,153,0.45)]"
+							><Heart class="w-4 h-4 text-white" /></span
+						>
+					{/if}
 					{t('wrapped.oshiSpotlight.title')}
 				{/if}
 			</h3>
@@ -364,7 +367,7 @@
 					? 'rcpt-slip p-5 sm:p-6'
 					: isIdol
 						? 'idol-card p-6'
-						: 'bg-white/90 dark:bg-zinc-900/90 backdrop-blur-xl border border-white/40 dark:border-white/10 rounded-3xl sm:rounded-[2rem] p-5 sm:p-6 shadow-2xl shadow-red-500/10 dark:shadow-red-950/40 transition-all duration-300 hover:shadow-red-500/15'}
+						: 'ios-liquid-glass rounded-3xl sm:rounded-[2rem] p-5 sm:p-6 transition-all duration-300 hover:shadow-red-500/15'}
 	>
 		{#if isDiary}
 			<DiaryFastener variant="pin" tone="brass" class="-top-2.5 left-1/2 -translate-x-1/2" />
@@ -393,13 +396,16 @@
 				{#if isMagazine}
 					<span class="mag-issue-index">04</span>
 				{:else if !isReceipt}
-					<UserCheck
-						class="w-4 h-4 {isDiary
-							? 'text-[var(--diary-accent)]'
-							: isIdol
-								? 'text-[var(--idol-accent)]'
-								: 'text-red-500'}"
-					/>
+					{#if isDiary}
+						<UserCheck class="w-4 h-4 text-[var(--diary-accent)]" />
+					{:else if isIdol}
+						<UserCheck class="w-4 h-4 text-[var(--idol-accent)]" />
+					{:else}
+						<span
+							class="flex items-center justify-center w-6 h-6 rounded-lg bg-gradient-to-br from-red-400 to-red-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(239,68,68,0.45)]"
+							><UserCheck class="w-4 h-4 text-white" /></span
+						>
+					{/if}
 				{/if}
 				{t('wrapped.mostMet.eyebrow')}
 				{#if isIdol}
@@ -989,7 +995,7 @@
 										? 'rcpt-box text-[var(--rcpt-ink-secondary)]'
 										: isIdol
 											? 'idol-tile text-[var(--idol-ink-secondary)]'
-											: 'rounded-2xl bg-gray-50 dark:bg-zinc-800/50 border border-gray-100 dark:border-zinc-800 text-gray-500 dark:text-zinc-400'}"
+											: 'rounded-2xl bg-white/60 dark:bg-white/5 border border-white/60 dark:border-white/10 text-gray-500 dark:text-zinc-400'}"
 						>
 							{t('wrapped.mostMet.singleMemberNote')}
 						</div>

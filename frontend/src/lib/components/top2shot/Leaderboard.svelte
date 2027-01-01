@@ -37,7 +37,7 @@
 			</p>
 		</div>
 		<div
-			class="bg-pink-100 dark:bg-pink-900/30 text-pink-600 dark:text-pink-400 px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1"
+			class="bg-gradient-to-r from-pink-500 to-pink-600 text-white px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1"
 		>
 			<TrendingUp class="w-3 h-3" />
 			{totalCount}
@@ -54,11 +54,11 @@
 				<div
 					class={`w-8 h-8 flex-shrink-0 flex items-center justify-center font-black text-sm rounded-full ${
 						index === 0
-							? 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400'
+							? 'bg-gradient-to-br from-yellow-400 to-amber-600 text-white'
 							: index === 1
-								? 'bg-gray-200 dark:bg-zinc-700 text-gray-600 dark:text-gray-300'
+								? 'bg-gradient-to-br from-gray-400 to-gray-600 text-white'
 								: index === 2
-									? 'bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-400'
+									? 'bg-gradient-to-br from-orange-400 to-orange-600 text-white'
 									: 'text-gray-400'
 					}`}
 				>

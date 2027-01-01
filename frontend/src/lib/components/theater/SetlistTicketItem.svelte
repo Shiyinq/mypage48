@@ -21,7 +21,7 @@
 </script>
 
 <div
-	class="group relative bg-white dark:bg-zinc-900 rounded-2xl border border-gray-100 dark:border-zinc-800 p-1 overflow-hidden transition-all hover:shadow-md hover:border-purple-200 dark:hover:border-purple-900/30"
+	class="group relative ios-liquid-glass rounded-2xl p-1 overflow-hidden transition-all hover:shadow-md"
 >
 	<!-- Visual accent on left -->
 	<div
@@ -31,7 +31,7 @@
 	<div class="flex items-center gap-4 p-4 pl-6">
 		<!-- Date Box -->
 		<div
-			class="flex-shrink-0 flex flex-col items-center justify-center w-14 h-14 bg-gray-50 dark:bg-zinc-800 rounded-xl border border-gray-100 dark:border-zinc-700"
+			class="flex-shrink-0 flex flex-col items-center justify-center w-14 h-14 bg-white/60 dark:bg-white/5 rounded-xl border border-white/60 dark:border-white/10"
 		>
 			<span class="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase leading-none">
 				{formatDate(ticket.event.date, {

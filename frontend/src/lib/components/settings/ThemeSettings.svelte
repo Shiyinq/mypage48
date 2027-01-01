@@ -11,20 +11,23 @@
 		{
 			value: 'light',
 			icon: Sun,
-			bgClass: 'bg-orange-100 dark:bg-orange-900/20',
-			textClass: 'text-orange-600 dark:text-orange-400'
+			bgClass:
+				'bg-gradient-to-br from-orange-400 to-orange-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(249,115,22,0.45)]',
+			textClass: 'text-white'
 		},
 		{
 			value: 'dark',
 			icon: Moon,
-			bgClass: 'bg-indigo-100 dark:bg-indigo-900/20',
-			textClass: 'text-indigo-600 dark:text-indigo-400'
+			bgClass:
+				'bg-gradient-to-br from-indigo-400 to-indigo-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(99,102,241,0.45)]',
+			textClass: 'text-white'
 		},
 		{
 			value: 'auto',
 			icon: Monitor,
-			bgClass: 'bg-gray-100 dark:bg-zinc-800',
-			textClass: 'text-gray-600 dark:text-gray-400'
+			bgClass:
+				'bg-gradient-to-br from-slate-500 to-slate-700 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(100,116,139,0.45)]',
+			textClass: 'text-white'
 		}
 	];
 
@@ -34,12 +37,12 @@
 	};
 </script>
 
-<div class="glass-panel p-6 rounded-3xl relative">
+<div class="ios-liquid-glass p-6 rounded-3xl relative">
 	<div class="flex items-center gap-3 mb-4">
 		<div
-			class="w-10 h-10 rounded-xl bg-pink-100 dark:bg-pink-900/20 flex items-center justify-center shadow-sm"
+			class="w-10 h-10 rounded-xl bg-gradient-to-br from-pink-400 to-pink-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(236,72,153,0.45)] flex items-center justify-center"
 		>
-			<Sun class="w-5 h-5 text-pink-600 dark:text-pink-400" />
+			<Sun class="w-5 h-5 text-white" />
 		</div>
 		<div>
 			<h3 class="text-lg font-bold text-gray-900 dark:text-gray-100">
@@ -60,7 +63,7 @@
 			>
 				<div class="flex items-center md:flex-col gap-3 md:gap-2">
 					<div
-						class="w-10 h-10 rounded-xl {option.bgClass} flex items-center justify-center shadow-sm flex-shrink-0"
+						class="w-10 h-10 rounded-xl {option.bgClass} flex items-center justify-center flex-shrink-0"
 					>
 						<option.icon class="w-5 h-5 {option.textClass}" />
 					</div>

@@ -29,7 +29,7 @@
 <div
 	onclick={onClick}
 	onkeydown={(e) => (e.key === 'Enter' || e.key === ' ') && onClick()}
-	class="relative overflow-hidden rounded-[20px] sm:rounded-2xl cursor-pointer group shadow-sm hover:shadow-xl transition-all duration-300 bg-white dark:bg-zinc-900/50 dark:backdrop-blur-xl border border-gray-100 dark:border-white/5 flex flex-row sm:flex-col h-[8.5rem] sm:h-auto sm:aspect-[2/3]"
+	class="relative overflow-hidden rounded-[20px] sm:rounded-2xl cursor-pointer group hover:shadow-xl transition-all duration-300 ios-liquid-glass flex flex-row sm:flex-col h-[8.5rem] sm:h-auto sm:aspect-[2/3]"
 	role="button"
 	tabindex="0"
 >
@@ -98,7 +98,7 @@
 					<div
 						class={`inline-flex items-center px-2.5 py-0.5 rounded-md text-[10px] sm:text-xs font-bold uppercase tracking-wide border transition-all ${
 							count > 0
-								? 'bg-red-50 text-red-600 border-red-100 dark:bg-red-500/10 dark:text-red-400 dark:border-red-500/20'
+								? 'bg-gradient-to-r from-red-500 to-red-600 text-white border-red-400/50 dark:border-red-400/50'
 								: 'bg-gray-50 text-gray-500 border-gray-100 dark:bg-zinc-800 dark:text-zinc-500 dark:border-zinc-700'
 						} sm:bg-white/10 sm:text-white/90 sm:border-white/20 sm:backdrop-blur-md`}
 					>

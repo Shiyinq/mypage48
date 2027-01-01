@@ -35,7 +35,7 @@
 	<div class="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-end">
 		{#if showRowStats}
 			<div
-				class="h-9 bg-red-50 dark:bg-red-500/20 text-red-600 dark:text-red-400 px-3 rounded-lg text-xs font-bold flex items-center gap-2 shadow-sm border border-red-100 dark:border-red-500/20"
+				class="h-9 bg-gradient-to-r from-red-500 to-red-600 text-white px-3 rounded-lg text-xs font-bold flex items-center gap-2 border border-white/40"
 			>
 				<MapPin class="w-3.5 h-3.5" />
 				<span>{rowStats.uniqueVisited}/{totalRows} {t('dashboard.seatMap.rowsCollected')}</span>

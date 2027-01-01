@@ -78,13 +78,13 @@
 	let isExpired = $derived(expiresAt ? new Date(expiresAt) < new Date() : false);
 </script>
 
-<div class="glass-panel p-6 rounded-3xl animate-fade-in relative overflow-hidden group">
+<div class="ios-liquid-glass p-6 rounded-3xl animate-fade-in relative overflow-hidden group">
 	<div class="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
 		<div class="flex items-start gap-4">
 			<div
-				class="p-3 rounded-2xl bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-white shadow-sm mt-1"
+				class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-400 to-teal-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(20,184,166,0.45)] text-white flex items-center justify-center shrink-0 mt-1"
 			>
-				<Database class="w-6 h-6" />
+				<Database class="w-5 h-5" />
 			</div>
 			<div>
 				<h3 class="text-xl font-bold text-gray-900 dark:text-white flex items-center gap-2">

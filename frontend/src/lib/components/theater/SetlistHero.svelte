@@ -82,7 +82,7 @@
 
 				<!-- Hero Stats (Attendance) -->
 				<div
-					class="hidden md:flex flex-col items-center min-w-[140px] px-6 py-4 bg-white/50 dark:bg-zinc-900/50 backdrop-blur-md border border-gray-200 dark:border-white/10 rounded-2xl shadow-sm animate-slide-up"
+					class="hidden md:flex flex-col items-center min-w-[140px] px-6 py-4 ios-liquid-glass rounded-2xl animate-slide-up"
 					style="animation-delay: 400ms;"
 				>
 					<span class="text-5xl font-black text-gray-900 dark:text-white tracking-tighter mb-1">

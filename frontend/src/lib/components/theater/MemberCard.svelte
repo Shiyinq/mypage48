@@ -16,7 +16,7 @@
 </script>
 
 <button
-	class="group relative aspect-[3/4] flex flex-col bg-white dark:bg-zinc-900 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer text-left"
+	class="group relative aspect-[3/4] flex flex-col ios-liquid-glass rounded-xl overflow-hidden hover:shadow-md transition-all duration-300 cursor-pointer text-left"
 	{onclick}
 >
 	<!-- Member Photo Container -->

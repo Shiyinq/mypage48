@@ -12,9 +12,9 @@
 <div class="fixed inset-0 z-[9999] flex items-center justify-center bg-gray-50 dark:bg-black p-4">
 	<div class="text-center max-w-md w-full">
 		<div
-			class="w-20 h-20 bg-red-100 dark:bg-red-900/30 rounded-full flex items-center justify-center mx-auto mb-6"
+			class="w-20 h-20 bg-gradient-to-br from-red-400 to-red-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(239,68,68,0.45)] rounded-3xl flex items-center justify-center mx-auto mb-6"
 		>
-			<AlertTriangle class="w-10 h-10 text-red-600 dark:text-red-400" />
+			<AlertTriangle class="w-10 h-10 text-white" />
 		</div>
 
 		<h1 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">Something went wrong</h1>
@@ -25,7 +25,7 @@
 
 		{#if error && import.meta.env.DEV}
 			<div
-				class="bg-red-50 dark:bg-red-900/20 p-4 rounded-lg text-left mb-8 overflow-auto max-h-40 text-xs font-mono"
+				class="bg-white/60 dark:bg-white/5 p-4 rounded-xl text-left mb-8 overflow-auto max-h-40 text-xs font-mono border border-white/60 dark:border-white/10"
 			>
 				<p class="text-red-800 dark:text-red-200 font-bold mb-1">{error.name}: {error.message}</p>
 			</div>

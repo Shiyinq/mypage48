@@ -32,7 +32,7 @@
 <div
 	class={`relative border-2 rounded-3xl p-5 flex items-center gap-5 transition-all duration-300 h-full ${
 		achievement.isUnlocked
-			? 'bg-yellow-50 dark:bg-yellow-900/20 border-yellow-400 dark:border-yellow-500/50 shadow-sm hover:shadow-md hover:scale-[1.01]'
+			? 'bg-gradient-to-br from-amber-100/70 to-yellow-50/70 dark:from-yellow-900/25 dark:to-yellow-900/10 border-yellow-400/70 dark:border-yellow-500/50 shadow-sm hover:shadow-md hover:scale-[1.01]'
 			: 'bg-gray-50 dark:bg-zinc-900 border-gray-200 dark:border-zinc-700 opacity-70 grayscale'
 	}`}
 >
@@ -40,7 +40,7 @@
 	<div
 		class={`w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0 ${
 			achievement.isUnlocked
-				? 'bg-white dark:bg-zinc-800 shadow-sm text-yellow-600'
+				? 'bg-gradient-to-br from-yellow-400 to-amber-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(217,119,6,0.45)] text-white'
 				: 'bg-gray-200 dark:bg-zinc-700 text-gray-400'
 		}`}
 	>

@@ -16,12 +16,12 @@
 	};
 </script>
 
-<div class="glass-panel p-6 rounded-3xl relative">
+<div class="ios-liquid-glass p-6 rounded-3xl relative">
 	<div class="flex items-center gap-3 mb-4">
 		<div
-			class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-900/20 flex items-center justify-center shadow-sm"
+			class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(16,185,129,0.45)] flex items-center justify-center"
 		>
-			<Key class="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+			<Key class="w-5 h-5 text-white" />
 		</div>
 		<div>
 			<h3 class="text-lg font-bold text-gray-900 dark:text-gray-100">
@@ -65,11 +65,11 @@
 
 	<a href="/playground" class="block w-full group">
 		<div
-			class="p-4 rounded-2xl bg-gradient-to-br from-red-500/5 to-orange-500/5 border border-red-100/50 dark:border-red-900/20 hover:border-red-200 dark:hover:border-red-800/40 transition-all flex items-center justify-between group-hover:shadow-md"
+			class="p-4 rounded-2xl bg-white/60 dark:bg-white/5 border border-white/60 dark:border-white/10 hover:border-red-200 dark:hover:border-red-900/30 transition-all flex items-center justify-between group-hover:shadow-md"
 		>
 			<div class="flex items-center gap-3">
 				<div
-					class="w-8 h-8 rounded-lg bg-red-500 text-white flex items-center justify-center shadow-lg shadow-red-500/20"
+					class="w-8 h-8 rounded-lg bg-gradient-to-br from-red-400 to-red-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(239,68,68,0.45)] text-white flex items-center justify-center"
 				>
 					<Terminal class="w-4 h-4" />
 				</div>

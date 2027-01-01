@@ -82,9 +82,7 @@
 			{/each}
 		</div>
 	{:else if feedbackStore.data.length === 0}
-		<div
-			class="bg-white dark:bg-zinc-900 rounded-[2rem] p-10 text-center border border-slate-100 dark:border-zinc-800"
-		>
+		<div class="ios-liquid-glass rounded-[2rem] p-10 text-center">
 			<div
 				class="w-16 h-16 bg-slate-50 dark:bg-zinc-800 rounded-full flex items-center justify-center mx-auto mb-4"
 			>
@@ -100,9 +98,7 @@
 	{:else}
 		<div class="space-y-4">
 			{#each feedbackStore.data as item}
-				<div
-					class="bg-white dark:bg-zinc-900 rounded-3xl p-6 shadow-sm border border-slate-100 dark:border-zinc-800 transition-all hover:shadow-md"
-				>
+				<div class="ios-liquid-glass rounded-3xl p-6 transition-all hover:shadow-md">
 					<div class="flex flex-wrap items-start justify-between gap-4 mb-4">
 						<div class="flex items-center gap-3">
 							<span

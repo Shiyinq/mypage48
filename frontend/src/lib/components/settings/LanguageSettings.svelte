@@ -12,12 +12,12 @@
 	};
 </script>
 
-<div class="glass-panel p-6 rounded-3xl relative">
+<div class="ios-liquid-glass p-6 rounded-3xl relative">
 	<div class="flex items-center gap-3 mb-4">
 		<div
-			class="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-900/20 flex items-center justify-center shadow-sm"
+			class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-400 to-blue-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(59,130,246,0.45)] flex items-center justify-center"
 		>
-			<Globe class="w-5 h-5 text-blue-600 dark:text-blue-400" />
+			<Globe class="w-5 h-5 text-white" />
 		</div>
 		<div>
 			<h3 class="text-lg font-bold text-gray-900 dark:text-gray-100">

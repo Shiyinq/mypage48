@@ -177,9 +177,7 @@
 		>
 			{#if loading}
 				<div class="animate-pulse">
-					<div
-						class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 mb-6"
-					>
+					<div class="ios-liquid-glass rounded-2xl p-6 mb-6">
 						<div class="flex flex-col lg:flex-row items-start justify-between gap-6 lg:gap-8">
 							<div
 								class="flex flex-row lg:flex-col items-start gap-4 sm:gap-5 w-full lg:w-36 xl:w-44"
@@ -267,9 +265,7 @@
 							</div>
 						</div>
 					</div>
-					<div
-						class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-5 mb-6"
-					>
+					<div class="ios-liquid-glass rounded-2xl p-5 mb-6">
 						<div class="w-28 h-6 rounded bg-zinc-200 dark:bg-zinc-700 mb-4"></div>
 						<div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-4 gap-3">
 							{#each [1, 2, 3, 4] as item (item)}
@@ -286,9 +282,7 @@
 							{/each}
 						</div>
 					</div>
-					<div
-						class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-5 mb-6"
-					>
+					<div class="ios-liquid-glass rounded-2xl p-5 mb-6">
 						<div class="w-24 h-6 rounded bg-zinc-200 dark:bg-zinc-700 mb-4"></div>
 						<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
 							{#each [1, 2, 3, 4] as item (item)}
@@ -336,7 +330,7 @@
 				{@const data = replayData}
 				<!-- Header Profile -->
 				<div
-					class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 mb-6 relative overflow-hidden group flex flex-col"
+					class="ios-liquid-glass rounded-2xl p-6 mb-6 relative overflow-hidden group flex flex-col"
 				>
 					<div
 						class="absolute -right-4 -bottom-4 opacity-[0.03] dark:opacity-[0.02] pointer-events-none z-0"
@@ -721,9 +715,7 @@
 
 				<!-- Top Fans -->
 				{#if data.top_fans.length > 0}
-					<div
-						class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-5 mb-6"
-					>
+					<div class="ios-liquid-glass rounded-2xl p-5 mb-6">
 						<h2
 							class="text-lg font-black text-slate-800 dark:text-white mb-4 flex items-center gap-2"
 						>
@@ -799,9 +791,7 @@
 
 				<!-- Top Gifts -->
 				{#if data.top_gifts.length > 0}
-					<div
-						class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-5 mb-6"
-					>
+					<div class="ios-liquid-glass rounded-2xl p-5 mb-6">
 						<h2
 							class="text-lg font-black text-slate-800 dark:text-white mb-4 flex items-center gap-2"
 						>

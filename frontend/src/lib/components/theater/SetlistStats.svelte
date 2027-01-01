@@ -18,11 +18,11 @@
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
 	<!-- Top Row -->
 	<div
-		class="bg-white dark:bg-zinc-900 p-4 rounded-2xl border border-gray-100 dark:border-zinc-800 hover:shadow-md hover:shadow-purple-500/5 hover:-translate-y-0.5 transition-all duration-300 group"
+		class="ios-liquid-glass p-4 rounded-2xl hover:shadow-md hover:shadow-purple-500/5 hover:-translate-y-0.5 transition-all duration-300 group"
 	>
 		<div class="flex items-center gap-3.5">
 			<div
-				class="p-3 bg-purple-50 dark:bg-purple-900/20 text-purple-600 dark:text-purple-400 rounded-xl shrink-0 group-hover:scale-110 transition-transform"
+				class="p-3 bg-gradient-to-br from-purple-400 to-purple-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(168,85,247,0.45)] text-white rounded-xl shrink-0 group-hover:scale-110 transition-transform"
 			>
 				<MapPin class="w-5 h-5 md:w-6 md:h-6" />
 			</div>
@@ -52,11 +52,11 @@
 
 	<!-- Total 2-Shot -->
 	<div
-		class="bg-white dark:bg-zinc-900 p-4 rounded-2xl border border-gray-100 dark:border-zinc-800 hover:shadow-md hover:shadow-pink-500/5 hover:-translate-y-0.5 transition-all duration-300 group"
+		class="ios-liquid-glass p-4 rounded-2xl hover:shadow-md hover:shadow-pink-500/5 hover:-translate-y-0.5 transition-all duration-300 group"
 	>
 		<div class="flex items-center gap-3.5">
 			<div
-				class="p-3 bg-pink-50 dark:bg-pink-900/20 text-pink-600 dark:text-pink-400 rounded-xl shrink-0 group-hover:scale-110 transition-transform"
+				class="p-3 bg-gradient-to-br from-pink-400 to-pink-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(236,72,153,0.45)] text-white rounded-xl shrink-0 group-hover:scale-110 transition-transform"
 			>
 				<Camera class="w-5 h-5 md:w-6 md:h-6" />
 			</div>
@@ -77,11 +77,11 @@
 
 	<!-- Total Expense -->
 	<div
-		class="bg-white dark:bg-zinc-900 p-4 rounded-2xl border border-gray-100 dark:border-zinc-800 hover:shadow-md hover:shadow-green-500/5 hover:-translate-y-0.5 transition-all duration-300 group"
+		class="ios-liquid-glass p-4 rounded-2xl hover:shadow-md hover:shadow-green-500/5 hover:-translate-y-0.5 transition-all duration-300 group"
 	>
 		<div class="flex items-center gap-3.5">
 			<div
-				class="p-3 bg-green-50 dark:bg-green-900/20 text-green-600 dark:text-green-400 rounded-xl shrink-0 group-hover:scale-110 transition-transform"
+				class="p-3 bg-gradient-to-br from-green-400 to-green-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(34,197,94,0.45)] text-white rounded-xl shrink-0 group-hover:scale-110 transition-transform"
 			>
 				<DollarSign class="w-5 h-5 md:w-6 md:h-6" />
 			</div>
@@ -104,11 +104,11 @@
 
 	<!-- First Show -->
 	<div
-		class="bg-white dark:bg-zinc-900 p-4 rounded-2xl border border-gray-100 dark:border-zinc-800 hover:shadow-md hover:shadow-emerald-500/5 hover:-translate-y-0.5 transition-all duration-300 group"
+		class="ios-liquid-glass p-4 rounded-2xl hover:shadow-md hover:shadow-emerald-500/5 hover:-translate-y-0.5 transition-all duration-300 group"
 	>
 		<div class="flex items-center gap-3.5">
 			<div
-				class="p-3 bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400 rounded-xl shrink-0 group-hover:scale-110 transition-transform"
+				class="p-3 bg-gradient-to-br from-emerald-400 to-emerald-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(16,185,129,0.45)] text-white rounded-xl shrink-0 group-hover:scale-110 transition-transform"
 			>
 				<Calendar class="w-5 h-5 md:w-6 md:h-6" />
 			</div>
@@ -134,11 +134,11 @@
 
 	<!-- Latest Show -->
 	<div
-		class="bg-white dark:bg-zinc-900 p-4 rounded-2xl border border-gray-100 dark:border-zinc-800 hover:shadow-md hover:shadow-blue-500/5 hover:-translate-y-0.5 transition-all duration-300 group"
+		class="ios-liquid-glass p-4 rounded-2xl hover:shadow-md hover:shadow-blue-500/5 hover:-translate-y-0.5 transition-all duration-300 group"
 	>
 		<div class="flex items-center gap-3.5">
 			<div
-				class="p-3 bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 rounded-xl shrink-0 group-hover:scale-110 transition-transform"
+				class="p-3 bg-gradient-to-br from-blue-400 to-blue-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(59,130,246,0.45)] text-white rounded-xl shrink-0 group-hover:scale-110 transition-transform"
 			>
 				<Clock class="w-5 h-5 md:w-6 md:h-6" />
 			</div>
@@ -164,11 +164,11 @@
 
 	<!-- Attendance Rate -->
 	<div
-		class="bg-white dark:bg-zinc-900 p-4 rounded-2xl border border-gray-100 dark:border-zinc-800 hover:shadow-md hover:shadow-yellow-500/5 hover:-translate-y-0.5 transition-all duration-300 group"
+		class="ios-liquid-glass p-4 rounded-2xl hover:shadow-md hover:shadow-yellow-500/5 hover:-translate-y-0.5 transition-all duration-300 group"
 	>
 		<div class="flex items-center gap-3.5">
 			<div
-				class="p-3 bg-yellow-50 dark:bg-yellow-900/20 text-yellow-600 dark:text-yellow-400 rounded-xl shrink-0 group-hover:scale-110 transition-transform"
+				class="p-3 bg-gradient-to-br from-yellow-400 to-yellow-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(234,179,8,0.45)] text-white rounded-xl shrink-0 group-hover:scale-110 transition-transform"
 			>
 				<Trophy class="w-5 h-5 md:w-6 md:h-6" />
 			</div>

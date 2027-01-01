@@ -79,7 +79,7 @@
 					? 'rcpt-slip p-5 sm:p-6'
 					: isIdol
 						? 'idol-card p-6'
-						: 'bg-white/90 dark:bg-zinc-900/90 backdrop-blur-xl border border-white/40 dark:border-white/10 rounded-3xl sm:rounded-[2rem] p-5 sm:p-6 shadow-2xl shadow-red-500/10 dark:shadow-red-950/40 transition-all duration-300 hover:shadow-red-500/15'} flex flex-col justify-between"
+						: 'ios-liquid-glass rounded-3xl sm:rounded-[2rem] p-5 sm:p-6 transition-all duration-300 hover:shadow-red-500/15'} flex flex-col justify-between"
 	>
 		{#if isDiary}
 			<DiaryFastener variant="clip" tone="brass" class="-top-3 right-6 rotate-6" />
@@ -113,7 +113,14 @@
 					</span>
 					<span class="idol-jp-sub">✦ リズム</span>
 				{:else}
-					<Flame class="w-4 h-4 {isDiary ? 'text-[var(--diary-accent)]' : 'text-red-500'}" />
+					{#if isDiary}
+						<Flame class="w-4 h-4 text-[var(--diary-accent)]" />
+					{:else}
+						<span
+							class="flex items-center justify-center w-6 h-6 rounded-lg bg-gradient-to-br from-red-400 to-red-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(239,68,68,0.45)]"
+							><Flame class="w-4 h-4 text-white" /></span
+						>
+					{/if}
 					{t('wrapped.rhythm.title')}
 				{/if}
 			</h3>
@@ -292,7 +299,7 @@
 													? 'idol-gradient shadow-md shadow-red-500/30'
 													: count > 0
 														? 'bg-red-200 dark:bg-red-900/50'
-														: 'bg-gray-100 dark:bg-zinc-800'}"
+														: 'bg-white/60 dark:bg-white/5'}"
 								style="height: {heightPct}%"
 								title={`${monthFullNames[idx]}: ${count}`}
 							></div>
@@ -336,7 +343,7 @@
 					? 'rcpt-slip p-5 sm:p-6'
 					: isIdol
 						? 'idol-card p-6'
-						: 'bg-white/90 dark:bg-zinc-900/90 backdrop-blur-xl border border-white/40 dark:border-white/10 rounded-3xl sm:rounded-[2rem] p-5 sm:p-6 shadow-2xl shadow-red-500/10 dark:shadow-red-950/40 transition-all duration-300 hover:shadow-red-500/15'} flex flex-col justify-between gap-4"
+						: 'ios-liquid-glass rounded-3xl sm:rounded-[2rem] p-5 sm:p-6 transition-all duration-300 hover:shadow-red-500/15'} flex flex-col justify-between gap-4"
 	>
 		{#if isDiary}
 			<DiaryFastener variant="clip" tone="amber" class="-top-3 right-6 -rotate-6" />
@@ -370,7 +377,14 @@
 					</span>
 					<span class="idol-jp-sub">✦ マイルストーン</span>
 				{:else}
-					<Trophy class="w-4 h-4 {isDiary ? 'text-[var(--diary-amber)]' : 'text-amber-500'}" />
+					{#if isDiary}
+						<Trophy class="w-4 h-4 text-[var(--diary-amber)]" />
+					{:else}
+						<span
+							class="flex items-center justify-center w-6 h-6 rounded-lg bg-gradient-to-br from-amber-400 to-amber-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(245,158,11,0.45)]"
+							><Trophy class="w-4 h-4 text-white" /></span
+						>
+					{/if}
 					{t('wrapped.milestones.title')}
 				{/if}
 			</h3>
@@ -513,7 +527,7 @@
 										? 'rcpt-ticket'
 										: isIdol
 											? 'idol-tile border-l-2 border-l-[var(--idol-gold)]'
-											: 'rounded-2xl bg-gray-50/90 dark:bg-zinc-800/50 border border-gray-100 dark:border-zinc-800'}"
+											: 'rounded-2xl bg-white/60 dark:bg-white/5 border border-white/60 dark:border-white/10'}"
 						>
 							<div
 								class="text-[10px] font-black uppercase tracking-wider flex items-center gap-1.5 mb-1 {isDiary
@@ -585,7 +599,7 @@
 										? 'rcpt-ticket'
 										: isIdol
 											? 'idol-tile border-l-2 border-l-[var(--idol-accent)]'
-											: 'rounded-2xl bg-gray-50/90 dark:bg-zinc-800/50 border border-gray-100 dark:border-zinc-800'}"
+											: 'rounded-2xl bg-white/60 dark:bg-white/5 border border-white/60 dark:border-white/10'}"
 						>
 							<div
 								class="text-[10px] font-black uppercase tracking-wider flex items-center gap-1.5 mb-1 {isDiary

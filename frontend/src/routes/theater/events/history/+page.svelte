@@ -178,7 +178,7 @@
 			description={t('theater.eventHistory.empty')}
 		/>
 	{:else}
-		<div class="glass-panel rounded-3xl overflow-hidden shadow-sm" in:fade={{ duration: 300 }}>
+		<div class="ios-liquid-glass rounded-3xl overflow-hidden shadow-sm" in:fade={{ duration: 300 }}>
 			<div class="overflow-x-auto">
 				<table class="w-full text-left border-collapse">
 					<thead>

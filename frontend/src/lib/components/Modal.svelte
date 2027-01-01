@@ -37,7 +37,7 @@
 	}}
 	role="presentation"
 >
-	<div class="modal-content glass-panel">
+	<div class="modal-content ios-liquid-glass rounded-3xl">
 		<h3 class="modal-title">{title}</h3>
 		<p class="modal-message">{message}</p>
 

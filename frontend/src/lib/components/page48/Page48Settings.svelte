@@ -166,12 +166,12 @@
 	}
 </script>
 
-<div class="glass-panel p-6 rounded-3xl">
+<div class="ios-liquid-glass p-6 rounded-3xl">
 	<div class="flex items-center gap-3 mb-4">
 		<div
-			class="w-10 h-10 rounded-xl bg-red-100 dark:bg-red-900/20 flex items-center justify-center shadow-sm"
+			class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-400 to-red-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(239,68,68,0.45)] flex items-center justify-center"
 		>
-			<Lock class="w-5 h-5 text-red-600 dark:text-red-400" />
+			<Lock class="w-5 h-5 text-white" />
 		</div>
 		<div>
 			<h3 class="text-lg font-bold text-gray-900 dark:text-gray-100">

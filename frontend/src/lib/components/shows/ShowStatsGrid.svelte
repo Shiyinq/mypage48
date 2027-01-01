@@ -24,9 +24,11 @@
 <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
 	<!-- First Seen -->
 	<div
-		class="glass-panel p-4 rounded-2xl flex items-center gap-4 border-l-4 border-l-blue-400 dark:border-l-blue-500"
+		class="ios-liquid-glass p-4 rounded-2xl flex items-center gap-4 border-l-4 border-l-blue-400 dark:border-l-blue-500"
 	>
-		<div class="p-2 bg-blue-50 dark:bg-blue-900/30 text-blue-500 dark:text-blue-400 rounded-lg">
+		<div
+			class="p-2 bg-gradient-to-br from-blue-400 to-blue-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(59,130,246,0.45)] text-white rounded-lg"
+		>
 			<Calendar class="w-5 h-5" />
 		</div>
 		<div>
@@ -45,10 +47,10 @@
 
 	<!-- Last Seen -->
 	<div
-		class="glass-panel p-4 rounded-2xl flex items-center gap-4 border-l-4 border-l-purple-400 dark:border-l-purple-500"
+		class="ios-liquid-glass p-4 rounded-2xl flex items-center gap-4 border-l-4 border-l-purple-400 dark:border-l-purple-500"
 	>
 		<div
-			class="p-2 bg-purple-50 dark:bg-purple-900/30 text-purple-500 dark:text-purple-400 rounded-lg"
+			class="p-2 bg-gradient-to-br from-purple-400 to-purple-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(168,85,247,0.45)] text-white rounded-lg"
 		>
 			<History class="w-5 h-5" />
 		</div>
@@ -68,10 +70,10 @@
 
 	<!-- Avg Price -->
 	<div
-		class="glass-panel p-4 rounded-2xl flex items-center gap-4 border-l-4 border-l-emerald-400 dark:border-l-emerald-500"
+		class="ios-liquid-glass p-4 rounded-2xl flex items-center gap-4 border-l-4 border-l-emerald-400 dark:border-l-emerald-500"
 	>
 		<div
-			class="p-2 bg-emerald-50 dark:bg-emerald-900/30 text-emerald-500 dark:text-emerald-400 rounded-lg"
+			class="p-2 bg-gradient-to-br from-emerald-400 to-emerald-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(16,185,129,0.45)] text-white rounded-lg"
 		>
 			<DollarSign class="w-5 h-5" />
 		</div>
@@ -92,10 +94,10 @@
 
 	<!-- Top Row -->
 	<div
-		class="glass-panel p-4 rounded-2xl flex items-center gap-4 border-l-4 border-l-orange-400 dark:border-l-orange-500"
+		class="ios-liquid-glass p-4 rounded-2xl flex items-center gap-4 border-l-4 border-l-orange-400 dark:border-l-orange-500"
 	>
 		<div
-			class="p-2 bg-orange-50 dark:bg-orange-900/30 text-orange-500 dark:text-orange-400 rounded-lg"
+			class="p-2 bg-gradient-to-br from-orange-400 to-orange-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(249,115,22,0.45)] text-white rounded-lg"
 		>
 			<Armchair class="w-5 h-5" />
 		</div>

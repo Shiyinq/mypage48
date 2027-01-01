@@ -431,7 +431,7 @@
 
 									{#if detail.tickets.length === 0}
 										<div
-											class="flex flex-col items-center justify-center py-16 px-4 bg-gray-50 dark:bg-zinc-900/50 rounded-[2rem] border border-dashed border-gray-200 dark:border-zinc-800"
+											class="flex flex-col items-center justify-center py-16 px-4 bg-white/60 dark:bg-white/5 rounded-[2rem] border border-dashed border-gray-200 dark:border-zinc-800"
 										>
 											<div
 												class="w-16 h-16 bg-gray-100 dark:bg-zinc-800 rounded-full flex items-center justify-center mb-4"
@@ -474,7 +474,7 @@
 										<div class="space-y-3">
 											{#each detail.twoShots as item}
 												<div
-													class="flex items-center gap-4 bg-white dark:bg-zinc-900 border border-gray-100 dark:border-zinc-800 p-3 rounded-2xl hover:shadow-md transition-all"
+													class="flex items-center gap-4 ios-liquid-glass p-3 rounded-2xl hover:shadow-md transition-all"
 												>
 													{#if item.imageUrl}
 														<div class="w-12 h-12 rounded-xl overflow-hidden shrink-0">

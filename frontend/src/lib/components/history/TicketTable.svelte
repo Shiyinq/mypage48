@@ -90,12 +90,12 @@
 	}
 </script>
 
-<div class="glass-panel rounded-3xl overflow-hidden shadow-sm">
+<div class="ios-liquid-glass rounded-3xl overflow-hidden shadow-sm">
 	<div class="overflow-x-auto">
 		<table class="w-full text-left border-collapse">
 			<thead>
 				<tr
-					class="bg-gray-50/80 dark:bg-zinc-800/80 border-b border-gray-200 dark:border-zinc-700 text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400 font-bold"
+					class="bg-white/60 dark:bg-white/5 border-b border-gray-200 dark:border-zinc-700 text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400 font-bold"
 				>
 					<th class="p-4">{t('history.date')}</th>
 					<th class="p-4">{t('history.eventDetails')}</th>

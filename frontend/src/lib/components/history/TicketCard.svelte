@@ -106,7 +106,7 @@
 	class="shadow-sm hover:shadow-xl transition-all duration-300 w-full group transform-gpu rounded-2xl"
 >
 	<div
-		class="ticket-mask bg-white dark:bg-zinc-900 rounded-2xl overflow-hidden border border-gray-100 dark:border-zinc-700 flex flex-row h-[210px] w-full"
+		class="ticket-mask ios-liquid-glass cv-card rounded-2xl overflow-hidden flex flex-row h-[210px] w-full"
 	>
 		<!-- Image Section (Left) -->
 		<div class="w-[140px] sm:w-[180px] h-full relative bg-gray-50 overflow-hidden flex-shrink-0">
@@ -274,7 +274,7 @@
 				<!-- Seat -->
 				<div class="col-span-2 flex items-center mt-1">
 					<div
-						class="w-5 h-5 rounded-full bg-red-50 dark:bg-red-900/20 flex items-center justify-center mr-1.5 flex-shrink-0 text-red-600"
+						class="w-5 h-5 rounded-full bg-gradient-to-br from-red-400 to-red-600 border border-white/40 flex items-center justify-center mr-1.5 flex-shrink-0 text-white"
 					>
 						<MapPin class="w-2.5 h-2.5" />
 					</div>
@@ -311,7 +311,7 @@
 					</div>
 				{:else}
 					<div
-						class="group/note relative flex-1 bg-gray-50 dark:bg-zinc-800/50 rounded-lg px-2 py-1.5 border border-transparent hover:border-gray-200 dark:hover:border-zinc-700 transition-colors cursor-pointer"
+						class="group/note relative flex-1 bg-white/60 dark:bg-white/5 rounded-lg px-2 py-1.5 border border-white/60 dark:border-white/10 hover:border-red-200 dark:hover:border-red-900/30 transition-colors cursor-pointer"
 						onclick={startEditingNote}
 						onkeydown={(e) => e.key === 'Enter' && startEditingNote()}
 						role="button"

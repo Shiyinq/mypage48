@@ -152,12 +152,12 @@
 
 		<!-- Modal Content -->
 		<div
-			class="relative w-full max-w-2xl bg-white dark:bg-zinc-900 rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]"
+			class="relative w-full max-w-2xl ios-liquid-glass rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]"
 			transition:scale={{ duration: 200, start: 0.95 }}
 		>
 			<!-- Header -->
 			<div
-				class="p-4 md:p-6 border-b border-gray-100 dark:border-zinc-800 bg-white dark:bg-zinc-900 z-10"
+				class="p-4 md:p-6 border-b border-gray-100 dark:border-zinc-800 bg-white/60 dark:bg-white/5 z-10"
 			>
 				<div class="flex items-start justify-between gap-2">
 					<div class="min-w-0 flex-1">
@@ -186,7 +186,7 @@
 
 			<!-- Search -->
 			<div
-				class="px-4 py-3 md:p-4 bg-gray-50 dark:bg-zinc-800/50 border-b border-gray-100 dark:border-zinc-800"
+				class="px-4 py-3 md:p-4 bg-white/60 dark:bg-white/5 border-b border-gray-100 dark:border-zinc-800"
 			>
 				<div class="relative">
 					<Search class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
@@ -304,7 +304,7 @@
 
 			<!-- Footer Action -->
 			<div
-				class="p-4 md:p-6 border-t border-gray-100 dark:border-zinc-800 bg-white dark:bg-zinc-900 flex flex-col md:flex-row items-center gap-2 md:gap-3 z-10"
+				class="p-4 md:p-6 border-t border-gray-100 dark:border-zinc-800 bg-white/60 dark:bg-white/5 flex flex-col md:flex-row items-center gap-2 md:gap-3 z-10"
 			>
 				<p class="text-xs text-gray-400 text-center md:self-center md:flex-1 md:text-left">
 					{#if selectedMembers.length > 0}

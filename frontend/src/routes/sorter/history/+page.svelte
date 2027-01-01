@@ -119,9 +119,9 @@
 				class="flex flex-col items-center justify-center text-center p-8 sm:p-16 border-2 border-dashed border-zinc-200 dark:border-zinc-800 rounded-3xl bg-white/50 dark:bg-zinc-900/50 backdrop-blur-md"
 			>
 				<div
-					class="w-16 h-16 bg-red-50 dark:bg-red-600/10 rounded-full flex items-center justify-center mb-4"
+					class="w-16 h-16 bg-gradient-to-br from-red-400 to-red-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(239,68,68,0.45)] rounded-full flex items-center justify-center mb-4"
 				>
-					<History class="w-8 h-8 text-red-600" />
+					<History class="w-8 h-8 text-white" />
 				</div>
 				<h3 class="text-lg font-black text-themed tracking-tight mb-2 uppercase">
 					{t('theater.sorter.noHistoryTitle') || 'Belum Ada Riwayat'}

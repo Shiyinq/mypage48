@@ -221,7 +221,7 @@
 
 	<!-- Error Display -->
 	{#if error}
-		<div class="glass-panel p-4 rounded-xl text-center text-red-400">
+		<div class="ios-liquid-glass p-4 rounded-xl text-center text-red-400">
 			{error}
 			<button
 				class="ml-2 text-sm underline hover:text-red-300 cursor-pointer"

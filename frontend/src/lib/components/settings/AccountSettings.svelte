@@ -167,7 +167,7 @@
 
 {#if userProfile.isLoading && !userProfile.data}
 	<!-- SKELETON LOADING -->
-	<div class="glass-panel p-6 rounded-3xl animate-pulse space-y-8">
+	<div class="ios-liquid-glass p-6 rounded-3xl animate-pulse space-y-8">
 		<div class="flex items-center justify-between">
 			<div class="flex items-center gap-3">
 				<div class="w-10 h-10 rounded-xl bg-gray-200 dark:bg-zinc-800"></div>
@@ -203,7 +203,7 @@
 		</div>
 	</div>
 {:else if userProfile.error}
-	<div class="glass-panel p-6 rounded-3xl">
+	<div class="ios-liquid-glass p-6 rounded-3xl">
 		<ErrorState
 			title={t('profile.errorTitle')}
 			description={t('profile.errorDesc')}
@@ -211,11 +211,11 @@
 		/>
 	</div>
 {:else if !userProfile.data}
-	<div class="glass-panel p-6 rounded-3xl">
+	<div class="ios-liquid-glass p-6 rounded-3xl">
 		<EmptyState icon={User} title={t('common.noResults')} description={t('profile.errorDesc')} />
 	</div>
 {:else}
-	<div class="glass-panel p-6 rounded-3xl relative" in:fade>
+	<div class="ios-liquid-glass p-6 rounded-3xl relative" in:fade>
 		<!-- Subtle background decoration -->
 		<div class="absolute inset-0 overflow-hidden rounded-3xl pointer-events-none">
 			<div
@@ -227,9 +227,9 @@
 		<div class="flex items-center justify-between mb-8 relative">
 			<div class="flex items-center gap-3">
 				<div
-					class="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-900/20 flex items-center justify-center shadow-sm"
+					class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-400 to-blue-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(59,130,246,0.45)] flex items-center justify-center"
 				>
-					<User class="w-5 h-5 text-blue-600 dark:text-blue-400" />
+					<User class="w-5 h-5 text-white" />
 				</div>
 				<div>
 					<h3 class="text-lg font-bold text-gray-900 dark:text-gray-100">

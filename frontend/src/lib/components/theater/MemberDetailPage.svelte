@@ -388,7 +388,7 @@
 					>
 						<!-- Bio Card Section -->
 						<div
-							class="flex flex-col md:flex-row gap-6 md:gap-8 bg-gray-50/30 dark:bg-zinc-800/20 rounded-3xl p-4 md:p-6 border border-gray-100 dark:border-zinc-800/50"
+							class="flex flex-col md:flex-row gap-6 md:gap-8 bg-white/60 dark:bg-white/5 rounded-3xl p-4 md:p-6 border border-white/60 dark:border-white/10"
 						>
 							<!-- Photo -->
 							<div
@@ -455,7 +455,7 @@
 								<!-- Jikoshoukai -->
 								{#if currentMember.jiko}
 									<div
-										class="bg-gray-50 dark:bg-zinc-800/30 p-5 rounded-[28px] relative border border-gray-100 dark:border-zinc-800/50"
+										class="bg-white/60 dark:bg-white/5 p-5 rounded-[28px] relative border border-white/60 dark:border-white/10"
 									>
 										<Quote
 											class="w-8 h-8 text-red-500/10 dark:text-red-900/20 absolute -top-3 -left-2 transform -scale-x-100"
@@ -471,7 +471,7 @@
 								<!-- Stats Grid -->
 								<div class="grid grid-cols-2 gap-3">
 									<div
-										class="bg-gray-50/50 dark:bg-zinc-800/20 p-4 rounded-2xl border border-gray-100 dark:border-zinc-800/50 group hover:border-red-200 dark:hover:border-red-900/30 transition-all duration-300"
+										class="bg-white/60 dark:bg-white/5 p-4 rounded-2xl border border-white/60 dark:border-white/10 group hover:border-red-200 dark:hover:border-red-900/30 transition-all duration-300"
 									>
 										<p
 											class="text-[9px] font-black text-gray-400 dark:text-zinc-500 uppercase tracking-widest mb-1.5 group-hover:text-red-500 transition-colors"
@@ -491,7 +491,7 @@
 										</p>
 									</div>
 									<div
-										class="bg-gray-50/50 dark:bg-zinc-800/20 p-4 rounded-2xl border border-gray-100 dark:border-zinc-800/50 group hover:border-red-200 dark:hover:border-red-900/30 transition-all duration-300"
+										class="bg-white/60 dark:bg-white/5 p-4 rounded-2xl border border-white/60 dark:border-white/10 group hover:border-red-200 dark:hover:border-red-900/30 transition-all duration-300"
 									>
 										<p
 											class="text-[9px] font-black text-gray-400 dark:text-zinc-500 uppercase tracking-widest mb-1.5 group-hover:text-red-500 transition-colors"
@@ -503,7 +503,7 @@
 										</p>
 									</div>
 									<div
-										class="bg-gray-50/50 dark:bg-zinc-800/20 p-4 rounded-2xl border border-gray-100 dark:border-zinc-800/50 group hover:border-red-200 dark:hover:border-red-900/30 transition-all duration-300"
+										class="bg-white/60 dark:bg-white/5 p-4 rounded-2xl border border-white/60 dark:border-white/10 group hover:border-red-200 dark:hover:border-red-900/30 transition-all duration-300"
 									>
 										<p
 											class="text-[9px] font-black text-gray-400 dark:text-zinc-500 uppercase tracking-widest mb-1.5 group-hover:text-red-500 transition-colors"
@@ -515,7 +515,7 @@
 										</p>
 									</div>
 									<div
-										class="bg-gray-50/50 dark:bg-zinc-800/20 p-4 rounded-2xl border border-gray-100 dark:border-zinc-800/50 group hover:border-red-200 dark:hover:border-red-900/30 transition-all duration-300"
+										class="bg-white/60 dark:bg-white/5 p-4 rounded-2xl border border-white/60 dark:border-white/10 group hover:border-red-200 dark:hover:border-red-900/30 transition-all duration-300"
 									>
 										<p
 											class="text-[9px] font-black text-gray-400 dark:text-zinc-500 uppercase tracking-widest mb-1.5 group-hover:text-red-500 transition-colors"

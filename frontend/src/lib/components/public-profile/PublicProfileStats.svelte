@@ -28,7 +28,7 @@
 				? 'rcpt-slip p-5 sm:p-6 flex flex-col h-full'
 				: isIdol
 					? 'idol-card p-6 flex flex-col h-full'
-					: 'bg-white/90 dark:bg-zinc-900/90 backdrop-blur-xl border border-white/40 dark:border-white/10 rounded-3xl sm:rounded-[2rem] p-5 sm:p-6 flex flex-col h-full shadow-2xl shadow-red-500/10 dark:shadow-red-950/40 transition-all duration-300 hover:shadow-red-500/15'}
+					: 'ios-liquid-glass rounded-3xl sm:rounded-[2rem] p-5 sm:p-6 flex flex-col h-full transition-all duration-300 hover:shadow-red-500/15'}
 >
 	{#if isDiary}
 		<DiaryFastener variant="clip" tone="brass" class="-top-3 right-6 rotate-6" />
@@ -75,7 +75,14 @@
 			</span>
 			<span class="idol-jp-sub">✦ サマリー</span>
 		{:else}
-			<TrendingUp class="w-4 h-4 {isDiary ? 'text-[var(--diary-accent)]' : 'text-red-500'}" />
+			{#if isDiary}
+				<TrendingUp class="w-4 h-4 text-[var(--diary-accent)]" />
+			{:else}
+				<span
+					class="flex items-center justify-center w-6 h-6 rounded-lg bg-gradient-to-br from-red-400 to-red-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(239,68,68,0.45)]"
+					><TrendingUp class="w-4 h-4 text-white" /></span
+				>
+			{/if}
 			{#if year}
 				{t('profile.publicActivity.yearSummary', { year })}
 			{:else}
@@ -171,7 +178,7 @@
 							? 'rounded-[2px] bg-[var(--mag-accent)] text-white'
 							: isIdol
 								? 'rounded-xl idol-crest-badge'
-								: 'rounded-xl bg-gradient-to-br from-red-100 to-white dark:from-red-900/30 dark:to-zinc-800 text-red-500 shadow-sm'}"
+								: 'rounded-xl bg-gradient-to-br from-red-400 to-red-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(239,68,68,0.45)] text-white'}"
 				>
 					<Ticket class="w-5 h-5" />
 				</div>
@@ -218,7 +225,7 @@
 							? 'rounded-[2px] bg-[var(--mag-ink)] text-[var(--mag-surface)]'
 							: isIdol
 								? 'rounded-xl bg-[var(--idol-navy-soft)] text-[var(--idol-navy)] border border-[var(--idol-navy)]/25'
-								: 'rounded-xl bg-gradient-to-br from-purple-100 to-white dark:from-purple-900/30 dark:to-zinc-800 text-purple-500 shadow-sm'}"
+								: 'rounded-xl bg-gradient-to-br from-purple-400 to-purple-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(168,85,247,0.45)] text-white'}"
 				>
 					<Armchair class="w-5 h-5" />
 				</div>
@@ -280,7 +287,7 @@
 							? 'rounded-[2px] bg-[var(--mag-surface)] text-[var(--mag-accent)] border border-[var(--mag-rule)]'
 							: isIdol
 								? 'rounded-xl bg-[var(--idol-accent-soft)] text-[var(--idol-accent)] border border-[var(--idol-gold-border)]'
-								: 'rounded-xl bg-gradient-to-br from-pink-100 to-white dark:from-pink-900/30 dark:to-zinc-800 text-pink-500 shadow-sm'}"
+								: 'rounded-xl bg-gradient-to-br from-pink-400 to-pink-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(236,72,153,0.45)] text-white'}"
 				>
 					<Camera class="w-5 h-5" />
 				</div>
@@ -327,7 +334,7 @@
 							? 'rounded-[2px] bg-[var(--mag-surface)] text-[var(--mag-ink)] border border-[var(--mag-rule)]'
 							: isIdol
 								? 'rounded-xl bg-[var(--idol-gold-soft)] text-[var(--idol-gold)] border border-[var(--idol-gold-border)]'
-								: 'rounded-xl bg-gradient-to-br from-amber-100 to-white dark:from-amber-900/30 dark:to-zinc-800 text-amber-600 dark:text-amber-500 shadow-sm'}"
+								: 'rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(245,158,11,0.45)] text-white'}"
 				>
 					<ListMusic class="w-5 h-5" />
 				</div>

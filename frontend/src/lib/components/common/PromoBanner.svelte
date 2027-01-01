@@ -74,7 +74,7 @@
 			class="flex flex-col sm:flex-row items-center sm:items-start gap-3 text-center sm:text-left z-10 flex-1 w-full"
 		>
 			<div
-				class="w-10 h-10 rounded-xl bg-red-600/10 dark:bg-red-500/10 flex items-center justify-center text-red-600 dark:text-red-400 flex-shrink-0 animate-pulse"
+				class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-400 to-red-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(239,68,68,0.45)] flex items-center justify-center text-white flex-shrink-0 animate-pulse"
 			>
 				<IconComponent size={18} />
 			</div>

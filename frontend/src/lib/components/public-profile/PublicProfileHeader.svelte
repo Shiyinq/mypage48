@@ -95,7 +95,7 @@
 				? 'rcpt-slip mb-6 sm:mb-8'
 				: isIdol
 					? 'idol-card mb-6 sm:mb-8 overflow-visible'
-					: 'relative rounded-3xl sm:rounded-[2rem] bg-white/95 dark:bg-zinc-900/95 backdrop-blur-xl border border-white/70 dark:border-white/10 mb-6 sm:mb-8 shadow-2xl shadow-red-500/10 dark:shadow-red-950/40 transition-all duration-300 hover:shadow-red-500/15'}
+					: 'relative ios-liquid-glass rounded-3xl sm:rounded-[2rem] mb-6 sm:mb-8 transition-all duration-300 hover:shadow-red-500/15'}
 	role="region"
 >
 	{#if isDiary}

@@ -53,7 +53,9 @@
 		<!-- DATA USERS SECTION -->
 		<section>
 			<div class="flex items-center gap-3 mb-4">
-				<div class="p-2 bg-blue-100 dark:bg-blue-900/30 rounded-xl text-blue-500">
+				<div
+					class="p-2 bg-gradient-to-br from-blue-400 to-blue-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(59,130,246,0.45)] text-white rounded-xl"
+				>
 					<Users class="w-6 h-6" />
 				</div>
 				<h2 class="text-xl font-bold text-gray-900 dark:text-white">
@@ -63,11 +65,11 @@
 
 			<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
 				<!-- Total Users -->
-				<div
-					class="bg-white dark:bg-zinc-800 p-4 rounded-2xl shadow-sm border border-gray-100 dark:border-zinc-700/50"
-				>
+				<div class="ios-liquid-glass p-4 rounded-2xl">
 					<div class="flex items-center gap-4">
-						<div class="p-3 bg-blue-50 dark:bg-blue-500/10 rounded-xl text-blue-500 shrink-0">
+						<div
+							class="p-3 bg-gradient-to-br from-blue-400 to-blue-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(59,130,246,0.45)] text-white rounded-xl shrink-0"
+						>
 							<Users class="w-6 h-6" />
 						</div>
 						<div>
@@ -89,11 +91,11 @@
 				</div>
 
 				<!-- Active & Public -->
-				<div
-					class="bg-white dark:bg-zinc-800 p-4 rounded-2xl shadow-sm border border-gray-100 dark:border-zinc-700/50"
-				>
+				<div class="ios-liquid-glass p-4 rounded-2xl">
 					<div class="flex items-center gap-4">
-						<div class="p-3 bg-green-50 dark:bg-green-500/10 rounded-xl text-green-500 shrink-0">
+						<div
+							class="p-3 bg-gradient-to-br from-green-400 to-green-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(34,197,94,0.45)] text-white rounded-xl shrink-0"
+						>
 							<Activity class="w-6 h-6" />
 						</div>
 						<div>
@@ -117,11 +119,11 @@
 				</div>
 
 				<!-- Verified/Unverified -->
-				<div
-					class="bg-white dark:bg-zinc-800 p-4 rounded-2xl shadow-sm border border-gray-100 dark:border-zinc-700/50"
-				>
+				<div class="ios-liquid-glass p-4 rounded-2xl">
 					<div class="flex items-center gap-4">
-						<div class="p-3 bg-purple-50 dark:bg-purple-500/10 rounded-xl text-purple-500 shrink-0">
+						<div
+							class="p-3 bg-gradient-to-br from-purple-400 to-purple-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(168,85,247,0.45)] text-white rounded-xl shrink-0"
+						>
 							<UserCheck class="w-6 h-6" />
 						</div>
 						<div class="flex-1 space-y-1.5">
@@ -148,11 +150,11 @@
 				</div>
 
 				<!-- Admins & Feedback -->
-				<div
-					class="bg-white dark:bg-zinc-800 p-4 rounded-2xl shadow-sm border border-gray-100 dark:border-zinc-700/50"
-				>
+				<div class="ios-liquid-glass p-4 rounded-2xl">
 					<div class="flex items-center gap-4">
-						<div class="p-3 bg-orange-50 dark:bg-orange-500/10 rounded-xl text-orange-500 shrink-0">
+						<div
+							class="p-3 bg-gradient-to-br from-orange-400 to-orange-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(249,115,22,0.45)] text-white rounded-xl shrink-0"
+						>
 							<ShieldCheck class="w-6 h-6" />
 						</div>
 						<div class="flex-1 space-y-1.5">
@@ -183,7 +185,9 @@
 		<!-- DATA MYPAGE SECTION -->
 		<section>
 			<div class="flex items-center gap-3 mb-4 mt-8">
-				<div class="p-2 bg-pink-100 dark:bg-pink-900/30 rounded-xl text-pink-500">
+				<div
+					class="p-2 bg-gradient-to-br from-pink-400 to-pink-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(236,72,153,0.45)] text-white rounded-xl"
+				>
 					<Heart class="w-6 h-6" />
 				</div>
 				<h2 class="text-xl font-bold text-gray-900 dark:text-white">
@@ -193,11 +197,11 @@
 
 			<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
 				<!-- Tickets -->
-				<div
-					class="bg-white dark:bg-zinc-800 p-4 rounded-2xl shadow-sm border border-gray-100 dark:border-zinc-700/50"
-				>
+				<div class="ios-liquid-glass p-4 rounded-2xl">
 					<div class="flex items-center gap-4">
-						<div class="p-3 bg-pink-50 dark:bg-pink-500/10 rounded-xl text-pink-500 shrink-0">
+						<div
+							class="p-3 bg-gradient-to-br from-pink-400 to-pink-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(236,72,153,0.45)] text-white rounded-xl shrink-0"
+						>
 							<Ticket class="w-6 h-6" />
 						</div>
 						<div>
@@ -212,11 +216,11 @@
 				</div>
 
 				<!-- 2-Shot -->
-				<div
-					class="bg-white dark:bg-zinc-800 p-4 rounded-2xl shadow-sm border border-gray-100 dark:border-zinc-700/50"
-				>
+				<div class="ios-liquid-glass p-4 rounded-2xl">
 					<div class="flex items-center gap-4">
-						<div class="p-3 bg-indigo-50 dark:bg-indigo-500/10 rounded-xl text-indigo-500 shrink-0">
+						<div
+							class="p-3 bg-gradient-to-br from-indigo-400 to-indigo-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(99,102,241,0.45)] text-white rounded-xl shrink-0"
+						>
 							<Camera class="w-6 h-6" />
 						</div>
 						<div>
@@ -231,11 +235,11 @@
 				</div>
 
 				<!-- Journals & Favorites -->
-				<div
-					class="bg-white dark:bg-zinc-800 p-4 rounded-2xl shadow-sm border border-gray-100 dark:border-zinc-700/50"
-				>
+				<div class="ios-liquid-glass p-4 rounded-2xl">
 					<div class="flex items-center gap-4">
-						<div class="p-3 bg-teal-50 dark:bg-teal-500/10 rounded-xl text-teal-500 shrink-0">
+						<div
+							class="p-3 bg-gradient-to-br from-teal-400 to-teal-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(20,184,166,0.45)] text-white rounded-xl shrink-0"
+						>
 							<BookOpen class="w-6 h-6" />
 						</div>
 						<div class="flex-1 space-y-1.5">
@@ -293,7 +297,9 @@
 		<!-- DATA THEATER SECTION -->
 		<section>
 			<div class="flex items-center gap-3 mb-4 mt-8">
-				<div class="p-2 bg-red-100 dark:bg-red-900/30 rounded-xl text-red-500">
+				<div
+					class="p-2 bg-gradient-to-br from-red-400 to-red-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(239,68,68,0.45)] text-white rounded-xl"
+				>
 					<Star class="w-6 h-6" />
 				</div>
 				<h2 class="text-xl font-bold text-gray-900 dark:text-white">
@@ -303,11 +309,11 @@
 
 			<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
 				<!-- Members -->
-				<div
-					class="bg-white dark:bg-zinc-800 p-4 rounded-2xl shadow-sm border border-gray-100 dark:border-zinc-700/50"
-				>
+				<div class="ios-liquid-glass p-4 rounded-2xl">
 					<div class="flex items-center gap-4">
-						<div class="p-3 bg-red-50 dark:bg-red-500/10 rounded-xl text-red-500 shrink-0">
+						<div
+							class="p-3 bg-gradient-to-br from-red-400 to-red-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(239,68,68,0.45)] text-white rounded-xl shrink-0"
+						>
 							<Users class="w-6 h-6" />
 						</div>
 						<div>
@@ -338,11 +344,11 @@
 				</div>
 
 				<!-- Setlists -->
-				<div
-					class="bg-white dark:bg-zinc-800 p-4 rounded-2xl shadow-sm border border-gray-100 dark:border-zinc-700/50"
-				>
+				<div class="ios-liquid-glass p-4 rounded-2xl">
 					<div class="flex items-center gap-4">
-						<div class="p-3 bg-purple-50 dark:bg-purple-500/10 rounded-xl text-purple-500 shrink-0">
+						<div
+							class="p-3 bg-gradient-to-br from-purple-400 to-purple-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(168,85,247,0.45)] text-white rounded-xl shrink-0"
+						>
 							<Music class="w-6 h-6" />
 						</div>
 						<div>
@@ -373,11 +379,11 @@
 				</div>
 
 				<!-- Shows -->
-				<div
-					class="bg-white dark:bg-zinc-800 p-4 rounded-2xl shadow-sm border border-gray-100 dark:border-zinc-700/50"
-				>
+				<div class="ios-liquid-glass p-4 rounded-2xl">
 					<div class="flex items-center gap-4">
-						<div class="p-3 bg-indigo-50 dark:bg-indigo-500/10 rounded-xl text-indigo-500 shrink-0">
+						<div
+							class="p-3 bg-gradient-to-br from-indigo-400 to-indigo-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(99,102,241,0.45)] text-white rounded-xl shrink-0"
+						>
 							<MonitorPlay class="w-6 h-6" />
 						</div>
 						<div>
@@ -400,11 +406,11 @@
 				</div>
 
 				<!-- Events -->
-				<div
-					class="bg-white dark:bg-zinc-800 p-4 rounded-2xl shadow-sm border border-gray-100 dark:border-zinc-700/50"
-				>
+				<div class="ios-liquid-glass p-4 rounded-2xl">
 					<div class="flex items-center gap-4">
-						<div class="p-3 bg-orange-50 dark:bg-orange-500/10 rounded-xl text-orange-500 shrink-0">
+						<div
+							class="p-3 bg-gradient-to-br from-orange-400 to-orange-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(249,115,22,0.45)] text-white rounded-xl shrink-0"
+						>
 							<Calendar class="w-6 h-6" />
 						</div>
 						<div>
@@ -427,9 +433,7 @@
 				</div>
 
 				<!-- News -->
-				<div
-					class="bg-white dark:bg-zinc-800 p-4 rounded-2xl shadow-sm border border-gray-100 dark:border-zinc-700/50"
-				>
+				<div class="ios-liquid-glass p-4 rounded-2xl">
 					<div class="flex items-center gap-4">
 						<div
 							class="p-3 bg-gray-100 dark:bg-zinc-700 rounded-xl text-gray-600 dark:text-gray-300 shrink-0"
@@ -448,11 +452,11 @@
 				</div>
 
 				<!-- Live -->
-				<div
-					class="bg-white dark:bg-zinc-800 p-4 rounded-2xl shadow-sm border border-gray-100 dark:border-zinc-700/50"
-				>
+				<div class="ios-liquid-glass p-4 rounded-2xl">
 					<div class="flex items-center gap-4">
-						<div class="p-3 bg-cyan-50 dark:bg-cyan-500/10 rounded-xl text-cyan-500 shrink-0">
+						<div
+							class="p-3 bg-gradient-to-br from-cyan-400 to-cyan-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(6,182,212,0.45)] text-white rounded-xl shrink-0"
+						>
 							<Radio class="w-6 h-6" />
 						</div>
 						<div>
@@ -483,12 +487,10 @@
 				</div>
 
 				<!-- Replay Live -->
-				<div
-					class="bg-white dark:bg-zinc-800 p-4 rounded-2xl shadow-sm border border-gray-100 dark:border-zinc-700/50"
-				>
+				<div class="ios-liquid-glass p-4 rounded-2xl">
 					<div class="flex items-center gap-4">
 						<div
-							class="p-3 bg-fuchsia-50 dark:bg-fuchsia-500/10 rounded-xl text-fuchsia-500 shrink-0"
+							class="p-3 bg-gradient-to-br from-fuchsia-400 to-fuchsia-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(217,70,239,0.45)] text-white rounded-xl shrink-0"
 						>
 							<Video class="w-6 h-6" />
 						</div>
@@ -520,11 +522,11 @@
 				</div>
 
 				<!-- Birthdays -->
-				<div
-					class="bg-white dark:bg-zinc-800 p-4 rounded-2xl shadow-sm border border-gray-100 dark:border-zinc-700/50"
-				>
+				<div class="ios-liquid-glass p-4 rounded-2xl">
 					<div class="flex items-center gap-4">
-						<div class="p-3 bg-pink-50 dark:bg-pink-500/10 rounded-xl text-pink-500 shrink-0">
+						<div
+							class="p-3 bg-gradient-to-br from-pink-400 to-pink-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(236,72,153,0.45)] text-white rounded-xl shrink-0"
+						>
 							<Gift class="w-6 h-6" />
 						</div>
 						<div>

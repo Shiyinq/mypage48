@@ -168,6 +168,12 @@
 	/* ========================================== */
 	/* iOS 26/27 Liquid Glass Navigation Material */
 	/* ========================================== */
+	/* Long-list rendering perf: skip offscreen paint (backdrop-filter cards) */
+	.cv-card {
+		content-visibility: auto;
+		contain-intrinsic-size: auto 320px;
+	}
+
 	.ios-liquid-glass {
 		background: var(--ios-glass-bg);
 		backdrop-filter: var(--ios-glass-blur);

@@ -176,7 +176,7 @@
 
 		<!-- Modal Container -->
 		<div
-			class="relative w-[95vw] max-w-6xl bg-white dark:bg-zinc-900 rounded-[40px] shadow-[0_32px_128px_-16px_rgba(0,0,0,0.3)] overflow-hidden flex flex-col md:flex-row h-[85vh] md:h-[75vh] border border-white/20 dark:border-zinc-800/50"
+			class="relative w-[95vw] max-w-6xl ios-liquid-glass rounded-[40px] shadow-[0_32px_128px_-16px_rgba(0,0,0,0.3)] overflow-hidden flex flex-col md:flex-row h-[85vh] md:h-[75vh]"
 			onclick={(e) => e.stopPropagation()}
 			onkeydown={(e) => e.stopPropagation()}
 			transition:scale={{ duration: 400, start: 0.95, easing: quintOut }}
@@ -241,7 +241,7 @@
 
 			<!-- Main Content -->
 			<div
-				class="flex-1 flex flex-col md:flex-row overflow-y-auto custom-scrollbar md:overflow-hidden relative bg-white dark:bg-zinc-900"
+				class="flex-1 flex flex-col md:flex-row overflow-y-auto custom-scrollbar md:overflow-hidden relative bg-transparent"
 			>
 				{#if loading}
 					<div class="flex-1 p-12 flex items-center justify-center">

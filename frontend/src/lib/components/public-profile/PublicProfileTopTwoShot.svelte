@@ -53,7 +53,7 @@
 				? 'rcpt-slip p-5 sm:p-6 flex flex-col h-full'
 				: isIdol
 					? 'idol-card p-6 flex flex-col h-full'
-					: 'bg-white/90 dark:bg-zinc-900/90 backdrop-blur-xl border border-white/40 dark:border-white/10 rounded-3xl sm:rounded-[2rem] p-5 sm:p-6 flex flex-col h-full shadow-2xl shadow-pink-500/10 dark:shadow-pink-950/40 transition-all duration-300 hover:shadow-pink-500/15'}
+					: 'ios-liquid-glass rounded-3xl sm:rounded-[2rem] p-5 sm:p-6 flex flex-col h-full transition-all duration-300 hover:shadow-pink-500/15'}
 >
 	{#if isDiary}
 		<DiaryFastener variant="clip" tone="rose" class="-top-3 right-6 -rotate-6" />
@@ -86,7 +86,14 @@
 			</span>
 			<span class="idol-jp-sub">✦ ツーショット</span>
 		{:else}
-			<Camera class="w-4 h-4 {isDiary ? 'text-[var(--diary-rose)]' : 'text-pink-500'}" />
+			{#if isDiary}
+				<Camera class="w-4 h-4 text-[var(--diary-rose)]" />
+			{:else}
+				<span
+					class="flex items-center justify-center w-6 h-6 rounded-lg bg-gradient-to-br from-pink-400 to-pink-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(236,72,153,0.45)]"
+					><Camera class="w-4 h-4 text-white" /></span
+				>
+			{/if}
 			{t('profile.publicActivity.topTwoShotMembers')}
 		{/if}
 	</h3>

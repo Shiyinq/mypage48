@@ -28,7 +28,7 @@
 <div class="grid {columnClasses[columns]} gap-6 {className}" role="status" aria-label="Loading">
 	<!-- eslint-disable-next-line @typescript-eslint/no-unused-vars -->
 	{#each Array(count)}
-		<div class="glass-panel rounded-3xl overflow-hidden animate-pulse">
+		<div class="ios-liquid-glass rounded-3xl overflow-hidden animate-pulse">
 			<div class="{aspectClasses[aspectRatio]} bg-gray-200 dark:bg-zinc-700"></div>
 			<div class="p-4 space-y-2">
 				<div class="h-4 bg-gray-200 dark:bg-zinc-700 rounded w-3/4"></div>

@@ -39,33 +39,35 @@
 	let themeClasses = $derived(
 		theme === 'purple'
 			? {
-					bg: 'bg-red-50 dark:bg-zinc-900',
-					border: 'border-red-100 dark:border-red-500/20',
-					headerBg: 'bg-red-50/30 dark:bg-transparent',
-					iconBg: 'bg-red-100 dark:bg-red-800/40',
+					bg: 'bg-white/80 dark:bg-zinc-900/80 backdrop-blur-xl',
+					border: 'border-red-200/60 dark:border-red-500/20',
+					headerBg: 'bg-transparent',
+					iconBg:
+						'bg-gradient-to-br from-red-400 to-red-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(239,68,68,0.45)] text-white',
 					text: 'text-red-500',
-					closeBtnBg: 'bg-red-100 dark:bg-red-800/40',
-					closeBtnHover: 'hover:bg-red-200 dark:hover:bg-red-700/50',
+					closeBtnBg: 'bg-white/60 dark:bg-white/10',
+					closeBtnHover: 'hover:bg-white dark:hover:bg-white/20',
 					closeBtnIcon: 'text-red-500 dark:text-red-400',
-					divider: 'bg-red-200 dark:bg-red-800/30',
-					labelBg: 'bg-red-100 dark:bg-red-800/40',
-					secondaryBg: 'bg-red-50 dark:bg-red-900/20',
+					divider: 'bg-red-200/60 dark:bg-red-500/20',
+					labelBg: 'bg-white/60 dark:bg-white/5',
+					secondaryBg: 'bg-white/60 dark:bg-white/5',
 					date: 'text-red-600 dark:text-red-400',
 					placeholderText: 'text-red-300',
 					placeholderEmptyText: 'text-red-200'
 				}
 			: {
-					bg: 'bg-pink-50 dark:bg-zinc-900',
-					border: 'border-pink-100 dark:border-pink-500/20',
-					headerBg: 'bg-pink-50/20 dark:bg-transparent',
-					iconBg: 'bg-pink-50 dark:bg-pink-800/40',
+					bg: 'bg-white/80 dark:bg-zinc-900/80 backdrop-blur-xl',
+					border: 'border-pink-200/60 dark:border-pink-500/20',
+					headerBg: 'bg-transparent',
+					iconBg:
+						'bg-gradient-to-br from-pink-400 to-pink-600 border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_-2px_rgba(236,72,153,0.45)] text-white',
 					text: 'text-pink-400',
-					closeBtnBg: 'bg-pink-50 dark:bg-pink-800/40',
-					closeBtnHover: 'hover:bg-pink-100 dark:hover:bg-pink-700/50',
+					closeBtnBg: 'bg-white/60 dark:bg-white/10',
+					closeBtnHover: 'hover:bg-white dark:hover:bg-white/20',
 					closeBtnIcon: 'text-pink-400 dark:text-pink-400',
-					divider: 'bg-pink-200 dark:bg-pink-800/30',
-					labelBg: 'bg-pink-50 dark:bg-pink-800/40',
-					secondaryBg: 'bg-pink-50 dark:bg-pink-800/40',
+					divider: 'bg-pink-200/60 dark:bg-pink-500/20',
+					labelBg: 'bg-white/60 dark:bg-white/5',
+					secondaryBg: 'bg-white/60 dark:bg-white/5',
 					date: 'text-pink-400 dark:text-pink-400',
 					placeholderText: 'text-pink-300',
 					placeholderEmptyText: 'text-pink-300'

@@ -13,7 +13,7 @@
 </script>
 
 <div
-	class="glass-panel rounded-3xl overflow-hidden shadow-sm {className}"
+	class="ios-liquid-glass rounded-3xl overflow-hidden shadow-sm {className}"
 	role="status"
 	aria-label="Loading"
 >
@@ -22,7 +22,7 @@
 			{#if showHeader}
 				<thead>
 					<tr
-						class="bg-gray-50/80 dark:bg-zinc-800/80 border-b border-gray-200 dark:border-zinc-700 text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400 font-bold"
+						class="bg-white/60 dark:bg-white/5 border-b border-gray-200 dark:border-zinc-700 text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400 font-bold"
 					>
 						{#each columns as column}
 							<th class="p-4">{column}</th>
